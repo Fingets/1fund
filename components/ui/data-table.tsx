@@ -1,0 +1,318 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import {
+  ColumnDef,
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+  SortingState,
+  ColumnFiltersState,
+} from "@tanstack/react-table";
+import Dropdown from "@/components/ui/dropdown";
+import Icon from "@/components/ui/icon";
+import { cn } from "@/utils/class-names";
+
+type DataTableProps<TData> = {
+  columns: ColumnDef<TData, any>[];
+  data: TData[];
+  searchable?: boolean;
+  searchPlaceholder?: string;
+  pageSize?: number;
+  showPagination?: boolean;
+  selectable?: boolean;
+  rowMenu?: (row: TData) => {
+    label: string;
+    onSelect: () => void;
+    disabled?: boolean;
+    tone?: "default" | "danger";
+  }[];
+};
+
+export default function DataTable<TData>({
+  columns,
+  data,
+  pageSize = 10,
+  showPagination = true,
+  selectable = false,
+  rowMenu,
+}: DataTableProps<TData>) {
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
+  const [globalFilter, setGlobalFilter] = useState("");
+  const [rowSelection, setRowSelection] = useState({});
+  const selectionColumn: ColumnDef<TData, any> | null = selectable
+    ? {
+        id: "select",
+        header: ({ table }) => (
+          <IndeterminateCheckbox
+            checked={table.getIsAllRowsSelected()}
+            indeterminate={table.getIsSomeRowsSelected()}
+            onChange={table.getToggleAllRowsSelectedHandler()}
+          />
+        ),
+        cell: ({ row }) => (
+          <IndeterminateCheckbox
+            checked={row.getIsSelected()}
+            indeterminate={false}
+            disabled={!row.getCanSelect()}
+            onChange={row.getToggleSelectedHandler()}
+          />
+        ),
+        size: 36,
+      }
+    : null;
+
+  const menuColumn: ColumnDef<TData, any> | null = rowMenu
+    ? {
+        id: "menu",
+        header: () => null,
+        cell: ({ row }) => (
+          <div className="relative">
+            <Dropdown items={(rowMenu as any)(row.original)} />
+          </div>
+        ),
+        size: 48,
+      }
+    : null;
+
+  const composedColumns = [
+    ...(selectionColumn ? [selectionColumn] : []),
+    ...columns,
+    ...(menuColumn ? [menuColumn] : []),
+  ];
+
+  const table = useReactTable({
+    data,
+    columns: composedColumns,
+    getCoreRowModel: getCoreRowModel(),
+    getPaginationRowModel: showPagination ? getPaginationRowModel() : undefined,
+    getSortedRowModel: getSortedRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onGlobalFilterChange: setGlobalFilter,
+    onRowSelectionChange: setRowSelection,
+    state: {
+      sorting,
+      columnFilters,
+      globalFilter,
+      rowSelection,
+    },
+    initialState: {
+      pagination: {
+        pageSize,
+      },
+    },
+    enableRowSelection: selectable,
+  });
+
+  return (
+    <div className="space-y-4">
+      {/* Table */}
+      <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
+        <table className="w-full min-w-[640px] text-sm table-fixed">
+          <thead className="bg-transparent">
+            {table.getHeaderGroups().map((headerGroup) => (
+              <tr key={headerGroup.id}>
+                {headerGroup.headers.map((header) => (
+                  <th
+                    key={header.id}
+                    className={cn(
+                      "py-3 text-left text-[var(--foreground)]/70 font-medium border-b border-[var(--foreground)]/10",
+                      header.column.id === "select" || header.column.id === "menu"
+                        ? "px-2"
+                        : "px-4",
+                    )}
+                    style={{
+                      width: header.getSize()
+                        ? `${header.getSize()}px`
+                        : undefined,
+                      minWidth: header.getSize()
+                        ? `${header.getSize()}px`
+                        : undefined,
+                      maxWidth: header.getSize()
+                        ? `${header.getSize()}px`
+                        : undefined,
+                    }}
+                  >
+                    {header.isPlaceholder ? null : (
+                      <div
+                        className={
+                          header.column.getCanSort()
+                            ? "cursor-pointer select-none flex items-center gap-2"
+                            : ""
+                        }
+                        onClick={header.column.getToggleSortingHandler()}
+                      >
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                        {header.column.getCanSort() && (
+                          <span className="text-[var(--foreground)]/50">
+                            {{
+                              asc: "↑",
+                              desc: "↓",
+                            }[header.column.getIsSorted() as string] ?? "↕"}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </th>
+                ))}
+              </tr>
+            ))}
+          </thead>
+          <tbody>
+            {table.getRowModel().rows.length === 0 ? (
+              <tr>
+                <td
+                  colSpan={composedColumns.length}
+                  className="px-4 py-8 text-center text-[var(--foreground)]/50"
+                >
+                  No data available
+                </td>
+              </tr>
+            ) : (
+              table.getRowModel().rows.map((row) => (
+                <tr
+                  key={row.id}
+                  className={
+                    (row.getIsSelected() ? "bg-[var(--foreground)]/5" : "") +
+                    " border-t border-[var(--foreground)]/10 hover:bg-[var(--foreground)]/5"
+                  }
+                >
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className={cn(
+                        "py-3",
+                        cell.column.id === "select" || cell.column.id === "menu"
+                          ? "px-2"
+                          : "px-4",
+                      )}
+                      style={{
+                        width: cell.column.getSize()
+                          ? `${cell.column.getSize()}px`
+                          : undefined,
+                        minWidth: cell.column.getSize()
+                          ? `${cell.column.getSize()}px`
+                          : undefined,
+                        maxWidth: cell.column.getSize()
+                          ? `${cell.column.getSize()}px`
+                          : undefined,
+                      }}
+                    >
+                      {flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Pagination */}
+      {showPagination && (
+        <div className="flex items-center justify-between">
+          <div className="text-sm text-[var(--foreground)]/70">
+            Showing {table.getState().pagination.pageIndex * pageSize + 1} to{" "}
+            {Math.min(
+              (table.getState().pagination.pageIndex + 1) * pageSize,
+              table.getFilteredRowModel().rows.length,
+            )}{" "}
+            of {table.getFilteredRowModel().rows.length} results
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => table.setPageIndex(0)}
+              disabled={!table.getCanPreviousPage()}
+              className="px-3 py-1 border border-[var(--border)] rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
+            >
+              {"<<"}
+            </button>
+            <button
+              onClick={() => table.previousPage()}
+              disabled={!table.getCanPreviousPage()}
+              className="px-3 py-1 border border-[var(--border)] rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
+            >
+              {"<"}
+            </button>
+            <span className="text-sm">
+              Page {table.getState().pagination.pageIndex + 1} of{" "}
+              {table.getPageCount()}
+            </span>
+            <button
+              onClick={() => table.nextPage()}
+              disabled={!table.getCanNextPage()}
+              className="px-3 py-1 border border-[var(--border)] rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
+            >
+              {">"}
+            </button>
+            <button
+              onClick={() => table.setPageIndex(table.getPageCount() - 1)}
+              disabled={!table.getCanNextPage()}
+              className="px-3 py-1 border border-[var(--border)] rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
+            >
+              {">>"}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function IndeterminateCheckbox({
+  checked,
+  indeterminate,
+  onChange,
+  disabled,
+}: {
+  checked: boolean;
+  indeterminate?: boolean;
+  onChange: (e: any) => void;
+  disabled?: boolean;
+}) {
+  const ref = useRef<HTMLInputElement | null>(null);
+  useEffect(() => {
+    if (!ref.current) return;
+    ref.current.indeterminate = !!indeterminate;
+  }, [indeterminate]);
+  return (
+    <div className="relative inline-flex h-5 w-5 items-center justify-center">
+      <input
+        ref={ref}
+        type="checkbox"
+        checked={checked || false}
+        onChange={onChange}
+        disabled={disabled}
+        className="absolute inset-0 opacity-0 cursor-pointer"
+      />
+      <span
+        className={
+          (checked
+            ? "bg-neutral-900 border-neutral-900 text-white"
+            : indeterminate
+              ? "bg-neutral-200 border-neutral-300"
+              : "bg-transparent border-[var(--border)]") +
+          " h-5 w-5 rounded-lg border flex items-center justify-center"
+        }
+      >
+        {checked && <Icon name="check" size={12} />}
+        {indeterminate && !checked && <Icon name="minus" size={12} />}
+      </span>
+    </div>
+  );
+}
+
+// Helper function to create columns easily
+export { type ColumnDef } from "@tanstack/react-table";

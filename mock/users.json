@@ -1,0 +1,27 @@
+[
+  {
+    "id": "u_autnf39wl7u",
+    "name": "Husniddin",
+    "email": "khusniddin.akhmadjanov@gmail.com",
+    "role": "user",
+    "status": "active",
+    "createdAt": "2025-11-18T18:22:16.927Z",
+    "password": "testtest"
+  },
+  {
+    "id": "u_1002",
+    "name": "Bob Smith",
+    "email": "bob@example.com",
+    "role": "editor",
+    "status": "invited",
+    "createdAt": "2025-02-12T13:30:00Z"
+  },
+  {
+    "id": "u_1003",
+    "name": "Carol Lee",
+    "email": "carol@example.com",
+    "role": "viewer",
+    "status": "disabled",
+    "createdAt": "2024-12-01T16:45:00Z"
+  }
+]

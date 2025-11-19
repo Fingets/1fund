@@ -1,26 +1,96 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Light theme — warm, clean palette */
+:root.light {
+  --background: #fbf7f4; /* soft cream */
+  --foreground: #3a2c28; /* deep coffee */
+  --surface: #ffffff; /* pure white cards */
+  --muted: #8b7f78; /* taupe for secondary text */
+  --border: #eadfd7; /* light beige borders */
+  --accent: #8a5a3b; /* coffee brown accent */
+  --accent-contrast: #fff7ee; /* light peach on accent */
+  --status-active-bg: #efe1d7;
+  --status-active-fg: #8a5a3b;
+  --status-invited-bg: #f3e5c7;
+  --status-invited-fg: #b8872e;
+  --status-disabled-bg: #ecd6d2;
+  --status-disabled-fg: #9a4b3f;
 }
 
+/* Dark theme — elegant warm contrast */
+:root.dark {
+  --background: #17110f; /* near-black cocoa */
+  --foreground: #efe9e6; /* ivory text */
+  --surface: #1f1613; /* dark card */
+  --muted: #c1b3ac; /* muted ivory */
+  --border: #2b201c; /* cocoa border */
+  --accent: #e0aa6c; /* warm gold accent */
+  --accent-contrast: #1f1613; /* dark on gold */
+  --status-active-bg: #2b201c;
+  --status-active-fg: #e0aa6c;
+  --status-invited-bg: #302317;
+  --status-invited-fg: #d4a017;
+  --status-disabled-bg: #2a1a18;
+  --status-disabled-fg: #d27b6d;
+}
+
+/* Fallback for initial load */
+:root {
+  --background: #fbf7f4;
+  --foreground: #3a2c28;
+  --surface: #ffffff;
+  --muted: #8b7f78;
+  --border: #eadfd7;
+  --accent: #8a5a3b;
+  --accent-contrast: #fff7ee;
+  --status-active-bg: #efe1d7;
+  --status-active-fg: #8a5a3b;
+  --status-invited-bg: #f3e5c7;
+  --status-invited-fg: #b8872e;
+  --status-disabled-bg: #ecd6d2;
+  --status-disabled-fg: #9a4b3f;
+}
+
+/* Inline theme tokens for Tailwind v4 */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-panel {
+  animation: slideInRight 0.25s ease both;
 }
