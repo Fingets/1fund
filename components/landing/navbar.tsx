@@ -5,10 +5,12 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import ActionButton from "@/components/ui/action-button";
 import Icon from "@/components/ui/icon";
+import { useTheme } from "@/contexts/theme-context";
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -75,6 +77,24 @@ export default function Navbar() {
 
           {/* Auth Buttons - Desktop */}
           <div className="hidden md:flex items-center space-x-4">
+            {/* Theme Toggle Button */}
+            <motion.button
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ delay: 0.4 }}
+              onClick={toggleTheme}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] hover:bg-[var(--foreground)]/5 transition-colors"
+              aria-label="Toggle theme"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              {theme === "light" ? (
+                <Icon name="moon" size={18} />
+              ) : (
+                <Icon name="sun" size={18} />
+              )}
+            </motion.button>
+            
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -137,6 +157,33 @@ export default function Navbar() {
                     </Link>
                   </motion.div>
                 ))}
+                
+                {/* Theme Toggle Button - Mobile */}
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="px-2 py-2"
+                >
+                  <button
+                    onClick={toggleTheme}
+                    className="flex items-center gap-3 text-base font-medium text-[var(--foreground)] hover:text-[var(--accent)] transition-colors"
+                    aria-label="Toggle theme"
+                  >
+                    {theme === "light" ? (
+                      <>
+                        <Icon name="moon" size={20} />
+                        <span>Dark Mode</span>
+                      </>
+                    ) : (
+                      <>
+                        <Icon name="sun" size={20} />
+                        <span>Light Mode</span>
+                      </>
+                    )}
+                  </button>
+                </motion.div>
+                
                 <div className="flex flex-col space-y-2 pt-2 border-t border-[var(--border)]">
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}

@@ -1,7 +1,7 @@
 "use client";
 
 import FreelancerTopNav from "@/components/ui/freelancer-top-nav";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 
 export default function FreelancerShell({
@@ -11,17 +11,23 @@ export default function FreelancerShell({
 }) {
   const router = useRouter();
   const pathname = usePathname();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const auth =
-      typeof window !== "undefined" ? localStorage.getItem("auth") : null;
+    setMounted(true);
+
+    const auth = localStorage.getItem("auth");
     if (!auth && pathname !== "/login" && pathname !== "/register") {
       router.replace("/login");
-    } else if (auth) {
+      return;
+    }
+
+    if (auth) {
       // Check if user is actually a freelancer
       try {
         const authData = JSON.parse(auth);
-        if (authData?.user?.role !== "freelancer") {
+        const userRole = authData?.user?.role?.toLowerCase();
+        if (userRole !== "freelancer") {
           router.replace("/login");
         }
       } catch (e) {
@@ -29,6 +35,11 @@ export default function FreelancerShell({
       }
     }
   }, [router, pathname]);
+
+  // Prevent hydration mismatch by not rendering until mounted
+  if (!mounted) {
+    return null;
+  }
 
   return (
     <div className="min-h-screen bg-[var(--background)]">
@@ -39,4 +50,3 @@ export default function FreelancerShell({
     </div>
   );
 }
-

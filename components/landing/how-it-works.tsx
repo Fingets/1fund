@@ -18,7 +18,7 @@ const steps = [
   },
   {
     title: "Get hired",
-    description: "Work securely with built-in contract management",
+    description: "Work with built-in contract management",
     icon: "dashboard",
     delay: 0.4,
   },
@@ -82,15 +82,6 @@ export default function HowItWorks() {
               }}
               className="relative text-center flex flex-col items-center"
             >
-              {/* Step number badge */}
-              <motion.div
-                whileHover={{ scale: 1.1, rotate: 360 }}
-                transition={{ duration: 0.5 }}
-                className="absolute -top-4 left-1/2 -translate-x-1/2 h-12 w-12 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent)]/80 text-[var(--accent-contrast)] flex items-center justify-center font-bold text-lg shadow-lg z-10"
-              >
-                {index + 1}
-              </motion.div>
-
               <motion.div
                 whileHover={{ y: -10 }}
                 className="mt-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 shadow-lg hover:shadow-2xl transition-all duration-300 w-full"
