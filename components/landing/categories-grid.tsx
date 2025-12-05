@@ -1,22 +1,82 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import Link from "next/link";
 import Icon from "@/components/ui/icon";
 
 const categories = [
-  { name: "Web Development", icon: "dashboard", count: 124, color: "from-blue-500/20 to-cyan-500/20" },
-  { name: "Mobile Apps", icon: "dashboard", count: 89, color: "from-purple-500/20 to-pink-500/20" },
-  { name: "UI/UX Design", icon: "dashboard", count: 156, color: "from-pink-500/20 to-rose-500/20" },
-  { name: "Copywriting", icon: "dashboard", count: 78, color: "from-orange-500/20 to-amber-500/20" },
-  { name: "Data Analyst", icon: "dashboard", count: 45, color: "from-green-500/20 to-emerald-500/20" },
-  { name: "Virtual Assistant", icon: "dashboard", count: 92, color: "from-indigo-500/20 to-blue-500/20" },
-  { name: "Graphic Design", icon: "dashboard", count: 134, color: "from-red-500/20 to-orange-500/20" },
-  { name: "Marketing", icon: "dashboard", count: 167, color: "from-teal-500/20 to-cyan-500/20" },
-  { name: "Video Editing", icon: "dashboard", count: 56, color: "from-violet-500/20 to-purple-500/20" },
-  { name: "SEO Specialist", icon: "dashboard", count: 73, color: "from-yellow-500/20 to-orange-500/20" },
-  { name: "Content Writing", icon: "dashboard", count: 98, color: "from-cyan-500/20 to-blue-500/20" },
-  { name: "Project Management", icon: "dashboard", count: 61, color: "from-emerald-500/20 to-teal-500/20" },
+  {
+    name: "Web Development",
+    icon: "dashboard",
+    count: 124,
+    color: "from-blue-500/20 to-cyan-500/20",
+  },
+  {
+    name: "Mobile Apps",
+    icon: "dashboard",
+    count: 89,
+    color: "from-purple-500/20 to-pink-500/20",
+  },
+  {
+    name: "UI/UX Design",
+    icon: "dashboard",
+    count: 156,
+    color: "from-pink-500/20 to-rose-500/20",
+  },
+  {
+    name: "Copywriting",
+    icon: "dashboard",
+    count: 78,
+    color: "from-orange-500/20 to-amber-500/20",
+  },
+  {
+    name: "Data Analyst",
+    icon: "dashboard",
+    count: 45,
+    color: "from-green-500/20 to-emerald-500/20",
+  },
+  {
+    name: "Virtual Assistant",
+    icon: "dashboard",
+    count: 92,
+    color: "from-indigo-500/20 to-blue-500/20",
+  },
+  {
+    name: "Graphic Design",
+    icon: "dashboard",
+    count: 134,
+    color: "from-red-500/20 to-orange-500/20",
+  },
+  {
+    name: "Marketing",
+    icon: "dashboard",
+    count: 167,
+    color: "from-teal-500/20 to-cyan-500/20",
+  },
+  {
+    name: "Video Editing",
+    icon: "dashboard",
+    count: 56,
+    color: "from-violet-500/20 to-purple-500/20",
+  },
+  {
+    name: "SEO Specialist",
+    icon: "dashboard",
+    count: 73,
+    color: "from-yellow-500/20 to-orange-500/20",
+  },
+  {
+    name: "Content Writing",
+    icon: "dashboard",
+    count: 98,
+    color: "from-cyan-500/20 to-blue-500/20",
+  },
+  {
+    name: "Project Management",
+    icon: "dashboard",
+    count: 61,
+    color: "from-emerald-500/20 to-teal-500/20",
+  },
 ];
 
 const containerVariants = {
@@ -73,7 +133,10 @@ export default function CategoriesGrid() {
           className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
         >
           {categories.map((category) => (
-            <motion.div key={category.name} variants={itemVariants}>
+            <motion.div
+              key={category.name}
+              variants={itemVariants as unknown as Variants}
+            >
               <Link
                 href={`/jobs?category=${encodeURIComponent(category.name)}`}
                 className="group block"
@@ -87,7 +150,7 @@ export default function CategoriesGrid() {
                   <motion.div
                     className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
                   />
-                  
+
                   <div className="relative flex flex-col items-center text-center">
                     <motion.div
                       whileHover={{ rotate: [0, -10, 10, -10, 0] }}

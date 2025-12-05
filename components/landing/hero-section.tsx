@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import Link from "next/link";
 
 const containerVariants = {
@@ -67,7 +67,7 @@ export default function HeroSection() {
           className="text-center max-w-5xl mx-auto"
         >
           <motion.div
-            variants={itemVariants}
+            variants={itemVariants as unknown as Variants}
             className="inline-block mb-6"
           >
             <span className="px-4 py-2 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-sm font-semibold border border-[var(--accent)]/20">
@@ -76,7 +76,7 @@ export default function HeroSection() {
           </motion.div>
 
           <motion.h1
-            variants={itemVariants}
+            variants={itemVariants as unknown as Variants}
             className="text-5xl md:text-7xl lg:text-8xl font-bold text-[var(--foreground)] mb-6 leading-tight"
           >
             Find work you{" "}
@@ -93,7 +93,7 @@ export default function HeroSection() {
           </motion.h1>
 
           <motion.p
-            variants={itemVariants}
+            variants={itemVariants as unknown as Variants}
             className="text-xl md:text-2xl text-[var(--muted)] mb-12 max-w-3xl mx-auto leading-relaxed"
           >
             Join a growing marketplace connecting skilled freelancers with real
@@ -102,7 +102,7 @@ export default function HeroSection() {
           </motion.p>
 
           <motion.div
-            variants={itemVariants}
+            variants={itemVariants as unknown as Variants}
             className="flex flex-col sm:flex-row gap-6 justify-center items-center"
           >
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -135,7 +135,7 @@ export default function HeroSection() {
 
           {/* Stats */}
           <motion.div
-            variants={itemVariants}
+            variants={itemVariants as unknown as Variants}
             className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto"
           >
             {[

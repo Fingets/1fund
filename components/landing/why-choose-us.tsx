@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import Icon from "@/components/ui/icon";
 
 const features = [
@@ -12,7 +12,8 @@ const features = [
   },
   {
     title: "Secure payments",
-    description: "Your payments are protected with escrow and secure transactions",
+    description:
+      "Your payments are protected with escrow and secure transactions",
     icon: "check",
     delay: 0.1,
   },
@@ -101,15 +102,13 @@ export default function WhyChooseUs() {
           {features.map((feature) => (
             <motion.div
               key={feature.title}
-              variants={itemVariants}
+              variants={itemVariants as unknown as Variants}
               whileHover={{ y: -8, scale: 1.02 }}
               className="group relative"
             >
               <div className="relative rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-8 shadow-lg hover:shadow-2xl transition-all duration-300 h-full overflow-hidden">
                 {/* Gradient overlay on hover */}
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                />
+                <motion.div className="absolute inset-0 bg-gradient-to-br from-[var(--accent)]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 <div className="relative">
                   <motion.div

@@ -24,8 +24,37 @@ const initialNotificationPrefs = {
   profileReminders: true,
 };
 
+// Payment method types
+type PaymentMethod =
+  | {
+      id: string;
+      type: "credit_card";
+      name: string;
+      last4: string;
+      brand: string;
+      expiryMonth: string;
+      expiryYear: string;
+      isDefault: boolean;
+    }
+  | {
+      id: string;
+      type: "bank_account";
+      name: string;
+      last4: string;
+      bankName: string;
+      accountType: string;
+      isDefault: boolean;
+    }
+  | {
+      id: string;
+      type: "paypal";
+      name: string;
+      email: string;
+      isDefault: boolean;
+    };
+
 // Mock payment data - replace with actual API calls
-const initialPaymentMethods = [
+const initialPaymentMethods: PaymentMethod[] = [
   {
     id: "1",
     type: "bank_account",
@@ -181,10 +210,7 @@ function PaymentMethodsSection() {
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      const newMethod: any = {
-        id: Date.now().toString(),
-        isDefault: paymentMethods.length === 0,
-      };
+      let newMethod: PaymentMethod;
 
       if (paymentType === "credit_card") {
         const cardNumber = formData.cardNumber.replace(/\s/g, "");
@@ -194,23 +220,35 @@ function PaymentMethodsSection() {
           : cardNumber.startsWith("5")
             ? "Mastercard"
             : "Card";
-        newMethod.type = "credit_card";
-        newMethod.name = `${brand} ending in ${last4}`;
-        newMethod.last4 = last4;
-        newMethod.brand = brand;
-        newMethod.expiryMonth = formData.expiryMonth;
-        newMethod.expiryYear = formData.expiryYear;
+        newMethod = {
+          id: Date.now().toString(),
+          type: "credit_card",
+          name: `${brand} ending in ${last4}`,
+          last4,
+          brand,
+          expiryMonth: formData.expiryMonth,
+          expiryYear: formData.expiryYear,
+          isDefault: paymentMethods.length === 0,
+        };
       } else if (paymentType === "bank_account") {
         const last4 = formData.accountNumber.slice(-4);
-        newMethod.type = "bank_account";
-        newMethod.name = formData.bankName;
-        newMethod.last4 = last4;
-        newMethod.bankName = formData.bankName;
-        newMethod.accountType = formData.accountType;
-      } else if (paymentType === "paypal") {
-        newMethod.type = "paypal";
-        newMethod.name = "PayPal Account";
-        newMethod.email = formData.paypalEmail;
+        newMethod = {
+          id: Date.now().toString(),
+          type: "bank_account",
+          name: formData.bankName,
+          last4,
+          bankName: formData.bankName,
+          accountType: formData.accountType,
+          isDefault: paymentMethods.length === 0,
+        };
+      } else {
+        newMethod = {
+          id: Date.now().toString(),
+          type: "paypal",
+          name: "PayPal Account",
+          email: formData.paypalEmail,
+          isDefault: paymentMethods.length === 0,
+        };
       }
 
       setPaymentMethods([...paymentMethods, newMethod]);

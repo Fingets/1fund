@@ -28,8 +28,37 @@ const initialNotificationPrefs = {
   freelancerApplications: true,
 };
 
+// Payment method types
+type PaymentMethod =
+  | {
+      id: string;
+      type: "credit_card";
+      name: string;
+      last4: string;
+      brand: string;
+      expiryMonth: string;
+      expiryYear: string;
+      isDefault: boolean;
+    }
+  | {
+      id: string;
+      type: "bank_account";
+      name: string;
+      last4: string;
+      bankName: string;
+      accountType: string;
+      isDefault: boolean;
+    }
+  | {
+      id: string;
+      type: "paypal";
+      name: string;
+      email: string;
+      isDefault: boolean;
+    };
+
 // Mock payment data - replace with actual API calls
-const initialPaymentMethods = [
+const initialPaymentMethods: PaymentMethod[] = [
   {
     id: "1",
     type: "credit_card",
@@ -105,7 +134,9 @@ const paymentHistory = [
 function PaymentMethodsSection() {
   const [paymentMethods, setPaymentMethods] = useState(initialPaymentMethods);
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [paymentType, setPaymentType] = useState<"credit_card" | "bank_account" | "paypal">("credit_card");
+  const [paymentType, setPaymentType] = useState<
+    "credit_card" | "bank_account" | "paypal"
+  >("credit_card");
   const [formData, setFormData] = useState({
     // Credit Card
     cardNumber: "",
@@ -147,7 +178,10 @@ function PaymentMethodsSection() {
     const newErrors: Record<string, string> = {};
 
     if (paymentType === "credit_card") {
-      if (!formData.cardNumber || formData.cardNumber.replace(/\s/g, "").length < 13) {
+      if (
+        !formData.cardNumber ||
+        formData.cardNumber.replace(/\s/g, "").length < 13
+      ) {
         newErrors.cardNumber = "Please enter a valid card number";
       }
       if (!formData.cardholderName) {
@@ -195,32 +229,45 @@ function PaymentMethodsSection() {
       // Simulate API call
       await new Promise((resolve) => setTimeout(resolve, 1000));
 
-      const newMethod: any = {
-        id: Date.now().toString(),
-        isDefault: paymentMethods.length === 0,
-      };
+      let newMethod: PaymentMethod;
 
       if (paymentType === "credit_card") {
         const cardNumber = formData.cardNumber.replace(/\s/g, "");
         const last4 = cardNumber.slice(-4);
-        const brand = cardNumber.startsWith("4") ? "Visa" : cardNumber.startsWith("5") ? "Mastercard" : "Card";
-        newMethod.type = "credit_card";
-        newMethod.name = `${brand} ending in ${last4}`;
-        newMethod.last4 = last4;
-        newMethod.brand = brand;
-        newMethod.expiryMonth = formData.expiryMonth;
-        newMethod.expiryYear = formData.expiryYear;
+        const brand = cardNumber.startsWith("4")
+          ? "Visa"
+          : cardNumber.startsWith("5")
+            ? "Mastercard"
+            : "Card";
+        newMethod = {
+          id: Date.now().toString(),
+          type: "credit_card",
+          name: `${brand} ending in ${last4}`,
+          last4,
+          brand,
+          expiryMonth: formData.expiryMonth,
+          expiryYear: formData.expiryYear,
+          isDefault: paymentMethods.length === 0,
+        };
       } else if (paymentType === "bank_account") {
         const last4 = formData.accountNumber.slice(-4);
-        newMethod.type = "bank_account";
-        newMethod.name = formData.bankName;
-        newMethod.last4 = last4;
-        newMethod.bankName = formData.bankName;
-        newMethod.accountType = formData.accountType;
-      } else if (paymentType === "paypal") {
-        newMethod.type = "paypal";
-        newMethod.name = "PayPal Account";
-        newMethod.email = formData.paypalEmail;
+        newMethod = {
+          id: Date.now().toString(),
+          type: "bank_account",
+          name: formData.bankName,
+          last4,
+          bankName: formData.bankName,
+          accountType: formData.accountType,
+          isDefault: paymentMethods.length === 0,
+        };
+      } else {
+        newMethod = {
+          id: Date.now().toString(),
+          type: "paypal",
+          name: "PayPal Account",
+          email: formData.paypalEmail,
+          isDefault: paymentMethods.length === 0,
+        };
       }
 
       setPaymentMethods([...paymentMethods, newMethod]);
@@ -270,7 +317,11 @@ function PaymentMethodsSection() {
               <div className="flex items-start justify-between gap-4">
                 <div className="flex items-start gap-4 flex-1">
                   <div className="flex-shrink-0 mt-1">
-                    <Icon name="billing" size={24} className="text-[var(--accent)]" />
+                    <Icon
+                      name="billing"
+                      size={24}
+                      className="text-[var(--accent)]"
+                    />
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
@@ -377,7 +428,9 @@ function PaymentMethodsSection() {
             label="Payment Method Type"
             value={paymentType}
             onChange={(value) => {
-              setPaymentType(value as "credit_card" | "bank_account" | "paypal");
+              setPaymentType(
+                value as "credit_card" | "bank_account" | "paypal"
+              );
               setErrors({});
             }}
             options={[
@@ -394,21 +447,25 @@ function PaymentMethodsSection() {
                 label="Card Number"
                 value={formData.cardNumber}
                 onChange={(value) => {
-                  const formatted = value.replace(/\s/g, "").replace(/(.{4})/g, "$1 ").trim();
+                  const formatted = value
+                    .replace(/\s/g, "")
+                    .replace(/(.{4})/g, "$1 ")
+                    .trim();
                   setFormData({ ...formData, cardNumber: formatted });
-                  if (errors.cardNumber) setErrors({ ...errors, cardNumber: "" });
+                  if (errors.cardNumber)
+                    setErrors({ ...errors, cardNumber: "" });
                 }}
                 placeholder="1234 5678 9012 3456"
                 required
                 error={errors.cardNumber}
-                maxLength={19}
               />
               <Input
                 label="Cardholder Name"
                 value={formData.cardholderName}
                 onChange={(value) => {
                   setFormData({ ...formData, cardholderName: value });
-                  if (errors.cardholderName) setErrors({ ...errors, cardholderName: "" });
+                  if (errors.cardholderName)
+                    setErrors({ ...errors, cardholderName: "" });
                 }}
                 placeholder="John Doe"
                 required
@@ -454,7 +511,6 @@ function PaymentMethodsSection() {
                   type="password"
                   required
                   error={errors.cvv}
-                  maxLength={4}
                 />
               </div>
             </div>
@@ -478,7 +534,8 @@ function PaymentMethodsSection() {
                 value={formData.accountType}
                 onChange={(value) => {
                   setFormData({ ...formData, accountType: value });
-                  if (errors.accountType) setErrors({ ...errors, accountType: "" });
+                  if (errors.accountType)
+                    setErrors({ ...errors, accountType: "" });
                 }}
                 options={[
                   { label: "Checking", value: "Checking" },
@@ -492,7 +549,8 @@ function PaymentMethodsSection() {
                 value={formData.accountHolderName}
                 onChange={(value) => {
                   setFormData({ ...formData, accountHolderName: value });
-                  if (errors.accountHolderName) setErrors({ ...errors, accountHolderName: "" });
+                  if (errors.accountHolderName)
+                    setErrors({ ...errors, accountHolderName: "" });
                 }}
                 placeholder="John Doe"
                 required
@@ -504,7 +562,8 @@ function PaymentMethodsSection() {
                 onChange={(value) => {
                   const numeric = value.replace(/\D/g, "");
                   setFormData({ ...formData, accountNumber: numeric });
-                  if (errors.accountNumber) setErrors({ ...errors, accountNumber: "" });
+                  if (errors.accountNumber)
+                    setErrors({ ...errors, accountNumber: "" });
                 }}
                 placeholder="1234567890"
                 required
@@ -517,12 +576,12 @@ function PaymentMethodsSection() {
                 onChange={(value) => {
                   const numeric = value.replace(/\D/g, "").slice(0, 9);
                   setFormData({ ...formData, routingNumber: numeric });
-                  if (errors.routingNumber) setErrors({ ...errors, routingNumber: "" });
+                  if (errors.routingNumber)
+                    setErrors({ ...errors, routingNumber: "" });
                 }}
                 placeholder="123456789"
                 required
                 error={errors.routingNumber}
-                maxLength={9}
                 helperText="9-digit routing number"
               />
             </div>
@@ -535,7 +594,8 @@ function PaymentMethodsSection() {
                 value={formData.paypalEmail}
                 onChange={(value) => {
                   setFormData({ ...formData, paypalEmail: value });
-                  if (errors.paypalEmail) setErrors({ ...errors, paypalEmail: "" });
+                  if (errors.paypalEmail)
+                    setErrors({ ...errors, paypalEmail: "" });
                 }}
                 placeholder="your.email@example.com"
                 type="email"
