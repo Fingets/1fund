@@ -39,7 +39,7 @@ export default function ActionButton({
   const cls = className ? `${base} ${className}` : base;
   return (
     <button onClick={handle} className={cls} disabled={disabled}>
-      {icon && <Icon name={icon} size={16} />}
+      {icon && <Icon name={icon} size={16} className="flex-shrink-0" />}
       {label}
     </button>
   );

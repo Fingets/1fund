@@ -1,5 +1,5 @@
 export const ROUTES = {
-  dashboard: "/dashboard",
+  dashboard: "/admin/dashboard",
   users: "/users",
-  settings: "/settings",
+  settings: "/admin/settings",
 };

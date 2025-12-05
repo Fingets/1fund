@@ -59,7 +59,7 @@ export default function Icon({
   }, [src]);
   const style = useMemo(
     () => ({ width: size, height: size, color }),
-    [size, color],
+    [size, color]
   );
   if (!svg) return <Loader size={size} />;
   const html = svg
@@ -73,7 +73,11 @@ export default function Icon({
     .replace(/stroke="(?!currentColor).*?"/g, 'stroke="currentColor"');
   return (
     <span
-      className={className}
+      className={
+        className
+          ? `inline-flex items-center justify-center ${className}`
+          : "inline-flex items-center justify-center"
+      }
       style={style as any}
       role={decorative ? "img" : undefined}
       aria-hidden={decorative ? true : undefined}

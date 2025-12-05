@@ -6,10 +6,16 @@ export const runtime = "nodejs";
 
 export async function POST(req: Request) {
   try {
-    const { name, email, password } = await req.json();
+    const { name, email, password, role } = await req.json();
     if (!name || !email || !password) {
       return NextResponse.json(
         { error: "Name, email, password required" },
+        { status: 400 },
+      );
+    }
+    if (!role || (role !== "freelancer" && role !== "client")) {
+      return NextResponse.json(
+        { error: "Role must be 'freelancer' or 'client'" },
         { status: 400 },
       );
     }
@@ -27,7 +33,7 @@ export async function POST(req: Request) {
       id,
       name,
       email,
-      role: "user",
+      role: role, // Use the provided role instead of hardcoded "user"
       status: "active",
       createdAt: new Date().toISOString(),
       password,

@@ -3,9 +3,10 @@ export default function Page() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Profile"
-        subtitle="View and manage your profile information"
+        title="Settings"
+        subtitle="Configure admin preferences here"
       />
     </div>
   );
 }
+

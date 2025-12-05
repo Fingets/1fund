@@ -2,7 +2,7 @@ export const NAV_GROUPS = [
   {
     title: "MAIN MENU",
     items: [
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Dashboard", href: "/admin/dashboard" },
       { label: "Products", href: "/products" },
       { label: "Calendar", href: "/calendar" },
       { label: "Activity", href: "/activity" },
@@ -21,7 +21,7 @@ export const NAV_GROUPS = [
 ];
 
 export const NAV_SECONDARY = [
-  { label: "Settings", href: "/settings" },
+  { label: "Settings", href: "/admin/settings" },
   { label: "Users", href: "/users" },
   { label: "Help & Support", href: "/support" },
 ];

@@ -7,9 +7,14 @@ export async function login(email: string, password: string) {
   });
 }
 
-export async function register(name: string, email: string, password: string) {
+export async function register(
+  name: string,
+  email: string,
+  password: string,
+  role: "freelancer" | "client"
+) {
   return apiFetch<{ user: any }>("/api/mock/auth/register", {
     method: "POST",
-    body: { name, email, password },
+    body: { name, email, password, role },
   });
 }
