@@ -150,7 +150,7 @@ export default function ClientTopNav() {
                           logout();
                           setProfileDropdownOpen(false);
                         }}
-                        className="w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors"
+                        className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
                       >
                         <div className="flex items-center gap-2">
                           <Icon name="logout" size={16} />
@@ -222,7 +222,7 @@ export default function ClientTopNav() {
                     logout();
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full text-left rounded-lg px-4 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/20"
+                  className="w-full text-left rounded-lg px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50"
                 >
                   Logout
                 </button>

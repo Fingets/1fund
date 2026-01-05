@@ -23,7 +23,7 @@ function getKYCStatusColor(status: KYCStatusType): string {
     case "pending":
       return "border-[var(--border)] bg-[var(--background)] text-[var(--muted)]";
     case "rejected":
-      return "border-red-500/50 bg-red-500/10 text-red-600 dark:text-red-400";
+      return "border-red-500/50 bg-red-500/10 text-red-600";
     default:
       return "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]";
   }

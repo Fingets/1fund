@@ -145,7 +145,7 @@ export default function FreelancerTopNav() {
                   </Link>
                   <button
                     onClick={logout}
-                    className="w-full text-left px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-[var(--foreground)]/5"
+                    className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-[var(--foreground)]/5"
                   >
                     Logout
                   </button>

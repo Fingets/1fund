@@ -312,19 +312,19 @@ export default function InvestorSettingsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="rounded-2xl border border-red-300 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-6 shadow-sm"
+            className="rounded-2xl border border-red-300 bg-red-50 p-6 shadow-sm"
           >
-            <h2 className="text-xl font-bold text-red-600 dark:text-red-400 mb-2">
+            <h2 className="text-xl font-bold text-red-600 mb-2">
               Delete Account
             </h2>
-            <p className="text-sm text-red-600 dark:text-red-400 mb-4">
+            <p className="text-sm text-red-600 mb-4">
               Once you delete your account, there is no going back. Please be
               certain. This is a mock demo - no actual deletion will occur.
             </p>
             <button
               type="button"
               onClick={() => setShowDeleteModal(true)}
-              className="border border-red-600 dark:border-red-400 bg-transparent text-red-600 dark:text-red-400 px-4 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
+              className="border border-red-600 bg-transparent text-red-600 px-4 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
             >
               Delete Account
             </button>

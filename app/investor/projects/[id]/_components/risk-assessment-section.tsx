@@ -42,8 +42,8 @@ export function RiskAssessmentSection({
                   risk.level === "Low"
                     ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
                     : risk.level === "Medium"
-                      ? "border-yellow-500/50 bg-yellow-500/10 text-yellow-600 dark:text-yellow-400"
-                      : "border-red-500/50 bg-red-500/10 text-red-600 dark:text-red-400"
+                      ? "border-yellow-500/50 bg-yellow-500/10 text-yellow-600"
+                      : "border-red-500/50 bg-red-500/10 text-red-600"
                 }`}
               >
                 {risk.level}

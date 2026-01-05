@@ -65,7 +65,7 @@ export function MilestonesTimelineSection({
                   />
                 )}
                 {milestone.status === "in-progress" && (
-                  <span className="text-xs px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-600 dark:text-yellow-400">
+                  <span className="text-xs px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-600">
                     In Progress
                   </span>
                 )}

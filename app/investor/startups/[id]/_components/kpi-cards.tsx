@@ -22,7 +22,7 @@ export function KPICards({ financials, metrics }: KPICardsProps) {
       label: "Monthly Revenue",
       value: formatCurrency(financials.currentRevenue),
       change: `↑ ${formatPercentage(financials.monthlyGrowthRate, 1)} MoM`,
-      changeColor: "text-green-600 dark:text-green-400",
+      changeColor: "text-green-600",
       delay: 0,
     },
     {

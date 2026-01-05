@@ -90,7 +90,7 @@ export function StartupHeader({
               <div className="text-xs text-[var(--muted)] mb-1">
                 Estimated ROI
               </div>
-              <div className="text-lg font-semibold text-green-600 dark:text-green-400">
+              <div className="text-lg font-semibold text-green-600">
                 +{roi.toFixed(1)}%
               </div>
             </div>

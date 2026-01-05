@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/contexts/theme-context";
 import { Toaster } from "sonner";
 import CursorFollower from "@/components/ui/cursor-follower";
 
@@ -27,15 +26,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeProvider>
-          <CursorFollower />
-          {children}
-          <Toaster richColors position="top-right" />
-        </ThemeProvider>
+        <CursorFollower />
+        {children}
+        <Toaster richColors position="top-right" />
       </body>
     </html>
   );

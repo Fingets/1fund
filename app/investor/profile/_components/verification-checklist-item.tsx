@@ -35,7 +35,7 @@ export function VerificationChecklistItem({
         </span>
       </div>
       {completed ? (
-        <span className="text-xs text-green-600 dark:text-green-400">
+        <span className="text-xs text-green-600">
           {label.includes("Accredited") ? "Accredited" : "Complete"}
         </span>
       ) : showAction && actionLabel ? (

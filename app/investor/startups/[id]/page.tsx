@@ -1009,7 +1009,7 @@ export default function StartupDetailsPage() {
                   <div className="text-xs text-[var(--muted)] mb-0.5">
                     Estimated ROI
                   </div>
-                  <div className="text-base font-semibold text-green-600 dark:text-green-400">
+                  <div className="text-base font-semibold text-green-600">
                     +{roi.toFixed(1)}%
                   </div>
                 </div>
@@ -1050,7 +1050,7 @@ export default function StartupDetailsPage() {
           <div className="text-xl font-bold text-[var(--foreground)]">
             {formatCurrency(growthData.financials.currentRevenue)}
           </div>
-          <div className="text-xs text-green-600 dark:text-green-400 mt-1">
+          <div className="text-xs text-green-600 mt-1">
             ↑ {growthData.financials.monthlyGrowthRate}% MoM
           </div>
         </motion.div>
@@ -1206,7 +1206,7 @@ export default function StartupDetailsPage() {
                 <span className="text-sm text-[var(--muted)]">
                   LTV:CAC Ratio
                 </span>
-                <span className="font-semibold text-green-600 dark:text-green-400">
+                <span className="font-semibold text-green-600">
                   {(
                     growthData.financials.ltv / growthData.financials.cac
                   ).toFixed(1)}
@@ -1323,7 +1323,7 @@ export default function StartupDetailsPage() {
                       />
                     )}
                     {milestone.status === "in-progress" && (
-                      <span className="text-xs px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 flex-shrink-0">
+                      <span className="text-xs px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-600 flex-shrink-0">
                         In Progress
                       </span>
                     )}
@@ -1419,8 +1419,8 @@ export default function StartupDetailsPage() {
                       risk.level === "Low"
                         ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
                         : risk.level === "Medium"
-                          ? "border-yellow-500/50 bg-yellow-500/10 text-yellow-600 dark:text-yellow-400"
-                          : "border-red-500/50 bg-red-500/10 text-red-600 dark:text-red-400"
+                          ? "border-yellow-500/50 bg-yellow-500/10 text-yellow-600"
+                          : "border-red-500/50 bg-red-500/10 text-red-600"
                     }`}
                   >
                     {risk.level}

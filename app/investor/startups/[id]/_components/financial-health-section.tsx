@@ -50,7 +50,7 @@ export function FinancialHealthSection({
         <div className="pt-2 border-t border-[var(--border)]">
           <div className="flex justify-between items-center mb-2">
             <span className="text-sm text-[var(--muted)]">LTV:CAC Ratio</span>
-            <span className="font-semibold text-green-600 dark:text-green-400">
+            <span className="font-semibold text-green-600">
               {ltvCacRatio}:1
             </span>
           </div>

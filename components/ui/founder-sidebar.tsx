@@ -136,7 +136,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
           {!collapsed && (
             <button
               onClick={logout}
-              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition w-full text-left hover:bg-[var(--foreground)]/5 text-red-600 dark:text-red-400"
+              className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition w-full text-left hover:bg-[var(--foreground)]/5 text-red-600"
             >
               <span className="inline-flex h-6 w-6 items-center justify-center">
                 <Icon name="logout" size={20} />
@@ -147,7 +147,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
           {collapsed && (
             <button
               onClick={logout}
-              className="flex items-center justify-center rounded-xl px-3 py-3 text-sm transition w-full text-red-600 dark:text-red-400 hover:bg-[var(--foreground)]/5"
+              className="flex items-center justify-center rounded-xl px-3 py-3 text-sm transition w-full text-red-600 hover:bg-[var(--foreground)]/5"
             >
               <Icon name="logout" size={20} />
             </button>

@@ -22,9 +22,9 @@ export function RiskAssessmentSection({
       case "Low":
         return "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]";
       case "Medium":
-        return "border-yellow-500/50 bg-yellow-500/10 text-yellow-600 dark:text-yellow-400";
+        return "border-yellow-500/50 bg-yellow-500/10 text-yellow-600";
       case "High":
-        return "border-red-500/50 bg-red-500/10 text-red-600 dark:text-red-400";
+        return "border-red-500/50 bg-red-500/10 text-red-600";
     }
   };
 

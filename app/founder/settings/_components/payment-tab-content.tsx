@@ -127,7 +127,7 @@ export function PaymentTabContent({
         );
       case "failed":
         return (
-          <span className="px-3 py-1 text-xs font-medium rounded-full border border-red-500/50 bg-red-500/10 text-red-600 dark:text-red-400">
+          <span className="px-3 py-1 text-xs font-medium rounded-full border border-red-500/50 bg-red-500/10 text-red-600">
             Failed
           </span>
         );
@@ -263,9 +263,9 @@ export function PaymentTabContent({
                     size={20}
                     className={`${
                       item.type === "deposit"
-                        ? "text-green-600 dark:text-green-400"
+                        ? "text-green-600"
                         : item.type === "withdrawal"
-                          ? "text-blue-600 dark:text-blue-400"
+                          ? "text-blue-600"
                           : "text-[var(--muted)]"
                     }`}
                   />
@@ -285,7 +285,7 @@ export function PaymentTabContent({
                   <div
                     className={`font-semibold ${
                       item.amount > 0
-                        ? "text-green-600 dark:text-green-400"
+                        ? "text-green-600"
                         : "text-[var(--foreground)]"
                     }`}
                   >

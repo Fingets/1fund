@@ -76,7 +76,7 @@ export function VerificationTabContent({
         );
       case "rejected":
         return (
-          <span className="px-3 py-1 text-xs font-medium rounded-full border border-red-500/50 bg-red-500/10 text-red-600 dark:text-red-400">
+          <span className="px-3 py-1 text-xs font-medium rounded-full border border-red-500/50 bg-red-500/10 text-red-600">
             Rejected
           </span>
         );

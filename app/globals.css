@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
-/* Light theme — minimalist black and white */
-:root.light {
+/* Theme — minimalist black and white */
+:root {
   --background: #f5f5f4; /* light gray - different from hero white */
   --foreground: #000000; /* pure black */
   --surface: #ffffff; /* white cards */
@@ -9,40 +9,6 @@
   --border: #e5e5e5; /* light gray borders */
   --accent: #000000; /* black accent */
   --accent-contrast: #ffffff; /* white on accent */
-  --status-active-bg: #f0f0f0;
-  --status-active-fg: #000000;
-  --status-invited-bg: #f0f0f0;
-  --status-invited-fg: #000000;
-  --status-disabled-bg: #f5f5f5;
-  --status-disabled-fg: #999999;
-}
-
-/* Dark theme — minimalist dark */
-:root.dark {
-  --background: #000000; /* pure black */
-  --foreground: #ffffff; /* pure white */
-  --surface: #1a1a1a; /* dark gray cards */
-  --muted: #999999; /* light gray for secondary text */
-  --border: #333333; /* dark gray borders */
-  --accent: #ffffff; /* white accent for dark theme */
-  --accent-contrast: #ffffff; /* white on accent */
-  --status-active-bg: #2a2a2a;
-  --status-active-fg: #ffffff;
-  --status-invited-bg: #2a2a2a;
-  --status-invited-fg: #ffffff;
-  --status-disabled-bg: #1a1a1a;
-  --status-disabled-fg: #666666;
-}
-
-/* Fallback for initial load */
-:root {
-  --background: #f5f5f4; /* light gray - different from hero white */
-  --foreground: #000000;
-  --surface: #ffffff;
-  --muted: #666666;
-  --border: #e5e5e5;
-  --accent: #000000;
-  --accent-contrast: #ffffff;
   --status-active-bg: #f0f0f0;
   --status-active-fg: #000000;
   --status-invited-bg: #f0f0f0;
@@ -75,6 +41,25 @@ body {
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
+}
+
+/* Cursor pointer for all clickable elements */
+button:not(:disabled),
+a,
+[role="button"]:not([aria-disabled="true"]),
+[onclick],
+label[for],
+input[type="checkbox"],
+input[type="radio"],
+select:not(:disabled) {
+  cursor: pointer;
+}
+
+/* Cursor not-allowed for disabled elements */
+button:disabled,
+[role="button"][aria-disabled="true"],
+select:disabled {
+  cursor: not-allowed;
 }
 
 .hide-scrollbar {
