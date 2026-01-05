@@ -1,0 +1,16 @@
+/**
+ * Barrel export for project detail components
+ */
+
+export { ProjectDetailHeader } from "./project-detail-header";
+export { ProjectStatsCards } from "./project-stats-cards";
+export { ProjectFundingProgress } from "./project-funding-progress";
+export { ProjectDescription } from "./project-description";
+export { ProjectTeam } from "./project-team";
+export { ProjectMilestones } from "./project-milestones";
+export { ProjectActions } from "./project-actions";
+export { ProjectTabs } from "./project-tabs";
+export { ProjectOverviewTab } from "./project-overview-tab";
+export { ProjectAnalyticsTab } from "./project-analytics-tab";
+export { ProjectInvestorsTab } from "./project-investors-tab";
+export type { ProjectTab } from "./project-tabs";

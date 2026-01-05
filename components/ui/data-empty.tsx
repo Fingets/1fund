@@ -1,6 +1,6 @@
 "use client";
 
-import Icon from "@/components/ui/icon";
+import { Icon } from "@/utils/icon-mapping";
 
 type Props = {
   title?: string;

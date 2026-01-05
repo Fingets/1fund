@@ -1,0 +1,63 @@
+"use client";
+
+import { useState } from "react";
+import { Input } from "./form-controls";
+import { Eye, EyeOff } from "lucide-react";
+
+type PasswordInputProps = {
+  label?: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder?: string;
+  required?: boolean;
+  error?: string;
+  helperText?: string;
+  className?: string;
+  disabled?: boolean;
+};
+
+export function PasswordInput({
+  label,
+  value,
+  onChange,
+  placeholder = "••••••••",
+  required,
+  error,
+  helperText,
+  className,
+  disabled,
+}: PasswordInputProps) {
+  const [showPassword, setShowPassword] = useState(false);
+
+  return (
+    <div className={className}>
+      <div className="relative">
+        <Input
+          label={label}
+          value={value}
+          onChange={onChange}
+          placeholder={placeholder}
+          type={showPassword ? "text" : "password"}
+          required={required}
+          error={error}
+          helperText={helperText}
+          disabled={disabled}
+          trailing={
+            <button
+              type="button"
+              onClick={() => setShowPassword(!showPassword)}
+              className="flex items-center justify-center p-1 hover:opacity-70 transition-opacity"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? (
+                <EyeOff size={20} className="text-[var(--muted)]" />
+              ) : (
+                <Eye size={20} className="text-[var(--muted)]" />
+              )}
+            </button>
+          }
+        />
+      </div>
+    </div>
+  );
+}

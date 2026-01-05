@@ -1,164 +1,146 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
-import Link from "next/link";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2,
-      delayChildren: 0.3,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1],
-    },
-  },
-};
+import { useState, useEffect, useRef } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import Modal from "@/components/ui/modal";
+import RoleSelection from "@/components/landing/role-selection";
+import AnimatedText from "@/components/ui/animated-text";
 
 export default function HeroSection() {
+  const [roleModalOpen, setRoleModalOpen] = useState(false);
+  const [selectedRole, setSelectedRole] = useState<
+    "founder" | "investor" | null
+  >(null);
+  const [bgWidth, setBgWidth] = useState(100);
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!heroRef.current) return;
+
+      const scrollY = window.scrollY;
+      const heroHeight = heroRef.current.offsetHeight;
+      const viewportWidth = window.innerWidth;
+      const maxContainerWidth = 1440; // 90rem in pixels
+
+      // Calculate scroll progress - reach target earlier (at 60% of hero height)
+      const scrollProgress = Math.min(
+        Math.max(scrollY / (heroHeight * 0.6), 0),
+        1,
+      );
+
+      // Calculate target width percentage
+      // Start at 100% (full width), end at container width percentage
+      const containerWidthPercent =
+        (Math.min(maxContainerWidth, viewportWidth) / viewportWidth) * 100;
+
+      // Interpolate width based on scroll progress
+      const currentWidth = 100 - scrollProgress * (100 - containerWidthPercent);
+
+      setBgWidth(Math.max(currentWidth, containerWidthPercent));
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll(); // Initial call
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const handleGetStarted = () => {
+    setRoleModalOpen(true);
+  };
+
+  const handleRoleSelect = (role: "founder" | "investor") => {
+    setSelectedRole(role);
+    setTimeout(() => {
+      setRoleModalOpen(false);
+      alert(
+        `This is a mock demo. In production, this would redirect to registration as ${role}.`,
+      );
+      setSelectedRole(null);
+    }, 500);
+  };
+
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden bg-gradient-to-br from-[var(--background)] via-[var(--surface)] to-[var(--background)]">
-      {/* Animated background elements */}
-      <div className="absolute inset-0 overflow-hidden">
+    <>
+      <section
+        ref={heroRef}
+        className="relative h-screen w-full flex flex-col justify-center items-center overflow-hidden"
+      >
+        {/* Animated white background */}
         <motion.div
-          className="absolute top-20 left-10 w-72 h-72 bg-[var(--accent)]/10 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            x: [0, 50, 0],
-            y: [0, 30, 0],
+          className="absolute inset-0 bg-white rounded-b-[3rem] md:rounded-b-[4rem]"
+          style={{
+            width: `${bgWidth}%`,
+            left: "50%",
+            transform: "translateX(-50%)",
           }}
-          transition={{
-            duration: 20,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+          transition={{ type: "spring", stiffness: 100, damping: 20 }}
         />
-        <motion.div
-          className="absolute bottom-20 right-10 w-96 h-96 bg-[var(--accent)]/10 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.3, 1],
-            x: [0, -50, 0],
-            y: [0, -30, 0],
-          }}
-          transition={{
-            duration: 25,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+          {/* Centered Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-center space-y-8 mb-16 relative z-[100]"
+          >
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-[var(--foreground)] leading-tight">
+              <AnimatedText
+                text="Crafting human connection"
+                splitBy="words"
+                delay={0.2}
+                stagger={0.1}
+                duration={0.6}
+              />
+              <br />
+              <AnimatedText
+                text="through digital experience"
+                splitBy="words"
+                delay={0.8}
+                stagger={0.1}
+                duration={0.6}
+              />
+            </h1>
+
+            <p className="text-lg md:text-xl text-[var(--muted)] max-w-3xl mx-auto leading-relaxed">
+              <AnimatedText
+                text="1Fund is a strategic investment platform powered by data analytics, market research, and digital technology. Connect innovative founders with forward-thinking investors."
+                splitBy="words"
+                delay={1.0}
+                stagger={0.03}
+                duration={0.4}
+              />
+            </p>
+
+            <motion.button
+              onClick={handleGetStarted}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="relative border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
+            >
+              <span className="relative z-10">Let's talk</span>
+              {/* Double outline effect */}
+              <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
+            </motion.button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Role Selection Modal */}
+      <Modal
+        open={roleModalOpen}
+        onOpenChange={setRoleModalOpen}
+        title="Choose Your Role"
+        subtitle="Select how you want to use our platform"
+        size="lg"
+      >
+        <RoleSelection
+          selectedRole={selectedRole}
+          onSelectRole={handleRoleSelect}
         />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 w-full">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="text-center max-w-5xl mx-auto"
-        >
-          <motion.div
-            variants={itemVariants as unknown as Variants}
-            className="inline-block mb-6"
-          >
-            <span className="px-4 py-2 rounded-full bg-[var(--accent)]/10 text-[var(--accent)] text-sm font-semibold border border-[var(--accent)]/20">
-              🚀 Join 10,000+ Freelancers
-            </span>
-          </motion.div>
-
-          <motion.h1
-            variants={itemVariants as unknown as Variants}
-            className="text-5xl md:text-7xl lg:text-8xl font-bold text-[var(--foreground)] mb-6 leading-tight"
-          >
-            Find work you{" "}
-            <span className="bg-gradient-to-r from-[var(--accent)] via-[var(--accent)]/80 to-[var(--accent)] bg-clip-text text-transparent">
-              love
-            </span>
-            .
-            <br />
-            Get hired by{" "}
-            <span className="bg-gradient-to-r from-[var(--accent)] via-[var(--accent)]/80 to-[var(--accent)] bg-clip-text text-transparent">
-              top clients
-            </span>
-            .
-          </motion.h1>
-
-          <motion.p
-            variants={itemVariants as unknown as Variants}
-            className="text-xl md:text-2xl text-[var(--muted)] mb-12 max-w-3xl mx-auto leading-relaxed"
-          >
-            Join a growing marketplace connecting skilled freelancers with real
-            jobs. Build your career, showcase your skills, and grow your
-            freelance business.
-          </motion.p>
-
-          <motion.div
-            variants={itemVariants as unknown as Variants}
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center"
-          >
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Link
-                href="/register"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[var(--accent)] text-[var(--accent-contrast)] px-10 py-4 text-lg font-semibold shadow-lg shadow-[var(--accent)]/30 hover:shadow-xl hover:shadow-[var(--accent)]/40 transition-all duration-300"
-              >
-                Find Work
-                <motion.span
-                  animate={{ x: [0, 5, 0] }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  →
-                </motion.span>
-              </Link>
-            </motion.div>
-            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-              <Link
-                href="/register"
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border-2 border-[var(--accent)] bg-transparent text-[var(--accent)] px-10 py-4 text-lg font-semibold hover:bg-[var(--accent)]/10 transition-all duration-300"
-              >
-                Hire Freelancers
-              </Link>
-            </motion.div>
-          </motion.div>
-
-          {/* Stats */}
-          <motion.div
-            variants={itemVariants as unknown as Variants}
-            className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto"
-          >
-            {[
-              { value: "10K+", label: "Active Freelancers" },
-              { value: "5K+", label: "Jobs Posted" },
-              { value: "98%", label: "Success Rate" },
-            ].map((stat, index) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 + index * 0.1 }}
-                className="text-center"
-              >
-                <div className="text-3xl md:text-4xl font-bold text-[var(--accent)] mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-[var(--muted)]">{stat.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
+      </Modal>
+    </>
   );
 }

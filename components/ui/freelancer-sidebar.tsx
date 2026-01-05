@@ -2,14 +2,23 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FREELANCER_NAV_GROUPS, FREELANCER_NAV_SECONDARY } from "@/constants/freelancer-nav";
-import Icon from "@/components/ui/icon";
+import {
+  FREELANCER_NAV_GROUPS,
+  FREELANCER_NAV_SECONDARY,
+} from "@/constants/freelancer-nav";
+import { Icon } from "@/utils/icon-mapping";
 import { useEffect, useState } from "react";
 
-export default function FreelancerSidebar({ collapsed }: { collapsed?: boolean }) {
+export default function FreelancerSidebar({
+  collapsed,
+}: {
+  collapsed?: boolean;
+}) {
   const pathname = usePathname();
   const router = useRouter();
-  const [user, setUser] = useState<{ name?: string; email?: string } | null>(null);
+  const [user, setUser] = useState<{ name?: string; email?: string } | null>(
+    null,
+  );
 
   useEffect(() => {
     try {
@@ -174,4 +183,3 @@ function iconName(label: string) {
       return "default";
   }
 }
-

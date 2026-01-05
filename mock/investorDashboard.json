@@ -1,0 +1,50 @@
+{
+  "summary": {
+    "totalInvested": 1250000,
+    "activeInvestments": 8,
+    "totalEquityOwned": 12.5,
+    "projectsWatched": 15
+  },
+  "portfolioGrowth": [
+    { "month": "Jan", "value": 1000000 },
+    { "month": "Feb", "value": 1050000 },
+    { "month": "Mar", "value": 1100000 },
+    { "month": "Apr", "value": 1150000 },
+    { "month": "May", "value": 1200000 },
+    { "month": "Jun", "value": 1250000 }
+  ],
+  "activeInvestments": [
+    {
+      "id": "1",
+      "projectName": "EcoTech Solutions",
+      "investedAmount": 250000,
+      "equityOwned": 5.0,
+      "fundingStatus": "In Progress",
+      "progress": 65
+    },
+    {
+      "id": "2",
+      "projectName": "HealthAI Diagnostics",
+      "investedAmount": 200000,
+      "equityOwned": 4.2,
+      "fundingStatus": "In Progress",
+      "progress": 42
+    },
+    {
+      "id": "3",
+      "projectName": "FoodWaste Zero",
+      "investedAmount": 150000,
+      "equityOwned": 6.0,
+      "fundingStatus": "In Progress",
+      "progress": 88
+    },
+    {
+      "id": "4",
+      "projectName": "QuantumSecure",
+      "investedAmount": 300000,
+      "equityOwned": 3.0,
+      "fundingStatus": "In Progress",
+      "progress": 35
+    }
+  ]
+}

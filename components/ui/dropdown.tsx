@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/utils/class-names";
-import Icon from "@/components/ui/icon";
+import { Icon } from "@/utils/icon-mapping";
 
 type Item = {
   label: string;
@@ -34,8 +34,10 @@ export default function Dropdown({
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
       const target = e.target as Node | null;
-      const inTrigger = !!ref.current && !!target && ref.current.contains(target);
-      const inMenu = !!menuRef.current && !!target && menuRef.current.contains(target);
+      const inTrigger =
+        !!ref.current && !!target && ref.current.contains(target);
+      const inMenu =
+        !!menuRef.current && !!target && menuRef.current.contains(target);
       if (!inTrigger && !inMenu) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => {

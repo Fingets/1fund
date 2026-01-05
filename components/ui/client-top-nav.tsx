@@ -1,7 +1,6 @@
 "use client";
 
-import Icon from "@/components/ui/icon";
-import { useTheme } from "@/contexts/theme-context";
+import { Icon } from "@/utils/icon-mapping";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -17,9 +16,8 @@ const NAV_ITEMS = [
 export default function ClientTopNav() {
   const pathname = usePathname();
   const router = useRouter();
-  const { theme, toggleTheme } = useTheme();
   const [user, setUser] = useState<{ name?: string; email?: string } | null>(
-    null
+    null,
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
@@ -111,15 +109,6 @@ export default function ClientTopNav() {
                 </span>
               )}
             </Link>
-
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="flex h-10 w-10 items-center justify-center rounded-lg text-[var(--foreground)]/70 hover:bg-[var(--background)] hover:text-[var(--foreground)] transition-colors"
-              aria-label="Toggle theme"
-            >
-              <Icon name={theme === "dark" ? "sun" : "moon"} size={20} />
-            </button>
 
             {/* Profile Dropdown */}
             <div className="relative">

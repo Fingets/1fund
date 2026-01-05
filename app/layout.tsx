@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/contexts/theme-context";
 import { Toaster } from "sonner";
+import CursorFollower from "@/components/ui/cursor-follower";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,9 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "1Good - Find Work You Love",
+  title: "1Fund - The AI-Powered Platform for Investing in Startups",
   description:
-    "Join a growing marketplace connecting skilled freelancers with real jobs. Find work you love and get hired by top clients.",
+    "1Fund is the AI-powered platform for investing in startups. It connects you with top startups and helps you find the perfect investment for you.",
 };
 
 export default function RootLayout({
@@ -31,6 +32,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeProvider>
+          <CursorFollower />
           {children}
           <Toaster richColors position="top-right" />
         </ThemeProvider>

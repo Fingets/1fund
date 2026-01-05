@@ -3,7 +3,7 @@ import { ReactNode, useEffect, useRef, useState, useId } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/utils/class-names";
 import ActionButton from "@/components/ui/action-button";
-import Icon from "@/components/ui/icon";
+import { Icon } from "@/utils/icon-mapping";
 
 type ConfirmationModalProps = {
   open: boolean;
@@ -73,7 +73,7 @@ export default function ConfirmationModal({
         const root = panelRef.current;
         if (!root) return;
         const focusable = root.querySelector<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
         );
         (focusable || root).focus();
       });
@@ -98,9 +98,7 @@ export default function ConfirmationModal({
   }[size];
 
   const confirmClasses = cn(
-    tone === "danger"
-      ? "!bg-red-600 !text-white hover:!bg-red-700"
-      : "",
+    tone === "danger" ? "!bg-red-600 !text-white hover:!bg-red-700" : "",
   );
 
   return createPortal(
@@ -120,10 +118,13 @@ export default function ConfirmationModal({
       )}
       <div
         className={cn(
-          "relative w-full", maxW,
+          "relative w-full",
+          maxW,
           "rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl transform transition-transform duration-200",
         )}
-        style={{ transform: show ? "translate3d(0,0,0)" : "translate3d(0,8px,0)" }}
+        style={{
+          transform: show ? "translate3d(0,0,0)" : "translate3d(0,8px,0)",
+        }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
@@ -134,7 +135,9 @@ export default function ConfirmationModal({
           {iconName && <Icon name={iconName} size={18} />}
           <div id={titleId}>{title}</div>
         </div>
-        <div className="p-6 text-sm text-[var(--foreground)]/80">{description}</div>
+        <div className="p-6 text-sm text-[var(--foreground)]/80">
+          {description}
+        </div>
         <div className="border-t border-[var(--foreground)]/10 p-6">
           {footer ?? (
             <div className="grid grid-cols-2 gap-3 w-full">

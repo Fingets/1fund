@@ -62,7 +62,7 @@ export default function Drawer({
         const root = panelRef.current;
         if (!root) return;
         const focusable = root.querySelector<HTMLElement>(
-          'input, select, textarea, button, [href], [tabindex]:not([tabindex="-1"])'
+          'input, select, textarea, button, [href], [tabindex]:not([tabindex="-1"])',
         );
         (focusable || root).focus();
       });
@@ -108,7 +108,7 @@ export default function Drawer({
           width,
           variant === "default" &&
             "drawer-panel bg-[var(--surface)] shadow-2xl border border-[var(--border)]",
-          variant === "plain" && "bg-transparent"
+          variant === "plain" && "bg-transparent",
         )}
         style={{
           transform: show ? "translate3d(0,0,0)" : "translate3d(100%,0,0)",
@@ -125,7 +125,7 @@ export default function Drawer({
           <div
             className={cn(
               "flex items-center justify-between p-6",
-              variant === "default" && "border-b border-[var(--border)]"
+              variant === "default" && "border-b border-[var(--border)]",
             )}
           >
             <div>
@@ -147,7 +147,7 @@ export default function Drawer({
               className={cn(
                 "sticky bottom-0 p-5 flex items-center justify-end gap-2 rounded-b-3xl",
                 variant === "default" &&
-                  "border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur"
+                  "border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur",
               )}
             >
               {footer}
@@ -156,6 +156,6 @@ export default function Drawer({
         </div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

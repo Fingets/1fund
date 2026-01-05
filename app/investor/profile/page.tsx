@@ -1,0 +1,58 @@
+/**
+ * Investor Profile Page
+ *
+ * Orchestration-only page component that composes investor profile views.
+ * All business logic, state management, and UI components are extracted
+ * to maintain separation of concerns.
+ *
+ * Architecture:
+ * - Form state management: _hooks/use-profile-forms.ts
+ * - UI components: _components/
+ * - Type definitions: _types/profile.types.ts
+ * - Shared utilities: utils/date.ts (global)
+ */
+
+"use client";
+
+import {
+  ProfileHeader,
+  PersonalInfoForm,
+  KYCStatusSection,
+} from "./_components";
+import { useProfileForms } from "./_hooks/use-profile-forms";
+
+/**
+ * Investor Profile Page Component
+ *
+ * Minimal orchestration layer that:
+ * 1. Manages form state via custom hook
+ * 2. Composes UI components
+ * 3. Handles page layout
+ */
+export default function InvestorProfilePage() {
+  const {
+    personalInfo,
+    setPersonalInfo,
+    kycStatus,
+    loading,
+    handleSaveProfile,
+  } = useProfileForms();
+
+  return (
+    <div className="space-y-8">
+      {/* Page Header */}
+      <ProfileHeader />
+
+      {/* Personal Information Form */}
+      <PersonalInfoForm
+        personalInfo={personalInfo}
+        onPersonalInfoChange={setPersonalInfo}
+        onSubmit={handleSaveProfile}
+        loading={loading}
+      />
+
+      {/* KYC Status Section */}
+      <KYCStatusSection kycStatus={kycStatus} />
+    </div>
+  );
+}

@@ -1,0 +1,59 @@
+[
+  {
+    "id": "1",
+    "name": "Robert Martinez",
+    "role": "Investor",
+    "projectInvestedIn": "EcoTech Solutions",
+    "feedback": "Investing in EcoTech was one of my best decisions. The team is innovative, transparent, and the platform made the entire process seamless. I've already seen promising returns and the company is growing rapidly.",
+    "avatarURL": "/images/testimonials/robert.jpg",
+    "investmentAmount": 50000,
+    "equityReceived": 1.5
+  },
+  {
+    "id": "2",
+    "name": "Jennifer Lee",
+    "role": "Founder",
+    "projectInvestedIn": "HealthAI Diagnostics",
+    "feedback": "This platform gave us access to investors who truly understood our vision. The escrow system provided security for both sides, and we successfully raised our seed round faster than expected.",
+    "avatarURL": "/images/testimonials/jennifer.jpg",
+    "fundsRaised": 315000
+  },
+  {
+    "id": "3",
+    "name": "Thomas Anderson",
+    "role": "Investor",
+    "projectInvestedIn": "FoodWaste Zero",
+    "feedback": "I love how easy it is to discover impactful startups here. FoodWaste Zero aligned perfectly with my values, and the platform's transparency helped me make an informed investment decision.",
+    "avatarURL": "/images/testimonials/thomas.jpg",
+    "investmentAmount": 25000,
+    "equityReceived": 1.0
+  },
+  {
+    "id": "4",
+    "name": "Maria Garcia",
+    "role": "Founder",
+    "projectInvestedIn": "EduLearn VR",
+    "feedback": "As a first-time founder, I was nervous about fundraising. This platform guided me through every step, connected me with the right investors, and we're now building something amazing together.",
+    "avatarURL": "/images/testimonials/maria.jpg",
+    "fundsRaised": 330000
+  },
+  {
+    "id": "5",
+    "name": "Alex Chen",
+    "role": "Investor",
+    "projectInvestedIn": "QuantumSecure",
+    "feedback": "The due diligence tools and project tracking features are excellent. I can monitor my investments in real-time and stay connected with founders. Highly recommend for serious investors.",
+    "avatarURL": "/images/testimonials/alex.jpg",
+    "investmentAmount": 100000,
+    "equityReceived": 1.8
+  },
+  {
+    "id": "6",
+    "name": "Sophie Brown",
+    "role": "Founder",
+    "projectInvestedIn": "GreenMobility",
+    "feedback": "The community here is incredible. Not only did we raise funds, but we also gained valuable mentors and advisors through the platform. It's more than just a funding tool.",
+    "avatarURL": "/images/testimonials/sophie.jpg",
+    "fundsRaised": 224000
+  }
+]

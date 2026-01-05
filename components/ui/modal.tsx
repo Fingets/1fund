@@ -2,7 +2,7 @@
 import { ReactNode, useEffect, useRef, useState, useId } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/utils/class-names";
-import Icon from "@/components/ui/icon";
+import { X } from "lucide-react";
 
 type ModalProps = {
   open: boolean;
@@ -61,7 +61,7 @@ export default function Modal({
         const root = panelRef.current;
         if (!root) return;
         const focusable = root.querySelector<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
         );
         (focusable || root).focus();
       });
@@ -110,7 +110,9 @@ export default function Modal({
           maxW,
           "max-h-[90vh] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl transform transition-transform duration-200 flex flex-col",
         )}
-        style={{ transform: show ? "translate3d(0,0,0)" : "translate3d(0,8px,0)" }}
+        style={{
+          transform: show ? "translate3d(0,0,0)" : "translate3d(0,8px,0)",
+        }}
         role="dialog"
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
@@ -137,31 +139,19 @@ export default function Modal({
                 className="flex-shrink-0 p-2 hover:bg-[var(--background)] rounded-lg transition-colors text-[var(--foreground)]/60 hover:text-[var(--foreground)]"
                 aria-label="Close modal"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
+                <X size={20} />
               </button>
             )}
           </div>
         )}
         <div className="flex-1 overflow-y-auto p-6">{children}</div>
         {footer && (
-          <div className="border-t border-[var(--foreground)]/10 p-6">{footer}</div>
+          <div className="border-t border-[var(--foreground)]/10 p-6">
+            {footer}
+          </div>
         )}
       </div>
     </div>,
     document.body,
   );
 }
-

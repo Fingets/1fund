@@ -1,0 +1,71 @@
+{
+  "summary": {
+    "totalProjects": 4,
+    "totalFundsRaised": 1250000,
+    "totalEquitySold": 18.5,
+    "activeInvestors": 12
+  },
+  "analytics": {
+    "totalProjectViews": 2847,
+    "totalInvestorViews": 1243,
+    "averageProjectViews": 712,
+    "conversionRate": 0.96,
+    "engagementRate": 43.7,
+    "uniqueInvestorsViewed": 156
+  },
+  "fundingProgress": [
+    { "month": "Jan", "raised": 200000 },
+    { "month": "Feb", "raised": 350000 },
+    { "month": "Mar", "raised": 500000 },
+    { "month": "Apr", "raised": 750000 },
+    { "month": "May", "raised": 1000000 },
+    { "month": "Jun", "raised": 1250000 }
+  ],
+  "recentActivity": [
+    {
+      "id": "1",
+      "type": "investment",
+      "title": "New Investment Received",
+      "description": "John Smith invested $50,000 in EcoTech Solutions",
+      "timestamp": "2024-06-15T10:30:00Z",
+      "projectId": "1",
+      "projectName": "EcoTech Solutions"
+    },
+    {
+      "id": "2",
+      "type": "message",
+      "title": "New Message from Investor",
+      "description": "Sarah Chen sent a message about HealthAI Diagnostics",
+      "timestamp": "2024-06-15T09:15:00Z",
+      "projectId": "2",
+      "projectName": "HealthAI Diagnostics"
+    },
+    {
+      "id": "3",
+      "type": "milestone",
+      "title": "Milestone Completed",
+      "description": "FoodWaste Zero reached 100 partner restaurants",
+      "timestamp": "2024-06-14T16:45:00Z",
+      "projectId": "3",
+      "projectName": "FoodWaste Zero"
+    },
+    {
+      "id": "4",
+      "type": "investment",
+      "title": "New Investment Received",
+      "description": "Michael Park invested $75,000 in QuantumSecure",
+      "timestamp": "2024-06-14T14:20:00Z",
+      "projectId": "4",
+      "projectName": "QuantumSecure"
+    },
+    {
+      "id": "5",
+      "type": "message",
+      "title": "New Message from Investor",
+      "description": "Emma Wilson asked about your project timeline",
+      "timestamp": "2024-06-14T11:00:00Z",
+      "projectId": "1",
+      "projectName": "EcoTech Solutions"
+    }
+  ]
+}

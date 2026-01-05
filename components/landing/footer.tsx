@@ -35,12 +35,12 @@ export default function Footer() {
           >
             <Link href="/" className="flex items-center space-x-2 mb-4">
               <span className="text-2xl font-bold bg-gradient-to-r from-[var(--accent)] to-[var(--accent)]/70 bg-clip-text text-transparent">
-                1Good
+                1Fund
               </span>
             </Link>
             <p className="text-sm text-[var(--muted)] max-w-md leading-relaxed">
-              Connecting skilled freelancers with top clients. Build your career
-              or find the perfect talent for your projects.
+              Connecting investors with top startups. Build your portfolio or
+              find the perfect startup for your investment.
             </p>
           </motion.div>
 
@@ -112,7 +112,7 @@ export default function Footer() {
           className="border-t border-[var(--border)] pt-8 flex flex-col md:flex-row justify-between items-center"
         >
           <p className="text-sm text-[var(--muted)] mb-4 md:mb-0">
-            © {new Date().getFullYear()} 1Good. All rights reserved.
+            © {new Date().getFullYear()} 1Fund. All rights reserved.
           </p>
           <div className="flex space-x-4">
             {/* Social media icons can be added here */}

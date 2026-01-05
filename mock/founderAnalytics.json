@@ -1,0 +1,84 @@
+{
+  "fundingOverTime": [
+    { "month": "Jan", "amount": 200000 },
+    { "month": "Feb", "amount": 350000 },
+    { "month": "Mar", "amount": 500000 },
+    { "month": "Apr", "amount": 750000 },
+    { "month": "May", "amount": 1000000 },
+    { "month": "Jun", "amount": 1250000 }
+  ],
+  "equityDistribution": [
+    { "project": "EcoTech Solutions", "equity": 9.75 },
+    { "project": "HealthAI Diagnostics", "equity": 8.4 },
+    { "project": "FoodWaste Zero", "equity": 10.56 },
+    { "project": "QuantumSecure", "equity": 6.3 }
+  ],
+  "investorsCountGrowth": [
+    { "month": "Jan", "count": 2 },
+    { "month": "Feb", "count": 4 },
+    { "month": "Mar", "count": 6 },
+    { "month": "Apr", "count": 8 },
+    { "month": "May", "count": 10 },
+    { "month": "Jun", "count": 12 }
+  ],
+  "milestoneCompletion": [
+    {
+      "project": "EcoTech Solutions",
+      "completed": 3,
+      "total": 3,
+      "percentage": 50
+    },
+    {
+      "project": "HealthAI Diagnostics",
+      "completed": 1,
+      "total": 2,
+      "percentage": 45
+    },
+    {
+      "project": "FoodWaste Zero",
+      "completed": 1,
+      "total": 2,
+      "percentage": 50
+    },
+    {
+      "project": "QuantumSecure",
+      "completed": 0,
+      "total": 2,
+      "percentage": 47.5
+    }
+  ],
+  "projectPerformance": [
+    {
+      "projectId": "1",
+      "projectName": "EcoTech Solutions",
+      "fundingProgress": 65,
+      "investorCount": 4,
+      "averageInvestment": 81250,
+      "engagementScore": 8.5
+    },
+    {
+      "projectId": "2",
+      "projectName": "HealthAI Diagnostics",
+      "fundingProgress": 42,
+      "investorCount": 3,
+      "averageInvestment": 105000,
+      "engagementScore": 7.8
+    },
+    {
+      "projectId": "3",
+      "projectName": "FoodWaste Zero",
+      "fundingProgress": 88,
+      "investorCount": 3,
+      "averageInvestment": 88000,
+      "engagementScore": 9.2
+    },
+    {
+      "projectId": "4",
+      "projectName": "QuantumSecure",
+      "fundingProgress": 35,
+      "investorCount": 3,
+      "averageInvestment": 116667,
+      "engagementScore": 7.0
+    }
+  ]
+}

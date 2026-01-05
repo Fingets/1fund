@@ -149,7 +149,7 @@ export default function UsersTable({
       { label: "Manager", value: "manager" },
       { label: "User", value: "user" },
     ],
-    []
+    [],
   );
 
   const statusOptions = useMemo(
@@ -158,7 +158,7 @@ export default function UsersTable({
       { label: "Invited", value: "invited" },
       { label: "Disabled", value: "disabled" },
     ],
-    []
+    [],
   );
 
   const resetForm = () => {

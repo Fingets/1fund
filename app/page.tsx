@@ -1,23 +1,37 @@
-import Navbar from "@/components/landing/navbar";
+"use client";
+
+import TopNavbar from "@/components/landing/top-navbar";
 import HeroSection from "@/components/landing/hero-section";
-import CategoriesGrid from "@/components/landing/categories-grid";
-import HowItWorks from "@/components/landing/how-it-works";
+import WhoWeAre from "@/components/landing/who-we-are";
 import WhyChooseUs from "@/components/landing/why-choose-us";
-import CTASection from "@/components/landing/cta-section";
-import Footer from "@/components/landing/footer";
+import FeaturedStartups from "@/components/landing/featured-startups";
+import Testimonials from "@/components/landing/testimonials";
+import FAQSection from "@/components/landing/faq-section";
+import FooterWithCTA from "@/components/landing/footer-with-cta";
+import StructuredData from "@/components/landing/structured-data";
+import SmoothScrollProvider from "@/components/layout/smooth-scroll-provider";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      <main className="flex-1">
-        <HeroSection />
-        <CategoriesGrid />
-        <HowItWorks />
-        <WhyChooseUs />
-        <CTASection />
-      </main>
-      <Footer />
-    </div>
+    <>
+      <SmoothScrollProvider>
+        <div className="relative w-full">
+          {/* Top Navbar */}
+          <TopNavbar />
+
+          {/* Landing Sections */}
+          <main>
+            <HeroSection />
+            <WhoWeAre />
+            <WhyChooseUs />
+            <FeaturedStartups />
+            <Testimonials />
+            <FAQSection />
+            <FooterWithCTA />
+          </main>
+        </div>
+      </SmoothScrollProvider>
+      <StructuredData />
+    </>
   );
 }

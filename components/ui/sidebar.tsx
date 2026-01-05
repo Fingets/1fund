@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { NAV_GROUPS, NAV_SECONDARY } from "@/constants/nav";
-import Icon from "@/components/ui/icon";
+import { Icon } from "@/utils/icon-mapping";
 
 export default function Sidebar({ collapsed }: { collapsed?: boolean }) {
   const pathname = usePathname();

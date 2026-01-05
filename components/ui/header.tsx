@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useTheme } from "@/contexts/theme-context";
-import Icon from "@/components/ui/icon";
+import { Icon } from "@/utils/icon-mapping";
 
 export default function Header({
   collapsed,
@@ -11,7 +10,6 @@ export default function Header({
   onToggleSidebar?: () => void;
 }) {
   const [query, setQuery] = useState("");
-  const { theme, toggleTheme } = useTheme();
 
   return (
     <header className="flex h-16 items-center justify-between px-6">
@@ -45,17 +43,6 @@ export default function Header({
         <IconButton label="Settings">
           <Icon name="settings" size={16} />
         </IconButton>
-        <button
-          onClick={toggleTheme}
-          className="h-9 w-9 flex items-center justify-center rounded-full border border-[var(--border)] hover:bg-[var(--foreground)]/5 transition-colors"
-          aria-label="Toggle theme"
-        >
-          {theme === "light" ? (
-            <Icon name="moon" size={16} />
-          ) : (
-            <Icon name="sun" size={16} />
-          )}
-        </button>
       </div>
     </header>
   );

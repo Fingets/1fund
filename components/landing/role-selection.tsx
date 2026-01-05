@@ -1,43 +1,44 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Icon from "@/components/ui/icon";
+import { Icon } from "@/utils/icon-mapping";
 
-type Role = "freelancer" | "client" | null;
+type Role = "founder" | "investor" | null;
 
 type Props = {
   selectedRole: Role;
-  onSelectRole: (role: "freelancer" | "client") => void;
+  onSelectRole: (role: "founder" | "investor") => void;
 };
 
 const roles = [
   {
-    id: "freelancer" as const,
-    title: "I'm a Freelancer",
-    subtitle: "Looking for work",
+    id: "founder" as const,
+    title: "I'm a Founder",
+    subtitle: "Looking for investment",
     description:
-      "Find projects, build your portfolio, and grow your freelance career",
+      "Create your project, share your vision, and receive investments through our secure platform",
     icon: "dashboard",
     features: [
-      "Browse thousands of jobs",
-      "Set your own rates",
-      "Work on exciting projects",
-      "Build your reputation",
+      "Create project listings",
+      "Set funding goals & equity",
+      "Connect with investors",
+      "Secure escrow payments",
     ],
     gradient: "from-blue-500/20 to-cyan-500/20",
     accent: "blue",
   },
   {
-    id: "client" as const,
-    title: "I'm a Client",
-    subtitle: "Looking to hire",
-    description: "Post jobs, find freelancers, and get your projects done",
-    icon: "users",
+    id: "investor" as const,
+    title: "I'm an Investor",
+    subtitle: "Looking to invest",
+    description:
+      "Browse startups, invest in projects you like, and track your equity growth",
+    icon: "eye",
     features: [
-      "Post unlimited jobs",
-      "Find skilled talent",
-      "Manage projects easily",
-      "Secure payments",
+      "Browse featured startups",
+      "Invest in projects",
+      "Track equity & returns",
+      "Connect with founders",
     ],
     gradient: "from-purple-500/20 to-pink-500/20",
     accent: "purple",
@@ -46,21 +47,7 @@ const roles = [
 
 export default function RoleSelection({ selectedRole, onSelectRole }: Props) {
   return (
-    <div className="space-y-8">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="text-center"
-      >
-        <h2 className="text-3xl md:text-4xl font-bold text-[var(--foreground)] mb-3">
-          Choose Your Role
-        </h2>
-        <p className="text-lg text-[var(--muted)]">
-          Select how you want to use our platform
-        </p>
-      </motion.div>
-
+    <div className="space-y-6">
       <div className="grid md:grid-cols-2 gap-6">
         {roles.map((role, index) => (
           <motion.div
@@ -73,7 +60,7 @@ export default function RoleSelection({ selectedRole, onSelectRole }: Props) {
           >
             <button
               onClick={() => onSelectRole(role.id)}
-              className={`relative w-full rounded-2xl border-2 p-8 text-left transition-all duration-300 overflow-hidden ${
+              className={`relative w-full rounded-2xl border-2 p-6 text-left transition-all duration-300 overflow-hidden ${
                 selectedRole === role.id
                   ? "border-[var(--accent)] bg-[var(--accent)]/10 shadow-lg shadow-[var(--accent)]/20"
                   : "border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)]/50 hover:shadow-md"

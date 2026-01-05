@@ -13,7 +13,7 @@ import {
   ColumnFiltersState,
 } from "@tanstack/react-table";
 import Dropdown from "@/components/ui/dropdown";
-import Icon from "@/components/ui/icon";
+import { Icon } from "@/utils/icon-mapping";
 import { cn } from "@/utils/class-names";
 
 type DataTableProps<TData> = {
@@ -123,7 +123,8 @@ export default function DataTable<TData>({
                     key={header.id}
                     className={cn(
                       "py-3 text-left text-[var(--foreground)]/70 font-medium border-b border-[var(--foreground)]/10",
-                      header.column.id === "select" || header.column.id === "menu"
+                      header.column.id === "select" ||
+                        header.column.id === "menu"
                         ? "px-2"
                         : "px-4",
                     )}

@@ -1,7 +1,6 @@
 "use client";
 
-import Icon from "@/components/ui/icon";
-import { useTheme } from "@/contexts/theme-context";
+import { Icon } from "@/utils/icon-mapping";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -16,9 +15,8 @@ const NAV_ITEMS = [
 export default function FreelancerTopNav() {
   const pathname = usePathname();
   const router = useRouter();
-  const { theme, toggleTheme } = useTheme();
   const [user, setUser] = useState<{ name?: string; email?: string } | null>(
-    null
+    null,
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationsCount, setNotificationsCount] = useState(0);
@@ -55,7 +53,10 @@ export default function FreelancerTopNav() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo and Desktop Nav */}
           <div className="flex items-center gap-8">
-            <Link href="/freelancer/dashboard" className="flex items-center gap-2">
+            <Link
+              href="/freelancer/dashboard"
+              className="flex items-center gap-2"
+            >
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
                 1
               </div>
@@ -109,19 +110,6 @@ export default function FreelancerTopNav() {
                 </span>
               )}
             </Link>
-
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] hover:bg-[var(--foreground)]/5 transition-colors"
-              aria-label="Toggle theme"
-            >
-              {theme === "light" ? (
-                <Icon name="moon" size={18} />
-              ) : (
-                <Icon name="sun" size={18} />
-              )}
-            </button>
 
             {/* Profile Dropdown */}
             <div className="relative group">

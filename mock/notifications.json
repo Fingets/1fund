@@ -1,0 +1,54 @@
+{
+  "notifications": [
+    {
+      "id": "notif-1",
+      "type": "investment_confirmed",
+      "title": "Investment Confirmed",
+      "message": "Your investment in EcoTech Solutions has been confirmed.",
+      "timestamp": "2024-06-10T14:30:00Z",
+      "read": false,
+      "projectId": "1",
+      "projectName": "EcoTech Solutions"
+    },
+    {
+      "id": "notif-2",
+      "type": "project_update",
+      "title": "Project Update",
+      "message": "HealthAI Diagnostics has reached 42% of funding goal.",
+      "timestamp": "2024-06-09T16:45:00Z",
+      "read": false,
+      "projectId": "2",
+      "projectName": "HealthAI Diagnostics"
+    },
+    {
+      "id": "notif-3",
+      "type": "new_message",
+      "title": "New Message",
+      "message": "You have a new message from Sarah Chen (EcoTech Solutions).",
+      "timestamp": "2024-06-10T14:30:00Z",
+      "read": false,
+      "projectId": "1",
+      "projectName": "EcoTech Solutions"
+    },
+    {
+      "id": "notif-4",
+      "type": "project_update",
+      "title": "Project Update",
+      "message": "FoodWaste Zero has reached 88% of funding goal.",
+      "timestamp": "2024-06-08T11:20:00Z",
+      "read": true,
+      "projectId": "3",
+      "projectName": "FoodWaste Zero"
+    },
+    {
+      "id": "notif-5",
+      "type": "investment_confirmed",
+      "title": "Investment Confirmed",
+      "message": "Your investment in QuantumSecure has been confirmed.",
+      "timestamp": "2024-06-07T10:15:00Z",
+      "read": true,
+      "projectId": "4",
+      "projectName": "QuantumSecure"
+    }
+  ]
+}

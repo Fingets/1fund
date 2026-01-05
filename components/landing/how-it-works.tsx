@@ -1,52 +1,55 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import Icon from "@/components/ui/icon";
 
-const steps = [
+const founderSteps = [
   {
-    title: "Create your profile",
-    description: "Show your skills and experience",
-    icon: "dashboard",
+    title: "Create a project",
+    description: "Share your vision and funding goal",
     delay: 0,
   },
   {
-    title: "Apply to jobs",
-    description: "Find work that matches your skills",
-    icon: "dashboard",
-    delay: 0.2,
+    title: "Share your vision & funding goal",
+    description: "Present your startup idea and investment needs",
+    delay: 0.1,
   },
   {
-    title: "Get hired",
-    description: "Work with built-in contract management",
-    icon: "dashboard",
-    delay: 0.4,
+    title: "Receive investments via secure escrow",
+    description: "Get funded through our protected payment system",
+    delay: 0.2,
+  },
+];
+
+const investorSteps = [
+  {
+    title: "Browse startups",
+    description: "Discover innovative projects seeking investment",
+    delay: 0,
+  },
+  {
+    title: "Invest in projects you like",
+    description: "Choose startups that align with your interests",
+    delay: 0.1,
+  },
+  {
+    title: "Track your equity & returns",
+    description: "Monitor your investments and growth in real-time",
+    delay: 0.2,
   },
 ];
 
 export default function HowItWorks() {
+  const [activeTab, setActiveTab] = useState<"founder" | "investor">("founder");
+
+  const steps = activeTab === "founder" ? founderSteps : investorSteps;
+
   return (
     <section
       id="how-it-works"
-      className="py-20 md:py-32 bg-gradient-to-b from-[var(--surface)] to-[var(--background)] relative overflow-hidden"
+      className="py-20 md:py-32 bg-[var(--background)]"
     >
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <motion.div
-          className="absolute top-20 left-20 w-64 h-64 bg-[var(--accent)]/5 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.2, 1],
-            rotate: [0, 90, 0],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -55,20 +58,38 @@ export default function HowItWorks() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-[var(--foreground)] mb-4">
-            How It{" "}
-            <span className="bg-gradient-to-r from-[var(--accent)] to-[var(--accent)]/70 bg-clip-text text-transparent">
-              Works
-            </span>
+            How It Works
           </h2>
-          <p className="text-lg md:text-xl text-[var(--muted)] max-w-2xl mx-auto">
-            Get started in three simple steps
+          <p className="text-lg text-[var(--muted)] max-w-2xl mx-auto mb-12">
+            The process is simple for both founders and investors
           </p>
+
+          {/* Tab Switcher */}
+          <div className="inline-flex border border-[var(--border)] bg-[var(--surface)]">
+            <button
+              onClick={() => setActiveTab("founder")}
+              className={`px-8 py-3 text-sm font-normal transition-all ${
+                activeTab === "founder"
+                  ? "bg-[var(--foreground)] text-[var(--background)]"
+                  : "text-[var(--foreground)] hover:bg-[var(--background)]"
+              }`}
+            >
+              For Founders
+            </button>
+            <button
+              onClick={() => setActiveTab("investor")}
+              className={`px-8 py-3 text-sm font-normal transition-all border-l border-[var(--border)] ${
+                activeTab === "investor"
+                  ? "bg-[var(--foreground)] text-[var(--background)]"
+                  : "text-[var(--foreground)] hover:bg-[var(--background)]"
+              }`}
+            >
+              For Investors
+            </button>
+          </div>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-8 md:gap-12 relative">
-          {/* Connecting line for desktop */}
-          <div className="hidden md:block absolute top-24 left-0 right-0 h-0.5 bg-gradient-to-r from-transparent via-[var(--accent)]/30 to-transparent" />
-
+        <div className="grid md:grid-cols-3 gap-12 md:gap-16">
           {steps.map((step, index) => (
             <motion.div
               key={step.title}
@@ -78,32 +99,44 @@ export default function HowItWorks() {
               transition={{
                 duration: 0.6,
                 delay: step.delay,
-                ease: [0.22, 1, 0.36, 1],
               }}
-              className="relative text-center flex flex-col items-center"
+              className="relative"
             >
-              <motion.div
-                whileHover={{ y: -10 }}
-                className="mt-8 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 shadow-lg hover:shadow-2xl transition-all duration-300 w-full"
-              >
-                <motion.div
-                  whileHover={{ scale: 1.1, rotate: [0, -10, 10, 0] }}
-                  transition={{ duration: 0.5 }}
-                  className="h-20 w-20 rounded-2xl bg-gradient-to-br from-[var(--accent)]/20 to-[var(--accent)]/10 flex items-center justify-center mx-auto mb-6"
+              {/* Simple icon illustration */}
+              <div className="mb-8">
+                <svg
+                  viewBox="0 0 100 100"
+                  className="w-20 h-20"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <Icon
-                    name={step.icon}
-                    size={40}
-                    className="text-[var(--accent)]"
+                  <circle
+                    cx="50"
+                    cy="50"
+                    r="40"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    fill="none"
                   />
-                </motion.div>
-                <h3 className="text-2xl font-bold text-[var(--foreground)] mb-3">
-                  {step.title}
-                </h3>
-                <p className="text-[var(--muted)] leading-relaxed">
-                  {step.description}
-                </p>
-              </motion.div>
+                  <text
+                    x="50"
+                    y="60"
+                    textAnchor="middle"
+                    fontSize="32"
+                    fill="currentColor"
+                    className="font-bold"
+                  >
+                    {index + 1}
+                  </text>
+                </svg>
+              </div>
+
+              <h3 className="text-2xl font-bold text-[var(--foreground)] mb-4">
+                {step.title}
+              </h3>
+              <p className="text-[var(--muted)] leading-relaxed">
+                {step.description}
+              </p>
             </motion.div>
           ))}
         </div>

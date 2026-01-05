@@ -11,7 +11,7 @@ export async function register(
   name: string,
   email: string,
   password: string,
-  role: "freelancer" | "client"
+  role: "founder" | "investor",
 ) {
   return apiFetch<{ user: any }>("/api/mock/auth/register", {
     method: "POST",

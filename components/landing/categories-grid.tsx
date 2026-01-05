@@ -2,7 +2,7 @@
 
 import { motion, Variants } from "framer-motion";
 import Link from "next/link";
-import Icon from "@/components/ui/icon";
+import { Icon } from "@/utils/icon-mapping";
 
 const categories = [
   {

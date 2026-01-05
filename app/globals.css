@@ -1,54 +1,54 @@
 @import "tailwindcss";
 
-/* Light theme — warm, clean palette */
+/* Light theme — minimalist black and white */
 :root.light {
-  --background: #fbf7f4; /* soft cream */
-  --foreground: #3a2c28; /* deep coffee */
-  --surface: #ffffff; /* pure white cards */
-  --muted: #8b7f78; /* taupe for secondary text */
-  --border: #eadfd7; /* light beige borders */
-  --accent: #8a5a3b; /* coffee brown accent */
-  --accent-contrast: #fff7ee; /* light peach on accent */
-  --status-active-bg: #efe1d7;
-  --status-active-fg: #8a5a3b;
-  --status-invited-bg: #f3e5c7;
-  --status-invited-fg: #b8872e;
-  --status-disabled-bg: #ecd6d2;
-  --status-disabled-fg: #9a4b3f;
+  --background: #f5f5f4; /* light gray - different from hero white */
+  --foreground: #000000; /* pure black */
+  --surface: #ffffff; /* white cards */
+  --muted: #666666; /* medium gray for secondary text */
+  --border: #e5e5e5; /* light gray borders */
+  --accent: #000000; /* black accent */
+  --accent-contrast: #ffffff; /* white on accent */
+  --status-active-bg: #f0f0f0;
+  --status-active-fg: #000000;
+  --status-invited-bg: #f0f0f0;
+  --status-invited-fg: #000000;
+  --status-disabled-bg: #f5f5f5;
+  --status-disabled-fg: #999999;
 }
 
-/* Dark theme — elegant warm contrast */
+/* Dark theme — minimalist dark */
 :root.dark {
-  --background: #17110f; /* near-black cocoa */
-  --foreground: #efe9e6; /* ivory text */
-  --surface: #1f1613; /* dark card */
-  --muted: #c1b3ac; /* muted ivory */
-  --border: #2b201c; /* cocoa border */
-  --accent: #e0aa6c; /* warm gold accent */
-  --accent-contrast: #1f1613; /* dark on gold */
-  --status-active-bg: #2b201c;
-  --status-active-fg: #e0aa6c;
-  --status-invited-bg: #302317;
-  --status-invited-fg: #d4a017;
-  --status-disabled-bg: #2a1a18;
-  --status-disabled-fg: #d27b6d;
+  --background: #000000; /* pure black */
+  --foreground: #ffffff; /* pure white */
+  --surface: #1a1a1a; /* dark gray cards */
+  --muted: #999999; /* light gray for secondary text */
+  --border: #333333; /* dark gray borders */
+  --accent: #ffffff; /* white accent for dark theme */
+  --accent-contrast: #ffffff; /* white on accent */
+  --status-active-bg: #2a2a2a;
+  --status-active-fg: #ffffff;
+  --status-invited-bg: #2a2a2a;
+  --status-invited-fg: #ffffff;
+  --status-disabled-bg: #1a1a1a;
+  --status-disabled-fg: #666666;
 }
 
 /* Fallback for initial load */
 :root {
-  --background: #fbf7f4;
-  --foreground: #3a2c28;
+  --background: #f5f5f4; /* light gray - different from hero white */
+  --foreground: #000000;
   --surface: #ffffff;
-  --muted: #8b7f78;
-  --border: #eadfd7;
-  --accent: #8a5a3b;
-  --accent-contrast: #fff7ee;
-  --status-active-bg: #efe1d7;
-  --status-active-fg: #8a5a3b;
-  --status-invited-bg: #f3e5c7;
-  --status-invited-fg: #b8872e;
-  --status-disabled-bg: #ecd6d2;
-  --status-disabled-fg: #9a4b3f;
+  --muted: #666666;
+  --border: #e5e5e5;
+  --accent: #000000;
+  --accent-contrast: #ffffff;
+  --status-active-bg: #f0f0f0;
+  --status-active-fg: #000000;
+  --status-invited-bg: #f0f0f0;
+  --status-invited-fg: #000000;
+  --status-disabled-bg: #f5f5f5;
+  --status-disabled-fg: #999999;
 }
 
 /* Inline theme tokens for Tailwind v4 */
@@ -97,4 +97,31 @@ body {
 
 .drawer-panel {
   animation: slideInRight 0.25s ease both;
+}
+
+/* Infinite scroll animations for testimonials */
+@keyframes scrollRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+
+@keyframes scrollLeft {
+  from {
+    transform: translateX(-33.333%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-right {
+  animation: scrollRight 40s linear infinite;
+}
+
+.animate-scroll-left {
+  animation: scrollLeft 40s linear infinite;
 }

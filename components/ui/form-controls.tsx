@@ -48,7 +48,7 @@ export function Input({
         className={cn(
           "flex items-center gap-2 rounded-2xl border bg-[var(--background)]/60",
           "border-[var(--border)] focus-within:border-[var(--accent)]/50",
-          disabled && "opacity-50 cursor-not-allowed"
+          disabled && "opacity-50 cursor-not-allowed",
         )}
       >
         {leading && (
@@ -114,7 +114,7 @@ export function Select({
           className={cn(
             "w-full appearance-none rounded-2xl border bg-[var(--background)]/60 px-4 py-2.5 pr-10 outline-none",
             "border-[var(--border)] focus:border-[var(--accent)]/50",
-            disabled && "opacity-50 cursor-not-allowed"
+            disabled && "opacity-50 cursor-not-allowed",
           )}
         >
           {placeholder && <option value="">{placeholder}</option>}
@@ -185,7 +185,7 @@ export function Textarea({
         className={cn(
           "w-full rounded-2xl border bg-[var(--background)]/60 px-4 py-2.5 outline-none resize-y",
           "border-[var(--border)] focus:border-[var(--accent)]/50",
-          disabled && "opacity-50 cursor-not-allowed"
+          disabled && "opacity-50 cursor-not-allowed",
         )}
       />
       {error ? (

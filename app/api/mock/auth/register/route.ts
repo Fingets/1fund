@@ -13,9 +13,9 @@ export async function POST(req: Request) {
         { status: 400 },
       );
     }
-    if (!role || (role !== "freelancer" && role !== "client")) {
+    if (!role || (role !== "founder" && role !== "investor")) {
       return NextResponse.json(
-        { error: "Role must be 'freelancer' or 'client'" },
+        { error: "Role must be 'founder' or 'investor'" },
         { status: 400 },
       );
     }
