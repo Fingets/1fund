@@ -11,8 +11,7 @@ import type { ProjectFilterState } from "../_types/project.types";
 interface ProjectsFiltersProps {
   filters: ProjectFilterState;
   onFiltersChange: (filters: ProjectFilterState) => void;
-  industries: string[];
-  stages: string[];
+  fundingTypes: string[];
   filteredCount: number;
   hasActiveFilters: boolean;
   onResetFilters: () => void;
@@ -21,8 +20,7 @@ interface ProjectsFiltersProps {
 export function ProjectsFilters({
   filters,
   onFiltersChange,
-  industries,
-  stages,
+  fundingTypes,
   filteredCount,
   hasActiveFilters,
   onResetFilters,
@@ -36,9 +34,6 @@ export function ProjectsFilters({
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
-          <h3 className="text-base font-semibold text-[var(--foreground)]">
-            Filters
-          </h3>
           {hasActiveFilters && (
             <p className="text-sm text-[var(--muted)]">
               {filteredCount} project{filteredCount !== 1 ? "s" : ""} found
@@ -55,44 +50,23 @@ export function ProjectsFilters({
         )}
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
-        {/* Industry Filter */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Funding Type Filter */}
         <div>
           <label className="block text-xs font-medium text-[var(--foreground)] mb-1.5">
-            Industry
+            Funding Type
           </label>
           <select
-            value={filters.industry}
+            value={filters.fundingType}
             onChange={(e) =>
-              onFiltersChange({ ...filters, industry: e.target.value })
+              onFiltersChange({ ...filters, fundingType: e.target.value })
             }
             className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
           >
-            <option value="">All Industries</option>
-            {industries.map((industry) => (
-              <option key={industry} value={industry}>
-                {industry}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Stage Filter */}
-        <div>
-          <label className="block text-xs font-medium text-[var(--foreground)] mb-1.5">
-            Project Stage
-          </label>
-          <select
-            value={filters.stage}
-            onChange={(e) =>
-              onFiltersChange({ ...filters, stage: e.target.value })
-            }
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
-          >
-            <option value="">All Stages</option>
-            {stages.map((stage) => (
-              <option key={stage} value={stage}>
-                {stage}
+            <option value="">All Types</option>
+            {fundingTypes.map((type) => (
+              <option key={type} value={type}>
+                {type.charAt(0).toUpperCase() + type.slice(1).replace("-", " ")}
               </option>
             ))}
           </select>

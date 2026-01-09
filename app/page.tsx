@@ -10,10 +10,12 @@ import FAQSection from "@/components/landing/faq-section";
 import FooterWithCTA from "@/components/landing/footer-with-cta";
 import StructuredData from "@/components/landing/structured-data";
 import SmoothScrollProvider from "@/components/layout/smooth-scroll-provider";
+import CursorFollower from "@/components/ui/cursor-follower";
 
 export default function Home() {
   return (
     <>
+      <CursorFollower />
       <SmoothScrollProvider>
         <div className="relative w-full">
           {/* Top Navbar */}

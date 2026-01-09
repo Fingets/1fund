@@ -131,6 +131,7 @@ export const STARTUP_GROWTH_DATA: Record<string, StartupGrowthData> = {
       position: "Early mover in efficiency segment",
       competitors: 12,
     },
+    videoURL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   },
   "healthai-diagnostics": {
     monthlyGrowth: [
@@ -242,6 +243,7 @@ export const STARTUP_GROWTH_DATA: Record<string, StartupGrowthData> = {
       position: "Leading AI diagnostics platform",
       competitors: 8,
     },
+    videoURL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   },
   "foodwaste-zero": {
     monthlyGrowth: [
@@ -349,6 +351,7 @@ export const STARTUP_GROWTH_DATA: Record<string, StartupGrowthData> = {
       position: "Leading food waste reduction platform",
       competitors: 6,
     },
+    videoURL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   },
   quantumsecure: {
     monthlyGrowth: [
@@ -464,6 +467,7 @@ export const STARTUP_GROWTH_DATA: Record<string, StartupGrowthData> = {
       position: "Pioneer in quantum security",
       competitors: 4,
     },
+    videoURL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   },
   "edulearn-vr": {
     monthlyGrowth: [
@@ -571,6 +575,7 @@ export const STARTUP_GROWTH_DATA: Record<string, StartupGrowthData> = {
       position: "Leading VR education platform",
       competitors: 10,
     },
+    videoURL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   },
   greenmobility: {
     monthlyGrowth: [
@@ -674,6 +679,7 @@ export const STARTUP_GROWTH_DATA: Record<string, StartupGrowthData> = {
       position: "Growing micromobility player",
       competitors: 15,
     },
+    videoURL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   },
 };
 

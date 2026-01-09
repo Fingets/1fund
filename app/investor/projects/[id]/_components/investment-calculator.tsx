@@ -39,7 +39,7 @@ export function InvestmentCalculator({
         <div className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
-              Investment Amount (USD)
+              Investment Amount (UZS)
             </label>
             <input
               type="text"

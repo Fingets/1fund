@@ -22,7 +22,8 @@ export function useInvestment(project: Project) {
       return 0;
     }
     const amount = parseFloat(investmentAmount);
-    const projectValue = project.fundingGoal / (project.equityForSale / 100);
+    const projectValue =
+      project.fundingGoal / ((project.equityForSale ?? 0) / 100);
     return (amount / projectValue) * 100;
   }, [investmentAmount, project]);
 
@@ -53,8 +54,8 @@ export function useInvestment(project: Project) {
         // In a real app, this would update the portfolio state
         alert(
           `Investment of ${formatCurrency(
-            parseFloat(investmentAmount),
-          )} confirmed! This is a mock demo.`,
+            parseFloat(investmentAmount)
+          )} confirmed! This is a mock demo.`
         );
       }, 2000);
     }, 1500);

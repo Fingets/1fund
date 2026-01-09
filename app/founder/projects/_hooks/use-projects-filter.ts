@@ -1,5 +1,5 @@
 /**
- * Hook for filtering projects by status
+ * Hook for filtering projects by funding type
  * Encapsulates filtering logic for projects list
  */
 
@@ -7,14 +7,14 @@ import { useMemo } from "react";
 import type { Project } from "../_types/project.types";
 
 /**
- * Hook to filter projects by status
+ * Hook to filter projects by funding type
  */
 export function useProjectsFilter(
   projects: Project[],
-  statusFilter: string,
+  fundingTypeFilter: string,
 ): Project[] {
   return useMemo(() => {
-    if (statusFilter === "all") return projects;
-    return projects.filter((project) => project.status === statusFilter);
-  }, [projects, statusFilter]);
+    if (fundingTypeFilter === "all") return projects;
+    return projects.filter((project) => project.fundingType === fundingTypeFilter);
+  }, [projects, fundingTypeFilter]);
 }

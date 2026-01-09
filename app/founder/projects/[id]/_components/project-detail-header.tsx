@@ -21,22 +21,22 @@ export function ProjectDetailHeader({ project }: ProjectDetailHeaderProps) {
           {project.name}
         </h1>
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--foreground)]">
-            {project.industry}
-          </span>
-          <span className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--muted)]">
-            {project.stage}
-          </span>
-          <span
-            className={`px-2 py-1 text-xs font-medium rounded-lg border ${
-              project.status === "Active"
-                ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
-                : "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"
-            }`}
-          >
-            {project.status}
+          <span className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--foreground)] capitalize">
+            {project.fundingType.replace("-", " ")}
           </span>
         </div>
+        {project.tags && project.tags.length > 0 && (
+          <div className="flex items-center gap-2 flex-wrap mt-2">
+            {project.tags.map((tag, index) => (
+              <span
+                key={index}
+                className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--muted)]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
       <Link
         href={`/founder/projects/${project.id}/edit`}

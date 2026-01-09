@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import type { Project } from "../../_types/project.types";
 
 interface ProjectHeaderProps {
@@ -26,17 +27,25 @@ export function ProjectHeader({
       transition={{ duration: 0.5 }}
       className="space-y-4"
     >
-      {/* Project Name and Invest Now Button */}
+      {/* Project Name and Action Buttons */}
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-3xl md:text-4xl font-bold text-[var(--foreground)] underline decoration-2 underline-offset-4">
           {project.name}
         </h1>
-        <button
-          onClick={onInvestClick}
-          className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg whitespace-nowrap"
-        >
-          Invest Now
-        </button>
+        <div className="flex items-center gap-3">
+          <Link
+            href={`/investor/messages?project=${project.id}`}
+            className="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] px-6 py-3 text-sm font-normal hover:bg-[var(--background)] transition-colors rounded-lg whitespace-nowrap"
+          >
+            Message Now
+          </Link>
+          <button
+            onClick={onInvestClick}
+            className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg whitespace-nowrap"
+          >
+            Invest Now
+          </button>
+        </div>
       </div>
 
       {/* Tags */}

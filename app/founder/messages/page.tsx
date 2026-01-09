@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import DataEmpty from "@/components/ui/data-empty";
 import messagesData from "@/mock/messages.json";
 import { Icon } from "@/utils/icon-mapping";
-import DataEmpty from "@/components/ui/data-empty";
+import { AnimatePresence } from "framer-motion";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 type Message = {
   id: string;
@@ -44,7 +44,7 @@ export default function MessagesPage() {
 
   const selectedConversation = useMemo(
     () => conversations.find((c) => c.id === selectedConversationId),
-    [conversations, selectedConversationId],
+    [conversations, selectedConversationId]
   );
 
   const formatTime = (dateString: string) => {
@@ -110,12 +110,7 @@ export default function MessagesPage() {
       ) : (
         <div className="flex-1 grid lg:grid-cols-[320px_1fr] gap-6 min-h-0">
           {/* Chat List */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm overflow-hidden flex flex-col"
-          >
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm overflow-hidden flex flex-col">
             <div className="p-4 border-b border-[var(--border)]">
               <h2 className="text-lg font-bold text-[var(--foreground)]">
                 Conversations
@@ -170,15 +165,10 @@ export default function MessagesPage() {
                 );
               })}
             </div>
-          </motion.div>
+          </div>
 
           {/* Chat Window */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm flex flex-col overflow-hidden"
-          >
+          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm flex flex-col overflow-hidden">
             {selectedConversation ? (
               <>
                 {/* Chat Header */}
@@ -220,11 +210,8 @@ export default function MessagesPage() {
                           300000;
 
                       return (
-                        <motion.div
+                        <div
                           key={message.id}
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.3, delay: index * 0.05 }}
                           className={`flex gap-3 ${isFounder ? "flex-row-reverse" : ""}`}
                         >
                           {showAvatar && !isFounder && (
@@ -264,7 +251,7 @@ export default function MessagesPage() {
                               </div>
                             </div>
                           </div>
-                        </motion.div>
+                        </div>
                       );
                     })}
                   </AnimatePresence>
@@ -289,15 +276,13 @@ export default function MessagesPage() {
                         className="w-full px-4 py-3 text-sm outline-none bg-transparent"
                       />
                     </div>
-                    <motion.button
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
+                    <button
                       onClick={handleSendMessage}
                       disabled={!newMessage.trim()}
                       className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Icon name="message" size={18} />
-                    </motion.button>
+                    </button>
                   </div>
                 </div>
               </>
@@ -317,7 +302,7 @@ export default function MessagesPage() {
                 </div>
               </div>
             )}
-          </motion.div>
+          </div>
         </div>
       )}
     </div>

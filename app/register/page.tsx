@@ -10,7 +10,6 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Icon } from "@/utils/icon-mapping";
 
 type Role = "founder" | "investor";
 
@@ -94,7 +93,7 @@ export default function RegisterPage() {
       toast.success(`Successfully registered as ${role}!`);
       localStorage.setItem(
         "auth",
-        JSON.stringify({ user: res.user, token: "mock" }),
+        JSON.stringify({ user: res.user, token: "mock" })
       );
 
       if (role === "founder") {
@@ -139,21 +138,21 @@ export default function RegisterPage() {
 
       {/* Right Side - Form */}
       <div className="flex-1 flex flex-col bg-white">
-        {/* Back to Home Button */}
+        {/* Logo */}
         <div className="absolute top-6 left-6 z-10">
           <Link href="/">
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="relative flex items-center gap-2 px-4 py-2 text-sm font-normal text-[var(--foreground)] border border-[var(--foreground)] bg-transparent hover:opacity-90 transition-opacity"
+            <motion.div
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="flex items-center gap-2 cursor-pointer"
             >
-              <Icon name="left-arrow" size={12} className="relative z-10" />
-              <span className="relative z-10 hidden sm:inline">
-                Back to home
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
+                1
+              </div>
+              <span className="hidden sm:block text-lg font-semibold text-[var(--foreground)]">
+                Fund
               </span>
-              {/* Double outline effect */}
-              <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
-            </motion.button>
+            </motion.div>
           </Link>
         </div>
 

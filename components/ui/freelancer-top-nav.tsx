@@ -16,7 +16,7 @@ export default function FreelancerTopNav() {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<{ name?: string; email?: string } | null>(
-    null,
+    null
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationsCount, setNotificationsCount] = useState(0);
@@ -61,7 +61,7 @@ export default function FreelancerTopNav() {
                 1
               </div>
               <span className="hidden sm:block text-lg font-semibold">
-                Good
+                Fund
               </span>
             </Link>
 

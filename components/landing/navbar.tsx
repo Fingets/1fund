@@ -45,7 +45,7 @@ export default function Navbar() {
                 1
               </div>
               <span className="hidden sm:block text-lg font-semibold">
-                Good
+                Fund
               </span>
             </Link>
           </motion.div>

@@ -32,8 +32,7 @@ export default function BrowseProjects() {
   const {
     filters,
     setFilters,
-    industries,
-    stages,
+    fundingTypes,
     filteredProjects,
     hasActiveFilters,
     resetFilters,
@@ -45,8 +44,7 @@ export default function BrowseProjects() {
       <ProjectsFilters
         filters={filters}
         onFiltersChange={setFilters}
-        industries={industries}
-        stages={stages}
+        fundingTypes={fundingTypes}
         filteredCount={filteredProjects.length}
         hasActiveFilters={hasActiveFilters}
         onResetFilters={resetFilters}

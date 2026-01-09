@@ -8,7 +8,6 @@
 import { motion } from "framer-motion";
 import { ChangePasswordForm } from "./change-password-form";
 import { SecurityPreferencesForm } from "./security-preferences-form";
-import { DangerZone } from "./danger-zone";
 import type { SecuritySettings } from "../_types/settings.types";
 
 interface SecurityTabContentProps {
@@ -22,7 +21,6 @@ interface SecurityTabContentProps {
   onSecuritySettingsChange: (settings: SecuritySettings) => void;
   onSaveSecurity: (e: React.FormEvent) => void;
   onChangePassword: (e: React.FormEvent) => void;
-  onDeleteClick: () => void;
   loading: boolean;
 }
 
@@ -37,7 +35,6 @@ export function SecurityTabContent({
   onSecuritySettingsChange,
   onSaveSecurity,
   onChangePassword,
-  onDeleteClick,
   loading,
 }: SecurityTabContentProps) {
   return (
@@ -63,8 +60,6 @@ export function SecurityTabContent({
         onSubmit={onSaveSecurity}
         loading={loading}
       />
-
-      <DangerZone onDeleteClick={onDeleteClick} />
     </motion.div>
   );
 }

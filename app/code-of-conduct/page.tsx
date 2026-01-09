@@ -1,0 +1,284 @@
+"use client";
+
+import { motion } from "framer-motion";
+import TopNavbar from "@/components/landing/top-navbar";
+import FooterWithCTA from "@/components/landing/footer-with-cta";
+
+export default function CodeOfConductPage() {
+  return (
+    <div className="relative w-full min-h-screen bg-[var(--background)] flex flex-col">
+      <TopNavbar />
+      
+      <main className="flex-1 py-20 md:py-32">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="mb-12"
+          >
+            <h1 className="text-4xl md:text-5xl font-bold text-[var(--foreground)] mb-4">
+              Code of Conduct
+            </h1>
+            <p className="text-base text-[var(--muted)]">
+              Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </p>
+          </motion.div>
+
+          {/* Content */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="bg-white rounded-3xl p-8 md:p-12 lg:p-16 space-y-8"
+          >
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                Our Commitment
+              </h2>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                At 1Fund, we are committed to fostering a respectful, inclusive, and trustworthy community that connects investors with innovative startups, creators, and social initiatives. This Code of Conduct outlines the standards of behavior we expect from all members of our community.
+              </p>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                By using our platform, you agree to uphold these principles and contribute to a positive environment for all participants.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                1. Respect and Inclusivity
+              </h2>
+              <div className="space-y-3">
+                <h3 className="text-xl font-semibold text-[var(--foreground)]">
+                  1.1 Treat Everyone with Respect
+                </h3>
+                <p className="text-base text-[var(--foreground)] leading-relaxed">
+                  We value diversity and welcome participants from all backgrounds, cultures, and perspectives. You must:
+                </p>
+                <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                  <li>Treat all community members with dignity and respect</li>
+                  <li>Be considerate of different viewpoints and experiences</li>
+                  <li>Communicate professionally and constructively</li>
+                  <li>Refrain from discriminatory language or behavior</li>
+                  <li>Respect cultural and religious differences</li>
+                </ul>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-xl font-semibold text-[var(--foreground)]">
+                  1.2 Zero Tolerance for Harassment
+                </h3>
+                <p className="text-base text-[var(--foreground)] leading-relaxed">
+                  We have zero tolerance for harassment, including but not limited to:
+                </p>
+                <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                  <li>Offensive comments related to gender, race, religion, nationality, or other protected characteristics</li>
+                  <li>Unwelcome sexual advances or inappropriate behavior</li>
+                  <li>Intimidation, threats, or personal attacks</li>
+                  <li>Stalking or following</li>
+                  <li>Publishing others' private information without consent</li>
+                </ul>
+              </div>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                2. Honesty and Transparency
+              </h2>
+              <div className="space-y-3">
+                <h3 className="text-xl font-semibold text-[var(--foreground)]">
+                  2.1 Accurate Information
+                </h3>
+                <p className="text-base text-[var(--foreground)] leading-relaxed">
+                  All information you provide must be accurate, truthful, and up-to-date. This includes:
+                </p>
+                <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                  <li>Profile information and credentials</li>
+                  <li>Project descriptions and funding goals</li>
+                  <li>Financial statements and business metrics</li>
+                  <li>Progress updates and milestones</li>
+                  <li>Communication with other users</li>
+                </ul>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-xl font-semibold text-[var(--foreground)]">
+                  2.2 Disclosure of Conflicts
+                </h3>
+                <p className="text-base text-[var(--foreground)] leading-relaxed">
+                  You must disclose any material conflicts of interest, relationships, or circumstances that could affect transactions or relationships on the platform.
+                </p>
+              </div>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                3. Professional Conduct
+              </h2>
+              <div className="space-y-3">
+                <h3 className="text-xl font-semibold text-[var(--foreground)]">
+                  3.1 For Founders and Project Creators
+                </h3>
+                <p className="text-base text-[var(--foreground)] leading-relaxed">
+                  If you're raising funds or listing a project, you must:
+                </p>
+                <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                  <li>Present your project honestly and accurately</li>
+                  <li>Use funds solely for stated purposes</li>
+                  <li>Provide regular updates to investors and backers</li>
+                  <li>Fulfill all commitments and obligations</li>
+                  <li>Respond promptly to inquiries and concerns</li>
+                  <li>Respect intellectual property rights</li>
+                </ul>
+              </div>
+
+              <div className="space-y-3">
+                <h3 className="text-xl font-semibold text-[var(--foreground)]">
+                  3.2 For Investors
+                </h3>
+                <p className="text-base text-[var(--foreground)] leading-relaxed">
+                  If you're investing or backing projects, you must:
+                </p>
+                <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                  <li>Conduct due diligence before investing</li>
+                  <li>Respect confidentiality when requested</li>
+                  <li>Provide constructive feedback when appropriate</li>
+                  <li>Honor your investment commitments</li>
+                  <li>Respect the autonomy of project creators</li>
+                  <li>Understand and accept investment risks</li>
+                </ul>
+              </div>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                4. Privacy and Confidentiality
+              </h2>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                Respect the privacy and confidentiality of others:
+              </p>
+              <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                <li>Do not share others' personal information without consent</li>
+                <li>Respect confidential business information</li>
+                <li>Use information obtained through the platform only for its intended purpose</li>
+                <li>Report privacy violations to our team</li>
+              </ul>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                5. Compliance with Laws
+              </h2>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                All users must comply with applicable laws and regulations, including:
+              </p>
+              <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                <li>Securities and investment regulations</li>
+                <li>Anti-money laundering (AML) requirements</li>
+                <li>Know Your Customer (KYC) obligations</li>
+                <li>Tax reporting requirements</li>
+                <li>Consumer protection laws</li>
+                <li>Intellectual property laws</li>
+              </ul>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                6. Prohibited Activities
+              </h2>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                The following activities are strictly prohibited:
+              </p>
+              <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                <li>Fraud, misrepresentation, or deception</li>
+                <li>Money laundering or financing illegal activities</li>
+                <li>Market manipulation or insider trading</li>
+                <li>Spam, phishing, or unauthorized solicitation</li>
+                <li>Creating fake accounts or impersonating others</li>
+                <li>Attempting to circumvent platform security or policies</li>
+                <li>Using the platform for illegal purposes</li>
+                <li>Violating intellectual property rights</li>
+              </ul>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                7. Reporting Violations
+              </h2>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                If you witness or experience behavior that violates this Code of Conduct, please report it immediately. We take all reports seriously and will investigate promptly.
+              </p>
+              <div className="bg-[var(--background)] p-6 rounded-xl space-y-2">
+                <p className="text-base text-[var(--foreground)]">
+                  <strong>Report violations to:</strong>
+                </p>
+                <p className="text-base text-[var(--foreground)]">
+                  Email: conduct@1fund.com
+                </p>
+                <p className="text-base text-[var(--foreground)]">
+                  Include as much detail as possible, including screenshots, messages, or other evidence.
+                </p>
+              </div>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                8. Enforcement
+              </h2>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                Violations of this Code of Conduct may result in:
+              </p>
+              <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                <li>Warnings and requests for corrective action</li>
+                <li>Temporary suspension of account privileges</li>
+                <li>Permanent ban from the platform</li>
+                <li>Legal action when appropriate</li>
+                <li>Reporting to relevant authorities</li>
+              </ul>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                We reserve the right to take any action we deem necessary to maintain the integrity and safety of our community.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                9. Continuous Improvement
+              </h2>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                We are committed to continuously improving our platform and community standards. We welcome feedback and suggestions for how we can better serve our community while maintaining high ethical standards.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+                10. Questions and Support
+              </h2>
+              <p className="text-base text-[var(--foreground)] leading-relaxed">
+                If you have questions about this Code of Conduct or need clarification on acceptable behavior, please contact us:
+              </p>
+              <div className="bg-[var(--background)] p-6 rounded-xl space-y-2">
+                <p className="text-base text-[var(--foreground)]">
+                  <strong>Email:</strong> support@1fund.com
+                </p>
+                <p className="text-base text-[var(--foreground)]">
+                  <strong>Address:</strong> 1Fund Platform
+                </p>
+              </div>
+            </section>
+
+            <div className="border-t border-[var(--border)] pt-8 mt-8">
+              <p className="text-sm text-[var(--muted)] italic">
+                By participating in the 1Fund community, you commit to upholding these standards and contributing to a positive, respectful, and successful platform for all.
+              </p>
+            </div>
+          </motion.div>
+
+        </div>
+      </main>
+      
+      <FooterWithCTA />
+    </div>
+  );
+}
+

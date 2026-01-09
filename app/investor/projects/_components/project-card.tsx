@@ -26,11 +26,11 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     >
       {/* Project Content - Compact */}
       <div className="p-4 space-y-3">
-        {/* Category & Stage */}
+        {/* Funding Type */}
         <div className="flex items-center gap-1.5">
           <span className="w-1 h-1 bg-[var(--foreground)] rounded-full"></span>
-          <span className="text-xs text-[var(--muted)]">
-            {project.category} • {project.stage}
+          <span className="text-xs text-[var(--muted)] capitalize">
+            {project.fundingType.replace("-", " ")}
           </span>
         </div>
 
@@ -45,6 +45,25 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <p className="text-xs text-[var(--foreground)] leading-relaxed line-clamp-2 overflow-hidden">
           {project.shortDescription}
         </p>
+
+        {/* Tags */}
+        {project.tags && project.tags.length > 0 && (
+          <div className="flex items-center gap-1.5 flex-wrap">
+            {project.tags.slice(0, 2).map((tag, index) => (
+              <span
+                key={index}
+                className="px-2 py-0.5 text-xs font-medium rounded bg-[var(--background)] text-[var(--muted)]"
+              >
+                {tag}
+              </span>
+            ))}
+            {project.tags.length > 2 && (
+              <span className="px-2 py-0.5 text-xs font-medium rounded bg-[var(--background)] text-[var(--muted)]">
+                +{project.tags.length - 2}
+              </span>
+            )}
+          </div>
+        )}
 
         {/* Funding Progress */}
         <div className="space-y-1.5">
@@ -62,20 +81,75 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
         </div>
 
-        {/* Equity & Funding Info */}
+        {/* Funding Type Specific Info */}
         <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[var(--border)]">
-          <div>
-            <div className="text-xs text-[var(--muted)] mb-0.5">Equity</div>
-            <div className="text-sm font-bold text-[var(--foreground)]">
-              {formatPercentage(project.equityForSale)}
-            </div>
-          </div>
-          <div>
-            <div className="text-xs text-[var(--muted)] mb-0.5">Goal</div>
-            <div className="text-sm font-bold text-[var(--foreground)]">
-              {formatCurrency(project.fundingGoal)}
-            </div>
-          </div>
+          {project.fundingType === "equity" && (
+            <>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-0.5">Equity</div>
+                <div className="text-sm font-bold text-[var(--foreground)]">
+                  {formatPercentage(project.equityForSale || 0)}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-0.5">
+                  Remaining
+                </div>
+                <div className="text-sm font-bold text-[var(--foreground)]">
+                  {formatPercentage(project.equityRemaining || 0)}
+                </div>
+              </div>
+            </>
+          )}
+          {project.fundingType === "crowdfunding" && (
+            <>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-0.5">
+                  Backers
+                </div>
+                <div className="text-sm font-bold text-[var(--foreground)]">
+                  {project.backersCount || 0}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-0.5">
+                  Days Left
+                </div>
+                <div className="text-sm font-bold text-[var(--foreground)]">
+                  {project.campaignEndDate
+                    ? Math.max(
+                        0,
+                        Math.ceil(
+                          (new Date(project.campaignEndDate).getTime() -
+                            new Date().getTime()) /
+                            (1000 * 60 * 60 * 24)
+                        )
+                      )
+                    : 0}
+                </div>
+              </div>
+            </>
+          )}
+          {project.fundingType === "reward-based" && (
+            <>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-0.5">
+                  Backers
+                </div>
+                <div className="text-sm font-bold text-[var(--foreground)]">
+                  {project.backersCount || 0}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-0.5">
+                  Rewards
+                </div>
+                <div className="text-sm font-bold text-[var(--foreground)]">
+                  {project.rewardsAvailable || 0}
+                </div>
+              </div>
+            </>
+          )}
         </div>
 
         {/* CTA Button - Compact */}

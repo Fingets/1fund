@@ -13,7 +13,7 @@ export function DashboardHeader({
 }: DashboardHeaderProps) {
   return (
     <div className="space-y-2">
-      <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--foreground)] leading-tight">
+      <h1 className="text-3xl md:text-4xl font-bold text-[var(--foreground)] mb-2">
         {title}
       </h1>
       <p className="text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">

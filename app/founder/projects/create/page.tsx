@@ -14,6 +14,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/utils/icon-mapping";
 import ConfirmationModal from "@/components/ui/confirmation-modal";
@@ -24,8 +25,7 @@ import {
 } from "./_components";
 import { useCreateProjectForm } from "./_hooks/use-create-project-form";
 import {
-  PROJECT_INDUSTRIES,
-  PROJECT_STAGES,
+  PROJECT_FUNDING_TYPES,
 } from "../_constants/project.constants";
 
 export default function CreateProjectPage() {
@@ -38,6 +38,8 @@ export default function CreateProjectPage() {
     milestones,
     newMilestone,
     setNewMilestone,
+    selectedDocumentType,
+    setSelectedDocumentType,
     loading,
     handleInputChange,
     addTeamMember,
@@ -45,6 +47,11 @@ export default function CreateProjectPage() {
     addMilestone,
     removeMilestone,
     handleImageUpload,
+    handleTeamMemberImageUpload,
+    handleDocumentUpload,
+    removeDocument,
+    addTag,
+    removeTag,
     handleNext,
     handlePrevious,
     handleSubmit,
@@ -83,46 +90,25 @@ export default function CreateProjectPage() {
               placeholder="e.g., EcoTech Solutions"
             />
 
-            <div className="grid md:grid-cols-2 gap-6">
-              <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
-                  Industry <span className="text-red-500">*</span>
-                </label>
-                <select
-                  value={formData.industry}
-                  onChange={(e) =>
-                    handleInputChange("industry", e.target.value)
-                  }
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
-                  required
-                >
-                  <option value="">Select industry</option>
-                  {PROJECT_INDUSTRIES.map((industry) => (
-                    <option key={industry} value={industry}>
-                      {industry}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
-                  Stage <span className="text-red-500">*</span>
-                </label>
-                <select
-                  value={formData.stage}
-                  onChange={(e) => handleInputChange("stage", e.target.value)}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
-                  required
-                >
-                  <option value="">Select stage</option>
-                  {PROJECT_STAGES.map((stage) => (
-                    <option key={stage} value={stage}>
-                      {stage}
-                    </option>
-                  ))}
-                </select>
-              </div>
+            <div>
+              <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                Funding Type <span className="text-red-500">*</span>
+              </label>
+              <select
+                value={formData.fundingType}
+                onChange={(e) =>
+                  handleInputChange("fundingType", e.target.value)
+                }
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                required
+              >
+                <option value="">Select funding type</option>
+                {PROJECT_FUNDING_TYPES.map((type) => (
+                  <option key={type} value={type}>
+                    {type.charAt(0).toUpperCase() + type.slice(1).replace("-", " ")}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
@@ -154,6 +140,63 @@ export default function CreateProjectPage() {
                 className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
                 placeholder="Detailed description of your startup, vision, and goals..."
               />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                Tags
+              </label>
+              <div className="space-y-3">
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    placeholder="Add a tag (e.g., AI, Fintech, Green Energy)"
+                    className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        const input = e.currentTarget;
+                        if (input.value.trim()) {
+                          addTag(input.value);
+                          input.value = "";
+                        }
+                      }
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      const input = e.currentTarget.previousElementSibling as HTMLInputElement;
+                      if (input && input.value.trim()) {
+                        addTag(input.value);
+                        input.value = "";
+                      }
+                    }}
+                    className="px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--surface)] transition-colors text-sm font-medium"
+                  >
+                    Add
+                  </button>
+                </div>
+                {formData.tags.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {formData.tags.map((tag, index) => (
+                      <span
+                        key={index}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm"
+                      >
+                        {tag}
+                        <button
+                          type="button"
+                          onClick={() => removeTag(tag)}
+                          className="text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+                        >
+                          <Icon name="x" size={14} />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}
@@ -247,6 +290,70 @@ export default function CreateProjectPage() {
                   placeholder="Brief background and expertise..."
                 />
               </div>
+              <div className="grid md:grid-cols-2 gap-4">
+                <Input
+                  label="Twitter (optional)"
+                  type="url"
+                  value={newTeamMember.twitter || ""}
+                  onChange={(value) =>
+                    setNewTeamMember({ ...newTeamMember, twitter: value })
+                  }
+                  placeholder="https://twitter.com/username"
+                />
+                <Input
+                  label="LinkedIn (optional)"
+                  type="url"
+                  value={newTeamMember.linkedin || ""}
+                  onChange={(value) =>
+                    setNewTeamMember({ ...newTeamMember, linkedin: value })
+                  }
+                  placeholder="https://linkedin.com/in/username"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                  Photo
+                </label>
+                <div className="flex items-center gap-4">
+                  {newTeamMember.image && (
+                    <div className="flex-shrink-0">
+                      <img
+                        src={newTeamMember.image}
+                        alt="Team member preview"
+                        className="w-16 h-16 rounded-full object-cover border-2 border-[var(--border)]"
+                      />
+                    </div>
+                  )}
+                  <label className="flex-1 cursor-pointer">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          handleTeamMemberImageUpload(file, (url) => {
+                            setNewTeamMember({
+                              ...newTeamMember,
+                              image: url,
+                            });
+                          });
+                        }
+                      }}
+                    />
+                    <div className="w-full rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)] px-4 py-3 text-center hover:border-[var(--accent)] transition-colors">
+                      <p className="text-sm text-[var(--muted)]">
+                        {newTeamMember.image
+                          ? "Change photo"
+                          : "Click to upload photo"}
+                      </p>
+                      <p className="text-xs text-[var(--muted)] mt-1">
+                        PNG, JPG up to 5MB
+                      </p>
+                    </div>
+                  </label>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={addTeamMember}
@@ -261,9 +368,18 @@ export default function CreateProjectPage() {
                 {formData.team.map((member, index) => (
                   <div
                     key={index}
-                    className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 flex items-start justify-between"
+                    className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 flex items-start gap-4"
                   >
-                    <div>
+                    {member.image && (
+                      <div className="flex-shrink-0">
+                        <img
+                          src={member.image}
+                          alt={member.name}
+                          className="w-16 h-16 rounded-full object-cover border-2 border-[var(--border)]"
+                        />
+                      </div>
+                    )}
+                    <div className="flex-1 min-w-0">
                       <div className="font-semibold text-[var(--foreground)]">
                         {member.name}
                       </div>
@@ -275,11 +391,25 @@ export default function CreateProjectPage() {
                           {member.description}
                         </div>
                       )}
+                      {(member.twitter || member.linkedin) && (
+                        <div className="flex items-center gap-2 mt-2">
+                          {member.twitter && (
+                            <span className="text-xs text-[var(--muted)]">
+                              Twitter
+                            </span>
+                          )}
+                          {member.linkedin && (
+                            <span className="text-xs text-[var(--muted)]">
+                              LinkedIn
+                            </span>
+                          )}
+                        </div>
+                      )}
                     </div>
                     <button
                       type="button"
                       onClick={() => removeTeamMember(index)}
-                      className="p-2 rounded-lg hover:bg-[var(--surface)] transition-colors"
+                      className="p-2 rounded-lg hover:bg-[var(--surface)] transition-colors flex-shrink-0"
                     >
                       <Icon name="trash" size={18} />
                     </button>
@@ -301,7 +431,7 @@ export default function CreateProjectPage() {
             </div>
 
             <Input
-              label="Funding Goal (USD)"
+              label="Funding Goal (UZS)"
               type="number"
               value={formData.fundingGoal}
               onChange={(value) => handleInputChange("fundingGoal", value)}
@@ -421,6 +551,119 @@ export default function CreateProjectPage() {
           </div>
         )}
 
+        {/* Step 6: Company Documents */}
+        {currentStep === 6 && (
+          <div className="space-y-6">
+            <div>
+              <h2 className="text-2xl font-semibold mb-2">Company Documents</h2>
+              <p className="text-sm text-[var(--muted)]">
+                Upload your company registration documents to verify your startup is registered with the Uzbekistan government. We will review these documents before your project goes live.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                  Document Type <span className="text-red-500">*</span>
+                </label>
+                <select
+                  value={selectedDocumentType}
+                  onChange={(e) => setSelectedDocumentType(e.target.value)}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                >
+                  <option value="">Select document type</option>
+                  <option value="registration">Company Registration Certificate</option>
+                  <option value="license">Business License</option>
+                  <option value="tax">Tax Registration Document</option>
+                  <option value="charter">Company Charter</option>
+                  <option value="other">Other Official Document</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                  Upload Document <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="file"
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                  className="hidden"
+                  id="document-upload"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      handleDocumentUpload(file, selectedDocumentType);
+                      // Reset file input
+                      e.target.value = "";
+                    }
+                  }}
+                />
+                <label
+                  htmlFor="document-upload"
+                  className="w-full rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)] px-4 py-8 text-center hover:border-[var(--accent)] transition-colors cursor-pointer block"
+                >
+                  <Icon
+                    name="products"
+                    size={32}
+                    className="mx-auto mb-2 text-[var(--muted)]"
+                  />
+                  <p className="text-sm text-[var(--muted)]">
+                    Click to upload document
+                  </p>
+                  <p className="text-xs text-[var(--muted)] mt-1">
+                    PDF, DOC, DOCX, JPG, PNG up to 10MB
+                  </p>
+                </label>
+              </div>
+            </div>
+
+            {formData.documents.length > 0 && (
+              <div className="space-y-3 pt-4 border-t border-[var(--border)]">
+                <div className="text-sm font-medium text-[var(--foreground)] mb-2">
+                  Uploaded Documents ({formData.documents.length})
+                </div>
+                {formData.documents.map((doc) => (
+                  <div
+                    key={doc.id}
+                    className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 flex items-center justify-between"
+                  >
+                    <div className="flex items-center gap-3 flex-1 min-w-0">
+                      <Icon
+                        name="products"
+                        size={20}
+                        className="text-[var(--muted)] flex-shrink-0"
+                      />
+                      <div className="flex-1 min-w-0">
+                        <div className="font-medium text-[var(--foreground)] truncate">
+                          {doc.name}
+                        </div>
+                        <div className="text-xs text-[var(--muted)] capitalize">
+                          {doc.type.replace("_", " ")}
+                        </div>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => removeDocument(doc.id)}
+                      className="p-2 rounded-lg hover:bg-[var(--surface)] transition-colors flex-shrink-0"
+                    >
+                      <Icon name="trash" size={18} />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {formData.documents.length === 0 && (
+              <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50">
+                <p className="text-sm text-[var(--muted)] text-center">
+                  No documents uploaded yet. Please upload at least one company registration document.
+                </p>
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Navigation Buttons */}
         <StepNavigation
           currentStep={currentStep}
@@ -435,10 +678,28 @@ export default function CreateProjectPage() {
         open={showSuccessModal}
         onCancel={() => {}}
         onConfirm={handleSuccessConfirm}
-        title="Project Created Successfully (Mock)"
-        description="Your project has been created and added to your projects list. This is a mock demo - no actual data was saved."
+        title="Project Submitted Successfully"
+        description={
+          <div className="space-y-3">
+            <p>
+              Your project has been submitted successfully! We have received your company documents and project details.
+            </p>
+            <div className="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+              <p className="text-sm font-medium text-[var(--foreground)] mb-1">
+                ⚠️ Important Notice
+              </p>
+              <p className="text-sm text-[var(--muted)]">
+                Your project is currently under review. Our team will verify your company registration documents with the Uzbekistan government to ensure authenticity. Once approved, your project will be available on the website and dashboard for investors to view.
+              </p>
+            </div>
+            <p className="text-sm text-[var(--muted)]">
+              You can check the status of your project in the "Submitted" section of your projects list. We'll notify you once the review is complete.
+            </p>
+          </div>
+        }
         confirmText="View Projects"
         cancelText="Close"
+        iconName="check"
       />
     </div>
   );

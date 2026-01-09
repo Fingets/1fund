@@ -65,12 +65,12 @@ export default function ProjectDetailPage() {
 
   const progress = getProgressPercentage(
     project.fundsRaised,
-    project.fundingGoal,
+    project.fundingGoal
   );
 
   const { investorCount, daysLeft } = useProjectAnalytics(
     project.id,
-    project.campaignEndDate,
+    project.campaignEndDate
   );
 
   return (
@@ -79,7 +79,7 @@ export default function ProjectDetailPage() {
       <ProjectDetailHeader project={project} />
 
       {/* Stats Cards */}
-      <ProjectStatsCards project={project} progress={progress} />
+      <ProjectStatsCards project={project} />
 
       {/* Funding Progress */}
       <ProjectFundingProgress project={project} progress={progress} />
@@ -89,13 +89,7 @@ export default function ProjectDetailPage() {
 
       {/* Tab Content */}
       <div className="mt-6">
-        {activeTab === "overview" && (
-          <ProjectOverviewTab
-            project={project}
-            investorCount={investorCount}
-            daysLeft={daysLeft}
-          />
-        )}
+        {activeTab === "overview" && <ProjectOverviewTab project={project} />}
 
         {activeTab === "analytics" && <ProjectAnalyticsTab project={project} />}
 

@@ -10,10 +10,18 @@ import Link from "next/link";
 import { Icon } from "@/utils/icon-mapping";
 
 interface ProjectsEmptyStateProps {
-  statusFilter: string;
+  statusFilter: string; // Keeping name for backward compatibility, but it's actually fundingTypeFilter
 }
 
 export function ProjectsEmptyState({ statusFilter }: ProjectsEmptyStateProps) {
+  const getFundingTypeLabel = (type: string) => {
+    if (type === "all") return "all";
+    if (type === "equity") return "equity";
+    if (type === "crowdfunding") return "crowdfunding";
+    if (type === "reward-based") return "reward-based";
+    return type;
+  };
+
   return (
     <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-12 text-center">
       <div className="mx-auto flex max-w-xl flex-col items-center gap-4">
@@ -24,7 +32,7 @@ export function ProjectsEmptyState({ statusFilter }: ProjectsEmptyStateProps) {
         <div className="text-[var(--foreground)]/70 text-sm">
           {statusFilter === "all"
             ? "Create your first project to get started"
-            : `No ${statusFilter.toLowerCase()} projects found`}
+            : `No ${getFundingTypeLabel(statusFilter).replace("-", " ")} projects found`}
         </div>
         {statusFilter === "all" && (
           <Link href="/founder/projects/create" className="mt-4">

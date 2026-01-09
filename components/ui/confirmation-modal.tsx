@@ -145,7 +145,6 @@ export default function ConfirmationModal({
                 label={cancelText}
                 variant="outline"
                 className="w-full justify-center"
-                icon="minus"
                 onClick={() => {
                   onCancel();
                   if (onOpenChange) onOpenChange(false);
@@ -155,7 +154,6 @@ export default function ConfirmationModal({
               <ActionButton
                 label={loading ? "Working..." : confirmText}
                 className={cn("w-full justify-center", confirmClasses)}
-                icon={tone === "danger" ? "trash" : "check"}
                 onClick={onConfirm}
                 disabled={!!loading}
               />

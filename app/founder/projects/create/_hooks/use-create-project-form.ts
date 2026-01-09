@@ -10,14 +10,15 @@ import type {
   CreateProjectFormData,
   TeamMember,
   Milestone,
+  CompanyDocument,
 } from "../../_types/project.types";
 
 const initialFormData: CreateProjectFormData = {
   name: "",
-  industry: "",
-  stage: "",
+  fundingType: "",
   shortDescription: "",
   fullDescription: "",
+  tags: [],
   videoURL: "",
   images: [],
   team: [],
@@ -25,6 +26,7 @@ const initialFormData: CreateProjectFormData = {
   equityForSale: "",
   pricePerPercent: "",
   valuation: 0,
+  documents: [],
 };
 
 export function useCreateProjectForm() {
@@ -37,6 +39,9 @@ export function useCreateProjectForm() {
     name: "",
     role: "",
     description: "",
+    image: "",
+    twitter: "",
+    linkedin: "",
   });
   const [milestones, setMilestones] = useState<Milestone[]>([]);
   const [newMilestone, setNewMilestone] = useState<Milestone>({
@@ -45,6 +50,7 @@ export function useCreateProjectForm() {
     description: "",
     deadline: "",
   });
+  const [selectedDocumentType, setSelectedDocumentType] = useState<string>("");
   const [loading, setLoading] = useState(false);
 
   const handleInputChange = (field: string, value: string | number) => {
@@ -70,10 +76,40 @@ export function useCreateProjectForm() {
     if (newTeamMember.name && newTeamMember.role) {
       setFormData((prev) => ({
         ...prev,
-        team: [...prev.team, { ...newTeamMember }],
+        team: [
+          ...prev.team,
+          {
+            ...newTeamMember,
+            // Remove empty strings for optional fields
+            twitter: newTeamMember.twitter || undefined,
+            linkedin: newTeamMember.linkedin || undefined,
+            image: newTeamMember.image || undefined,
+          },
+        ],
       }));
-      setNewTeamMember({ name: "", role: "", description: "" });
+      setNewTeamMember({
+        name: "",
+        role: "",
+        description: "",
+        image: "",
+        twitter: "",
+        linkedin: "",
+      });
     }
+  };
+
+  const handleTeamMemberImageUpload = (
+    file: File,
+    callback: (url: string) => void
+  ) => {
+    // Simulate image upload - in a real app, this would upload to cloud storage
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const imageUrl = reader.result as string;
+      callback(imageUrl);
+      toast.success("Team member image uploaded (Mock)");
+    };
+    reader.readAsDataURL(file);
   };
 
   const removeTeamMember = (index: number) => {
@@ -99,8 +135,51 @@ export function useCreateProjectForm() {
 
   const handleImageUpload = () => {
     toast.info(
-      "Image upload is simulated. In a real app, this would upload to cloud storage.",
+      "Image upload is simulated. In a real app, this would upload to cloud storage."
     );
+  };
+
+  const handleDocumentUpload = (file: File, type: string) => {
+    if (!type) {
+      toast.error("Please select a document type first");
+      return;
+    }
+    const document: CompanyDocument = {
+      id: Date.now().toString(),
+      name: file.name,
+      file: file,
+      type: type,
+      uploadedAt: new Date().toISOString(),
+    };
+    setFormData((prev) => ({
+      ...prev,
+      documents: [...prev.documents, document],
+    }));
+    setSelectedDocumentType(""); // Reset document type after upload
+    toast.success(`Document "${file.name}" uploaded (Mock)`);
+  };
+
+  const removeDocument = (id: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      documents: prev.documents.filter((doc) => doc.id !== id),
+    }));
+  };
+
+  const addTag = (tag: string) => {
+    if (tag.trim() && !formData.tags.includes(tag.trim())) {
+      setFormData((prev) => ({
+        ...prev,
+        tags: [...prev.tags, tag.trim()],
+      }));
+    }
+  };
+
+  const removeTag = (tagToRemove: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      tags: prev.tags.filter((tag) => tag !== tagToRemove),
+    }));
   };
 
   const validateStep = (step: number): boolean => {
@@ -108,8 +187,7 @@ export function useCreateProjectForm() {
       case 1:
         return !!(
           formData.name &&
-          formData.industry &&
-          formData.stage &&
+          formData.fundingType &&
           formData.shortDescription
         );
       case 2:
@@ -120,6 +198,8 @@ export function useCreateProjectForm() {
         return !!(formData.fundingGoal && formData.equityForSale);
       case 5:
         return true; // Milestones are optional
+      case 6:
+        return formData.documents.length > 0; // At least one document required
       default:
         return false;
     }
@@ -127,7 +207,7 @@ export function useCreateProjectForm() {
 
   const handleNext = () => {
     if (validateStep(currentStep)) {
-      setCurrentStep((prev) => Math.min(prev + 1, 5));
+      setCurrentStep((prev) => Math.min(prev + 1, 6));
     } else {
       toast.error("Please fill in all required fields");
     }
@@ -145,6 +225,7 @@ export function useCreateProjectForm() {
 
     setLoading(true);
     try {
+      // Simulate API call - in real app, this would create project with status "Submitted"
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setShowSuccessModal(true);
     } catch (error) {
@@ -168,6 +249,8 @@ export function useCreateProjectForm() {
     milestones,
     newMilestone,
     setNewMilestone,
+    selectedDocumentType,
+    setSelectedDocumentType,
     loading,
     handleInputChange,
     addTeamMember,
@@ -175,6 +258,11 @@ export function useCreateProjectForm() {
     addMilestone,
     removeMilestone,
     handleImageUpload,
+    handleTeamMemberImageUpload,
+    handleDocumentUpload,
+    removeDocument,
+    addTag,
+    removeTag,
     validateStep,
     handleNext,
     handlePrevious,

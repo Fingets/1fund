@@ -4,14 +4,14 @@
  */
 
 /**
- * Formats a number as currency (USD)
+ * Formats a number as currency (UZS)
  * @param amount - The amount to format
- * @returns Formatted currency string (e.g., "$1,000")
+ * @returns Formatted currency string (e.g., "1,000 so'm")
  */
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("en-US", {
+  return new Intl.NumberFormat("uz-UZ", {
     style: "currency",
-    currency: "USD",
+    currency: "UZS",
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   }).format(amount);

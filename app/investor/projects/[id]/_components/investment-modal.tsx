@@ -34,6 +34,18 @@ export function InvestmentModal({
 }: InvestmentModalProps) {
   const isValidAmount = investmentAmount && parseFloat(investmentAmount) > 0;
 
+  // Calculate minimum investment based on project type
+  const getMinimumInvestment = () => {
+    if (project.fundingType === "equity") {
+      // For equity projects: funding goal divided by 30 (max 30 investors)
+      return project.fundingGoal / 30;
+    }
+    // For other project types, use minimumContribution if available
+    return project.minimumContribution || 0;
+  };
+
+  const minimumInvestment = getMinimumInvestment();
+
   return (
     <Modal
       open={open}
@@ -48,7 +60,7 @@ export function InvestmentModal({
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
-                  Investment Amount (USD)
+                  Investment Amount (UZS)
                 </label>
                 <input
                   type="text"
@@ -57,6 +69,9 @@ export function InvestmentModal({
                   placeholder="Enter amount"
                   className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
                 />
+                <p className="text-xs text-[var(--muted)] mt-2">
+                  Minimum investment: <span className="font-semibold text-[var(--foreground)]">{formatCurrency(minimumInvestment)}</span>
+                </p>
               </div>
 
               {investmentAmount && !isValidAmount && (

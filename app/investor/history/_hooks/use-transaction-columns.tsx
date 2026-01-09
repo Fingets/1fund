@@ -12,25 +12,35 @@ import type { ColumnDef } from "@/components/ui/data-table";
 import type { Transaction } from "../_types/history.types";
 
 /**
- * Project name to ID mapping (mock - in real app would come from data)
+ * Gets funding type badge color
  */
-const PROJECT_ID_MAP: Record<string, string> = {
-  "EcoTech Solutions": "ecotech-solutions",
-  "HealthAI Diagnostics": "healthai-diagnostics",
-  "FoodWaste Zero": "foodwaste-zero",
-  QuantumSecure: "quantumsecure",
-  "EduLearn VR": "edulearn-vr",
-  GreenMobility: "greenmobility",
-};
+function getFundingTypeBadgeColor(fundingType: string): string {
+  switch (fundingType) {
+    case "equity":
+      return "bg-blue-500/10 text-blue-500 border-blue-500/20";
+    case "crowdfunding":
+      return "bg-purple-500/10 text-purple-500 border-purple-500/20";
+    case "reward-based":
+      return "bg-green-500/10 text-green-500 border-green-500/20";
+    default:
+      return "bg-gray-500/10 text-gray-500 border-gray-500/20";
+  }
+}
 
 /**
- * Gets project ID from project name
+ * Formats funding type display name
  */
-function getProjectId(projectName: string): string {
-  return (
-    PROJECT_ID_MAP[projectName] ||
-    projectName.toLowerCase().replace(/\s+/g, "-")
-  );
+function formatFundingType(fundingType: string): string {
+  switch (fundingType) {
+    case "equity":
+      return "Equity";
+    case "crowdfunding":
+      return "Crowdfunding";
+    case "reward-based":
+      return "Reward-Based";
+    default:
+      return fundingType;
+  }
 }
 
 /**
@@ -58,6 +68,19 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         ),
       },
       {
+        accessorKey: "fundingType",
+        header: "Funding Type",
+        cell: ({ row }) => (
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border ${getFundingTypeBadgeColor(
+              row.original.fundingType,
+            )}`}
+          >
+            {formatFundingType(row.original.fundingType)}
+          </span>
+        ),
+      },
+      {
         accessorKey: "date",
         header: "Date",
         cell: ({ row }) => (
@@ -76,13 +99,29 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         ),
       },
       {
-        accessorKey: "equityPercent",
-        header: "Equity %",
-        cell: ({ row }) => (
-          <div className="text-[var(--foreground)]">
-            {formatPercentage(row.original.equityPercent)}
-          </div>
-        ),
+        id: "investmentDetails",
+        header: "Investment Details",
+        cell: ({ row }) => {
+          const transaction = row.original;
+          if (transaction.fundingType === "equity" && transaction.equityPercent) {
+            return (
+              <div className="text-[var(--foreground)]">
+                {formatPercentage(transaction.equityPercent)} Equity
+              </div>
+            );
+          } else if (
+            (transaction.fundingType === "crowdfunding" ||
+              transaction.fundingType === "reward-based") &&
+            transaction.rewardTier
+          ) {
+            return (
+              <div className="text-[var(--foreground)]">
+                {transaction.rewardTier}
+              </div>
+            );
+          }
+          return <div className="text-[var(--muted)]">—</div>;
+        },
       },
       {
         accessorKey: "status",
@@ -97,11 +136,10 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         id: "actions",
         header: "Actions",
         cell: ({ row }) => {
-          const projectId = getProjectId(row.original.projectName);
           return (
             <div className="flex items-center gap-2">
-              <Link href={`/investor/projects/${projectId}`}>
-                <span className="text-sm text-[var(--accent)] hover:underline">
+              <Link href={`/investor/history/${row.original.transactionId}`}>
+                <span className="text-sm text-[var(--accent)] hover:underline cursor-pointer">
                   View Details
                 </span>
               </Link>

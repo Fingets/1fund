@@ -28,7 +28,7 @@ ChartJS.register(
   Tooltip,
   Legend,
   BarElement,
-  ArcElement,
+  ArcElement
 );
 
 // Enhanced growth data for startups
@@ -719,7 +719,7 @@ const getStartupGrowthData = (projectId: string) => {
   const project = projectsData.find(
     (p: any) =>
       p.id === projectId ||
-      p.name.toLowerCase().replace(/\s+/g, "-") === projectId,
+      p.name.toLowerCase().replace(/\s+/g, "-") === projectId
   );
 
   if (!project) return defaultData;
@@ -757,11 +757,11 @@ export default function StartupDetailsPage() {
       p.id === projectId ||
       p.name.toLowerCase().replace(/\s+/g, "-") === projectId ||
       (projectIdToNameMap[projectId] &&
-        p.name === projectIdToNameMap[projectId]),
+        p.name === projectIdToNameMap[projectId])
   );
 
   const portfolioItem = portfolioData.portfolio.find(
-    (item) => item.id === project?.id || item.projectName === project?.name,
+    (item) => item.id === project?.id || item.projectName === project?.name
   );
 
   if (!project) {
@@ -782,9 +782,9 @@ export default function StartupDetailsPage() {
 
   const growthData = getStartupGrowthData(projectId);
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat("uz-UZ", {
       style: "currency",
-      currency: "USD",
+      currency: "UZS",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(amount);
@@ -1389,46 +1389,6 @@ export default function StartupDetailsPage() {
                     </li>
                   )}
                 </ul>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Risk Assessment - Compact */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.6 }}
-          className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
-        >
-          <h3 className="text-base font-bold text-[var(--foreground)] mb-4">
-            Risk Assessment
-          </h3>
-          <div className="space-y-2">
-            {growthData.risks.map((risk: any, index: number) => (
-              <div
-                key={index}
-                className="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]/50"
-              >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-semibold text-[var(--foreground)]">
-                    {risk.type}
-                  </span>
-                  <span
-                    className={`text-xs px-1.5 py-0.5 rounded border ${
-                      risk.level === "Low"
-                        ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
-                        : risk.level === "Medium"
-                          ? "border-yellow-500/50 bg-yellow-500/10 text-yellow-600"
-                          : "border-red-500/50 bg-red-500/10 text-red-600"
-                    }`}
-                  >
-                    {risk.level}
-                  </span>
-                </div>
-                <p className="text-xs text-[var(--muted)] line-clamp-2">
-                  {risk.description}
-                </p>
               </div>
             ))}
           </div>

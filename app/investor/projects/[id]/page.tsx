@@ -18,7 +18,6 @@
 import { useParams } from "next/navigation";
 import {
   ProjectNotFound,
-  BackButton,
   ProjectHeader,
   ProjectStatsCards,
   ProjectFundingProgress,
@@ -27,8 +26,9 @@ import {
   MarketPositionSection,
   MilestonesSection,
   StrategicRoadmapSection,
-  RiskAssessmentSection,
   LeadershipTeamSection,
+  ProjectVideoSection,
+  ProjectTeamSection,
 } from "./_components";
 import { useProjectData } from "../_hooks/use-projects-data";
 import { useProjectDetails } from "./_hooks/use-project-details";
@@ -78,9 +78,6 @@ export default function ProjectDetail() {
   return (
     <>
       <div className="space-y-6">
-        {/* Back Button */}
-        <BackButton />
-
         {/* Project Header */}
         <ProjectHeader
           project={project}
@@ -94,6 +91,9 @@ export default function ProjectDetail() {
         {/* Funding Progress */}
         <ProjectFundingProgress project={project} />
 
+        {/* Project Introduction Video */}
+        <ProjectVideoSection videoURL={growthData.videoURL} />
+
         {/* Project Description & Details */}
         <ProjectDescriptionSection
           extendedDescription={extendedDescription}
@@ -103,13 +103,14 @@ export default function ProjectDetail() {
         {/* Market Position */}
         <MarketPositionSection market={growthData.market} />
 
-        {/* Compact Grid: Milestones, Roadmap, Risk, Team */}
+        {/* Compact Grid: Milestones, Roadmap */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <MilestonesSection milestones={growthData.milestones} />
           <StrategicRoadmapSection plans={growthData.plans} />
-          <RiskAssessmentSection risks={growthData.risks} />
-          <LeadershipTeamSection team={growthData.team} />
         </div>
+
+        {/* Team Section */}
+        <ProjectTeamSection team={growthData.team} />
       </div>
 
       {/* Investment Modal */}

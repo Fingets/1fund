@@ -16,11 +16,15 @@ export default function WhoWeAre() {
   const opacity = useTransform(
     scrollYProgress,
     [0, 0.3, 0.7, 1],
-    [0, 1, 1, 0.8],
+    [0, 1, 1, 0.8]
   );
 
   return (
-    <section ref={sectionRef} className="py-20 md:py-32 bg-[var(--background)]">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="py-20 md:py-32 bg-[var(--background)]"
+    >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           style={{ scale, opacity }}

@@ -22,7 +22,7 @@ export function StepNavigation({
   onNext,
   onSubmit,
 }: StepNavigationProps) {
-  const isLastStep = currentStep === 5;
+  const isLastStep = currentStep === 6;
 
   return (
     <div className="flex items-center justify-between mt-8 pt-6 border-t border-[var(--border)]">

@@ -17,27 +17,27 @@
 "use client";
 
 import {
-  Chart as ChartJS,
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Tooltip,
-  Legend,
   ArcElement,
   BarElement,
+  CategoryScale,
+  Chart as ChartJS,
+  Legend,
+  LinearScale,
+  LineElement,
+  PointElement,
+  Tooltip,
 } from "chart.js";
 import {
-  DashboardHeader,
-  SummaryCards,
-  PortfolioGrowthChart,
-  EquityDistributionChart,
-  InvestmentByIndustryChart,
-  PortfolioMetricsCard,
   ActiveInvestments,
+  DashboardHeader,
+  EquityDistributionChart,
+  PortfolioGrowthChart,
+  SummaryCards,
 } from "./_components";
-import { useDashboardData } from "./_hooks/use-dashboard-data";
-import { usePortfolioData } from "./_hooks/use-dashboard-data";
+import {
+  useDashboardData,
+  usePortfolioData,
+} from "./_hooks/use-dashboard-data";
 import { usePortfolioMetrics } from "./_hooks/use-portfolio-metrics";
 
 // Register Chart.js components globally
@@ -49,7 +49,7 @@ ChartJS.register(
   Tooltip,
   Legend,
   ArcElement,
-  BarElement,
+  BarElement
 );
 
 /**
@@ -84,12 +84,6 @@ export default function InvestorDashboard() {
 
         {/* Equity Distribution Chart */}
         <EquityDistributionChart portfolio={portfolio} delay={0.1} />
-
-        {/* Investment by Industry Chart */}
-        <InvestmentByIndustryChart portfolio={portfolio} delay={0.2} />
-
-        {/* Portfolio Metrics */}
-        <PortfolioMetricsCard metrics={portfolioMetrics} delay={0.3} />
 
         {/* Active Investments */}
         <ActiveInvestments

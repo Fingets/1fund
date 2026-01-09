@@ -14,8 +14,11 @@
 "use client";
 
 import {
-  ProfileHeader,
+  ProfileBanner,
   PersonalInfoForm,
+  PersonalInfoView,
+  ActivityOverview,
+  RecentActivity,
   VerificationStatus,
 } from "./_components";
 import { useProfileForms } from "./_hooks/use-profile-forms";
@@ -29,24 +32,49 @@ import { useProfileForms } from "./_hooks/use-profile-forms";
  * 3. Handles page layout
  */
 export default function FounderProfilePage() {
-  const { personalInfo, setPersonalInfo, loading, handleSaveProfile } =
-    useProfileForms();
+  const {
+    personalInfo,
+    setPersonalInfo,
+    loading,
+    isEditing,
+    activities,
+    activityOverview,
+    handleEditClick,
+    handleCancelClick,
+    handleSaveProfile,
+  } = useProfileForms();
 
   return (
     <div className="space-y-8">
-      {/* Page Header */}
-      <ProfileHeader />
-
-      {/* Personal Information Form */}
-      <PersonalInfoForm
+      {/* Profile Banner */}
+      <ProfileBanner
         personalInfo={personalInfo}
-        onPersonalInfoChange={setPersonalInfo}
-        onSubmit={handleSaveProfile}
-        loading={loading}
+        onEditClick={isEditing ? undefined : handleEditClick}
       />
 
-      {/* Verification Status */}
-      <VerificationStatus />
+      {/* Two Column Layout */}
+      <div className="grid lg:grid-cols-3 gap-6">
+        {/* Left Column - Personal Information */}
+        <div className="lg:col-span-1">
+          {isEditing ? (
+            <PersonalInfoForm
+              personalInfo={personalInfo}
+              onPersonalInfoChange={setPersonalInfo}
+              onSubmit={handleSaveProfile}
+              loading={loading}
+            />
+          ) : (
+            <PersonalInfoView personalInfo={personalInfo} />
+          )}
+        </div>
+
+        {/* Right Column - Activity Overview & Recent Activity */}
+        <div className="lg:col-span-2 space-y-6">
+          <ActivityOverview overview={activityOverview} />
+          <RecentActivity activities={activities} />
+          <VerificationStatus />
+        </div>
+      </div>
     </div>
   );
 }

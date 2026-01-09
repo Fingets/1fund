@@ -4,26 +4,27 @@
     "name": "EcoTech Solutions",
     "description": "Revolutionary solar panel technology that increases efficiency by 40% through advanced nanotechnology and innovative materials.",
     "fullDescription": "EcoTech Solutions is revolutionizing the solar energy industry with our cutting-edge nanotechnology-enhanced solar panels. Our proprietary design increases energy conversion efficiency by 40% compared to traditional panels while reducing manufacturing costs by 25%. We've developed a unique material composition that captures more sunlight throughout the day, including low-light conditions. Our panels are designed for both residential and commercial applications, with a focus on scalability and sustainability. We've already secured partnerships with three major installation companies and have completed successful pilot programs in California and Texas.",
-    "industry": "Clean Energy",
-    "stage": "Seed",
+    "fundingType": "equity",
+    "tags": ["Clean Energy", "Solar Technology", "Nanotechnology", "Sustainability"],
     "fundingGoal": 500000,
     "fundsRaised": 325000,
     "equityForSale": 15,
     "equitySold": 9.75,
     "equityRemaining": 5.25,
-    "status": "Active",
     "videoURL": "https://www.youtube.com/watch?v=example1",
     "images": ["/images/startups/ecotech.jpg"],
     "team": [
       {
         "name": "Sarah Chen",
         "role": "CEO & Co-founder",
-        "description": "Former Tesla engineer with 10 years in renewable energy"
+        "description": "Former Tesla engineer with 10 years in renewable energy",
+        "image": "/images/team/1.png"
       },
       {
         "name": "David Kim",
         "role": "CTO & Co-founder",
-        "description": "PhD in Materials Science, 15+ years in nanotechnology"
+        "description": "PhD in Materials Science, 15+ years in nanotechnology",
+        "image": "/images/team/2.png"
       }
     ],
     "milestones": [
@@ -67,26 +68,27 @@
     "name": "HealthAI Diagnostics",
     "description": "AI-powered medical diagnostics platform for early disease detection using machine learning algorithms.",
     "fullDescription": "HealthAI Diagnostics leverages cutting-edge artificial intelligence to revolutionize early disease detection and diagnosis. Our platform analyzes medical images, patient records, and laboratory results using deep learning algorithms trained on millions of validated cases. We can identify patterns and anomalies that might be missed by human practitioners, enabling faster diagnosis and more accurate treatment decisions. Our system has achieved 94% accuracy in detecting early-stage cancers and cardiovascular conditions. We're currently working with five major hospital networks and have processed over 50,000 patient cases. Our goal is to make advanced diagnostic capabilities accessible to healthcare facilities worldwide, ultimately saving lives and reducing healthcare costs.",
-    "industry": "Healthcare",
-    "stage": "Pre-Seed",
+    "fundingType": "equity",
+    "tags": ["Healthcare", "AI", "Machine Learning", "Medical Diagnostics"],
     "fundingGoal": 750000,
     "fundsRaised": 315000,
     "equityForSale": 20,
     "equitySold": 8.4,
     "equityRemaining": 11.6,
-    "status": "Active",
     "videoURL": "https://www.youtube.com/watch?v=example2",
     "images": ["/images/startups/healthai.jpg"],
     "team": [
       {
         "name": "Dr. Michael Rodriguez",
         "role": "CEO & Co-founder",
-        "description": "MD, PhD with 20 years in medical research"
+        "description": "MD, PhD with 20 years in medical research",
+        "image": "/images/team/1.png"
       },
       {
         "name": "Dr. Lisa Wang",
         "role": "Chief AI Officer",
-        "description": "Former Google AI researcher, PhD in Machine Learning"
+        "description": "Former Google AI researcher, PhD in Machine Learning",
+        "image": "/images/team/2.png"
       }
     ],
     "milestones": [
@@ -123,26 +125,26 @@
     "name": "FoodWaste Zero",
     "description": "Mobile app connecting restaurants with food banks to reduce waste and fight hunger simultaneously.",
     "fullDescription": "FoodWaste Zero addresses two critical social and environmental challenges: food waste and hunger. Our mobile platform connects restaurants, cafes, and catering companies with local food banks, shelters, and community organizations in real-time. When restaurants have surplus food, they can instantly notify nearby organizations through our app. Our smart matching algorithm considers location, food type, quantity, and pickup requirements to ensure efficient food redistribution. Since our launch, we've facilitated the donation of over 500,000 meals, reducing food waste by 40% for participating restaurants. We're currently active in 50 cities across the US and are expanding rapidly. Our platform helps businesses reduce waste disposal costs, gain tax benefits, and contribute to their communities while addressing the growing problem of food insecurity.",
-    "industry": "Social Impact",
-    "stage": "Seed",
+    "fundingType": "crowdfunding",
+    "tags": ["Social Impact", "Food Waste", "Mobile App", "Sustainability"],
     "fundingGoal": 300000,
     "fundsRaised": 264000,
-    "equityForSale": 12,
-    "equitySold": 10.56,
-    "equityRemaining": 1.44,
-    "status": "Active",
+    "backersCount": 1247,
+    "minimumContribution": 25,
     "videoURL": "https://www.youtube.com/watch?v=example3",
     "images": ["/images/startups/foodwaste.jpg"],
     "team": [
       {
         "name": "Emma Thompson",
         "role": "CEO & Co-founder",
-        "description": "Social entrepreneur with 8 years in non-profit management"
+        "description": "Social entrepreneur with 8 years in non-profit management",
+        "image": "/images/team/1.png"
       },
       {
         "name": "James Martinez",
         "role": "CTO & Co-founder",
-        "description": "Former Uber engineer, mobile app development expert"
+        "description": "Former Uber engineer, mobile app development expert",
+        "image": "/images/team/2.png"
       }
     ],
     "milestones": [
@@ -179,26 +181,27 @@
     "name": "QuantumSecure",
     "description": "Next-generation cybersecurity using quantum encryption technology to protect sensitive data from emerging threats.",
     "fullDescription": "QuantumSecure is at the forefront of post-quantum cryptography, developing encryption solutions that will remain secure even when quantum computers become a reality. Traditional encryption methods will become vulnerable to quantum computing attacks, but our quantum-resistant algorithms provide unparalleled security for financial institutions, government agencies, and enterprises. We've developed a proprietary encryption protocol that combines classical cryptography with quantum key distribution, creating a hybrid system that's both secure today and future-proof. Our solution is already being tested by two major banks and a government agency. We offer both software solutions and hardware security modules (HSMs) for organizations that need the highest level of protection. With cyber threats becoming increasingly sophisticated, our technology is essential for protecting critical infrastructure and sensitive data in the quantum computing era.",
-    "industry": "Cybersecurity",
-    "stage": "Series A",
+    "fundingType": "equity",
+    "tags": ["Cybersecurity", "Quantum Computing", "Encryption", "Enterprise Security"],
     "fundingGoal": 1000000,
     "fundsRaised": 350000,
     "equityForSale": 18,
     "equitySold": 6.3,
     "equityRemaining": 11.7,
-    "status": "Active",
     "videoURL": "https://www.youtube.com/watch?v=example4",
     "images": ["/images/startups/quantum.jpg"],
     "team": [
       {
         "name": "James Park",
         "role": "CEO & Co-founder",
-        "description": "Former NSA cryptographer with 15 years experience"
+        "description": "Former NSA cryptographer with 15 years experience",
+        "image": "/images/team/1.png"
       },
       {
         "name": "Dr. Rachel Kim",
         "role": "Chief Scientist",
-        "description": "PhD in Quantum Computing from MIT"
+        "description": "PhD in Quantum Computing from MIT",
+        "image": "/images/team/2.png"
       }
     ],
     "milestones": [

@@ -7,7 +7,6 @@
 
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/form-controls";
-import ActionButton from "@/components/ui/action-button";
 import { ProfilePictureUpload } from "./profile-picture-upload";
 import type { PersonalInfo } from "../_types/profile.types";
 
@@ -90,11 +89,13 @@ export function PersonalInfoForm({
         </div>
 
         <div className="flex items-center justify-end gap-4 pt-4 border-t border-[var(--border)]">
-          <ActionButton
-            label="Save Changes"
-            variant="primary"
+          <button
+            type="submit"
             disabled={loading}
-          />
+            className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+          >
+            {loading ? "Saving..." : "Save Changes"}
+          </button>
         </div>
       </form>
     </motion.div>

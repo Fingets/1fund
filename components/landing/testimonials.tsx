@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import testimonialsData from "@/mock/testimonials.json";
-import Modal from "@/components/ui/modal";
+import { useRouter } from "next/navigation";
 
 type Testimonial = {
   id: string;
@@ -18,8 +18,7 @@ type Testimonial = {
 };
 
 export default function Testimonials() {
-  const [selectedTestimonial, setSelectedTestimonial] =
-    useState<Testimonial | null>(null);
+  const router = useRouter();
   const testimonials = testimonialsData as Testimonial[];
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -43,14 +42,6 @@ export default function Testimonials() {
     ...testimonials,
   ];
 
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
-      style: "currency",
-      currency: "USD",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(amount);
-  };
 
   return (
     <>
@@ -101,7 +92,7 @@ export default function Testimonials() {
               {duplicatedTestimonials.map((testimonial, index) => (
                 <motion.button
                   key={`right-${index}`}
-                  onClick={() => setSelectedTestimonial(testimonial)}
+                  onClick={() => router.push("/register")}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="flex-shrink-0 w-[320px] md:w-[380px] bg-white border border-[var(--border)] p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
@@ -138,7 +129,7 @@ export default function Testimonials() {
               {duplicatedTestimonials.map((testimonial, index) => (
                 <motion.button
                   key={`left-${index}`}
-                  onClick={() => setSelectedTestimonial(testimonial)}
+                  onClick={() => router.push("/register")}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   className="flex-shrink-0 w-[320px] md:w-[380px] bg-white border border-[var(--border)] p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
@@ -170,96 +161,6 @@ export default function Testimonials() {
           </div>
         </div>
       </section>
-
-      {/* Testimonial Detail Modal */}
-      <Modal
-        open={!!selectedTestimonial}
-        onOpenChange={(open) => !open && setSelectedTestimonial(null)}
-        title={selectedTestimonial?.name}
-        subtitle={`${selectedTestimonial?.role} • ${selectedTestimonial?.projectInvestedIn}`}
-        size="lg"
-      >
-        {selectedTestimonial && (
-          <div className="space-y-6">
-            <div className="flex items-center gap-4">
-              <div className="h-16 w-16 border border-[var(--border)] bg-[var(--background)] flex items-center justify-center text-[var(--foreground)] font-bold text-2xl">
-                {selectedTestimonial.name.charAt(0)}
-              </div>
-              <div>
-                <div className="font-semibold text-lg text-[var(--foreground)]">
-                  {selectedTestimonial.name}
-                </div>
-                <div className="text-sm text-[var(--muted)]">
-                  {selectedTestimonial.role}
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 border border-[var(--border)] bg-[var(--surface)]">
-              <div className="text-sm text-[var(--muted)] mb-1">Project</div>
-              <div className="font-semibold text-lg text-[var(--accent)]">
-                {selectedTestimonial.projectInvestedIn}
-              </div>
-            </div>
-
-            {selectedTestimonial.role === "Investor" &&
-              selectedTestimonial.investmentAmount && (
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="p-4 border border-[var(--border)] bg-[var(--surface)]">
-                    <div className="text-sm text-[var(--muted)] mb-1">
-                      Investment
-                    </div>
-                    <div className="text-xl font-bold text-[var(--foreground)]">
-                      {formatCurrency(selectedTestimonial.investmentAmount)}
-                    </div>
-                  </div>
-                  {selectedTestimonial.equityReceived && (
-                    <div className="p-4 border border-[var(--border)] bg-[var(--surface)]">
-                      <div className="text-sm text-[var(--muted)] mb-1">
-                        Equity
-                      </div>
-                      <div className="text-xl font-bold text-[var(--foreground)]">
-                        {selectedTestimonial.equityReceived}%
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-
-            {selectedTestimonial.role === "Founder" &&
-              selectedTestimonial.fundsRaised && (
-                <div className="p-4 border border-[var(--border)] bg-[var(--surface)]">
-                  <div className="text-sm text-[var(--muted)] mb-1">
-                    Funds Raised
-                  </div>
-                  <div className="text-2xl font-bold text-[var(--accent)]">
-                    {formatCurrency(selectedTestimonial.fundsRaised)}
-                  </div>
-                </div>
-              )}
-
-            <div>
-              <h3 className="text-lg font-semibold text-[var(--foreground)] mb-3">
-                Their Story
-              </h3>
-              <p className="text-[var(--muted)] leading-relaxed">
-                {selectedTestimonial.feedback}
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-[var(--border)]">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="w-full border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity"
-                onClick={() => setSelectedTestimonial(null)}
-              >
-                Close
-              </motion.button>
-            </div>
-          </div>
-        )}
-      </Modal>
     </>
   );
 }

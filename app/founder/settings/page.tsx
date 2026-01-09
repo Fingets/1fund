@@ -13,14 +13,12 @@
 
 "use client";
 
-import ConfirmationModal from "@/components/ui/confirmation-modal";
 import {
   SettingsHeader,
   SettingsTabs,
   SecurityTabContent,
   VerificationTabContent,
   PaymentTabContent,
-  NotificationPreferencesForm,
   PreferencesTabContent,
 } from "./_components";
 import { useSettingsForms } from "./_hooks/use-settings-forms";
@@ -37,10 +35,10 @@ export default function FounderSettingsPage() {
   const {
     activeTab,
     setActiveTab,
-    notificationPrefs,
-    setNotificationPrefs,
     securitySettings,
     setSecuritySettings,
+    preferencesSettings,
+    setPreferencesSettings,
     currentPassword,
     setCurrentPassword,
     newPassword,
@@ -48,12 +46,9 @@ export default function FounderSettingsPage() {
     confirmPassword,
     setConfirmPassword,
     loading,
-    showDeleteModal,
-    setShowDeleteModal,
     handleSaveSecurity,
     handleChangePassword,
-    handleSaveNotifications,
-    handleDeleteAccount,
+    handleSavePreferences,
   } = useSettingsForms();
 
   return (
@@ -77,7 +72,6 @@ export default function FounderSettingsPage() {
           onSecuritySettingsChange={setSecuritySettings}
           onSaveSecurity={handleSaveSecurity}
           onChangePassword={handleChangePassword}
-          onDeleteClick={() => setShowDeleteModal(true)}
           loading={loading}
         />
       )}
@@ -88,28 +82,14 @@ export default function FounderSettingsPage() {
 
       {activeTab === "payment" && <PaymentTabContent loading={loading} />}
 
-      {activeTab === "notifications" && (
-        <NotificationPreferencesForm
-          preferences={notificationPrefs}
-          onPreferencesChange={setNotificationPrefs}
-          onSubmit={handleSaveNotifications}
+      {activeTab === "preferences" && (
+        <PreferencesTabContent
+          preferences={preferencesSettings}
+          onPreferencesChange={setPreferencesSettings}
+          onSave={handleSavePreferences}
           loading={loading}
         />
       )}
-
-      {activeTab === "preferences" && <PreferencesTabContent />}
-
-      {/* Delete Account Modal */}
-      <ConfirmationModal
-        open={showDeleteModal}
-        onCancel={() => setShowDeleteModal(false)}
-        onConfirm={handleDeleteAccount}
-        title="Delete Account"
-        description="Are you sure you want to delete your account? This action cannot be undone."
-        confirmText="Delete Account"
-        tone="danger"
-        cancelText="Cancel"
-      />
     </div>
   );
 }

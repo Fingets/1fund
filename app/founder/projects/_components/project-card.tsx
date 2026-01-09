@@ -20,16 +20,11 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const progress = getProgressPercentage(
     project.fundsRaised,
-    project.fundingGoal,
+    project.fundingGoal
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="group rounded-3xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm hover:border-[var(--accent)] transition-all"
-    >
+    <div className="group rounded-3xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm hover:border-[var(--accent)] transition-all">
       {/* Project Header */}
       <div className="p-6 space-y-4">
         <div className="flex items-start justify-between">
@@ -37,23 +32,24 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             <h3 className="text-xl font-bold text-[var(--foreground)] mb-1 group-hover:text-[var(--accent)] transition-colors">
               {project.name}
             </h3>
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--foreground)]">
-                {project.industry}
-              </span>
-              <span className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--muted)]">
-                {project.stage}
-              </span>
-              <span
-                className={`px-2 py-1 text-xs font-medium rounded-lg border ${
-                  project.status === "Active"
-                    ? "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
-                    : "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"
-                }`}
-              >
-                {project.status}
-              </span>
-            </div>
+
+            {project.tags && project.tags.length > 0 && (
+              <div className="flex items-center gap-2 flex-wrap mt-2">
+                {project.tags.slice(0, 3).map((tag, index) => (
+                  <span
+                    key={index}
+                    className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--muted)]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+                {project.tags.length > 3 && (
+                  <span className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--muted)]">
+                    +{project.tags.length - 3}
+                  </span>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
@@ -83,20 +79,71 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
         </div>
 
-        {/* Equity Info */}
+        {/* Funding Type Specific Info */}
         <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--border)]">
-          <div>
-            <div className="text-xs text-[var(--muted)] mb-1">Equity Sold</div>
-            <div className="text-lg font-bold text-[var(--foreground)]">
-              {project.equitySold}%
-            </div>
-          </div>
-          <div>
-            <div className="text-xs text-[var(--muted)] mb-1">Remaining</div>
-            <div className="text-lg font-bold text-[var(--foreground)]">
-              {project.equityRemaining}%
-            </div>
-          </div>
+          {project.fundingType === "equity" && (
+            <>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-1">
+                  Equity Sold
+                </div>
+                <div className="text-lg font-bold text-[var(--foreground)]">
+                  {project.equitySold || 0}%
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-1">
+                  Remaining
+                </div>
+                <div className="text-lg font-bold text-[var(--foreground)]">
+                  {project.equityRemaining || 0}%
+                </div>
+              </div>
+            </>
+          )}
+          {project.fundingType === "crowdfunding" && (
+            <>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-1">Backers</div>
+                <div className="text-lg font-bold text-[var(--foreground)]">
+                  {project.backersCount || 0}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-1">
+                  Days Left
+                </div>
+                <div className="text-lg font-bold text-[var(--foreground)]">
+                  {project.campaignEndDate
+                    ? Math.max(
+                        0,
+                        Math.ceil(
+                          (new Date(project.campaignEndDate).getTime() -
+                            new Date().getTime()) /
+                            (1000 * 60 * 60 * 24)
+                        )
+                      )
+                    : 0}
+                </div>
+              </div>
+            </>
+          )}
+          {project.fundingType === "reward-based" && (
+            <>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-1">Backers</div>
+                <div className="text-lg font-bold text-[var(--foreground)]">
+                  {project.backersCount || 0}
+                </div>
+              </div>
+              <div>
+                <div className="text-xs text-[var(--muted)] mb-1">Rewards</div>
+                <div className="text-lg font-bold text-[var(--foreground)]">
+                  {project.rewardsAvailable || 0}
+                </div>
+              </div>
+            </>
+          )}
         </div>
       </div>
 
@@ -115,6 +162,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           <Icon name="edit" size={18} />
         </Link>
       </div>
-    </motion.div>
+    </div>
   );
 }

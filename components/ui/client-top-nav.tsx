@@ -17,7 +17,7 @@ export default function ClientTopNav() {
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<{ name?: string; email?: string } | null>(
-    null,
+    null
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
@@ -60,7 +60,7 @@ export default function ClientTopNav() {
                 1
               </div>
               <span className="hidden sm:block text-lg font-semibold">
-                Good
+                Fund
               </span>
             </Link>
 

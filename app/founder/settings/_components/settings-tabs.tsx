@@ -17,7 +17,6 @@ export function SettingsTabs({ activeTab, onTabChange }: SettingsTabsProps) {
     { value: "security", label: "Security" },
     { value: "verification", label: "Verification" },
     { value: "payment", label: "Payment" },
-    { value: "notifications", label: "Notifications" },
     { value: "preferences", label: "Preferences" },
   ];
 

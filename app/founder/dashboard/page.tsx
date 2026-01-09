@@ -16,21 +16,20 @@
 "use client";
 
 import {
-  Chart as ChartJS,
   CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Tooltip,
+  Chart as ChartJS,
   Legend,
+  LinearScale,
+  LineElement,
+  PointElement,
+  Tooltip,
 } from "chart.js";
 import {
   DashboardHeader,
-  SummaryCards,
   FundingProgressChart,
-  RecentActivitySection,
   QuickActions,
-  AnalyticsSection,
+  RecentActivitySection,
+  SummaryCards,
 } from "./_components";
 import { useDashboardData } from "./_hooks/use-dashboard-data";
 
@@ -41,7 +40,7 @@ ChartJS.register(
   PointElement,
   LineElement,
   Tooltip,
-  Legend,
+  Legend
 );
 
 /**
@@ -63,9 +62,6 @@ export default function FounderDashboard() {
 
       {/* Summary Cards */}
       <SummaryCards summary={dashboardData.summary} />
-
-      {/* Analytics Section */}
-      <AnalyticsSection analytics={dashboardData.analytics} delay={0.1} />
 
       {/* Funding Progress Chart */}
       <FundingProgressChart data={dashboardData.fundingProgress} delay={0.2} />

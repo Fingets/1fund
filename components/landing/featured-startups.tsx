@@ -1,26 +1,31 @@
 "use client";
 
-import { useState, useRef } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useTransform,
-} from "framer-motion";
 import projectsData from "@/mock/projects.json";
-import Modal from "@/components/ui/modal";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRouter } from "next/navigation";
+import { useRef } from "react";
 
 type Project = {
   id: string;
   name: string;
   shortDescription: string;
   fundingGoal: number;
-  equityForSale: number;
+  fundsRaised?: number;
   progress: number;
   thumbnailURL: string;
-  category: string;
-  stage: string;
+  fundingType: string;
+  tags?: string[];
   founder: string;
+  // Equity-specific
+  equityForSale?: number;
+  equitySold?: number;
+  equityRemaining?: number;
+  // Crowdfunding & Reward-based
+  backersCount?: number;
+  minimumContribution?: number;
+  // Reward-based specific
+  rewardsAvailable?: number;
+  campaignEndDate?: string;
 };
 
 // Pastel colors for cards
@@ -200,15 +205,7 @@ const getCardIllustration = (index: number) => {
 
 // Get multiple tags for each project
 const getProjectTags = (project: Project): string[] => {
-  const tagsMap: Record<string, string[]> = {
-    "1": ["Clean Energy", "Technology", "Sustainability"],
-    "2": ["Healthcare", "AI", "Medical"],
-    "3": ["Social Impact", "Food", "Sustainability"],
-    "4": ["Cybersecurity", "Technology", "Enterprise"],
-    "5": ["Education", "Technology", "E-Learning"],
-    "6": ["Fitness", "Health", "Technology"],
-  };
-  return tagsMap[project.id] || [project.category];
+  return project.tags || [];
 };
 
 // Extended descriptions for projects
@@ -229,7 +226,7 @@ const getExtendedDescription = (project: Project): string => {
 };
 
 export default function FeaturedStartups() {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const router = useRouter();
   const projects = projectsData as Project[];
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -243,16 +240,16 @@ export default function FeaturedStartups() {
   const opacity = useTransform(
     scrollYProgress,
     [0, 0.2, 0.8, 1],
-    [0, 1, 1, 0.9],
+    [0, 1, 1, 0.9]
   );
 
   // Show featured projects (max 4)
   const visibleProjects = projects.slice(0, 4);
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("en-US", {
+    return new Intl.NumberFormat("uz-UZ", {
       style: "currency",
-      currency: "USD",
+      currency: "UZS",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(amount);
@@ -321,7 +318,7 @@ export default function FeaturedStartups() {
                     >
                       {/* Image Panel */}
                       <motion.button
-                        onClick={() => setSelectedProject(project)}
+                        onClick={() => router.push("/register")}
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         className={`relative text-left ${
@@ -348,15 +345,18 @@ export default function FeaturedStartups() {
                         {/* Project Type */}
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-                          <span className="text-sm font-normal text-[var(--foreground)]">
-                            {project.category}, {project.stage}
+                          <span className="text-sm font-normal text-[var(--foreground)] capitalize">
+                            {project.fundingType.replace("-", " ")}
                           </span>
                         </div>
 
                         {/* Project Name */}
-                        <h3 className="text-4xl md:text-5xl font-bold text-[var(--foreground)] underline decoration-2 underline-offset-8">
+                        <motion.button
+                          onClick={() => router.push("/register")}
+                          className="text-4xl md:text-5xl font-bold text-[var(--foreground)] underline decoration-2 underline-offset-8 text-left cursor-pointer hover:opacity-80 transition-opacity"
+                        >
                           {project.name}
-                        </h3>
+                        </motion.button>
 
                         {/* Extended Description */}
                         <p className="text-base md:text-lg text-[var(--foreground)] leading-relaxed">
@@ -402,99 +402,6 @@ export default function FeaturedStartups() {
           </motion.div>
         </div>
       </section>
-
-      {/* Project Detail Modal */}
-      <Modal
-        open={!!selectedProject}
-        onOpenChange={(open) => !open && setSelectedProject(null)}
-        title={selectedProject?.name}
-        subtitle={selectedProject?.category}
-        size="lg"
-      >
-        {selectedProject && (
-          <div className="space-y-6">
-            <div className="relative h-64 bg-[var(--background)] border border-[var(--border)] overflow-hidden">
-              <div className="absolute inset-0 flex items-center justify-center">
-                {getCardIllustration(0)}
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
-                About
-              </h3>
-              <p className="text-[var(--muted)] leading-relaxed">
-                {selectedProject.shortDescription}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="p-4 border border-[var(--border)] bg-[var(--surface)]">
-                <div className="text-sm text-[var(--muted)] mb-1">
-                  Funding Goal
-                </div>
-                <div className="text-2xl font-bold text-[var(--foreground)]">
-                  {formatCurrency(selectedProject.fundingGoal)}
-                </div>
-              </div>
-              <div className="p-4 border border-[var(--border)] bg-[var(--surface)]">
-                <div className="text-sm text-[var(--muted)] mb-1">
-                  Equity Available
-                </div>
-                <div className="text-2xl font-bold text-[var(--foreground)]">
-                  {selectedProject.equityForSale}%
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div className="flex justify-between text-sm mb-2">
-                <span className="text-[var(--muted)]">Funding Progress</span>
-                <span className="font-semibold text-[var(--foreground)]">
-                  {selectedProject.progress}%
-                </span>
-              </div>
-              <div className="h-1 bg-[var(--border)] overflow-hidden">
-                <div
-                  className="h-full bg-[var(--foreground)]"
-                  style={{ width: `${selectedProject.progress}%` }}
-                />
-              </div>
-            </div>
-
-            <div className="pt-4 border-t border-[var(--border)]">
-              <div className="text-sm text-[var(--muted)] mb-1">Founder</div>
-              <div className="font-semibold text-[var(--foreground)]">
-                {selectedProject.founder}
-              </div>
-            </div>
-
-            <div className="flex gap-4 pt-4">
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="flex-1 border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity"
-                onClick={() => {
-                  alert(
-                    "This is a mock demo. In production, this would redirect to the investment page.",
-                  );
-                  setSelectedProject(null);
-                }}
-              >
-                Invest Now
-              </motion.button>
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="flex-1 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] px-6 py-3 text-sm font-normal hover:bg-[var(--background)] transition-colors"
-                onClick={() => setSelectedProject(null)}
-              >
-                Close
-              </motion.button>
-            </div>
-          </div>
-        )}
-      </Modal>
     </>
   );
 }

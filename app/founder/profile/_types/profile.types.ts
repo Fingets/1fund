@@ -10,6 +10,14 @@ export interface PersonalInfo {
   location: string;
   bio: string;
   profilePicture: string | null;
+  bannerImage?: string | null;
+  website?: string;
+  facebook?: string;
+  twitter?: string;
+  linkedin?: string;
+  username?: string;
+  followers?: number;
+  following?: number;
 }
 
 export interface StartupInfo {
@@ -17,4 +25,20 @@ export interface StartupInfo {
   website: string;
   industry: string;
   description: string;
+}
+
+export interface ActivityItem {
+  id: string;
+  type: "download" | "wishlist" | "update" | "upload" | "feedback" | "testing" | "presentation";
+  title: string;
+  timestamp: string;
+}
+
+export interface ActivityOverview {
+  totalDownloads?: number;
+  wishlistItems?: number;
+  recentActivity?: number;
+  totalProjects?: number;
+  totalInvestments?: number;
+  totalInvestors?: number;
 }

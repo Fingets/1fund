@@ -6,19 +6,10 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import type {
-  NotificationPreferences,
+  PreferencesSettings,
   SecuritySettings,
   SettingsTab,
 } from "../_types/settings.types";
-
-const initialNotificationPrefs: NotificationPreferences = {
-  emailNotifications: true,
-  investmentUpdates: true,
-  projectUpdates: true,
-  newMessages: true,
-  fundingMilestones: true,
-  monthlyReports: false,
-};
 
 const initialSecuritySettings: SecuritySettings = {
   twoFactorEnabled: false,
@@ -26,18 +17,22 @@ const initialSecuritySettings: SecuritySettings = {
   sessionTimeout: "30",
 };
 
+const initialPreferencesSettings: PreferencesSettings = {
+  language: "en",
+  emailNotifications: true,
+};
+
 export function useSettingsForms() {
   const [activeTab, setActiveTab] = useState<SettingsTab>("security");
-  const [notificationPrefs, setNotificationPrefs] =
-    useState<NotificationPreferences>(initialNotificationPrefs);
   const [securitySettings, setSecuritySettings] = useState<SecuritySettings>(
     initialSecuritySettings,
   );
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [preferencesSettings, setPreferencesSettings] =
+    useState<PreferencesSettings>(initialPreferencesSettings);
   const [loading, setLoading] = useState(false);
-  const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const handleSaveSecurity = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -84,30 +79,25 @@ export function useSettingsForms() {
     }
   };
 
-  const handleSaveNotifications = async () => {
+  const handleSavePreferences = async () => {
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success("Notification preferences updated successfully (Mock)");
+      toast.success("Preferences updated successfully (Mock)");
     } catch (error) {
-      toast.error("Failed to update notification preferences");
+      toast.error("Failed to update preferences");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleDeleteAccount = () => {
-    toast.success("Account deletion requested. This is a mock demo.");
-    setShowDeleteModal(false);
-  };
-
   return {
     activeTab,
     setActiveTab,
-    notificationPrefs,
-    setNotificationPrefs,
     securitySettings,
     setSecuritySettings,
+    preferencesSettings,
+    setPreferencesSettings,
     currentPassword,
     setCurrentPassword,
     newPassword,
@@ -115,11 +105,8 @@ export function useSettingsForms() {
     confirmPassword,
     setConfirmPassword,
     loading,
-    showDeleteModal,
-    setShowDeleteModal,
     handleSaveSecurity,
     handleChangePassword,
-    handleSaveNotifications,
-    handleDeleteAccount,
+    handleSavePreferences,
   };
 }

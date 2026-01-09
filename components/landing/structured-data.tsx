@@ -37,7 +37,7 @@ export default function StructuredData() {
           description: project.shortDescription,
           funding: {
             "@type": "MonetaryAmount",
-            currency: "USD",
+            currency: "UZS",
             value: project.fundingGoal,
           },
           category: project.category,
@@ -69,3 +69,6 @@ export default function StructuredData() {
 
   return null;
 }
+
+
+

@@ -2,15 +2,9 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import Modal from "@/components/ui/modal";
-import RoleSelection from "@/components/landing/role-selection";
 import AnimatedText from "@/components/ui/animated-text";
 
 export default function HeroSection() {
-  const [roleModalOpen, setRoleModalOpen] = useState(false);
-  const [selectedRole, setSelectedRole] = useState<
-    "founder" | "investor" | null
-  >(null);
   const [bgWidth, setBgWidth] = useState(100);
   const heroRef = useRef<HTMLElement>(null);
 
@@ -45,21 +39,6 @@ export default function HeroSection() {
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const handleGetStarted = () => {
-    setRoleModalOpen(true);
-  };
-
-  const handleRoleSelect = (role: "founder" | "investor") => {
-    setSelectedRole(role);
-    setTimeout(() => {
-      setRoleModalOpen(false);
-      alert(
-        `This is a mock demo. In production, this would redirect to registration as ${role}.`,
-      );
-      setSelectedRole(null);
-    }, 500);
-  };
 
   return (
     <>
@@ -115,7 +94,6 @@ export default function HeroSection() {
             </p>
 
             <motion.button
-              onClick={handleGetStarted}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className="relative border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
@@ -127,20 +105,6 @@ export default function HeroSection() {
           </motion.div>
         </div>
       </section>
-
-      {/* Role Selection Modal */}
-      <Modal
-        open={roleModalOpen}
-        onOpenChange={setRoleModalOpen}
-        title="Choose Your Role"
-        subtitle="Select how you want to use our platform"
-        size="lg"
-      >
-        <RoleSelection
-          selectedRole={selectedRole}
-          onSelectRole={handleRoleSelect}
-        />
-      </Modal>
     </>
   );
 }

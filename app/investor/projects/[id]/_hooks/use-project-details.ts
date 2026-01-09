@@ -37,7 +37,7 @@ function getProjectTags(project: Project): string[] {
     "5": ["Education", "Technology", "E-Learning"],
     "6": ["Transportation", "Sustainability", "Technology"],
   };
-  return tagsMap[project.id] || [project.category];
+  return tagsMap[project.id] || [project.tags?.[0] || ""];
 }
 
 /**

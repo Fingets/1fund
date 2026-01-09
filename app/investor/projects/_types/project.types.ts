@@ -8,17 +8,26 @@ export interface Project {
   name: string;
   shortDescription: string;
   fundingGoal: number;
-  equityForSale: number;
+  fundsRaised: number;
   progress: number;
   thumbnailURL: string;
-  category: string;
-  stage: string;
+  fundingType: "equity" | "crowdfunding" | "reward-based";
+  tags?: string[];
   founder: string;
+  // Equity-specific fields
+  equityForSale?: number;
+  equitySold?: number;
+  equityRemaining?: number;
+  // Crowdfunding & Reward-based fields
+  backersCount?: number;
+  minimumContribution?: number;
+  // Reward-based specific fields
+  rewardsAvailable?: number;
+  campaignEndDate?: string;
 }
 
 export interface ProjectFilterState {
-  industry: string;
-  stage: string;
+  fundingType: string;
   fundingGoalMin: string;
   fundingGoalMax: string;
   equityAvailable: string;

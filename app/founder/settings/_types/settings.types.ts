@@ -18,9 +18,13 @@ export interface SecuritySettings {
   sessionTimeout: string;
 }
 
+export interface PreferencesSettings {
+  language: "uz" | "ru" | "en";
+  emailNotifications: boolean;
+}
+
 export type SettingsTab =
   | "security"
   | "verification"
   | "payment"
-  | "notifications"
   | "preferences";

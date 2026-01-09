@@ -13,9 +13,9 @@ const quickLinks = [
 ];
 
 const legalLinks = [
-  { label: "Privacy Policy", href: "#privacy" },
-  { label: "Terms & Conditions", href: "#terms" },
-  { label: "Code of Conduct", href: "#conduct" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-conditions" },
+  { label: "Code of Conduct", href: "/code-of-conduct" },
 ];
 
 export default function FooterWithCTA() {

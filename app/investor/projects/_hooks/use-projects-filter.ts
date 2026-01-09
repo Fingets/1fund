@@ -7,8 +7,7 @@ import { useMemo, useState } from "react";
 import type { Project, ProjectFilterState } from "../_types/project.types";
 
 const initialFilterState: ProjectFilterState = {
-  industry: "",
-  stage: "",
+  fundingType: "",
   fundingGoalMin: "",
   fundingGoalMax: "",
   equityAvailable: "",
@@ -21,22 +20,14 @@ export function useProjectsFilter(projects: Project[]) {
   const [filters, setFilters] =
     useState<ProjectFilterState>(initialFilterState);
 
-  const industries = useMemo(
-    () => Array.from(new Set(projects.map((p) => p.category))),
-    [projects],
-  );
-
-  const stages = useMemo(
-    () => Array.from(new Set(projects.map((p) => p.stage))),
+  const fundingTypes = useMemo(
+    () => Array.from(new Set(projects.map((p) => p.fundingType))),
     [projects],
   );
 
   const filteredProjects = useMemo(() => {
     return projects.filter((project) => {
-      if (filters.industry && project.category !== filters.industry) {
-        return false;
-      }
-      if (filters.stage && project.stage !== filters.stage) {
+      if (filters.fundingType && project.fundingType !== filters.fundingType) {
         return false;
       }
       if (filters.fundingGoalMin) {
@@ -47,9 +38,9 @@ export function useProjectsFilter(projects: Project[]) {
         const max = parseInt(filters.fundingGoalMax);
         if (project.fundingGoal > max) return false;
       }
-      if (filters.equityAvailable) {
+      if (filters.equityAvailable && project.fundingType === "equity") {
         const equity = parseFloat(filters.equityAvailable);
-        if (project.equityForSale < equity) return false;
+        if ((project.equityForSale || 0) < equity) return false;
       }
       return true;
     });
@@ -64,8 +55,7 @@ export function useProjectsFilter(projects: Project[]) {
   return {
     filters,
     setFilters,
-    industries,
-    stages,
+    fundingTypes,
     filteredProjects,
     hasActiveFilters,
     resetFilters,

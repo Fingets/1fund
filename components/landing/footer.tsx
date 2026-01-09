@@ -13,8 +13,9 @@ const quickLinks = [
 ];
 
 const legalLinks = [
-  { label: "Terms of Service", href: "#terms" },
-  { label: "Privacy Policy", href: "#privacy" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms & Conditions", href: "/terms-conditions" },
+  { label: "Code of Conduct", href: "/code-of-conduct" },
 ];
 
 export default function Footer() {

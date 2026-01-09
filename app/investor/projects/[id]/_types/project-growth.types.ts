@@ -39,6 +39,10 @@ export interface TeamMember {
   role: string;
   joined: string;
   experience: string;
+  image?: string;
+  description?: string;
+  twitter?: string;
+  linkedin?: string;
 }
 
 export interface Plan {
@@ -69,4 +73,5 @@ export interface StartupGrowthData {
   plans: Plan[];
   risks: Risk[];
   market: Market;
+  videoURL?: string;
 }
