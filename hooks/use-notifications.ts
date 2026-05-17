@@ -1,10 +1,17 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { Notification } from "@/types/notification";
 
 export type NotificationFilter = "all" | "unread" | "read";
 
-export function useNotifications(notifications: Notification[]) {
+export function useNotifications(initialNotifications: Notification[]) {
+  const [notifications, setNotifications] =
+    useState<Notification[]>(initialNotifications);
   const [filterRead, setFilterRead] = useState<NotificationFilter>("all");
+
+  // Keep local state in sync if the source list reference changes
+  useEffect(() => {
+    setNotifications(initialNotifications);
+  }, [initialNotifications]);
 
   const filteredNotifications = useMemo(() => {
     if (filterRead === "all") return notifications;
@@ -18,16 +25,13 @@ export function useNotifications(notifications: Notification[]) {
   );
 
   const handleMarkAsRead = (id: string) => {
-    const notification = notifications.find((n) => n.id === id);
-    if (notification) {
-      notification.read = true;
-    }
+    setNotifications((prev) =>
+      prev.map((n) => (n.id === id ? { ...n, read: true } : n)),
+    );
   };
 
   const handleMarkAllAsRead = () => {
-    notifications.forEach((n) => {
-      n.read = true;
-    });
+    setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
   };
 
   return {
