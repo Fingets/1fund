@@ -38,7 +38,7 @@ export default function MessagesPage() {
 
   const [selectedConversationId, setSelectedConversationId] = useState<
     string | null
-  >(conversations.length > 0 ? conversations[0].id : null);
+  >(conversations[0]?.id ?? null);
   const [newMessage, setNewMessage] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
 

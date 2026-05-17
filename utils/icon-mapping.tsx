@@ -98,7 +98,7 @@ export const iconMap: Record<string, LucideIcon> = {
  * Get a lucide-react icon component by name
  */
 export function getIcon(name: string): LucideIcon {
-  return iconMap[name] || iconMap.default;
+  return iconMap[name] ?? AlertCircle;
 }
 
 /**

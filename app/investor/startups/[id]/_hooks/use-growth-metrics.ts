@@ -14,12 +14,12 @@ export function useGrowthMetrics(monthlyGrowth: MonthlyGrowthDataPoint[]): {
   revenueGrowth: number;
 } {
   return useMemo(() => {
-    if (monthlyGrowth.length === 0) {
-      return { userGrowth: 0, revenueGrowth: 0 };
-    }
-
     const first = monthlyGrowth[0];
     const last = monthlyGrowth[monthlyGrowth.length - 1];
+
+    if (!first || !last) {
+      return { userGrowth: 0, revenueGrowth: 0 };
+    }
 
     const userGrowth = ((last.users / first.users - 1) * 100).toFixed(0);
     const revenueGrowth = ((last.revenue / first.revenue - 1) * 100).toFixed(0);

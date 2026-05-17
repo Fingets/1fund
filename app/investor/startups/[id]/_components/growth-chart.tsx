@@ -26,8 +26,10 @@ export function GrowthChart({
   // Calculate growth percentages
   const first = growthData.monthlyGrowth[0];
   const last = growthData.monthlyGrowth[growthData.monthlyGrowth.length - 1];
-  const userGrowth = ((last.users / first.users - 1) * 100).toFixed(0);
-  const revenueGrowth = ((last.revenue / first.revenue - 1) * 100).toFixed(0);
+  const userGrowth =
+    first && last ? ((last.users / first.users - 1) * 100).toFixed(0) : "0";
+  const revenueGrowth =
+    first && last ? ((last.revenue / first.revenue - 1) * 100).toFixed(0) : "0";
 
   return (
     <motion.div

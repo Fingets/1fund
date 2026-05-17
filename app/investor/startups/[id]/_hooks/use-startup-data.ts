@@ -16,7 +16,7 @@ import type { StartupGrowthData } from "../_types/startup.types";
  * Gets startup growth data for a project ID
  */
 function getStartupGrowthData(projectId: string): StartupGrowthData {
-  const defaultData = STARTUP_GROWTH_DATA["ecotech-solutions"];
+  const defaultData = STARTUP_GROWTH_DATA["ecotech-solutions"]!;
 
   // Find project to get its name/ID
   const projects = projectsData as any[];
@@ -30,14 +30,13 @@ function getStartupGrowthData(projectId: string): StartupGrowthData {
 
   // Try to match by project name (converted to slug), numeric ID, or direct slug
   const projectSlug = project.name.toLowerCase().replace(/\s+/g, "-");
-  const slugFromId = PROJECT_ID_TO_SLUG_MAP[project.id] || projectSlug;
-  const matched =
-    STARTUP_GROWTH_DATA[slugFromId] ||
-    STARTUP_GROWTH_DATA[projectSlug] ||
-    STARTUP_GROWTH_DATA[project.id] ||
-    defaultData;
-
-  return matched;
+  const slugFromId = PROJECT_ID_TO_SLUG_MAP[project.id] ?? projectSlug;
+  return (
+    STARTUP_GROWTH_DATA[slugFromId] ??
+    STARTUP_GROWTH_DATA[projectSlug] ??
+    STARTUP_GROWTH_DATA[project.id] ??
+    defaultData
+  );
 }
 
 /**

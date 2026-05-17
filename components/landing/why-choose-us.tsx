@@ -33,7 +33,7 @@ const features = [
       "Open to startups, SMEs, and social impact projects of all sizes.",
     icon: "projects",
   },
-];
+] as const;
 
 const iconMap = {
   secure: "/images/security.png",
