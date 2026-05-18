@@ -1,79 +1,17 @@
 /**
- * Dashboard Page
+ * Founder dashboard. Server component — fetches data via Supabase queries
+ * that respect RLS, then hands off to the client-side rendering shell.
  *
- * Orchestration-only page component that composes dashboard views.
- * All business logic, state management, and UI components are extracted
- * to maintain separation of concerns.
- *
- * Architecture:
- * - Data fetching: _hooks/use-dashboard-data.ts
- * - Chart logic: Reuses analytics/_hooks/use-chart-options.ts
- * - UI components: _components/
- * - Type definitions: _types/dashboard.types.ts
- * - Shared utilities: utils/format.ts, utils/time.ts (global)
+ * Chart.js needs `register` to run client-side, so the rendering moves into
+ * `<FounderDashboardClient>` which is `"use client"`.
  */
 
-"use client";
+import { requireRole } from "@/lib/auth";
+import { getFounderDashboard } from "@/lib/db/dashboard";
+import { FounderDashboardClient } from "./_components/dashboard-client";
 
-import {
-  CategoryScale,
-  Chart as ChartJS,
-  Legend,
-  LinearScale,
-  LineElement,
-  PointElement,
-  Tooltip,
-} from "chart.js";
-import {
-  DashboardHeader,
-  FundingProgressChart,
-  QuickActions,
-  RecentActivitySection,
-  SummaryCards,
-} from "./_components";
-import { useDashboardData } from "./_hooks/use-dashboard-data";
-
-// Register Chart.js components globally
-ChartJS.register(
-  CategoryScale,
-  LinearScale,
-  PointElement,
-  LineElement,
-  Tooltip,
-  Legend
-);
-
-/**
- * Dashboard Page Component
- *
- * Minimal orchestration layer that:
- * 1. Fetches data via custom hook
- * 2. Composes UI components
- * 3. Handles page layout
- */
-export default function FounderDashboard() {
-  // Data layer - single source of truth
-  const dashboardData = useDashboardData();
-
-  return (
-    <div className="space-y-6">
-      {/* Page Header */}
-      <DashboardHeader />
-
-      {/* Summary Cards */}
-      <SummaryCards summary={dashboardData.summary} />
-
-      {/* Funding Progress Chart */}
-      <FundingProgressChart data={dashboardData.fundingProgress} delay={0.2} />
-
-      {/* Recent Activity */}
-      <RecentActivitySection
-        activities={dashboardData.recentActivity}
-        delay={0.3}
-      />
-
-      {/* Quick Actions */}
-      <QuickActions delay={0.4} />
-    </div>
-  );
+export default async function FounderDashboardPage() {
+  const { user } = await requireRole("founder");
+  const data = await getFounderDashboard(user.id);
+  return <FounderDashboardClient data={data} />;
 }

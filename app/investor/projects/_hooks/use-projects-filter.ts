@@ -1,10 +1,12 @@
-/**
- * Hook for filtering projects
- * Encapsulates filtering logic and filter options
- */
-
 import { useMemo, useState } from "react";
-import type { Project, ProjectFilterState } from "../_types/project.types";
+import type { ProjectListItem } from "@/lib/db/projects";
+
+export type ProjectFilterState = {
+  fundingType: string;
+  fundingGoalMin: string;
+  fundingGoalMax: string;
+  equityAvailable: string;
+};
 
 const initialFilterState: ProjectFilterState = {
   fundingType: "",
@@ -13,10 +15,7 @@ const initialFilterState: ProjectFilterState = {
   equityAvailable: "",
 };
 
-/**
- * Hook to manage project filtering
- */
-export function useProjectsFilter(projects: Project[]) {
+export function useProjectsFilter(projects: ProjectListItem[]) {
   const [filters, setFilters] =
     useState<ProjectFilterState>(initialFilterState);
 
@@ -27,7 +26,10 @@ export function useProjectsFilter(projects: Project[]) {
 
   const filteredProjects = useMemo(() => {
     return projects.filter((project) => {
-      if (filters.fundingType && project.fundingType !== filters.fundingType) {
+      if (
+        filters.fundingType &&
+        project.fundingType !== filters.fundingType
+      ) {
         return false;
       }
       if (filters.fundingGoalMin) {
@@ -40,13 +42,15 @@ export function useProjectsFilter(projects: Project[]) {
       }
       if (filters.equityAvailable && project.fundingType === "equity") {
         const equity = parseFloat(filters.equityAvailable);
-        if ((project.equityForSale || 0) < equity) return false;
+        if ((project.equityForSale ?? 0) < equity) return false;
       }
       return true;
     });
   }, [projects, filters]);
 
-  const hasActiveFilters = Object.values(filters).some((value) => value !== "");
+  const hasActiveFilters = Object.values(filters).some(
+    (value) => value !== "",
+  );
 
   const resetFilters = () => {
     setFilters(initialFilterState);

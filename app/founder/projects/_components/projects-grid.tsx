@@ -1,15 +1,10 @@
-/**
- * Projects Grid Component
- * Displays a grid of project cards
- */
-
 "use client";
 
 import { ProjectCard } from "./project-card";
-import type { Project } from "../_types/project.types";
+import type { ProjectListItem } from "@/lib/db/projects";
 
 interface ProjectsGridProps {
-  projects: Project[];
+  projects: ProjectListItem[];
 }
 
 export function ProjectsGrid({ projects }: ProjectsGridProps) {

@@ -10,6 +10,7 @@
  * second round-trip.
  */
 
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { User } from "@supabase/supabase-js";
@@ -29,7 +30,11 @@ export type AuthContext = {
   profile: AppProfile;
 };
 
-export async function getAuthContext(): Promise<AuthContext | null> {
+// Wrapped in React `cache` so layout + page both calling this within one
+// request hit the network only once.
+export const getAuthContext = cache(_getAuthContext);
+
+async function _getAuthContext(): Promise<AuthContext | null> {
   const supabase = await createClient();
   const {
     data: { user },
