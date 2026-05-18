@@ -7,34 +7,21 @@ import Link from "next/link";
 export default function InvestorHeader({
   collapsed,
   onToggleSidebar,
+  userName,
 }: {
   collapsed?: boolean;
   onToggleSidebar?: () => void;
+  userName?: string;
 }) {
   const [query, setQuery] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const notificationsRef = useRef<HTMLDivElement>(null);
-  const [user, setUser] = useState<{ name?: string; email?: string } | null>(
-    null,
-  );
 
   const notifications = notificationsData.notifications as any[];
   const notificationsCount = useMemo(
     () => notifications.filter((n) => !n.read).length,
     [notifications],
   );
-
-  useEffect(() => {
-    try {
-      const auth = localStorage.getItem("auth");
-      if (auth) {
-        const authData = JSON.parse(auth);
-        setUser(authData?.user || null);
-      }
-    } catch (e) {
-      // Ignore
-    }
-  }, []);
 
   // Close notifications dropdown when clicking outside
   useEffect(() => {
@@ -148,9 +135,9 @@ export default function InvestorHeader({
           href="/investor/profile"
           className="h-9 w-9 flex items-center justify-center rounded-full bg-[var(--accent)]/20 border border-[var(--border)] hover:bg-[var(--accent)]/30 transition-colors"
         >
-          {user?.name ? (
+          {userName ? (
             <span className="text-xs font-medium text-[var(--accent)]">
-              {user.name.charAt(0).toUpperCase()}
+              {userName.charAt(0).toUpperCase()}
             </span>
           ) : (
             <Icon name="users" size={16} />

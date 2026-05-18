@@ -3,53 +3,54 @@
 -- Creates a handful of canned auth.users + profiles spanning all three roles,
 -- a few live projects with team/milestones/media, and a starter thread.
 --
--- This file is loaded by `supabase db reset` after migrations run.
--- Real Supabase Auth signup hashes passwords; here we insert raw rows for
--- speed during local dev. Password for every seeded user is `password123`.
+-- This file is loaded by `supabase db reset` after migrations run. The
+-- `handle_new_user` trigger (in 20260517120002_auth_triggers.sql) creates
+-- the matching public.profiles rows automatically when we insert into
+-- auth.users — we pass `role` via raw_user_meta_data so the trigger
+-- assigns each user the right role.
+--
+-- Password for every seeded user is `password123`.
 
 -- ---------------------------------------------------------------------------
--- auth.users (raw insert — local dev only)
+-- auth.users (raw insert — local dev only; production uses supabase.auth.signUp)
 -- ---------------------------------------------------------------------------
 
 insert into auth.users (
-  id, email, encrypted_password, email_confirmed_at, raw_app_meta_data,
-  raw_user_meta_data, created_at, updated_at, aud, role
+  id, email, encrypted_password, email_confirmed_at,
+  raw_app_meta_data, raw_user_meta_data,
+  created_at, updated_at, aud, role
 )
 values
   ('00000000-0000-0000-0000-000000000001', 'admin@1fund.local',
    crypt('password123', gen_salt('bf')), now(),
-   '{"provider":"email"}'::jsonb, '{"full_name":"Admin User"}'::jsonb,
+   '{"provider":"email"}'::jsonb,
+   '{"full_name":"Admin User","role":"admin"}'::jsonb,
    now(), now(), 'authenticated', 'authenticated'),
   ('00000000-0000-0000-0000-000000000002', 'founder@1fund.local',
    crypt('password123', gen_salt('bf')), now(),
-   '{"provider":"email"}'::jsonb, '{"full_name":"Alex Thompson"}'::jsonb,
+   '{"provider":"email"}'::jsonb,
+   '{"full_name":"Alex Thompson","role":"founder"}'::jsonb,
    now(), now(), 'authenticated', 'authenticated'),
   ('00000000-0000-0000-0000-000000000003', 'founder2@1fund.local',
    crypt('password123', gen_salt('bf')), now(),
-   '{"provider":"email"}'::jsonb, '{"full_name":"Sarah Chen"}'::jsonb,
+   '{"provider":"email"}'::jsonb,
+   '{"full_name":"Sarah Chen","role":"founder"}'::jsonb,
    now(), now(), 'authenticated', 'authenticated'),
   ('00000000-0000-0000-0000-000000000004', 'investor@1fund.local',
    crypt('password123', gen_salt('bf')), now(),
-   '{"provider":"email"}'::jsonb, '{"full_name":"Michael Roberts"}'::jsonb,
+   '{"provider":"email"}'::jsonb,
+   '{"full_name":"Michael Roberts","role":"investor"}'::jsonb,
    now(), now(), 'authenticated', 'authenticated'),
   ('00000000-0000-0000-0000-000000000005', 'investor2@1fund.local',
    crypt('password123', gen_salt('bf')), now(),
-   '{"provider":"email"}'::jsonb, '{"full_name":"Emily Johnson"}'::jsonb,
+   '{"provider":"email"}'::jsonb,
+   '{"full_name":"Emily Johnson","role":"investor"}'::jsonb,
    now(), now(), 'authenticated', 'authenticated')
 on conflict (id) do nothing;
 
--- ---------------------------------------------------------------------------
--- profiles
--- ---------------------------------------------------------------------------
-
-insert into public.profiles (id, role, full_name, locale, kyc_status)
-values
-  ('00000000-0000-0000-0000-000000000001', 'admin',    'Admin User',      'en', 'approved'),
-  ('00000000-0000-0000-0000-000000000002', 'founder',  'Alex Thompson',   'en', 'approved'),
-  ('00000000-0000-0000-0000-000000000003', 'founder',  'Sarah Chen',      'en', 'approved'),
-  ('00000000-0000-0000-0000-000000000004', 'investor', 'Michael Roberts', 'en', 'approved'),
-  ('00000000-0000-0000-0000-000000000005', 'investor', 'Emily Johnson',   'en', 'approved')
-on conflict (id) do nothing;
+-- public.profiles rows are created by the handle_new_user trigger above.
+-- The role-specific extension tables are NOT trigger-managed (those collect
+-- richer fields during signup), so we insert them explicitly here.
 
 insert into public.founder_profiles (profile_id, company_name, country, industry)
 values
@@ -64,7 +65,7 @@ values
 on conflict (profile_id) do nothing;
 
 -- ---------------------------------------------------------------------------
--- projects (a couple of live ones, one under review)
+-- projects
 -- ---------------------------------------------------------------------------
 
 insert into public.projects (

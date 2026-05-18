@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useTransition } from "react";
 import {
   FOUNDER_NAV_GROUPS,
   FOUNDER_NAV_SECONDARY,
 } from "@/constants/founder-nav";
 import { Icon } from "@/utils/icon-mapping";
+import { signOutAction } from "@/app/login/actions";
 
 const iconName = (label: string): string => {
   const iconMap: Record<string, string> = {
@@ -25,13 +27,12 @@ const iconName = (label: string): string => {
 
 export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
   const pathname = usePathname();
-  const router = useRouter();
+  const [isSigningOut, startSignOut] = useTransition();
 
   const logout = () => {
-    try {
-      localStorage.removeItem("auth");
-    } catch {}
-    router.replace("/login");
+    startSignOut(async () => {
+      await signOutAction();
+    });
   };
 
   return (
@@ -136,6 +137,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
           {!collapsed && (
             <button
               onClick={logout}
+              disabled={isSigningOut}
               className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm transition w-full text-left hover:bg-[var(--foreground)]/5 text-red-600"
             >
               <span className="inline-flex h-6 w-6 items-center justify-center">
@@ -147,6 +149,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
           {collapsed && (
             <button
               onClick={logout}
+              disabled={isSigningOut}
               className="flex items-center justify-center rounded-xl px-3 py-3 text-sm transition w-full text-red-600 hover:bg-[var(--foreground)]/5"
             >
               <Icon name="logout" size={20} />

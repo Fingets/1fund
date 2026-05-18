@@ -2,46 +2,16 @@
 
 import InvestorHeader from "@/components/ui/investor-header";
 import InvestorSidebar from "@/components/ui/investor-sidebar";
-import { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useState } from "react";
 
 export default function InvestorShell({
   children,
+  userName,
 }: {
   children: React.ReactNode;
+  userName: string;
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
-  const [mounted, setMounted] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-
-    const auth = localStorage.getItem("auth");
-    if (!auth && pathname !== "/login" && pathname !== "/register") {
-      router.replace("/login");
-      return;
-    }
-
-    if (auth) {
-      // Check if user is actually an investor
-      try {
-        const authData = JSON.parse(auth);
-        const userRole = authData?.user?.role?.toLowerCase();
-        if (userRole !== "investor") {
-          router.replace("/login");
-        }
-      } catch (e) {
-        router.replace("/login");
-      }
-    }
-  }, [router, pathname]);
-
-  // Prevent hydration mismatch by not rendering until mounted
-  if (!mounted) {
-    return null;
-  }
 
   return (
     <div
@@ -54,6 +24,7 @@ export default function InvestorShell({
         <InvestorHeader
           collapsed={collapsed}
           onToggleSidebar={() => setCollapsed((v) => !v)}
+          userName={userName}
         />
       </div>
       <div className="row-start-2 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">

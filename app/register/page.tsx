@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState, useTransition } from "react";
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PasswordStrength } from "@/components/ui/password-strength";
-import { register } from "@/services/auth-service";
+import { registerAction } from "./actions";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -19,29 +19,9 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isPending, startTransition] = useTransition();
   const router = useRouter();
-
-  useEffect(() => {
-    const auth = localStorage.getItem("auth");
-    if (auth) {
-      try {
-        const authData = JSON.parse(auth);
-        const userRole = authData?.user?.role?.toLowerCase();
-
-        if (userRole === "founder") {
-          router.replace("/founder/dashboard");
-        } else if (userRole === "investor") {
-          router.replace("/investor/dashboard");
-        } else if (userRole === "admin" || userRole === "administrator") {
-          router.replace("/admin/dashboard");
-        }
-      } catch (e) {
-        localStorage.removeItem("auth");
-      }
-    }
-  }, [router]);
 
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
@@ -79,7 +59,7 @@ export default function RegisterPage() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const submit = async (e?: React.FormEvent) => {
+  const submit = (e?: React.FormEvent) => {
     e?.preventDefault();
 
     if (!validateForm()) {
@@ -87,31 +67,38 @@ export default function RegisterPage() {
       return;
     }
 
-    setLoading(true);
-    try {
-      const res = await register(name.trim(), email.trim(), password, role);
-      toast.success(`Successfully registered as ${role}!`);
-      localStorage.setItem(
-        "auth",
-        JSON.stringify({ user: res.user, token: "mock" })
-      );
+    startTransition(async () => {
+      const result = await registerAction({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+        role,
+      });
 
-      if (role === "founder") {
-        router.push("/founder/dashboard");
-      } else {
-        router.push("/investor/dashboard");
+      if ("error" in result) {
+        toast.error(result.error);
+        if (
+          result.error.toLowerCase().includes("email") ||
+          result.error.toLowerCase().includes("registered") ||
+          result.error.toLowerCase().includes("exists")
+        ) {
+          setErrors({ email: result.error });
+        }
+        return;
       }
-    } catch (e: any) {
-      const errorMessage =
-        e?.message || "Registration failed. Please try again.";
-      toast.error(errorMessage);
 
-      if (errorMessage.includes("email") || errorMessage.includes("exists")) {
-        setErrors({ email: errorMessage });
+      if (result.needsVerification) {
+        toast.success(
+          "Account created. Check your email for a confirmation link.",
+        );
+        router.push("/login");
+        return;
       }
-    } finally {
-      setLoading(false);
-    }
+
+      toast.success(`Welcome to 1Fund, ${name.trim().split(" ")[0]}!`);
+      router.push(result.redirectTo);
+      router.refresh();
+    });
   };
 
   return (
@@ -320,13 +307,13 @@ export default function RegisterPage() {
               >
                 <motion.button
                   type="submit"
-                  disabled={loading}
-                  whileHover={{ scale: loading ? 1 : 1.02 }}
-                  whileTap={{ scale: loading ? 1 : 0.98 }}
+                  disabled={isPending}
+                  whileHover={{ scale: isPending ? 1 : 1.02 }}
+                  whileTap={{ scale: isPending ? 1 : 0.98 }}
                   className="relative w-full border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="relative z-10">
-                    {loading ? "Creating Account..." : "Create Account"}
+                    {isPending ? "Creating Account..." : "Create Account"}
                   </span>
                   {/* Double outline effect */}
                   <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>

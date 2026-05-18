@@ -1,44 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useState, useTransition } from "react";
 import { motion } from "framer-motion";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
-import { login } from "@/services/auth-service";
+import { loginAction } from "./actions";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
 export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginPageInner />
+    </Suspense>
+  );
+}
+
+function LoginPageInner() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [rememberMe, setRememberMe] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
-    {}
+    {},
   );
+  const [isPending, startTransition] = useTransition();
   const router = useRouter();
-
-  useEffect(() => {
-    const auth = localStorage.getItem("auth");
-    if (auth) {
-      try {
-        const authData = JSON.parse(auth);
-        const role = authData?.user?.role?.toLowerCase();
-
-        if (role === "founder") {
-          router.replace("/founder/dashboard");
-        } else if (role === "investor") {
-          router.replace("/investor/dashboard");
-        } else if (role === "admin" || role === "administrator") {
-          router.replace("/admin/dashboard");
-        }
-      } catch (e) {
-        localStorage.removeItem("auth");
-      }
-    }
-  }, [router]);
+  const next = useSearchParams().get("next");
 
   const validateForm = () => {
     const newErrors: { email?: string; password?: string } = {};
@@ -59,64 +47,31 @@ export default function LoginPage() {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e?: React.FormEvent) => {
+  const handleSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();
+    if (!validateForm()) return;
 
-    if (!validateForm()) {
-      return;
-    }
+    startTransition(async () => {
+      const result = await loginAction({ email, password, next });
 
-    setLoading(true);
-    try {
-      const res = await login(email, password);
-      localStorage.setItem("auth", JSON.stringify(res));
-
-      if (rememberMe) {
-        localStorage.setItem("rememberEmail", email);
-      } else {
-        localStorage.removeItem("rememberEmail");
+      if ("error" in result) {
+        toast.error(result.error);
+        if (
+          result.error.toLowerCase().includes("email") ||
+          result.error.toLowerCase().includes("not found")
+        ) {
+          setErrors({ email: result.error });
+        } else {
+          setErrors({ password: result.error });
+        }
+        return;
       }
 
       toast.success("Welcome back!");
-
-      const role = res.user?.role?.toLowerCase();
-      if (role === "founder") {
-        router.push("/founder/dashboard");
-      } else if (role === "investor") {
-        router.push("/investor/dashboard");
-      } else if (role === "admin" || role === "administrator") {
-        router.push("/admin/dashboard");
-      } else {
-        router.push("/");
-      }
-    } catch (e: any) {
-      const errorMessage =
-        e?.message || "Login failed. Please check your credentials.";
-      toast.error(errorMessage);
-
-      if (
-        errorMessage.includes("email") ||
-        errorMessage.includes("not found")
-      ) {
-        setErrors({ email: errorMessage });
-      } else if (
-        errorMessage.includes("password") ||
-        errorMessage.includes("credentials")
-      ) {
-        setErrors({ password: errorMessage });
-      }
-    } finally {
-      setLoading(false);
-    }
+      router.push(result.redirectTo);
+      router.refresh();
+    });
   };
-
-  useEffect(() => {
-    const rememberedEmail = localStorage.getItem("rememberEmail");
-    if (rememberedEmail) {
-      setEmail(rememberedEmail);
-      setRememberMe(true);
-    }
-  }, []);
 
   return (
     <div className="min-h-screen flex">
@@ -222,19 +177,8 @@ export default function LoginPage() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.3 }}
-                className="flex items-center justify-between"
+                className="flex items-center justify-end"
               >
-                <label className="flex items-center gap-2 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-[var(--border)] text-[var(--foreground)] focus:ring-[var(--foreground)] focus:ring-offset-0 cursor-pointer"
-                  />
-                  <span className="text-sm text-[var(--muted)] group-hover:text-[var(--foreground)] transition-colors">
-                    Remember me
-                  </span>
-                </label>
                 <button
                   type="button"
                   onClick={() =>
@@ -253,13 +197,13 @@ export default function LoginPage() {
               >
                 <motion.button
                   type="submit"
-                  disabled={loading}
-                  whileHover={{ scale: loading ? 1 : 1.02 }}
-                  whileTap={{ scale: loading ? 1 : 0.98 }}
+                  disabled={isPending}
+                  whileHover={{ scale: isPending ? 1 : 1.02 }}
+                  whileTap={{ scale: isPending ? 1 : 0.98 }}
                   className="relative w-full border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="relative z-10">
-                    {loading ? "Signing in..." : "Sign in"}
+                    {isPending ? "Signing in..." : "Sign in"}
                   </span>
                   {/* Double outline effect */}
                   <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
@@ -273,7 +217,7 @@ export default function LoginPage() {
                 className="text-center pt-4"
               >
                 <p className="text-sm text-[var(--muted)]">
-                  Don't have an account?{" "}
+                  Don&apos;t have an account?{" "}
                   <Link
                     href="/register"
                     className="text-[var(--foreground)] font-medium hover:underline"
