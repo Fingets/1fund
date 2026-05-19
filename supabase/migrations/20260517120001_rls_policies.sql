@@ -47,12 +47,19 @@ create policy profiles_insert_self
   on public.profiles for insert to authenticated
   with check (id = auth.uid());
 
--- Users update their OWN profile, but cannot change role or kyc_status.
--- (Those mutations happen via server actions using the service role.)
+-- Users update their OWN profile.
+-- IMPORTANT: column-level grants below restrict UPDATE to non-sensitive
+-- columns only. Role and kyc_status are server-only — RLS alone does not
+-- block column writes, so we use Postgres column privileges in addition.
 create policy profiles_update_self
   on public.profiles for update to authenticated
   using (id = auth.uid())
   with check (id = auth.uid());
+
+-- Lock role + kyc_status to service-role / admin only. Users may freely
+-- update full_name, locale, and avatar_path within their own row.
+revoke update on public.profiles from authenticated, anon;
+grant update (full_name, locale, avatar_path) on public.profiles to authenticated;
 
 -- Admins can update any profile (for KYC overrides, role changes).
 create policy profiles_admin_all
@@ -86,6 +93,17 @@ create policy investor_profiles_modify_self
   on public.investor_profiles for all to authenticated
   using (profile_id = auth.uid())
   with check (profile_id = auth.uid());
+
+-- Lock `accredited` to admin/service-role only. Self-attested accreditation
+-- would let an investor unlock investor-only privileges (Phase 2+).
+-- Users may still update everything else on their investor profile.
+revoke update on public.investor_profiles from authenticated, anon;
+grant update (
+  investor_type,
+  investment_focus,
+  investment_range_uzs_min,
+  investment_range_uzs_max
+) on public.investor_profiles to authenticated;
 
 create policy investor_profiles_admin_all
   on public.investor_profiles for all to authenticated
@@ -293,7 +311,13 @@ create policy messages_insert_self_in_thread
     and public.is_thread_participant(thread_id)
   );
 
--- Read receipts: mark messages as read in your own threads.
+-- Read receipts: mark messages as read in your own threads. The column
+-- privilege below limits UPDATE to `read_at` only — without it the policy
+-- would let a participant rewrite the body or sender of any message in
+-- their threads.
+revoke update on public.messages from authenticated, anon;
+grant update (read_at) on public.messages to authenticated;
+
 create policy messages_update_read_receipt
   on public.messages for update to authenticated
   using (public.is_thread_participant(thread_id))

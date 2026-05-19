@@ -8,6 +8,25 @@
 -- speed during local dev. Password for every seeded user is `password123`.
 
 -- ---------------------------------------------------------------------------
+-- Safety guard: refuse to seed if non-test users already exist.
+-- All seeded accounts use the @1fund.local domain. The presence of any
+-- other email in auth.users is strong evidence we'd be polluting a real
+-- environment (e.g. accidental `supabase db reset --linked` against prod).
+-- ---------------------------------------------------------------------------
+
+do $$
+begin
+  if exists (
+    select 1 from auth.users
+    where email is not null and email not like '%@1fund.local'
+  ) then
+    raise exception
+      'seed.sql aborted: non-test users already exist in auth.users. '
+      'This file is for local dev and staging resets only.';
+  end if;
+end $$;
+
+-- ---------------------------------------------------------------------------
 -- auth.users (raw insert — local dev only)
 -- ---------------------------------------------------------------------------
 
