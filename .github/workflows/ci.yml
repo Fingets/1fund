@@ -10,40 +10,70 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+# Each gate is its own job so branch protection rules can require them
+# individually (a `continue-on-error: true` step makes the *whole job* succeed
+# regardless of failure, which means branch protection can never gate on it).
+# Format and lint stay advisory (the existing tree has ~78 formatting and
+# ~124 lint issues that pre-date this CI). Flip `continue-on-error: false`
+# after the baseline cleanup PR.
+
 jobs:
-  verify:
-    name: Lint, typecheck, build
+  format:
+    name: Prettier
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
+    timeout-minutes: 5
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: yarn
-
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-
-      # Format and lint are advisory until the baseline cleanup PR lands.
-      # The codebase currently has ~78 formatting and ~124 lint issues
-      # that pre-date this CI. Once those are fixed, remove `continue-on-error`.
+      - run: yarn install --frozen-lockfile
       - name: Format check (advisory)
         run: yarn format:check
         continue-on-error: true
 
+  lint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - run: yarn install --frozen-lockfile
       - name: Lint (advisory)
         run: yarn lint
         continue-on-error: true
 
-      - name: Typecheck
-        run: yarn tsc --noEmit
+  typecheck:
+    name: Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn tsc --noEmit
 
-      - name: Build
-        run: yarn build
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      - run: yarn build
         env:
           NEXT_PUBLIC_BASE_URL: http://localhost:3000
+          NEXT_PUBLIC_SENTRY_DSN: ""
+          NEXT_PUBLIC_POSTHOG_KEY: ""
