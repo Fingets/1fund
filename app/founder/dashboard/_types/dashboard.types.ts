@@ -5,8 +5,8 @@
 
 export interface DashboardSummary {
   totalProjects: number;
+  liveProjects: number;
   totalFundsRaised: number;
-  totalEquitySold: number;
   activeInvestors: number;
 }
 

@@ -16,8 +16,8 @@ import { createClient } from "@/lib/supabase/server";
 
 export type FounderSummary = {
   totalProjects: number;
+  liveProjects: number;
   totalFundsRaised: number;
-  totalEquitySold: number;
   activeInvestors: number;
 };
 
@@ -61,15 +61,30 @@ export async function getFounderDashboard(
 
   if (projectsError) throw projectsError;
 
-  const projectIds = (projects ?? []).map((p) => p.id);
+  type ProjectRow = {
+    id: string;
+    name: string;
+    funds_raised_uzs: number | string;
+    equity_sold: number | string;
+    status: "draft" | "under_review" | "live" | "funded" | "closed" | "rejected";
+  };
+  const rows = (projects ?? []) as ProjectRow[];
+  const projectIds = rows.map((p) => p.id);
+  // funds_raised only counts on projects that actually raised — drafts and
+  // rejected projects have $0 anyway, but we filter explicitly so a future
+  // bug populating `funds_raised_uzs` on a rejected project can't inflate
+  // the headline number.
+  const RAISING_STATUSES: ProjectRow["status"][] = ["live", "funded", "closed"];
+  const raisingProjects = rows.filter((p) =>
+    RAISING_STATUSES.includes(p.status),
+  );
   const summary: FounderSummary = {
-    totalProjects: projects?.length ?? 0,
-    totalFundsRaised: (projects ?? []).reduce(
+    totalProjects: rows.length,
+    liveProjects: rows.filter(
+      (p) => p.status === "live" || p.status === "funded",
+    ).length,
+    totalFundsRaised: raisingProjects.reduce(
       (acc, p) => acc + Number(p.funds_raised_uzs ?? 0),
-      0,
-    ),
-    totalEquitySold: (projects ?? []).reduce(
-      (acc, p) => acc + Number(p.equity_sold ?? 0),
       0,
     ),
     activeInvestors: 0,
@@ -99,20 +114,15 @@ export async function getFounderDashboard(
       engagementRate: 0,
       uniqueInvestorsViewed: 0,
     },
-    fundingProgress: await getFounderFundingProgress(founderId, supabase),
+    fundingProgress: await getFounderFundingProgress(projectIds, supabase),
     recentActivity: [],
   };
 }
 
 async function getFounderFundingProgress(
-  founderId: string,
+  projectIds: string[],
   supabase: Awaited<ReturnType<typeof createClient>>,
 ): Promise<FundingProgressPoint[]> {
-  const { data: projects } = await supabase
-    .from("projects")
-    .select("id")
-    .eq("founder_id", founderId);
-  const projectIds = (projects ?? []).map((p) => p.id);
   if (projectIds.length === 0) return [];
 
   const { data: investments } = await supabase
@@ -123,7 +133,7 @@ async function getFounderFundingProgress(
 
   const buckets = new Map<string, number>();
   for (const row of investments ?? []) {
-    const month = (row.created_at as string).slice(0, 7); // YYYY-MM
+    const month = (row.created_at as string).slice(0, 7); // YYYY-MM (UTC)
     buckets.set(month, (buckets.get(month) ?? 0) + Number(row.amount_uzs));
   }
   return Array.from(buckets.entries())
