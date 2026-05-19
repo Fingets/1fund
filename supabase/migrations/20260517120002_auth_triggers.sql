@@ -18,12 +18,16 @@ declare
   v_full_name text;
   v_locale text;
 begin
-  -- Validate role; default to 'investor' if missing or unknown.
-  begin
-    v_role := coalesce(new.raw_user_meta_data ->> 'role', 'investor')::public.user_role;
-  exception when invalid_text_representation then
-    v_role := 'investor';
-  end;
+  -- Role assignment from signup metadata. `raw_user_meta_data` is
+  -- client-supplied so we ONLY honor the two self-service roles. The
+  -- 'admin' enum value is server-only — admins are minted by an admin
+  -- shell that updates `raw_app_meta_data` directly. Casting 'admin' here
+  -- would let any caller of supabase.auth.signUp self-assign admin.
+  case new.raw_user_meta_data ->> 'role'
+    when 'founder' then v_role := 'founder';
+    when 'investor' then v_role := 'investor';
+    else v_role := 'investor';
+  end case;
 
   v_full_name := coalesce(
     nullif(trim(new.raw_user_meta_data ->> 'full_name'), ''),
