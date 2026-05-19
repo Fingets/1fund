@@ -68,6 +68,18 @@ values
 on conflict (id) do nothing;
 
 -- public.profiles rows are created by the handle_new_user trigger above.
+-- The trigger intentionally REFUSES the 'admin' role from raw_user_meta_data
+-- (so a client signing up cannot self-assign admin). Promote the seeded
+-- admin user manually — running as the postgres role bypasses the
+-- column-level UPDATE restriction on profiles.role.
+update public.profiles
+  set role = 'admin'
+  where id = '00000000-0000-0000-0000-000000000001';
+update auth.users
+  set raw_app_meta_data =
+    coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"admin"}'::jsonb
+  where id = '00000000-0000-0000-0000-000000000001';
+
 -- The role-specific extension tables are NOT trigger-managed (those collect
 -- richer fields during signup), so we insert them explicitly here.
 

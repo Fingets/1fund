@@ -5,6 +5,27 @@ import { createClient } from "@/lib/supabase/server";
 
 export type LoginResult = { error: string } | { ok: true; redirectTo: string };
 
+/**
+ * Allow only same-origin paths in the `next` query param. Rejects:
+ *   - empty / null / undefined
+ *   - protocol-prefixed URLs ("http://...", "javascript:...")
+ *   - protocol-relative paths ("//evil.com" → browser interprets as scheme-less URL)
+ *   - backslash escapes ("/\\evil.com" — some browsers normalize to //)
+ *   - paths containing a scheme like "/javascript:alert(1)"
+ *
+ * Returns null when the input isn't a safe relative path so callers can fall
+ * back to the role-based dashboard.
+ */
+function sanitizeRedirect(next: string | null | undefined): string | null {
+  if (!next) return null;
+  if (typeof next !== "string") return null;
+  if (!next.startsWith("/")) return null;
+  if (next.startsWith("//")) return null;
+  if (next.startsWith("/\\")) return null;
+  if (/^\/[a-z]+:/i.test(next)) return null;
+  return next;
+}
+
 export async function loginAction(formData: {
   email: string;
   password: string;
@@ -29,7 +50,7 @@ export async function loginAction(formData: {
   const fallback =
     role === "admin" ? "/admin/dashboard" : `/${role}/dashboard`;
 
-  return { ok: true, redirectTo: formData.next || fallback };
+  return { ok: true, redirectTo: sanitizeRedirect(formData.next) ?? fallback };
 }
 
 export async function signOutAction(): Promise<never> {
