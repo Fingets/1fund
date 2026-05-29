@@ -172,3 +172,248 @@ export async function getProjectBySlug(
   const row = data as unknown as RowWithFounder;
   return toListItem(row, row.founder?.full_name ?? "Unknown founder");
 }
+
+// ---------------------------------------------------------------------------
+// Founder project detail
+// ---------------------------------------------------------------------------
+
+/** Maps the DB funding_type enum onto the legacy UI union the detail
+ * components switch on. `debt`/`donation` have no dedicated UI yet, so they
+ * fall back to the equity layout (seed data is all equity for now). */
+function toLegacyFundingType(
+  t: ProjectRow["funding_type"],
+): "equity" | "crowdfunding" | "reward-based" {
+  if (t === "reward") return "reward-based";
+  return "equity";
+}
+
+export type DetailTeamMember = {
+  name: string;
+  role: string;
+  description: string;
+  image?: string;
+  twitter?: string;
+  linkedin?: string;
+};
+
+export type DetailMilestone = {
+  id: string;
+  title: string;
+  description: string;
+  deadline: string;
+  completion?: number;
+};
+
+export type ProjectInvestor = {
+  id: string;
+  investorId: string;
+  investorName: string;
+  investorEmail?: string;
+  amountInvested: number;
+  equityOwned: number;
+  investmentDate: string;
+  status: string;
+};
+
+/** Superset of the fields the founder detail components read. Intentionally
+ * shaped to satisfy the legacy `Project` type in
+ * `app/founder/projects/_types/project.types.ts` so those components don't
+ * need to change. */
+export type FounderProjectDetail = {
+  id: string;
+  name: string;
+  description: string;
+  fullDescription?: string;
+  fundingType: "equity" | "crowdfunding" | "reward-based";
+  fundingGoal: number;
+  fundsRaised: number;
+  images: string[];
+  tags: string[];
+  campaignEndDate?: string;
+  equityForSale?: number;
+  equitySold?: number;
+  equityRemaining?: number;
+  problem?: string;
+  solution?: string;
+  mission?: string;
+  vision?: string;
+  team: DetailTeamMember[];
+  milestones: DetailMilestone[];
+  investorCount: number;
+};
+
+type DetailRow = ProjectRow & {
+  problem: string | null;
+  solution: string | null;
+  mission: string | null;
+  vision: string | null;
+  team_members: Array<{
+    name: string;
+    role: string;
+    bio: string | null;
+    image_path: string | null;
+    twitter: string | null;
+    linkedin: string | null;
+    order_idx: number;
+  }> | null;
+  milestones: Array<{
+    id: string;
+    title: string;
+    description: string | null;
+    deadline: string | null;
+    completion_percent: number | null;
+  }> | null;
+  project_media: Array<{
+    storage_path: string | null;
+    external_url: string | null;
+    kind: "image" | "video";
+    order_idx: number;
+  }> | null;
+};
+
+const STATUS_LABEL: Record<string, string> = {
+  escrowed: "Confirmed",
+  released: "Released",
+  pending: "Pending",
+  refunded: "Refunded",
+  failed: "Failed",
+};
+
+/**
+ * Full project detail for the founder's own project view, including team,
+ * milestones, media, and the investor cap table. RLS scopes this to the
+ * founder's own projects (and admins); returns null if not found or hidden.
+ */
+export async function getFounderProjectDetail(
+  projectId: string,
+  founderId: string,
+): Promise<{ project: FounderProjectDetail; investors: ProjectInvestor[] } | null> {
+  const supabase = await createClient();
+
+  // Scope to the owner explicitly: the founder detail view is the "my
+  // project" view. Without the founder_id filter a founder could load
+  // another founder's *live* project at their own /founder/projects/[id]
+  // URL (RLS exposes live projects to everyone). Belt to the RLS suspenders.
+  const { data, error } = await supabase
+    .from("projects")
+    .select(
+      `
+        *,
+        team_members(name, role, bio, image_path, twitter, linkedin, order_idx),
+        milestones(id, title, description, deadline, completion_percent),
+        project_media(storage_path, external_url, kind, order_idx)
+      `,
+    )
+    .eq("id", projectId)
+    .eq("founder_id", founderId)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) return null;
+
+  const row = data as unknown as DetailRow;
+
+  const equityForSale = row.equity_for_sale ?? undefined;
+  const equitySold = equityForSale === undefined ? undefined : row.equity_sold;
+
+  const team: DetailTeamMember[] = (row.team_members ?? [])
+    .slice()
+    .sort((a, b) => a.order_idx - b.order_idx)
+    .map((m) => ({
+      name: m.name,
+      role: m.role,
+      description: m.bio ?? "",
+      image: m.image_path ?? undefined,
+      twitter: m.twitter ?? undefined,
+      linkedin: m.linkedin ?? undefined,
+    }));
+
+  const milestones: DetailMilestone[] = (row.milestones ?? []).map((m) => ({
+    id: m.id,
+    title: m.title,
+    description: m.description ?? "",
+    deadline: m.deadline ?? "",
+    completion: m.completion_percent ?? undefined,
+  }));
+
+  const images: string[] = (row.project_media ?? [])
+    .filter((m) => m.kind === "image")
+    .sort((a, b) => a.order_idx - b.order_idx)
+    .map((m) => m.external_url ?? m.storage_path ?? "")
+    .filter((url) => url.length > 0);
+
+  // Investor cap table. RLS (`investments_select_into_own_project`) only
+  // returns rows for projects this founder owns. Empty until Phase 3 wires
+  // the real investment flow.
+  const { data: investmentRows, error: invError } = await supabase
+    .from("investments")
+    .select(
+      `
+        id, amount_uzs, status, created_at, investor_id,
+        investor:profiles!investments_investor_id_fkey(full_name)
+      `,
+    )
+    .eq("project_id", projectId)
+    .in("status", ["escrowed", "released"])
+    .order("created_at", { ascending: false });
+
+  if (invError) throw invError;
+
+  type InvRow = {
+    id: string;
+    amount_uzs: number;
+    status: string;
+    created_at: string;
+    investor_id: string;
+    investor: { full_name: string } | null;
+  };
+  const investors: ProjectInvestor[] = (
+    (investmentRows ?? []) as unknown as InvRow[]
+  ).map((r) => {
+    const equityOwned =
+      equityForSale && row.funding_goal_uzs > 0
+        ? Math.round(
+            (Number(r.amount_uzs) / Number(row.funding_goal_uzs)) *
+              equityForSale *
+              100,
+          ) / 100
+        : 0;
+    return {
+      id: r.id,
+      investorId: r.investor_id,
+      investorName: r.investor?.full_name ?? "Investor",
+      amountInvested: Number(r.amount_uzs),
+      equityOwned,
+      investmentDate: r.created_at,
+      status: STATUS_LABEL[r.status] ?? r.status,
+    };
+  });
+
+  const project: FounderProjectDetail = {
+    id: row.id,
+    name: row.name,
+    description: row.short_description,
+    fullDescription: row.full_description ?? undefined,
+    fundingType: toLegacyFundingType(row.funding_type),
+    fundingGoal: row.funding_goal_uzs,
+    fundsRaised: row.funds_raised_uzs,
+    images,
+    tags: row.tags ?? [],
+    campaignEndDate: row.campaign_end_date ?? undefined,
+    equityForSale,
+    equitySold,
+    equityRemaining:
+      equityForSale !== undefined && equitySold !== undefined
+        ? Math.max(0, equityForSale - equitySold)
+        : undefined,
+    problem: row.problem ?? undefined,
+    solution: row.solution ?? undefined,
+    mission: row.mission ?? undefined,
+    vision: row.vision ?? undefined,
+    team,
+    milestones,
+    investorCount: investors.length,
+  };
+
+  return { project, investors };
+}

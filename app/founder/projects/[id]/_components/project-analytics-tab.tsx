@@ -23,8 +23,7 @@ import {
   useDoughnutChartOptions,
   CHART_COLORS,
 } from "@/app/founder/analytics/_hooks/use-chart-options";
-import projectInvestorsData from "@/mock/projectInvestors.json";
-import type { Project } from "../../_types/project.types";
+import type { FounderProjectDetail, ProjectInvestor } from "@/lib/db/projects";
 
 // Register Chart.js components
 ChartJS.register(
@@ -38,14 +37,15 @@ ChartJS.register(
 );
 
 interface ProjectAnalyticsTabProps {
-  project: Project;
+  project: FounderProjectDetail;
+  investors: ProjectInvestor[];
 }
 
-export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
-  // Get investors for this project
-  const projectInvestors = useMemo(() => {
-    return projectInvestorsData.filter((inv) => inv.projectId === project.id);
-  }, [project.id]);
+export function ProjectAnalyticsTab({
+  project,
+  investors,
+}: ProjectAnalyticsTabProps) {
+  const projectInvestors = investors;
 
   // Calculate funding over time for this project
   const fundingOverTime = useMemo(() => {

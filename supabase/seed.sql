@@ -141,12 +141,30 @@ values
   ('10000000-0000-0000-0000-000000000002', 'Sarah Chen',    'CEO & Co-founder', 'Stanford MD/MBA.',           0)
 on conflict do nothing;
 
-insert into public.milestones (project_id, title, description, deadline, status)
+insert into public.milestones (project_id, title, description, deadline, status, completion_percent)
 values
-  ('10000000-0000-0000-0000-000000000001', 'Pilot deployment',      'Deploy on 10 commercial rooftops.', '2026-09-30', 'in_progress'),
-  ('10000000-0000-0000-0000-000000000001', 'Manufacturing partner', 'Sign with Tashkent solar plant.',   '2026-12-31', 'pending'),
-  ('10000000-0000-0000-0000-000000000002', 'FDA filing',            'Submit Class II application.',      '2026-11-15', 'pending')
+  ('10000000-0000-0000-0000-000000000001', 'Pilot deployment',      'Deploy on 10 commercial rooftops.', '2026-09-30', 'in_progress', 60),
+  ('10000000-0000-0000-0000-000000000001', 'Manufacturing partner', 'Sign with Tashkent solar plant.',   '2026-12-31', 'pending',     10),
+  ('10000000-0000-0000-0000-000000000002', 'FDA filing',            'Submit Class II application.',      '2026-11-15', 'pending',     25)
 on conflict do nothing;
+
+-- ---------------------------------------------------------------------------
+-- Narrative pitch fields (problem/solution/mission/vision) for live projects
+-- ---------------------------------------------------------------------------
+
+update public.projects set
+  problem  = 'Conventional solar panels lose 25-40% of potential output to heat and poor light capture, making solar uneconomical in many climates.',
+  solution = 'A nanostructured coating that lifts panel efficiency by ~40% while cutting per-watt manufacturing cost, validated across three pilot sites.',
+  mission  = 'Make clean solar power the cheapest energy source in Central Asia.',
+  vision   = 'A region powered predominantly by locally manufactured, high-efficiency solar.'
+where id = '10000000-0000-0000-0000-000000000001';
+
+update public.projects set
+  problem  = 'Late diagnosis drives the majority of preventable disease cost; specialist screening is scarce and slow outside major cities.',
+  solution = 'An AI diagnostics platform trained on millions of records that flags early-stage anomalies for clinician review in minutes.',
+  mission  = 'Bring early, affordable disease detection to underserved populations.',
+  vision   = 'Every clinic, anywhere, with specialist-grade screening at the point of care.'
+where id = '10000000-0000-0000-0000-000000000002';
 
 -- ---------------------------------------------------------------------------
 -- A sample thread + messages

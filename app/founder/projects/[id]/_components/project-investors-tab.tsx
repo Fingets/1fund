@@ -13,21 +13,18 @@ import DataEmpty from "@/components/ui/data-empty";
 import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
 import { formatPercentage } from "@/utils/format";
-import projectInvestorsData from "@/mock/projectInvestors.json";
-import type { Investor } from "@/app/founder/investors/_types/investors.types";
-import type { Project } from "../../_types/project.types";
+import type { FounderProjectDetail, ProjectInvestor } from "@/lib/db/projects";
 
 interface ProjectInvestorsTabProps {
-  project: Project;
+  project: FounderProjectDetail;
+  investors: ProjectInvestor[];
 }
 
-export function ProjectInvestorsTab({ project }: ProjectInvestorsTabProps) {
-  // Get investors for this project
-  const projectInvestors = useMemo(() => {
-    return projectInvestorsData.filter(
-      (inv) => inv.projectId === project.id,
-    ) as Investor[];
-  }, [project.id]);
+export function ProjectInvestorsTab({
+  project,
+  investors,
+}: ProjectInvestorsTabProps) {
+  const projectInvestors = investors;
 
   // Calculate summary stats
   const summaryStats = useMemo(() => {
