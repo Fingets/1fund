@@ -1,16 +1,16 @@
 /**
  * Milestones & Progress Component
- * Displays project milestones timeline
+ * Renders the project's real milestones (DB-backed) as a timeline.
  */
 
 "use client";
 
 import { motion } from "framer-motion";
 import { Icon } from "@/utils/icon-mapping";
-import type { Milestone } from "../_types/project-growth.types";
+import type { InvestorMilestone } from "@/lib/db/projects";
 
 interface MilestonesSectionProps {
-  milestones: Milestone[];
+  milestones: InvestorMilestone[];
   delay?: number;
 }
 
@@ -30,13 +30,13 @@ export function MilestonesSection({
       </h3>
       <div className="space-y-3">
         {milestones.map((milestone, index) => (
-          <div key={index} className="flex items-start gap-3">
+          <div key={milestone.id} className="flex items-start gap-3">
             <div className="flex flex-col items-center pt-0.5">
               <div
                 className={`w-2.5 h-2.5 rounded-full ${
                   milestone.status === "completed"
                     ? "bg-[var(--accent)]"
-                    : milestone.status === "in-progress"
+                    : milestone.status === "in_progress"
                       ? "bg-yellow-500"
                       : "bg-[var(--border)]"
                 }`}
@@ -63,19 +63,21 @@ export function MilestonesSection({
                     className="text-[var(--accent)] flex-shrink-0"
                   />
                 )}
-                {milestone.status === "in-progress" && (
+                {milestone.status === "in_progress" && (
                   <span className="text-xs px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-600 flex-shrink-0">
                     In Progress
                   </span>
                 )}
               </div>
-              <div className="text-xs text-[var(--muted)]">
-                {new Date(milestone.date).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
-              </div>
+              {milestone.deadline && (
+                <div className="text-xs text-[var(--muted)]">
+                  {new Date(milestone.deadline).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </div>
+              )}
             </div>
           </div>
         ))}

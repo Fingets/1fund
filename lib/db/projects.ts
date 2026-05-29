@@ -417,3 +417,152 @@ export async function getFounderProjectDetail(
 
   return { project, investors };
 }
+
+// ---------------------------------------------------------------------------
+// Investor project detail (public, read-only)
+// ---------------------------------------------------------------------------
+
+export type InvestorMilestone = {
+  id: string;
+  title: string;
+  description: string;
+  deadline: string | null;
+  status: "pending" | "in_progress" | "completed" | "missed";
+  completion?: number;
+};
+
+/** Fields the (de-fabricated) investor detail page renders. Real, DB-backed
+ * data only — the previous fabricated financials/market/roadmap sections were
+ * removed in Phase 1.3c. */
+export type InvestorProjectDetail = {
+  id: string;
+  slug: string;
+  name: string;
+  description: string;
+  shortDescription: string;
+  fullDescription?: string;
+  fundingType: "equity" | "crowdfunding" | "reward-based";
+  fundingGoal: number;
+  fundsRaised: number;
+  progress: number;
+  thumbnailURL: string;
+  videoURL?: string;
+  tags: string[];
+  founder: string;
+  equityForSale?: number;
+  equitySold?: number;
+  equityRemaining?: number;
+  campaignEndDate?: string;
+  problem?: string;
+  solution?: string;
+  mission?: string;
+  vision?: string;
+  team: DetailTeamMember[];
+  milestones: InvestorMilestone[];
+};
+
+/**
+ * Project detail for the public investor view. RLS (`projects_select_public`)
+ * scopes this to live/funded projects, so a draft or under-review project
+ * returns null even with a valid id. No owner check — investors browse any
+ * live project.
+ */
+export async function getInvestorProjectDetail(
+  projectId: string,
+): Promise<InvestorProjectDetail | null> {
+  const supabase = await createClient();
+
+  const { data, error } = await supabase
+    .from("projects")
+    .select(
+      `
+        *,
+        founder:profiles!projects_founder_id_fkey(full_name),
+        team_members(name, role, bio, image_path, twitter, linkedin, order_idx),
+        milestones(id, title, description, deadline, status, completion_percent),
+        project_media(storage_path, external_url, kind, order_idx)
+      `,
+    )
+    .eq("id", projectId)
+    .in("status", ["live", "funded"])
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!data) return null;
+
+  type Row = Omit<DetailRow, "milestones"> & {
+    founder: { full_name: string } | null;
+    milestones: Array<{
+      id: string;
+      title: string;
+      description: string | null;
+      deadline: string | null;
+      status: "pending" | "in_progress" | "completed" | "missed";
+      completion_percent: number | null;
+    }> | null;
+  };
+  const row = data as unknown as Row;
+
+  const equityForSale = row.equity_for_sale ?? undefined;
+  const equitySold = equityForSale === undefined ? undefined : row.equity_sold;
+
+  const team: DetailTeamMember[] = (row.team_members ?? [])
+    .slice()
+    .sort((a, b) => a.order_idx - b.order_idx)
+    .map((m) => ({
+      name: m.name,
+      role: m.role,
+      description: m.bio ?? "",
+      image: m.image_path ?? undefined,
+      twitter: m.twitter ?? undefined,
+      linkedin: m.linkedin ?? undefined,
+    }));
+
+  const milestones: InvestorMilestone[] = (row.milestones ?? [])
+    .slice()
+    .sort((a, b) => (a.deadline ?? "").localeCompare(b.deadline ?? ""))
+    .map((m) => ({
+      id: m.id,
+      title: m.title,
+      description: m.description ?? "",
+      deadline: m.deadline,
+      status: m.status,
+      completion: m.completion_percent ?? undefined,
+    }));
+
+  return {
+    id: row.id,
+    slug: row.slug,
+    name: row.name,
+    description: row.short_description,
+    shortDescription: row.short_description,
+    fullDescription: row.full_description ?? undefined,
+    fundingType: toLegacyFundingType(row.funding_type),
+    fundingGoal: row.funding_goal_uzs,
+    fundsRaised: row.funds_raised_uzs,
+    progress:
+      row.funding_goal_uzs > 0
+        ? Math.min(
+            100,
+            Math.round((row.funds_raised_uzs / row.funding_goal_uzs) * 100),
+          )
+        : 0,
+    thumbnailURL: row.thumbnail_path ?? "/images/handshake.png",
+    videoURL: row.video_url ?? undefined,
+    tags: row.tags ?? [],
+    founder: row.founder?.full_name ?? "Unknown founder",
+    equityForSale,
+    equitySold,
+    equityRemaining:
+      equityForSale !== undefined && equitySold !== undefined
+        ? Math.max(0, equityForSale - equitySold)
+        : undefined,
+    campaignEndDate: row.campaign_end_date ?? undefined,
+    problem: row.problem ?? undefined,
+    solution: row.solution ?? undefined,
+    mission: row.mission ?? undefined,
+    vision: row.vision ?? undefined,
+    team,
+    milestones,
+  };
+}

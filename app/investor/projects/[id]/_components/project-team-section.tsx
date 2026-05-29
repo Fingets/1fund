@@ -1,24 +1,16 @@
 /**
  * Project Team Section Component
- * Displays team members with images, roles, and social links
- * Similar to founders team section but for investor view
+ * Renders the project's real team members (DB-backed).
  */
 
 "use client";
 
 import { motion } from "framer-motion";
 import { Twitter, Linkedin } from "lucide-react";
-import type { TeamMember } from "../_types/project-growth.types";
-
-interface EnhancedTeamMember extends TeamMember {
-  image?: string;
-  description?: string;
-  twitter?: string;
-  linkedin?: string;
-}
+import type { DetailTeamMember } from "@/lib/db/projects";
 
 interface ProjectTeamSectionProps {
-  team: TeamMember[];
+  team: DetailTeamMember[];
   delay?: number;
 }
 
@@ -30,18 +22,6 @@ export function ProjectTeamSection({
     return null;
   }
 
-  // Enhance team members with images from public/images/team/
-  // Maps to 1.png, 2.png, 3.png, cycling if there are more members than images
-  const enhancedTeam = team.map((member, index) => {
-    const imageIndex = (index % 3) + 1; // Cycle through 1, 2, 3
-    const imagePath = `/images/team/${imageIndex}.png`;
-    
-    return {
-      ...member,
-      image: imagePath,
-    } as EnhancedTeamMember;
-  });
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -51,7 +31,7 @@ export function ProjectTeamSection({
     >
       <h3 className="text-lg font-bold text-[var(--foreground)] mb-6">Team</h3>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {enhancedTeam.map((member, index) => (
+        {team.map((member, index) => (
           <motion.div
             key={index}
             initial={{ opacity: 0, y: 20 }}
@@ -115,15 +95,10 @@ export function ProjectTeamSection({
                 </div>
               </div>
               {member.description && (
-                <p className="text-sm text-[var(--muted)] leading-relaxed mb-2">
+                <p className="text-sm text-[var(--muted)] leading-relaxed">
                   {member.description}
                 </p>
               )}
-              <div className="flex items-center gap-2 text-xs text-[var(--muted)]">
-                <span>{member.experience}</span>
-                <span>•</span>
-                <span>Joined {member.joined}</span>
-              </div>
             </div>
           </motion.div>
         ))}
@@ -131,4 +106,3 @@ export function ProjectTeamSection({
     </motion.div>
   );
 }
-
