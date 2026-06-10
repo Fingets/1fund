@@ -14,7 +14,7 @@ interface ProgressStepsProps {
 
 export function ProgressSteps({ currentStep }: ProgressStepsProps) {
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
       <div className="flex items-center justify-between">
         {CREATE_PROJECT_STEPS.map((step, index) => (
           <div key={step.number} className="flex items-center flex-1">
@@ -23,7 +23,7 @@ export function ProgressSteps({ currentStep }: ProgressStepsProps) {
                 className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors ${
                   currentStep >= step.number
                     ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-contrast)]"
-                    : "border-[var(--border)] text-[var(--muted)]"
+                    : "border-border text-muted"
                 }`}
               >
                 {currentStep > step.number ? (
@@ -33,7 +33,7 @@ export function ProgressSteps({ currentStep }: ProgressStepsProps) {
                 )}
               </div>
               <div className="hidden md:block">
-                <div className="text-sm font-medium text-[var(--foreground)]">
+                <div className="text-sm font-medium text-foreground">
                   {step.title}
                 </div>
               </div>

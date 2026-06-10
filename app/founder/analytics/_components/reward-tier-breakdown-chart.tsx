@@ -43,9 +43,9 @@ export function RewardTierBreakdownChart({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm flex flex-col"
+      className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm flex flex-col"
     >
-      <h3 className="text-lg font-bold text-[var(--foreground)] mb-3">
+      <h3 className="text-lg font-bold text-foreground mb-3">
         Reward Tier Breakdown
       </h3>
       <div className="flex items-center justify-center flex-1">
@@ -66,11 +66,9 @@ export function RewardTierBreakdownChart({
                   backgroundColor: CHART_COLORS.pastel[index],
                 }}
               />
-              <span className="text-[var(--muted)]">{item.tier}</span>
+              <span className="text-muted">{item.tier}</span>
             </div>
-            <span className="font-semibold text-[var(--foreground)]">
-              {item.count}
-            </span>
+            <span className="font-semibold text-foreground">{item.count}</span>
           </div>
         ))}
       </div>

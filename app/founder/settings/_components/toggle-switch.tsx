@@ -19,14 +19,10 @@ export function ToggleSwitch({
   description,
 }: ToggleSwitchProps) {
   return (
-    <div className="flex items-start justify-between p-4 rounded-lg border border-[var(--border)] bg-[var(--background)]/50">
+    <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-background/50">
       <div className="flex-1">
-        <div className="text-sm font-medium text-[var(--foreground)] mb-1">
-          {label}
-        </div>
-        {description && (
-          <div className="text-xs text-[var(--muted)]">{description}</div>
-        )}
+        <div className="text-sm font-medium text-foreground mb-1">{label}</div>
+        {description && <div className="text-xs text-muted">{description}</div>}
       </div>
       <button
         type="button"

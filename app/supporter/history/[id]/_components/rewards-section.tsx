@@ -16,7 +16,6 @@ interface RewardsSectionProps {
 export function RewardsSection({ transaction }: RewardsSectionProps) {
   const { rewardTier, rewards } = transaction;
 
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -24,13 +23,13 @@ export function RewardsSection({ transaction }: RewardsSectionProps) {
       transition={{ duration: 0.5, delay: 0.4 }}
       className="space-y-4"
     >
-      <h2 className="text-2xl font-bold text-[var(--foreground)]">Rewards</h2>
+      <h2 className="text-2xl font-bold text-foreground">Rewards</h2>
 
-      <div className="p-6 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 space-y-4">
+      <div className="p-6 rounded-xl border border-border bg-background/50 space-y-4">
         {rewardTier && (
           <div>
-            <div className="text-sm text-[var(--muted)]">Reward Tier</div>
-            <div className="text-lg font-semibold text-[var(--foreground)] mt-1">
+            <div className="text-sm text-muted">Reward Tier</div>
+            <div className="text-lg font-semibold text-foreground mt-1">
               {rewardTier}
             </div>
           </div>
@@ -38,12 +37,12 @@ export function RewardsSection({ transaction }: RewardsSectionProps) {
 
         {rewards && rewards.length > 0 && (
           <div>
-            <div className="text-sm text-[var(--muted)] mb-3">Included Rewards</div>
+            <div className="text-sm text-muted mb-3">Included Rewards</div>
             <ul className="space-y-2">
               {rewards.map((reward, index) => (
                 <li
                   key={index}
-                  className="flex items-start gap-2 text-[var(--foreground)]"
+                  className="flex items-start gap-2 text-foreground"
                 >
                   <Icon
                     name="check"
@@ -60,4 +59,3 @@ export function RewardsSection({ transaction }: RewardsSectionProps) {
     </motion.div>
   );
 }
-

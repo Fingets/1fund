@@ -23,16 +23,14 @@ export function VerificationChecklistItem({
   showAction = false,
 }: VerificationChecklistItemProps) {
   return (
-    <div className="flex items-center justify-between p-4 rounded-lg border border-[var(--border)] bg-[var(--background)]/50">
+    <div className="flex items-center justify-between p-4 rounded-lg border border-border bg-background/50">
       <div className="flex items-center gap-3">
         <Icon
           name={completed ? "check" : "minus"}
           size={20}
-          className={completed ? "text-green-500" : "text-[var(--muted)]"}
+          className={completed ? "text-green-500" : "text-muted"}
         />
-        <span className="text-sm font-medium text-[var(--foreground)]">
-          {label}
-        </span>
+        <span className="text-sm font-medium text-foreground">{label}</span>
       </div>
       {completed ? (
         <span className="text-xs text-green-600">
@@ -41,12 +39,12 @@ export function VerificationChecklistItem({
       ) : showAction && actionLabel ? (
         <button
           onClick={onActionClick}
-          className="text-xs text-[var(--accent)] hover:underline"
+          className="text-xs text-accent hover:underline"
         >
           {actionLabel}
         </button>
       ) : (
-        <span className="text-xs text-[var(--muted)]">
+        <span className="text-xs text-muted">
           {label.includes("Accredited") ? "Not Accredited" : "Pending"}
         </span>
       )}

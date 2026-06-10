@@ -77,14 +77,14 @@ export default function CreateProjectPage() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 md:p-8 shadow-sm"
+        className="rounded-2xl border border-border bg-[var(--surface)] p-6 md:p-8 shadow-sm"
       >
         {/* Step 1: Basic Information */}
         {currentStep === 1 && (
           <div className="space-y-6">
             <div>
               <h2 className="text-2xl font-semibold mb-2">Basic Information</h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-muted">
                 Tell us about your startup project
               </p>
             </div>
@@ -98,7 +98,7 @@ export default function CreateProjectPage() {
             />
 
             <div>
-              <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Funding Type <span className="text-red-500">*</span>
               </label>
               <select
@@ -106,20 +106,21 @@ export default function CreateProjectPage() {
                 onChange={(e) =>
                   handleInputChange("fundingType", e.target.value)
                 }
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
                 required
               >
                 <option value="">Select funding type</option>
                 {PROJECT_FUNDING_TYPES.map((type) => (
                   <option key={type} value={type}>
-                    {type.charAt(0).toUpperCase() + type.slice(1).replace("-", " ")}
+                    {type.charAt(0).toUpperCase() +
+                      type.slice(1).replace("-", " ")}
                   </option>
                 ))}
               </select>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Short Description <span className="text-red-500">*</span>
               </label>
               <textarea
@@ -128,14 +129,14 @@ export default function CreateProjectPage() {
                   handleInputChange("shortDescription", e.target.value)
                 }
                 rows={3}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
                 placeholder="A brief one-liner about your project..."
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Full Description
               </label>
               <textarea
@@ -144,13 +145,13 @@ export default function CreateProjectPage() {
                   handleInputChange("fullDescription", e.target.value)
                 }
                 rows={6}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
                 placeholder="Detailed description of your startup, vision, and goals..."
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Tags
               </label>
               <div className="space-y-3">
@@ -158,7 +159,7 @@ export default function CreateProjectPage() {
                   <input
                     type="text"
                     placeholder="Add a tag (e.g., AI, Fintech, Green Energy)"
-                    className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                    className="flex-1 rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
                         e.preventDefault();
@@ -173,13 +174,14 @@ export default function CreateProjectPage() {
                   <button
                     type="button"
                     onClick={(e) => {
-                      const input = e.currentTarget.previousElementSibling as HTMLInputElement;
+                      const input = e.currentTarget
+                        .previousElementSibling as HTMLInputElement;
                       if (input && input.value.trim()) {
                         addTag(input.value);
                         input.value = "";
                       }
                     }}
-                    className="px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--surface)] transition-colors text-sm font-medium"
+                    className="px-4 py-2.5 rounded-xl border border-border bg-background hover:bg-[var(--surface)] transition-colors text-sm font-medium"
                   >
                     Add
                   </button>
@@ -189,13 +191,13 @@ export default function CreateProjectPage() {
                     {formData.tags.map((tag, index) => (
                       <span
                         key={index}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-sm"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-background border border-border text-sm"
                       >
                         {tag}
                         <button
                           type="button"
                           onClick={() => removeTag(tag)}
-                          className="text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+                          className="text-muted hover:text-foreground transition-colors"
                         >
                           <Icon name="x" size={14} />
                         </button>
@@ -213,7 +215,7 @@ export default function CreateProjectPage() {
           <div className="space-y-6">
             <div>
               <h2 className="text-2xl font-semibold mb-2">Media</h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-muted">
                 Add visuals and videos to showcase your project
               </p>
             </div>
@@ -227,23 +229,23 @@ export default function CreateProjectPage() {
             />
 
             <div>
-              <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Project Images
               </label>
               <button
                 type="button"
                 onClick={handleImageUpload}
-                className="w-full rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)] px-4 py-8 text-center hover:border-[var(--accent)] transition-colors"
+                className="w-full rounded-xl border-2 border-dashed border-border bg-background px-4 py-8 text-center hover:border-[var(--accent)] transition-colors"
               >
                 <Icon
                   name="products"
                   size={32}
-                  className="mx-auto mb-2 text-[var(--muted)]"
+                  className="mx-auto mb-2 text-muted"
                 />
-                <p className="text-sm text-[var(--muted)]">
+                <p className="text-sm text-muted">
                   Click to upload images (Mock upload)
                 </p>
-                <p className="text-xs text-[var(--muted)] mt-1">
+                <p className="text-xs text-muted mt-1">
                   PNG, JPG up to 10MB each
                 </p>
               </button>
@@ -256,7 +258,7 @@ export default function CreateProjectPage() {
           <div className="space-y-6">
             <div>
               <h2 className="text-2xl font-semibold mb-2">Team</h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-muted">
                 Add your team members and their roles
               </p>
             </div>
@@ -281,7 +283,7 @@ export default function CreateProjectPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Description
                 </label>
                 <textarea
@@ -293,7 +295,7 @@ export default function CreateProjectPage() {
                     })
                   }
                   rows={2}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
                   placeholder="Brief background and expertise..."
                 />
               </div>
@@ -318,7 +320,7 @@ export default function CreateProjectPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Photo
                 </label>
                 <div className="flex items-center gap-4">
@@ -327,7 +329,7 @@ export default function CreateProjectPage() {
                       <img
                         src={newTeamMember.image}
                         alt="Team member preview"
-                        className="w-16 h-16 rounded-full object-cover border-2 border-[var(--border)]"
+                        className="w-16 h-16 rounded-full object-cover border-2 border-border"
                       />
                     </div>
                   )}
@@ -348,13 +350,13 @@ export default function CreateProjectPage() {
                         }
                       }}
                     />
-                    <div className="w-full rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)] px-4 py-3 text-center hover:border-[var(--accent)] transition-colors">
-                      <p className="text-sm text-[var(--muted)]">
+                    <div className="w-full rounded-xl border-2 border-dashed border-border bg-background px-4 py-3 text-center hover:border-[var(--accent)] transition-colors">
+                      <p className="text-sm text-muted">
                         {newTeamMember.image
                           ? "Change photo"
                           : "Click to upload photo"}
                       </p>
-                      <p className="text-xs text-[var(--muted)] mt-1">
+                      <p className="text-xs text-muted mt-1">
                         PNG, JPG up to 5MB
                       </p>
                     </div>
@@ -364,25 +366,25 @@ export default function CreateProjectPage() {
               <button
                 type="button"
                 onClick={addTeamMember}
-                className="px-4 py-2 rounded-xl border border-[var(--border)] hover:bg-[var(--background)] transition-colors text-sm font-medium"
+                className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors text-sm font-medium"
               >
                 Add Team Member
               </button>
             </div>
 
             {formData.team.length > 0 && (
-              <div className="space-y-3 pt-4 border-t border-[var(--border)]">
+              <div className="space-y-3 pt-4 border-t border-border">
                 {formData.team.map((member, index) => (
                   <div
                     key={index}
-                    className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 flex items-start gap-4"
+                    className="p-4 rounded-xl border border-border bg-background/50 flex items-start gap-4"
                   >
                     <div className="flex-shrink-0">
                       {member.image ? (
                         <img
                           src={member.image}
                           alt={member.name}
-                          className="w-16 h-16 rounded-full object-cover border-2 border-[var(--border)]"
+                          className="w-16 h-16 rounded-full object-cover border-2 border-border"
                         />
                       ) : (
                         <InitialAvatar
@@ -392,28 +394,22 @@ export default function CreateProjectPage() {
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="font-semibold text-[var(--foreground)]">
+                      <div className="font-semibold text-foreground">
                         {member.name}
                       </div>
-                      <div className="text-sm text-[var(--muted)]">
-                        {member.role}
-                      </div>
+                      <div className="text-sm text-muted">{member.role}</div>
                       {member.description && (
-                        <div className="text-sm text-[var(--muted)] mt-1">
+                        <div className="text-sm text-muted mt-1">
                           {member.description}
                         </div>
                       )}
                       {(member.twitter || member.linkedin) && (
                         <div className="flex items-center gap-2 mt-2">
                           {member.twitter && (
-                            <span className="text-xs text-[var(--muted)]">
-                              Twitter
-                            </span>
+                            <span className="text-xs text-muted">Twitter</span>
                           )}
                           {member.linkedin && (
-                            <span className="text-xs text-[var(--muted)]">
-                              LinkedIn
-                            </span>
+                            <span className="text-xs text-muted">LinkedIn</span>
                           )}
                         </div>
                       )}
@@ -437,7 +433,7 @@ export default function CreateProjectPage() {
           <div className="space-y-6">
             <div>
               <h2 className="text-2xl font-semibold mb-2">Funding Setup</h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-muted">
                 Set your funding goal, campaign deadline, and category
               </p>
             </div>
@@ -453,7 +449,7 @@ export default function CreateProjectPage() {
 
             <div className="grid md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Campaign Deadline <span className="text-red-500">*</span>
                 </label>
                 <input
@@ -463,16 +459,16 @@ export default function CreateProjectPage() {
                   onChange={(e) =>
                     handleInputChange("campaignDeadline", e.target.value)
                   }
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
                   required
                 />
-                <p className="text-xs text-[var(--muted)] mt-1.5">
+                <p className="text-xs text-muted mt-1.5">
                   If the goal isn&apos;t reached by this date, all supporters
                   are refunded in full.
                 </p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Category <span className="text-red-500">*</span>
                 </label>
                 <select
@@ -480,7 +476,7 @@ export default function CreateProjectPage() {
                   onChange={(e) =>
                     handleInputChange("category", e.target.value)
                   }
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
                   required
                 >
                   <option value="">Select category</option>
@@ -500,7 +496,7 @@ export default function CreateProjectPage() {
           <div className="space-y-6">
             <div>
               <h2 className="text-2xl font-semibold mb-2">Milestones</h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-muted">
                 Define key milestones for your project (optional)
               </p>
             </div>
@@ -525,7 +521,7 @@ export default function CreateProjectPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Description
                 </label>
                 <textarea
@@ -537,36 +533,36 @@ export default function CreateProjectPage() {
                     })
                   }
                   rows={2}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
                   placeholder="Milestone description..."
                 />
               </div>
               <button
                 type="button"
                 onClick={addMilestone}
-                className="px-4 py-2 rounded-xl border border-[var(--border)] hover:bg-[var(--background)] transition-colors text-sm font-medium"
+                className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors text-sm font-medium"
               >
                 Add Milestone
               </button>
             </div>
 
             {milestones.length > 0 && (
-              <div className="space-y-3 pt-4 border-t border-[var(--border)]">
+              <div className="space-y-3 pt-4 border-t border-border">
                 {milestones.map((milestone) => (
                   <div
                     key={milestone.id}
-                    className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 flex items-start justify-between"
+                    className="p-4 rounded-xl border border-border bg-background/50 flex items-start justify-between"
                   >
                     <div>
-                      <div className="font-semibold text-[var(--foreground)]">
+                      <div className="font-semibold text-foreground">
                         {milestone.title}
                       </div>
                       {milestone.description && (
-                        <div className="text-sm text-[var(--muted)] mt-1">
+                        <div className="text-sm text-muted mt-1">
                           {milestone.description}
                         </div>
                       )}
-                      <div className="text-xs text-[var(--muted)] mt-2">
+                      <div className="text-xs text-muted mt-2">
                         Deadline:{" "}
                         {new Date(milestone.deadline).toLocaleDateString()}
                       </div>
@@ -590,7 +586,7 @@ export default function CreateProjectPage() {
           <div className="space-y-6">
             <div>
               <h2 className="text-2xl font-semibold mb-2">Reward Tiers</h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-muted">
                 Define what supporters receive for their pledge. Add at least
                 one tier — each tier needs a pledge amount and a reward you can
                 deliver if your campaign succeeds.
@@ -618,7 +614,7 @@ export default function CreateProjectPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Reward Description <span className="text-red-500">*</span>
                 </label>
                 <textarea
@@ -627,7 +623,7 @@ export default function CreateProjectPage() {
                     setNewTier({ ...newTier, description: e.target.value })
                   }
                   rows={2}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+                  className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
                   placeholder="What does a supporter get at this tier? e.g., One product unit + early access"
                 />
               </div>
@@ -655,7 +651,7 @@ export default function CreateProjectPage() {
                 <button
                   type="button"
                   onClick={saveTier}
-                  className="px-4 py-2 rounded-xl border border-[var(--border)] hover:bg-[var(--background)] transition-colors text-sm font-medium"
+                  className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors text-sm font-medium"
                 >
                   {editingTierId ? "Update Tier" : "Add Reward Tier"}
                 </button>
@@ -663,7 +659,7 @@ export default function CreateProjectPage() {
                   <button
                     type="button"
                     onClick={cancelTierEdit}
-                    className="px-4 py-2 rounded-xl text-[var(--muted)] hover:text-[var(--foreground)] transition-colors text-sm font-medium"
+                    className="px-4 py-2 rounded-xl text-muted hover:text-foreground transition-colors text-sm font-medium"
                   >
                     Cancel
                   </button>
@@ -672,35 +668,35 @@ export default function CreateProjectPage() {
             </div>
 
             {formData.rewardTiers.length > 0 ? (
-              <div className="space-y-3 pt-4 border-t border-[var(--border)]">
-                <div className="text-sm font-medium text-[var(--foreground)] mb-2">
+              <div className="space-y-3 pt-4 border-t border-border">
+                <div className="text-sm font-medium text-foreground mb-2">
                   Reward Tiers ({formData.rewardTiers.length})
                 </div>
                 {formData.rewardTiers.map((tier) => (
                   <div
                     key={tier.id}
-                    className={`p-4 rounded-xl border bg-[var(--background)]/50 flex items-start justify-between gap-4 ${
+                    className={`p-4 rounded-xl border bg-background/50 flex items-start justify-between gap-4 ${
                       editingTierId === tier.id
                         ? "border-[var(--accent)]"
-                        : "border-[var(--border)]"
+                        : "border-border"
                     }`}
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="font-semibold text-[var(--foreground)]">
+                        <span className="font-semibold text-foreground">
                           {tier.name}
                         </span>
-                        <span className="text-sm font-medium text-[var(--accent)]">
+                        <span className="text-sm font-medium text-accent">
                           {formatCurrency(tier.amountUZS)}
                         </span>
                       </div>
-                      <div className="text-sm text-[var(--muted)] mt-1">
+                      <div className="text-sm text-muted mt-1">
                         {tier.description}
                       </div>
-                      <div className="text-xs text-[var(--muted)] mt-2">
+                      <div className="text-xs text-muted mt-2">
                         Estimated delivery:{" "}
                         {new Date(
-                          `${tier.estimatedDelivery}T00:00:00`
+                          `${tier.estimatedDelivery}T00:00:00`,
                         ).toLocaleDateString("en-US", {
                           month: "long",
                           year: "numeric",
@@ -733,8 +729,8 @@ export default function CreateProjectPage() {
                 ))}
               </div>
             ) : (
-              <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50">
-                <p className="text-sm text-[var(--muted)] text-center">
+              <div className="p-4 rounded-xl border border-border bg-background/50">
+                <p className="text-sm text-muted text-center">
                   No reward tiers yet. Add at least one tier supporters can
                   pledge for.
                 </p>
@@ -761,18 +757,24 @@ export default function CreateProjectPage() {
         description={
           <div className="space-y-3">
             <p>
-              Your project has been submitted successfully! We have received your campaign details and reward tiers.
+              Your project has been submitted successfully! We have received
+              your campaign details and reward tiers.
             </p>
-            <div className="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
-              <p className="text-sm font-medium text-[var(--foreground)] mb-1">
+            <div className="p-3 rounded-lg bg-background border border-border">
+              <p className="text-sm font-medium text-foreground mb-1">
                 ⚠️ Important Notice
               </p>
-              <p className="text-sm text-[var(--muted)]">
-                Your project is currently under review. Our team will check your campaign details and reward tiers to make sure they meet our guidelines. Once approved, your project will be available on the website and dashboard for supporters to view.
+              <p className="text-sm text-muted">
+                Your project is currently under review. Our team will check your
+                campaign details and reward tiers to make sure they meet our
+                guidelines. Once approved, your project will be available on the
+                website and dashboard for supporters to view.
               </p>
             </div>
-            <p className="text-sm text-[var(--muted)]">
-              You can check the status of your project in the &quot;Submitted&quot; section of your projects list. We&apos;ll notify you once the review is complete.
+            <p className="text-sm text-muted">
+              You can check the status of your project in the
+              &quot;Submitted&quot; section of your projects list. We&apos;ll
+              notify you once the review is complete.
             </p>
           </div>
         }

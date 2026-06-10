@@ -70,7 +70,7 @@ export default function InvestorTopNav() {
   };
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface)] shadow-sm">
+    <nav className="sticky top-0 z-50 border-b border-border bg-[var(--surface)] shadow-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo and Desktop Nav */}
@@ -97,8 +97,8 @@ export default function InvestorTopNav() {
                     href={item.href}
                     className={`group relative flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
                       active
-                        ? "text-[var(--accent)]"
-                        : "text-[var(--foreground)]/70 hover:text-[var(--foreground)]"
+                        ? "text-accent"
+                        : "text-foreground/70 hover:text-foreground"
                     }`}
                   >
                     <span className="relative">
@@ -124,7 +124,7 @@ export default function InvestorTopNav() {
             <div className="relative" ref={notificationsRef}>
               <button
                 onClick={() => setNotificationsOpen(!notificationsOpen)}
-                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] hover:bg-[var(--foreground)]/5 transition-colors"
+                className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
               >
                 <Icon name="bell" size={18} />
                 {notificationsCount > 0 && (
@@ -136,22 +136,22 @@ export default function InvestorTopNav() {
 
               {/* Notifications Dropdown */}
               {notificationsOpen && (
-                <div className="absolute right-0 mt-2 w-80 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-lg z-50 max-h-96 overflow-hidden flex flex-col">
-                  <div className="p-4 border-b border-[var(--border)] flex items-center justify-between">
-                    <h3 className="font-semibold text-[var(--foreground)]">
+                <div className="absolute right-0 mt-2 w-80 rounded-xl border border-border bg-[var(--surface)] shadow-lg z-50 max-h-96 overflow-hidden flex flex-col">
+                  <div className="p-4 border-b border-border flex items-center justify-between">
+                    <h3 className="font-semibold text-foreground">
                       Notifications
                     </h3>
                     <Link
                       href="/supporter/notifications"
                       onClick={() => setNotificationsOpen(false)}
-                      className="text-xs text-[var(--accent)] hover:underline"
+                      className="text-xs text-accent hover:underline"
                     >
                       View all →
                     </Link>
                   </div>
                   <div className="overflow-y-auto flex-1">
                     {notificationsCount === 0 ? (
-                      <div className="p-8 text-center text-sm text-[var(--muted)]">
+                      <div className="p-8 text-center text-sm text-muted">
                         No new notifications
                       </div>
                     ) : (
@@ -163,15 +163,15 @@ export default function InvestorTopNav() {
                             key={notification.id}
                             href={`/supporter/notifications`}
                             onClick={() => setNotificationsOpen(false)}
-                            className="block p-4 border-b border-[var(--border)] hover:bg-[var(--background)] transition-colors"
+                            className="block p-4 border-b border-border hover:bg-background transition-colors"
                           >
                             <div className="flex items-start gap-3">
                               <div className="flex-shrink-0 w-2 h-2 rounded-full bg-[var(--accent)] mt-2" />
                               <div className="flex-1 min-w-0">
-                                <div className="text-sm font-medium text-[var(--foreground)] mb-1">
+                                <div className="text-sm font-medium text-foreground mb-1">
                                   {notification.title}
                                 </div>
-                                <div className="text-xs text-[var(--muted)] line-clamp-2">
+                                <div className="text-xs text-muted line-clamp-2">
                                   {notification.message}
                                 </div>
                               </div>
@@ -192,7 +192,7 @@ export default function InvestorTopNav() {
               >
                 <div className="h-8 w-8 overflow-hidden rounded-full bg-[var(--accent)]/20 flex items-center justify-center">
                   {user?.name ? (
-                    <span className="text-xs font-medium text-[var(--accent)]">
+                    <span className="text-xs font-medium text-accent">
                       {user.name.charAt(0).toUpperCase()}
                     </span>
                   ) : (
@@ -202,17 +202,17 @@ export default function InvestorTopNav() {
               </Link>
 
               {/* Dropdown Menu */}
-              <div className="absolute right-0 mt-2 w-48 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+              <div className="absolute right-0 mt-2 w-48 rounded-xl border border-border bg-[var(--surface)] shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
                 <div className="py-2">
                   <Link
                     href="/supporter/profile"
-                    className="block px-4 py-2 text-sm text-[var(--foreground)]/70 hover:bg-[var(--foreground)]/5"
+                    className="block px-4 py-2 text-sm text-foreground/70 hover:bg-[var(--foreground)]/5"
                   >
                     View Profile
                   </Link>
                   <Link
                     href="/supporter/settings"
-                    className="block px-4 py-2 text-sm text-[var(--foreground)]/70 hover:bg-[var(--foreground)]/5"
+                    className="block px-4 py-2 text-sm text-foreground/70 hover:bg-[var(--foreground)]/5"
                   >
                     Settings
                   </Link>
@@ -229,7 +229,7 @@ export default function InvestorTopNav() {
             {/* Mobile Menu Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] hover:bg-[var(--foreground)]/5 transition-colors"
+              className="md:hidden flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
               aria-label="Toggle menu"
             >
               <Icon name={mobileMenuOpen ? "back" : "menu"} size={18} />
@@ -239,7 +239,7 @@ export default function InvestorTopNav() {
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-[var(--border)] py-4">
+          <div className="md:hidden border-t border-border py-4">
             <div className="space-y-1">
               {SUPPORTER_TOP_NAV_ITEMS.map((item) => (
                 <Link
@@ -249,7 +249,7 @@ export default function InvestorTopNav() {
                   className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                     isActive(item.href)
                       ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
-                      : "text-[var(--foreground)]/70 hover:bg-[var(--foreground)]/5"
+                      : "text-foreground/70 hover:bg-[var(--foreground)]/5"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -264,7 +264,7 @@ export default function InvestorTopNav() {
                 className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                   isActive("/supporter/notifications")
                     ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
-                    : "text-[var(--foreground)]/70 hover:bg-[var(--foreground)]/5"
+                    : "text-foreground/70 hover:bg-[var(--foreground)]/5"
                 }`}
               >
                 <Icon name="bell" size={20} />
@@ -281,7 +281,7 @@ export default function InvestorTopNav() {
                 className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
                   isActive("/supporter/settings")
                     ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
-                    : "text-[var(--foreground)]/70 hover:bg-[var(--foreground)]/5"
+                    : "text-foreground/70 hover:bg-[var(--foreground)]/5"
                 }`}
               >
                 <Icon name="settings" size={20} />

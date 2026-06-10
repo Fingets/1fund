@@ -23,11 +23,11 @@ export function ProjectFundingProgress({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
       <div className="flex justify-between text-sm mb-3">
-        <span className="text-[var(--muted)]">Funding Progress</span>
-        <span className="font-semibold text-[var(--foreground)]">
+        <span className="text-muted">Funding Progress</span>
+        <span className="font-semibold text-foreground">
           {formatPercentage(project.progress)}
         </span>
       </div>

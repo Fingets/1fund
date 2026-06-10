@@ -69,7 +69,7 @@ export default function Dropdown({
     <div ref={ref} className="relative inline-block">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--accent)]/10"
+        className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-border bg-[var(--surface)] hover:bg-[var(--accent)]/10"
         aria-label="Open menu"
       >
         {trigger ?? <Icon name="dots" size={16} />}
@@ -78,7 +78,7 @@ export default function Dropdown({
         coords &&
         createPortal(
           <div
-            className="fixed z-50 min-w-[170px] rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-1.5 shadow-xl"
+            className="fixed z-50 min-w-[170px] rounded-2xl border border-border bg-[var(--surface)] p-1.5 shadow-xl"
             style={{ top: coords.top, left: coords.left }}
             ref={menuRef}
           >

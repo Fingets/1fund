@@ -50,9 +50,9 @@ export function PasswordInput({
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               {showPassword ? (
-                <EyeOff size={20} className="text-[var(--muted)]" />
+                <EyeOff size={20} className="text-muted" />
               ) : (
-                <Eye size={20} className="text-[var(--muted)]" />
+                <Eye size={20} className="text-muted" />
               )}
             </button>
           }

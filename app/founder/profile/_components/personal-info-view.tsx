@@ -23,37 +23,37 @@ export function PersonalInfoView({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
       <div className="flex items-center gap-2 mb-6">
-        <h2 className="text-xl font-bold text-[var(--foreground)]">
+        <h2 className="text-xl font-bold text-foreground">
           Personal Information
         </h2>
-        <Icon name="edit" size={16} className="text-[var(--muted)]" />
+        <Icon name="edit" size={16} className="text-muted" />
       </div>
 
       <div className="space-y-4">
         <div>
-          <label className="block text-sm font-medium text-[var(--muted)] mb-1">
+          <label className="block text-sm font-medium text-muted mb-1">
             Email
           </label>
-          <p className="text-base text-[var(--foreground)]">
+          <p className="text-base text-foreground">
             {personalInfo.email || "Not provided"}
           </p>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[var(--muted)] mb-1">
+          <label className="block text-sm font-medium text-muted mb-1">
             Phone
           </label>
-          <p className="text-base text-[var(--foreground)]">
+          <p className="text-base text-foreground">
             {personalInfo.phone || "Not provided"}
           </p>
         </div>
 
         {personalInfo.website && (
           <div>
-            <label className="block text-sm font-medium text-[var(--muted)] mb-1">
+            <label className="block text-sm font-medium text-muted mb-1">
               Website
             </label>
             <a
@@ -64,7 +64,7 @@ export function PersonalInfoView({
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="text-base text-[var(--accent)] hover:underline flex items-center gap-1"
+              className="text-base text-accent hover:underline flex items-center gap-1"
             >
               {personalInfo.website}
               <Icon name="link" size={14} />
@@ -74,7 +74,7 @@ export function PersonalInfoView({
 
         {personalInfo.facebook && (
           <div>
-            <label className="block text-sm font-medium text-[var(--muted)] mb-1">
+            <label className="block text-sm font-medium text-muted mb-1">
               Facebook
             </label>
             <a
@@ -85,7 +85,7 @@ export function PersonalInfoView({
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="text-base text-[var(--accent)] hover:underline flex items-center gap-1"
+              className="text-base text-accent hover:underline flex items-center gap-1"
             >
               {personalInfo.facebook}
               <Icon name="link" size={14} />
@@ -95,7 +95,7 @@ export function PersonalInfoView({
 
         {personalInfo.twitter ? (
           <div>
-            <label className="block text-sm font-medium text-[var(--muted)] mb-1">
+            <label className="block text-sm font-medium text-muted mb-1">
               X (Twitter)
             </label>
             <a
@@ -106,17 +106,17 @@ export function PersonalInfoView({
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--accent)]/10 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg border border-border bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors"
             >
               Connect with Twitter
             </a>
           </div>
         ) : (
           <div>
-            <label className="block text-sm font-medium text-[var(--muted)] mb-1">
+            <label className="block text-sm font-medium text-muted mb-1">
               X (Twitter)
             </label>
-            <button className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--accent)]/10 transition-colors">
+            <button className="inline-flex items-center gap-2 rounded-lg border border-border bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors">
               Connect with Twitter
             </button>
           </div>
@@ -124,7 +124,7 @@ export function PersonalInfoView({
 
         {personalInfo.linkedin && (
           <div>
-            <label className="block text-sm font-medium text-[var(--muted)] mb-1">
+            <label className="block text-sm font-medium text-muted mb-1">
               LinkedIn
             </label>
             <a
@@ -135,7 +135,7 @@ export function PersonalInfoView({
               }
               target="_blank"
               rel="noopener noreferrer"
-              className="text-base text-[var(--accent)] hover:underline flex items-center gap-1"
+              className="text-base text-accent hover:underline flex items-center gap-1"
             >
               {personalInfo.linkedin}
               <Icon name="link" size={14} />

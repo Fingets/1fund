@@ -84,13 +84,13 @@ export function PaymentTabContent({
     switch (status) {
       case "completed":
         return (
-          <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]">
+          <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
             Completed
           </span>
         );
       case "pending":
         return (
-          <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted)]">
+          <span className="px-3 py-1 text-xs font-medium rounded-full border border-border bg-background text-muted">
             Pending
           </span>
         );
@@ -119,12 +119,12 @@ export function PaymentTabContent({
       <PaymentMethodsSection loading={externalLoading} />
 
       {/* Payment History */}
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+      <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-[var(--foreground)] mb-1">
+          <h2 className="text-xl font-bold text-foreground mb-1">
             Payment History
           </h2>
-          <p className="text-sm text-[var(--muted)]">
+          <p className="text-sm text-muted">
             View all withdrawals from your bank account with receipts
           </p>
         </div>
@@ -133,22 +133,18 @@ export function PaymentTabContent({
           {paymentHistory.map((item) => (
             <div
               key={item.id}
-              className="p-5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--surface)] transition-colors"
+              className="p-5 rounded-xl border border-border bg-background hover:bg-[var(--surface)] transition-colors"
             >
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-start gap-4 flex-1">
                   <div className="h-12 w-12 rounded-lg bg-blue-500/10 flex items-center justify-center flex-shrink-0">
-                    <Icon
-                      name="arrow-up"
-                      size={24}
-                      className="text-blue-600"
-                    />
+                    <Icon name="arrow-up" size={24} className="text-blue-600" />
                   </div>
                   <div className="flex-1">
-                    <div className="font-semibold text-[var(--foreground)] mb-1">
+                    <div className="font-semibold text-foreground mb-1">
                       {item.description}
                     </div>
-                    <div className="text-sm text-[var(--muted)] space-y-1">
+                    <div className="text-sm text-muted space-y-1">
                       <div>{formatDate(item.date)}</div>
                       <div className="flex items-center gap-2">
                         <Icon name="bank" size={14} />
@@ -169,7 +165,7 @@ export function PaymentTabContent({
                 </div>
                 <div className="flex flex-col items-end gap-2 ml-4">
                   <div className="text-right">
-                    <div className="font-bold text-lg text-[var(--foreground)]">
+                    <div className="font-bold text-lg text-foreground">
                       {formatCurrency(item.amount)}
                     </div>
                   </div>
@@ -179,17 +175,21 @@ export function PaymentTabContent({
 
               {/* Receipt Section */}
               {item.receipt ? (
-                <div className="mt-4 pt-4 border-t border-[var(--border)]">
+                <div className="mt-4 pt-4 border-t border-border">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
                       <div className="h-8 w-8 rounded-lg bg-green-500/10 flex items-center justify-center">
-                        <Icon name="file" size={16} className="text-green-600" />
+                        <Icon
+                          name="file"
+                          size={16}
+                          className="text-green-600"
+                        />
                       </div>
                       <div>
-                        <div className="text-sm font-medium text-[var(--foreground)]">
+                        <div className="text-sm font-medium text-foreground">
                           Receipt Available
                         </div>
-                        <div className="text-xs text-[var(--muted)]">
+                        <div className="text-xs text-muted">
                           {item.receipt.fileName} • Uploaded{" "}
                           {formatDate(item.receipt.uploadedAt)}
                         </div>
@@ -197,7 +197,7 @@ export function PaymentTabContent({
                     </div>
                     <button
                       onClick={() => handleViewReceipt(item.receipt!.url)}
-                      className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--background)] transition-colors"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg border border-border bg-[var(--surface)] hover:bg-background transition-colors"
                     >
                       <Icon name="download" size={16} />
                       View Receipt
@@ -205,8 +205,8 @@ export function PaymentTabContent({
                   </div>
                 </div>
               ) : (
-                <div className="mt-4 pt-4 border-t border-[var(--border)]">
-                  <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
+                <div className="mt-4 pt-4 border-t border-border">
+                  <div className="flex items-center gap-2 text-sm text-muted">
                     <Icon name="alert-circle" size={16} />
                     <span>Receipt not yet uploaded</span>
                   </div>
@@ -221,9 +221,9 @@ export function PaymentTabContent({
             <Icon
               name="activity"
               size={48}
-              className="text-[var(--muted)] mx-auto mb-4"
+              className="text-muted mx-auto mb-4"
             />
-            <p className="text-[var(--muted)]">No payment history yet</p>
+            <p className="text-muted">No payment history yet</p>
           </div>
         )}
       </div>

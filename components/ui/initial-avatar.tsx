@@ -19,11 +19,11 @@ export function InitialAvatar({ name, className }: InitialAvatarProps) {
     <div
       aria-hidden="true"
       className={cn(
-        "rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center flex-shrink-0",
-        className
+        "rounded-full border border-border bg-[var(--surface)] flex items-center justify-center flex-shrink-0",
+        className,
       )}
     >
-      <span className="font-semibold text-[var(--accent)]">{initial}</span>
+      <span className="font-semibold text-accent">{initial}</span>
     </div>
   );
 }

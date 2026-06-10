@@ -30,8 +30,8 @@ export function ChangePasswordForm({
   loading,
 }: ChangePasswordFormProps) {
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
-      <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
+      <h2 className="text-xl font-bold text-foreground mb-6">
         Change Password
       </h2>
       <form onSubmit={onSubmit} className="space-y-4">

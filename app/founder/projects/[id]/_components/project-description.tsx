@@ -22,12 +22,10 @@ export function ProjectDescription({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-[var(--foreground)] mb-4">
-        Description
-      </h3>
-      <p className="text-sm text-[var(--muted)] leading-relaxed whitespace-pre-wrap">
+      <h3 className="text-lg font-bold text-foreground mb-4">Description</h3>
+      <p className="text-sm text-muted leading-relaxed whitespace-pre-wrap">
         {project.fullDescription || project.description}
       </p>
     </motion.div>

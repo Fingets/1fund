@@ -23,9 +23,9 @@ export function MilestonesSection({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
-      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+      className="rounded-xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
-      <h3 className="text-base font-bold text-[var(--foreground)] mb-4">
+      <h3 className="text-base font-bold text-foreground mb-4">
         Milestones & Progress
       </h3>
       <div className="space-y-3">
@@ -53,14 +53,14 @@ export function MilestonesSection({
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-0.5">
-                <div className="text-xs font-semibold text-[var(--foreground)] truncate">
+                <div className="text-xs font-semibold text-foreground truncate">
                   {milestone.title}
                 </div>
                 {milestone.status === "completed" && (
                   <Icon
                     name="check"
                     size={12}
-                    className="text-[var(--accent)] flex-shrink-0"
+                    className="text-accent flex-shrink-0"
                   />
                 )}
                 {milestone.status === "in-progress" && (
@@ -69,7 +69,7 @@ export function MilestonesSection({
                   </span>
                 )}
               </div>
-              <div className="text-xs text-[var(--muted)]">
+              <div className="text-xs text-muted">
                 {new Date(milestone.date).toLocaleDateString("en-US", {
                   month: "short",
                   day: "numeric",

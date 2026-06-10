@@ -11,7 +11,7 @@ import FooterWithCTA from "@/components/landing/footer-with-cta";
  */
 export default function PrivacyPolicyPage() {
   return (
-    <div className="relative w-full min-h-screen bg-[var(--background)] flex flex-col">
+    <div className="relative w-full min-h-screen bg-background flex flex-col">
       <TopNavbar />
 
       <main className="flex-1 py-20 md:py-32">
@@ -23,12 +23,10 @@ export default function PrivacyPolicyPage() {
             transition={{ duration: 0.6 }}
             className="mb-12"
           >
-            <h1 className="text-4xl md:text-5xl font-bold text-[var(--foreground)] mb-4">
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               Privacy Policy
             </h1>
-            <p className="text-base text-[var(--muted)]">
-              Last updated: June 11, 2026
-            </p>
+            <p className="text-base text-muted">Last updated: June 11, 2026</p>
           </motion.div>
 
           {/* Content */}
@@ -39,18 +37,18 @@ export default function PrivacyPolicyPage() {
             className="bg-white rounded-3xl p-8 md:p-12 lg:p-16 space-y-8"
           >
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 1. Introduction
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
-                Welcome to 1Fund (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are committed to
-                protecting your privacy and ensuring the security of your
-                personal information. This Privacy Policy explains how we
-                collect, use, disclose, and safeguard your information when you
-                use our reward-based crowdfunding platform, which connects
-                supporters with campaign creators.
+              <p className="text-base text-foreground leading-relaxed">
+                Welcome to 1Fund (&quot;we,&quot; &quot;our,&quot; or
+                &quot;us&quot;). We are committed to protecting your privacy and
+                ensuring the security of your personal information. This Privacy
+                Policy explains how we collect, use, disclose, and safeguard
+                your information when you use our reward-based crowdfunding
+                platform, which connects supporters with campaign creators.
               </p>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 By using 1Fund, you agree to the collection and use of
                 information in accordance with this policy. If you do not agree
                 with our policies and practices, please do not use our services.
@@ -58,19 +56,19 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 2. Information We Collect
               </h2>
 
               <div className="space-y-3">
-                <h3 className="text-xl font-semibold text-[var(--foreground)]">
+                <h3 className="text-xl font-semibold text-foreground">
                   2.1 Personal Information
                 </h3>
-                <p className="text-base text-[var(--foreground)] leading-relaxed">
+                <p className="text-base text-foreground leading-relaxed">
                   We collect information that you provide directly to us,
                   including:
                 </p>
-                <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                   <li>
                     Name, email address, phone number, and contact information
                   </li>
@@ -85,8 +83,8 @@ export default function PrivacyPolicyPage() {
                     processors such as Payme and Click)
                   </li>
                   <li>
-                    Documents and information submitted for campaign listings
-                    or creator identity verification (KYC)
+                    Documents and information submitted for campaign listings or
+                    creator identity verification (KYC)
                   </li>
                   <li>
                     Communication records, including messages sent through our
@@ -96,14 +94,14 @@ export default function PrivacyPolicyPage() {
               </div>
 
               <div className="space-y-3">
-                <h3 className="text-xl font-semibold text-[var(--foreground)]">
+                <h3 className="text-xl font-semibold text-foreground">
                   2.2 Automatically Collected Information
                 </h3>
-                <p className="text-base text-[var(--foreground)] leading-relaxed">
+                <p className="text-base text-foreground leading-relaxed">
                   When you access our platform, we automatically collect certain
                   information, including:
                 </p>
-                <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+                <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                   <li>
                     Device information (IP address, browser type, operating
                     system)
@@ -116,13 +114,13 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 3. How We Use Your Information
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 We use the information we collect to:
               </p>
-              <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+              <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                 <li>Provide, maintain, and improve our services</li>
                 <li>Process pledges, payouts, and refunds</li>
                 <li>Match supporters with relevant campaigns</li>
@@ -138,14 +136,14 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 4. Information Sharing and Disclosure
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 We do not sell your personal information. We may share your
                 information in the following circumstances:
               </p>
-              <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+              <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                 <li>
                   <strong>With other users:</strong> Profile information and
                   campaign details are visible to other users as necessary for
@@ -175,10 +173,10 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 5. Data Security
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 We implement industry-standard security measures to protect your
                 personal information, including encryption, secure servers, and
                 access controls. However, no method of transmission over the
@@ -188,13 +186,13 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 6. Your Rights and Choices
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 You have the right to:
               </p>
-              <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
+              <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                 <li>Access and review your personal information</li>
                 <li>Update or correct inaccurate information</li>
                 <li>Request deletion of your account and personal data</li>
@@ -202,17 +200,17 @@ export default function PrivacyPolicyPage() {
                 <li>Manage cookie preferences through your browser settings</li>
                 <li>Request a copy of your data in a portable format</li>
               </ul>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 To exercise these rights, please contact us at the information
                 provided below.
               </p>
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 7. Cookies and Tracking Technologies
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 We use cookies and similar technologies to enhance your
                 experience, analyze usage, and deliver personalized content. You
                 can control cookies through your browser settings, but disabling
@@ -221,10 +219,10 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 8. Children&apos;s Privacy
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 Our platform is not intended for individuals under the age of
                 18. We do not knowingly collect personal information from
                 children. If you believe we have collected information from a
@@ -233,10 +231,10 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 9. International Data Transfers
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 Your information may be transferred to and processed in
                 countries other than your country of residence. We ensure
                 appropriate safeguards are in place to protect your data in
@@ -245,31 +243,31 @@ export default function PrivacyPolicyPage() {
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 10. Changes to This Privacy Policy
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 We may update this Privacy Policy from time to time. We will
                 notify you of any material changes by posting the new policy on
-                this page and updating the &quot;Last updated&quot; date. Your continued
-                use of our platform after such changes constitutes acceptance of
-                the updated policy.
+                this page and updating the &quot;Last updated&quot; date. Your
+                continued use of our platform after such changes constitutes
+                acceptance of the updated policy.
               </p>
             </section>
 
             <section className="space-y-4">
-              <h2 className="text-2xl font-bold text-[var(--foreground)]">
+              <h2 className="text-2xl font-bold text-foreground">
                 11. Contact Us
               </h2>
-              <p className="text-base text-[var(--foreground)] leading-relaxed">
+              <p className="text-base text-foreground leading-relaxed">
                 If you have questions, concerns, or requests regarding this
                 Privacy Policy or our data practices, please contact us at:
               </p>
-              <div className="bg-[var(--background)] p-6 rounded-xl space-y-2">
-                <p className="text-base text-[var(--foreground)]">
+              <div className="bg-background p-6 rounded-xl space-y-2">
+                <p className="text-base text-foreground">
                   <strong>Email:</strong> privacy@1fund.com
                 </p>
-                <p className="text-base text-[var(--foreground)]">
+                <p className="text-base text-foreground">
                   <strong>Address:</strong> 1Fund Platform
                 </p>
               </div>

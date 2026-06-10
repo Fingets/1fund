@@ -78,10 +78,10 @@ export function AnalyticsSection({
       className="space-y-4"
     >
       <div>
-        <h2 className="text-xl font-bold text-[var(--foreground)] mb-1">
+        <h2 className="text-xl font-bold text-foreground mb-1">
           Project Analytics
         </h2>
-        <p className="text-sm text-[var(--muted)]">
+        <p className="text-sm text-muted">
           Track how supporters discover and engage with your campaigns
         </p>
       </div>
@@ -93,19 +93,17 @@ export function AnalyticsSection({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: delay + index * 0.05 }}
-            className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm hover:shadow-md transition-shadow"
+            className="rounded-xl border border-border bg-[var(--surface)] p-4 shadow-sm hover:shadow-md transition-shadow"
           >
             <div className="flex items-start justify-between mb-3">
               <div className="flex-1">
-                <div className="text-xs font-medium text-[var(--muted)] uppercase tracking-wide mb-1">
+                <div className="text-xs font-medium text-muted uppercase tracking-wide mb-1">
                   {metric.label}
                 </div>
-                <div className="text-2xl font-bold text-[var(--foreground)] mb-1">
+                <div className="text-2xl font-bold text-foreground mb-1">
                   {metric.value}
                 </div>
-                <div className="text-xs text-[var(--muted)]">
-                  {metric.description}
-                </div>
+                <div className="text-xs text-muted">{metric.description}</div>
               </div>
               <div
                 className={`h-10 w-10 rounded-lg ${metric.bgColor} flex items-center justify-center flex-shrink-0`}

@@ -31,7 +31,7 @@ export function StatusFilter({
           className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
             selectedStatus === status.value
               ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
-              : "bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--background)]"
+              : "bg-[var(--surface)] border border-border hover:bg-background"
           }`}
         >
           {status.label}

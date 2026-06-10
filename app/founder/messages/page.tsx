@@ -44,7 +44,7 @@ export default function MessagesPage() {
 
   const selectedConversation = useMemo(
     () => conversations.find((c) => c.id === selectedConversationId),
-    [conversations, selectedConversationId]
+    [conversations, selectedConversationId],
   );
 
   const formatTime = (dateString: string) => {
@@ -93,10 +93,10 @@ export default function MessagesPage() {
     <div className="h-full flex flex-col">
       {/* Page Header */}
       <div className="mb-6">
-        <h1 className="text-3xl md:text-4xl font-bold text-[var(--foreground)] mb-2">
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
           Messages
         </h1>
-        <p className="text-[var(--muted)]">
+        <p className="text-muted">
           Communicate with supporters about your campaigns
         </p>
       </div>
@@ -110,9 +110,9 @@ export default function MessagesPage() {
       ) : (
         <div className="flex-1 grid lg:grid-cols-[320px_1fr] gap-6 min-h-0">
           {/* Chat List */}
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm overflow-hidden flex flex-col">
-            <div className="p-4 border-b border-[var(--border)]">
-              <h2 className="text-lg font-bold text-[var(--foreground)]">
+          <div className="rounded-2xl border border-border bg-[var(--surface)] shadow-sm overflow-hidden flex flex-col">
+            <div className="p-4 border-b border-border">
+              <h2 className="text-lg font-bold text-foreground">
                 Conversations
               </h2>
             </div>
@@ -123,23 +123,19 @@ export default function MessagesPage() {
                   <button
                     key={conversation.id}
                     onClick={() => setSelectedConversationId(conversation.id)}
-                    className={`w-full text-left p-4 border-b border-[var(--border)] transition-colors ${
+                    className={`w-full text-left p-4 border-b border-border transition-colors ${
                       isSelected
                         ? "bg-[var(--accent)]/10 border-l-4 border-l-[var(--accent)]"
-                        : "hover:bg-[var(--background)]"
+                        : "hover:bg-background"
                     }`}
                   >
                     <div className="flex items-start gap-3">
                       <div className="h-12 w-12 rounded-full bg-[var(--accent)]/20 flex items-center justify-center flex-shrink-0">
-                        <Icon
-                          name="users"
-                          size={20}
-                          className="text-[var(--accent)]"
-                        />
+                        <Icon name="users" size={20} className="text-accent" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-1">
-                          <div className="font-semibold text-[var(--foreground)] truncate">
+                          <div className="font-semibold text-foreground truncate">
                             {conversation.supporterName}
                           </div>
                           {conversation.unreadCount > 0 && (
@@ -148,14 +144,14 @@ export default function MessagesPage() {
                             </span>
                           )}
                         </div>
-                        <div className="text-xs text-[var(--muted)] mb-1 truncate">
+                        <div className="text-xs text-muted mb-1 truncate">
                           {conversation.projectName}
                         </div>
                         <div className="flex items-center justify-between">
-                          <p className="text-sm text-[var(--muted)] line-clamp-1 truncate">
+                          <p className="text-sm text-muted line-clamp-1 truncate">
                             {conversation.lastMessage}
                           </p>
-                          <span className="text-xs text-[var(--muted)] ml-2 flex-shrink-0">
+                          <span className="text-xs text-muted ml-2 flex-shrink-0">
                             {formatTime(conversation.lastMessageTime)}
                           </span>
                         </div>
@@ -168,24 +164,20 @@ export default function MessagesPage() {
           </div>
 
           {/* Chat Window */}
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm flex flex-col overflow-hidden">
+          <div className="rounded-2xl border border-border bg-[var(--surface)] shadow-sm flex flex-col overflow-hidden">
             {selectedConversation ? (
               <>
                 {/* Chat Header */}
-                <div className="p-4 border-b border-[var(--border)] bg-[var(--background)]/50">
+                <div className="p-4 border-b border-border bg-background/50">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-full bg-[var(--accent)]/20 flex items-center justify-center">
-                      <Icon
-                        name="users"
-                        size={20}
-                        className="text-[var(--accent)]"
-                      />
+                      <Icon name="users" size={20} className="text-accent" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-[var(--foreground)]">
+                      <h3 className="font-semibold text-foreground">
                         {selectedConversation.supporterName}
                       </h3>
-                      <p className="text-xs text-[var(--muted)]">
+                      <p className="text-xs text-muted">
                         {selectedConversation.projectName}
                       </p>
                     </div>
@@ -193,7 +185,7 @@ export default function MessagesPage() {
                 </div>
 
                 {/* Messages */}
-                <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-[var(--background)]/30">
+                <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-background/30">
                   <AnimatePresence>
                     {selectedConversation.messages.map((message, index) => {
                       const isFounder = message.sender === "founder";
@@ -219,7 +211,7 @@ export default function MessagesPage() {
                               <Icon
                                 name="users"
                                 size={14}
-                                className="text-[var(--accent)]"
+                                className="text-accent"
                               />
                             </div>
                           )}
@@ -229,7 +221,7 @@ export default function MessagesPage() {
                           >
                             {showTime && (
                               <div
-                                className={`text-xs text-[var(--muted)] mb-2 ${isFounder ? "text-right" : ""}`}
+                                className={`text-xs text-muted mb-2 ${isFounder ? "text-right" : ""}`}
                               >
                                 {formatMessageTime(message.timestamp)}
                               </div>
@@ -238,7 +230,7 @@ export default function MessagesPage() {
                               className={`rounded-2xl px-4 py-2.5 ${
                                 isFounder
                                   ? "bg-[var(--accent)] text-[var(--accent-contrast)] rounded-br-sm"
-                                  : "bg-[var(--surface)] border border-[var(--border)] text-[var(--foreground)] rounded-bl-sm"
+                                  : "bg-[var(--surface)] border border-border text-foreground rounded-bl-sm"
                               }`}
                             >
                               {!isFounder && (
@@ -259,9 +251,9 @@ export default function MessagesPage() {
                 </div>
 
                 {/* Message Input */}
-                <div className="p-4 border-t border-[var(--border)] bg-[var(--surface)]">
+                <div className="p-4 border-t border-border bg-[var(--surface)]">
                   <div className="flex items-center gap-3">
-                    <div className="flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden">
+                    <div className="flex-1 rounded-xl border border-border bg-background overflow-hidden">
                       <input
                         type="text"
                         value={newMessage}
@@ -290,13 +282,9 @@ export default function MessagesPage() {
               <div className="flex-1 flex items-center justify-center">
                 <div className="text-center">
                   <div className="h-16 w-16 rounded-full bg-[var(--accent)]/10 flex items-center justify-center mx-auto mb-4">
-                    <Icon
-                      name="message"
-                      size={32}
-                      className="text-[var(--accent)]"
-                    />
+                    <Icon name="message" size={32} className="text-accent" />
                   </div>
-                  <p className="text-[var(--muted)]">
+                  <p className="text-muted">
                     Select a conversation to start chatting
                   </p>
                 </div>

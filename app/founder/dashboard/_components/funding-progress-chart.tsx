@@ -50,13 +50,13 @@ export function FundingProgressChart({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+      className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
       <div className="mb-3">
-        <h3 className="text-lg font-bold text-[var(--foreground)] mb-0.5">
+        <h3 className="text-lg font-bold text-foreground mb-0.5">
           Funding Progress Overview
         </h3>
-        <p className="text-xs text-[var(--muted)]">
+        <p className="text-xs text-muted">
           Track your total funding across all projects over time
         </p>
       </div>

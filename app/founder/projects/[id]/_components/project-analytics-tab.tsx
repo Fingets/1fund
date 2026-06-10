@@ -34,7 +34,7 @@ ChartJS.register(
   LineElement,
   Tooltip,
   Legend,
-  ArcElement
+  ArcElement,
 );
 
 interface ProjectAnalyticsTabProps {
@@ -50,7 +50,7 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
   const sortedSupporters = useMemo(() => {
     return [...projectSupporters].sort(
       (a, b) =>
-        new Date(a.pledgeDate).getTime() - new Date(b.pledgeDate).getTime()
+        new Date(a.pledgeDate).getTime() - new Date(b.pledgeDate).getTime(),
     );
   }, [projectSupporters]);
 
@@ -171,13 +171,13 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0 }}
-            className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+            className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
           >
             <div className="mb-3">
-              <h3 className="text-lg font-bold text-[var(--foreground)] mb-0.5">
+              <h3 className="text-lg font-bold text-foreground mb-0.5">
                 Funding Over Time
               </h3>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-muted">
                 Track funding progress for this campaign
               </p>
             </div>
@@ -193,13 +193,13 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+            className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
           >
             <div className="mb-3">
-              <h3 className="text-lg font-bold text-[var(--foreground)] mb-0.5">
+              <h3 className="text-lg font-bold text-foreground mb-0.5">
                 Supporters Over Time
               </h3>
-              <p className="text-xs text-[var(--muted)]">
+              <p className="text-xs text-muted">
                 How your supporter base is growing
               </p>
             </div>
@@ -217,13 +217,13 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+          className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
         >
           <div className="mb-3">
-            <h3 className="text-lg font-bold text-[var(--foreground)] mb-0.5">
+            <h3 className="text-lg font-bold text-foreground mb-0.5">
               Reward Tier Breakdown
             </h3>
-            <p className="text-xs text-[var(--muted)]">
+            <p className="text-xs text-muted">
               Which reward tiers are most popular
             </p>
           </div>

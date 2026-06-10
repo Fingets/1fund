@@ -29,9 +29,9 @@ export function StartupInfoForm({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">
+      <h2 className="text-xl font-bold text-foreground mb-6">
         Startup Information
       </h2>
       <form onSubmit={onSubmit} className="space-y-6">
@@ -63,7 +63,7 @@ export function StartupInfoForm({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+          <label className="block text-sm font-medium text-foreground mb-2">
             Company Description
           </label>
           <textarea
@@ -75,7 +75,7 @@ export function StartupInfoForm({
               })
             }
             rows={4}
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+            className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
             placeholder="Describe your startup..."
           />
         </div>

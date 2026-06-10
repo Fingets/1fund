@@ -24,22 +24,22 @@ export function StrategicRoadmapSection({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
-      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+      className="rounded-xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
-      <h3 className="text-base font-bold text-[var(--foreground)] mb-4">
+      <h3 className="text-base font-bold text-foreground mb-4">
         Strategic Roadmap & Next Plans
       </h3>
       <div className="space-y-3">
         {plans.map((plan, index) => (
           <div
             key={index}
-            className="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]/50"
+            className="p-3 rounded-lg border border-border bg-background/50"
           >
             <div className="flex items-center justify-between mb-2">
-              <div className="text-sm font-bold text-[var(--foreground)]">
+              <div className="text-sm font-bold text-foreground">
                 {plan.quarter}
               </div>
-              <div className="text-xs text-[var(--muted)]">
+              <div className="text-xs text-muted">
                 {formatCurrency(plan.budget)}
               </div>
             </div>
@@ -49,15 +49,15 @@ export function StrategicRoadmapSection({
                   <Icon
                     name="check"
                     size={12}
-                    className="text-[var(--accent)] mt-0.5 flex-shrink-0"
+                    className="text-accent mt-0.5 flex-shrink-0"
                   />
-                  <span className="text-[var(--foreground)] leading-relaxed">
+                  <span className="text-foreground leading-relaxed">
                     {goal}
                   </span>
                 </li>
               ))}
               {plan.goals.length > 3 && (
-                <li className="text-xs text-[var(--muted)] pl-4">
+                <li className="text-xs text-muted pl-4">
                   +{plan.goals.length - 3} more goals
                 </li>
               )}

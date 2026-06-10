@@ -29,15 +29,15 @@ export function ProjectTabs({ activeTab, onTabChange }: ProjectTabsProps) {
   ];
 
   return (
-    <div className="flex items-center gap-4 border-b border-[var(--border)]">
+    <div className="flex items-center gap-4 border-b border-border">
       {tabs.map((tab) => (
         <button
           key={tab.value}
           onClick={() => onTabChange(tab.value)}
           className={`px-4 py-2 text-sm font-medium transition-colors relative ${
             activeTab === tab.value
-              ? "text-[var(--accent)]"
-              : "text-[var(--foreground)]/60 hover:text-[var(--foreground)]"
+              ? "text-accent"
+              : "text-foreground/60 hover:text-foreground"
           }`}
         >
           {tab.label}

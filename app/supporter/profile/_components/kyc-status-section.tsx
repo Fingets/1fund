@@ -19,13 +19,13 @@ interface KYCStatusSectionProps {
 function getKYCStatusColor(status: KYCStatusType): string {
   switch (status) {
     case "verified":
-      return "border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]";
+      return "border-[var(--accent)] bg-[var(--accent)]/10 text-accent";
     case "pending":
-      return "border-[var(--border)] bg-[var(--background)] text-[var(--muted)]";
+      return "border-border bg-background text-muted";
     case "rejected":
       return "border-red-500/50 bg-red-500/10 text-red-600";
     default:
-      return "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]";
+      return "border-border bg-background text-foreground";
   }
 }
 
@@ -47,9 +47,9 @@ export function KYCStatusSection({ kycStatus }: KYCStatusSectionProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.1 }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">
+      <h2 className="text-xl font-bold text-foreground mb-6">
         KYC Verification Status
       </h2>
 
@@ -64,7 +64,7 @@ export function KYCStatusSection({ kycStatus }: KYCStatusSectionProps) {
             {kycStatus.status}
           </span>
           {kycStatus.verificationDate && (
-            <span className="text-sm text-[var(--muted)]">
+            <span className="text-sm text-muted">
               Verified on {formatVerificationDate(kycStatus.verificationDate)}
             </span>
           )}
@@ -99,10 +99,11 @@ export function KYCStatusSection({ kycStatus }: KYCStatusSectionProps) {
         </div>
 
         {kycStatus.status !== "verified" && (
-          <div className="pt-4 border-t border-[var(--border)]">
-            <p className="text-sm text-[var(--muted)] mb-4">
-              Complete your KYC verification to start supporting campaigns. This is a mock
-              demo - in production, this would require real document submission.
+          <div className="pt-4 border-t border-border">
+            <p className="text-sm text-muted mb-4">
+              Complete your KYC verification to start supporting campaigns. This
+              is a mock demo - in production, this would require real document
+              submission.
             </p>
             <button
               type="button"

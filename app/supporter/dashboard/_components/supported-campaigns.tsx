@@ -24,13 +24,13 @@ export function SupportedCampaigns({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="lg:col-span-4 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+      className="lg:col-span-4 rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
       <div className="mb-4">
-        <h3 className="text-lg font-bold text-[var(--foreground)] mb-1">
+        <h3 className="text-lg font-bold text-foreground mb-1">
           Campaigns I&apos;m Supporting
         </h3>
-        <p className="text-xs text-[var(--muted)]">
+        <p className="text-xs text-muted">
           Your latest pledges and their progress
         </p>
       </div>
@@ -43,19 +43,18 @@ export function SupportedCampaigns({
           >
             <motion.div
               whileHover={{ scale: 1.02, y: -2 }}
-              className="p-5 rounded-2xl border border-[var(--border)] bg-[var(--background)]/50 hover:bg-[var(--background)] transition-colors"
+              className="p-5 rounded-2xl border border-border bg-background/50 hover:bg-background transition-colors"
             >
-              <div className="font-semibold text-[var(--foreground)] mb-2 group-hover:underline transition-colors">
+              <div className="font-semibold text-foreground mb-2 group-hover:underline transition-colors">
                 {campaign.projectName}
               </div>
-              <div className="text-xs text-[var(--muted)] mb-3">
-                {formatCurrency(campaign.pledgeAmount)} •{" "}
-                {campaign.rewardTier}
+              <div className="text-xs text-muted mb-3">
+                {formatCurrency(campaign.pledgeAmount)} • {campaign.rewardTier}
               </div>
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-[var(--muted)]">Progress</span>
-                  <span className="font-semibold text-[var(--foreground)]">
+                  <span className="text-muted">Progress</span>
+                  <span className="font-semibold text-foreground">
                     {campaign.progress}%
                   </span>
                 </div>

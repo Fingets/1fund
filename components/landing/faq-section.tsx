@@ -81,11 +81,7 @@ export default function FAQSection() {
   };
 
   return (
-    <section
-      ref={sectionRef}
-      id="faq"
-      className="py-20 md:py-32 bg-[var(--background)]"
-    >
+    <section ref={sectionRef} id="faq" className="py-20 md:py-32 bg-background">
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Section: Label and Heading */}
         <motion.div
@@ -95,7 +91,7 @@ export default function FAQSection() {
           {/* Left: Label */}
           <div className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-            <span className="text-base md:text-lg font-semibold text-[var(--foreground)]">
+            <span className="text-base md:text-lg font-semibold text-foreground">
               <AnimatedText
                 text="FAQ"
                 splitBy="characters"
@@ -107,7 +103,7 @@ export default function FAQSection() {
 
           {/* Right: Large Heading */}
           <div>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--foreground)] leading-tight text-right">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
               <AnimatedText
                 text="Everything about backing a campaign on 1Fund."
                 splitBy="words"
@@ -130,13 +126,13 @@ export default function FAQSection() {
                 duration: 0.5,
                 delay: index * 0.05,
               }}
-              className="border-b border-[var(--border)] bg-white"
+              className="border-b border-border bg-white"
             >
               <button
                 onClick={() => toggleFAQ(index)}
                 className="w-full p-6 md:p-8 text-left flex items-center justify-between gap-4 hover:opacity-70 transition-opacity"
               >
-                <h3 className="text-base md:text-lg font-normal text-[var(--foreground)] flex-1">
+                <h3 className="text-base md:text-lg font-normal text-foreground flex-1">
                   <AnimatedText
                     text={faq.question}
                     splitBy="words"
@@ -157,7 +153,7 @@ export default function FAQSection() {
                     viewBox="0 0 20 20"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
-                    className="text-[var(--foreground)]"
+                    className="text-foreground"
                   >
                     <path
                       d="M5 7.5L10 12.5L15 7.5"
@@ -179,7 +175,7 @@ export default function FAQSection() {
                     className="overflow-hidden"
                   >
                     <div className="px-6 md:px-8 pb-6 md:pb-8 pt-0">
-                      <p className="text-base text-[var(--foreground)] leading-relaxed">
+                      <p className="text-base text-foreground leading-relaxed">
                         <AnimatedText
                           text={faq.answer}
                           splitBy="words"

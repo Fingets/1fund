@@ -32,9 +32,9 @@ export default function ActionButton({
   };
   const base =
     variant === "outline"
-      ? "inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium hover:bg-[var(--accent)]/10"
+      ? "inline-flex items-center gap-2 rounded-xl border border-border bg-[var(--surface)] px-5 py-2.5 text-sm font-medium hover:bg-[var(--accent)]/10"
       : variant === "soft"
-        ? "inline-flex items-center gap-2 rounded-xl bg-[var(--accent)]/15 px-5 py-2.5 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--accent)]/25"
+        ? "inline-flex items-center gap-2 rounded-xl bg-[var(--accent)]/15 px-5 py-2.5 text-sm font-medium text-foreground hover:bg-[var(--accent)]/25"
         : "inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90";
   const cls = className ? `${base} ${className}` : base;
   return (

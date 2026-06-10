@@ -34,7 +34,7 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         accessorKey: "transactionId",
         header: "Transaction ID",
         cell: ({ row }) => (
-          <div className="font-mono text-sm text-[var(--foreground)]">
+          <div className="font-mono text-sm text-foreground">
             {row.original.transactionId}
           </div>
         ),
@@ -43,7 +43,7 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         accessorKey: "projectName",
         header: "Campaign",
         cell: ({ row }) => (
-          <div className="font-semibold text-[var(--foreground)]">
+          <div className="font-semibold text-foreground">
             {row.original.projectName}
           </div>
         ),
@@ -63,16 +63,14 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         accessorKey: "date",
         header: "Date",
         cell: ({ row }) => (
-          <div className="text-[var(--foreground)]">
-            {formatDate(row.original.date)}
-          </div>
+          <div className="text-foreground">{formatDate(row.original.date)}</div>
         ),
       },
       {
         accessorKey: "amount",
         header: "Amount",
         cell: ({ row }) => (
-          <div className="font-semibold text-[var(--foreground)]">
+          <div className="font-semibold text-foreground">
             {formatCurrency(row.original.amount)}
           </div>
         ),
@@ -84,19 +82,17 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
           const transaction = row.original;
           if (transaction.rewardTier) {
             return (
-              <div className="text-[var(--foreground)]">
-                {transaction.rewardTier}
-              </div>
+              <div className="text-foreground">{transaction.rewardTier}</div>
             );
           }
-          return <div className="text-[var(--muted)]">—</div>;
+          return <div className="text-muted">—</div>;
         },
       },
       {
         accessorKey: "status",
         header: "Status",
         cell: ({ row }) => (
-          <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]">
+          <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
             {row.original.status}
           </span>
         ),
@@ -108,7 +104,7 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
           return (
             <div className="flex items-center gap-2">
               <Link href={`/supporter/history/${row.original.transactionId}`}>
-                <span className="text-sm text-[var(--accent)] hover:underline cursor-pointer">
+                <span className="text-sm text-accent hover:underline cursor-pointer">
                   View Details
                 </span>
               </Link>

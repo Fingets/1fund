@@ -43,12 +43,11 @@ export default function Testimonials() {
     ...testimonials,
   ];
 
-
   return (
     <>
       <section
         ref={sectionRef}
-        className="py-20 md:py-32 bg-[var(--background)] overflow-hidden"
+        className="py-20 md:py-32 bg-background overflow-hidden"
       >
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Section: Label and Heading */}
@@ -65,7 +64,7 @@ export default function Testimonials() {
               className="flex items-center gap-2"
             >
               <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-              <span className="text-base md:text-lg font-semibold text-[var(--foreground)]">
+              <span className="text-base md:text-lg font-semibold text-foreground">
                 Testimonials
               </span>
             </motion.div>
@@ -77,7 +76,7 @@ export default function Testimonials() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--foreground)] leading-tight text-right">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
                 Hear from creators and supporters who found success on our
                 platform.
               </h2>
@@ -96,26 +95,26 @@ export default function Testimonials() {
                   onClick={() => router.push("/register")}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-shrink-0 w-[320px] md:w-[380px] bg-white border border-[var(--border)] p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
+                  className="flex-shrink-0 w-[320px] md:w-[380px] bg-white border border-border p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
                 >
                   <div className="flex items-start gap-4 mb-4">
-                    <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-[var(--foreground)] font-bold text-sm flex-shrink-0">
+                    <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-foreground font-bold text-sm flex-shrink-0">
                       {testimonial.name.charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="font-semibold text-[var(--foreground)] text-sm mb-1">
+                      <div className="font-semibold text-foreground text-sm mb-1">
                         {testimonial.name}
                       </div>
-                      <div className="text-xs text-[var(--muted)]">
+                      <div className="text-xs text-muted">
                         {testimonial.role}
                       </div>
                     </div>
                   </div>
-                  <p className="text-sm text-[var(--foreground)] leading-relaxed line-clamp-3">
+                  <p className="text-sm text-foreground leading-relaxed line-clamp-3">
                     "{testimonial.feedback}"
                   </p>
-                  <div className="mt-4 pt-4 border-t border-[var(--border)]">
-                    <span className="text-xs text-[var(--foreground)]">
+                  <div className="mt-4 pt-4 border-t border-border">
+                    <span className="text-xs text-foreground">
                       {testimonial.projectSupported}
                     </span>
                   </div>
@@ -133,26 +132,26 @@ export default function Testimonials() {
                   onClick={() => router.push("/register")}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-shrink-0 w-[320px] md:w-[380px] bg-white border border-[var(--border)] p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
+                  className="flex-shrink-0 w-[320px] md:w-[380px] bg-white border border-border p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
                 >
                   <div className="flex items-start gap-4 mb-4">
-                    <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-[var(--foreground)] font-bold text-sm flex-shrink-0">
+                    <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-foreground font-bold text-sm flex-shrink-0">
                       {testimonial.name.charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="font-semibold text-[var(--foreground)] text-sm mb-1">
+                      <div className="font-semibold text-foreground text-sm mb-1">
                         {testimonial.name}
                       </div>
-                      <div className="text-xs text-[var(--muted)]">
+                      <div className="text-xs text-muted">
                         {testimonial.role}
                       </div>
                     </div>
                   </div>
-                  <p className="text-sm text-[var(--foreground)] leading-relaxed line-clamp-3">
+                  <p className="text-sm text-foreground leading-relaxed line-clamp-3">
                     "{testimonial.feedback}"
                   </p>
-                  <div className="mt-4 pt-4 border-t border-[var(--border)]">
-                    <span className="text-xs text-[var(--foreground)]">
+                  <div className="mt-4 pt-4 border-t border-border">
+                    <span className="text-xs text-foreground">
                       {testimonial.projectSupported}
                     </span>
                   </div>

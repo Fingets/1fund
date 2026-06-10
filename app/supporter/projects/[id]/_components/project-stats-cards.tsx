@@ -50,11 +50,11 @@ export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: stat.delay }}
-          className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm"
+          className="rounded-xl border border-border bg-[var(--surface)] p-4 shadow-sm"
         >
-          <div className="text-xs text-[var(--muted)] mb-1">{stat.label}</div>
+          <div className="text-xs text-muted mb-1">{stat.label}</div>
           <div
-            className={`font-bold text-[var(--foreground)] ${
+            className={`font-bold text-foreground ${
               stat.isText ? "text-base" : "text-xl"
             }`}
           >

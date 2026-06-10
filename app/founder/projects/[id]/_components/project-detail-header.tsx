@@ -17,11 +17,11 @@ export function ProjectDetailHeader({ project }: ProjectDetailHeaderProps) {
   return (
     <div className="flex items-start justify-between">
       <div className="space-y-2">
-        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--foreground)] leading-tight">
+        <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
           {project.name}
         </h1>
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--foreground)] capitalize">
+          <span className="px-2 py-1 text-xs font-medium rounded-lg bg-background text-foreground capitalize">
             {project.fundingType.replace("-", " ")}
           </span>
         </div>
@@ -30,7 +30,7 @@ export function ProjectDetailHeader({ project }: ProjectDetailHeaderProps) {
             {project.tags.map((tag, index) => (
               <span
                 key={index}
-                className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--muted)]"
+                className="px-2 py-1 text-xs font-medium rounded-lg bg-background text-muted"
               >
                 {tag}
               </span>
@@ -40,7 +40,7 @@ export function ProjectDetailHeader({ project }: ProjectDetailHeaderProps) {
       </div>
       <Link
         href={`/founder/projects/${project.id}/edit`}
-        className="px-4 py-2 rounded-xl border border-[var(--border)] hover:bg-[var(--background)] transition-colors flex items-center gap-2"
+        className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors flex items-center gap-2"
       >
         <Icon name="edit" size={18} />
         <span>Edit</span>

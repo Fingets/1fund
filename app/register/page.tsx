@@ -91,7 +91,7 @@ export default function RegisterPage() {
       toast.success(`Successfully registered as ${role}!`);
       localStorage.setItem(
         "auth",
-        JSON.stringify({ user: res.user, token: "mock" })
+        JSON.stringify({ user: res.user, token: "mock" }),
       );
 
       if (role === "founder") {
@@ -115,7 +115,7 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen flex">
       {/* Left Side - Image */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-[var(--background)]">
+      <div className="hidden lg:flex lg:w-1/2 relative bg-background">
         <div className="absolute inset-0 flex items-center justify-center p-12">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -147,7 +147,7 @@ export default function RegisterPage() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
                 1
               </div>
-              <span className="hidden sm:block text-lg font-semibold text-[var(--foreground)]">
+              <span className="hidden sm:block text-lg font-semibold text-foreground">
                 Fund
               </span>
             </motion.div>
@@ -163,7 +163,7 @@ export default function RegisterPage() {
           >
             {/* Role Tabs with sliding animation */}
             <div className="mb-8">
-              <div className="relative flex gap-2 p-1 bg-[var(--background)] rounded-xl">
+              <div className="relative flex gap-2 p-1 bg-background rounded-xl">
                 {/* Sliding white background */}
                 <motion.div
                   layout
@@ -208,10 +208,10 @@ export default function RegisterPage() {
             </div>
 
             <div className="mb-8">
-              <h1 className="text-3xl md:text-4xl font-bold text-[var(--foreground)] mb-2">
+              <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Create account
               </h1>
-              <p className="text-[var(--muted)]">
+              <p className="text-muted">
                 Sign up as a {role === "founder" ? "creator" : "supporter"} to
                 get started
               </p>
@@ -322,7 +322,7 @@ export default function RegisterPage() {
                   disabled={loading}
                   whileHover={{ scale: loading ? 1 : 1.02 }}
                   whileTap={{ scale: loading ? 1 : 0.98 }}
-                  className="relative w-full border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="relative w-full border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="relative z-10">
                     {loading ? "Creating Account..." : "Create Account"}
@@ -338,11 +338,11 @@ export default function RegisterPage() {
                 transition={{ delay: 0.6 }}
                 className="text-center pt-4"
               >
-                <p className="text-sm text-[var(--muted)]">
+                <p className="text-sm text-muted">
                   Already have an account?{" "}
                   <Link
                     href="/login"
-                    className="text-[var(--foreground)] font-medium hover:underline"
+                    className="text-foreground font-medium hover:underline"
                   >
                     Sign in
                   </Link>

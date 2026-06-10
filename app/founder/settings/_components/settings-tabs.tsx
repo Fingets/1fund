@@ -21,15 +21,15 @@ export function SettingsTabs({ activeTab, onTabChange }: SettingsTabsProps) {
   ];
 
   return (
-    <div className="flex items-center gap-4 border-b border-[var(--border)]">
+    <div className="flex items-center gap-4 border-b border-border">
       {tabs.map((tab) => (
         <button
           key={tab.value}
           onClick={() => onTabChange(tab.value)}
           className={`px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === tab.value
-              ? "border-b-2 border-[var(--accent)] text-[var(--accent)]"
-              : "text-[var(--foreground)]/60 hover:text-[var(--foreground)]"
+              ? "border-b-2 border-[var(--accent)] text-accent"
+              : "text-foreground/60 hover:text-foreground"
           }`}
         >
           {tab.label}

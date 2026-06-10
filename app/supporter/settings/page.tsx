@@ -12,9 +12,7 @@ import { PaymentTabContent } from "./_components";
 export default function SupporterSettingsPage() {
   const [activeTab, setActiveTab] = useState<
     "security" | "verification" | "payment" | "preferences"
-  >(
-    "security"
-  );
+  >("security");
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -76,14 +74,10 @@ export default function SupporterSettingsPage() {
     label: string;
     description?: string;
   }) => (
-    <div className="flex items-start justify-between p-4 rounded-lg border border-[var(--border)] bg-[var(--background)]/50">
+    <div className="flex items-start justify-between p-4 rounded-lg border border-border bg-background/50">
       <div className="flex-1">
-        <div className="text-sm font-medium text-[var(--foreground)] mb-1">
-          {label}
-        </div>
-        {description && (
-          <div className="text-xs text-[var(--muted)]">{description}</div>
-        )}
+        <div className="text-sm font-medium text-foreground mb-1">{label}</div>
+        {description && <div className="text-xs text-muted">{description}</div>}
       </div>
       <button
         type="button"
@@ -105,22 +99,22 @@ export default function SupporterSettingsPage() {
     <div className="space-y-8">
       {/* Page Header */}
       <div>
-        <h1 className="text-3xl md:text-4xl font-bold text-[var(--foreground)] mb-2">
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
           Settings
         </h1>
-        <p className="text-[var(--muted)]">
+        <p className="text-muted">
           Manage your account security and preferences
         </p>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-4 border-b border-[var(--border)]">
+      <div className="flex items-center gap-4 border-b border-border">
         <button
           onClick={() => setActiveTab("security")}
           className={`px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === "security"
-              ? "border-b-2 border-[var(--accent)] text-[var(--accent)]"
-              : "text-[var(--foreground)]/60 hover:text-[var(--foreground)]"
+              ? "border-b-2 border-[var(--accent)] text-accent"
+              : "text-foreground/60 hover:text-foreground"
           }`}
         >
           Security
@@ -129,8 +123,8 @@ export default function SupporterSettingsPage() {
           onClick={() => setActiveTab("verification")}
           className={`px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === "verification"
-              ? "border-b-2 border-[var(--accent)] text-[var(--accent)]"
-              : "text-[var(--foreground)]/60 hover:text-[var(--foreground)]"
+              ? "border-b-2 border-[var(--accent)] text-accent"
+              : "text-foreground/60 hover:text-foreground"
           }`}
         >
           Verification
@@ -139,8 +133,8 @@ export default function SupporterSettingsPage() {
           onClick={() => setActiveTab("payment")}
           className={`px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === "payment"
-              ? "border-b-2 border-[var(--accent)] text-[var(--accent)]"
-              : "text-[var(--foreground)]/60 hover:text-[var(--foreground)]"
+              ? "border-b-2 border-[var(--accent)] text-accent"
+              : "text-foreground/60 hover:text-foreground"
           }`}
         >
           Payment
@@ -149,8 +143,8 @@ export default function SupporterSettingsPage() {
           onClick={() => setActiveTab("preferences")}
           className={`px-4 py-2 text-sm font-medium transition-colors ${
             activeTab === "preferences"
-              ? "border-b-2 border-[var(--accent)] text-[var(--accent)]"
-              : "text-[var(--foreground)]/60 hover:text-[var(--foreground)]"
+              ? "border-b-2 border-[var(--accent)] text-accent"
+              : "text-foreground/60 hover:text-foreground"
           }`}
         >
           Preferences
@@ -165,9 +159,9 @@ export default function SupporterSettingsPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
-            className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+            className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
           >
-            <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">
+            <h2 className="text-xl font-bold text-foreground mb-6">
               Change Password
             </h2>
             <form onSubmit={handleChangePassword} className="space-y-4">
@@ -193,7 +187,7 @@ export default function SupporterSettingsPage() {
                 onChange={setConfirmPassword}
                 required
               />
-              <div className="flex items-center justify-end gap-4 pt-4 border-t border-[var(--border)]">
+              <div className="flex items-center justify-end gap-4 pt-4 border-t border-border">
                 <ActionButton
                   label="Change Password"
                   variant="primary"
@@ -211,19 +205,19 @@ export default function SupporterSettingsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm space-y-4"
+          className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm space-y-4"
         >
-          <h2 className="text-xl font-bold text-[var(--foreground)]">
+          <h2 className="text-xl font-bold text-foreground">
             Identity Verification (KYC)
           </h2>
-          <p className="text-sm text-[var(--muted)] leading-relaxed">
-            For pledges above certain amounts, identity verification is
-            required by law (AML compliance). Verifying your identity also
-            unlocks higher pledge limits and faster refunds.
+          <p className="text-sm text-muted leading-relaxed">
+            For pledges above certain amounts, identity verification is required
+            by law (AML compliance). Verifying your identity also unlocks higher
+            pledge limits and faster refunds.
           </p>
-          <div className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+          <div className="flex items-center justify-between rounded-xl border border-border bg-background p-4">
             <div>
-              <div className="font-semibold text-[var(--foreground)]">
+              <div className="font-semibold text-foreground">
                 Verification status
               </div>
               <div className="text-sm text-amber-600">Not verified</div>
@@ -239,9 +233,7 @@ export default function SupporterSettingsPage() {
       )}
 
       {/* Payment */}
-      {activeTab === "payment" && (
-        <PaymentTabContent loading={loading} />
-      )}
+      {activeTab === "payment" && <PaymentTabContent loading={loading} />}
 
       {/* Preferences */}
       {activeTab === "preferences" && (
@@ -249,37 +241,37 @@ export default function SupporterSettingsPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+          className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
         >
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-xl font-bold text-[var(--foreground)] mb-2">
+              <h2 className="text-xl font-bold text-foreground mb-2">
                 Preferences
               </h2>
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-muted">
                 Customize your application preferences
               </p>
             </div>
           </div>
           <div className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Preferred Language
               </label>
               <select
                 defaultValue="en"
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
+                className="w-full rounded-lg border border-border bg-background px-4 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
               >
                 <option value="en">English</option>
                 <option value="es">Spanish</option>
                 <option value="fr">French</option>
                 <option value="de">German</option>
               </select>
-              <p className="text-xs text-[var(--muted)] mt-1">
+              <p className="text-xs text-muted mt-1">
                 Select your preferred language for the application interface.
               </p>
             </div>
-            <div className="pt-4 border-t border-[var(--border)]">
+            <div className="pt-4 border-t border-border">
               <ToggleSwitch
                 enabled={emailNotifications}
                 onChange={setEmailNotifications}
@@ -287,7 +279,7 @@ export default function SupporterSettingsPage() {
                 description="Receive notifications via email"
               />
             </div>
-            <div className="flex items-center justify-end gap-4 pt-4 border-t border-[var(--border)]">
+            <div className="flex items-center justify-end gap-4 pt-4 border-t border-border">
               <button
                 type="button"
                 onClick={handleSavePreferences}

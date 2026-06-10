@@ -96,7 +96,7 @@ export default function Modal({
         <div
           className={
             (show ? "opacity-100" : "opacity-0") +
-            " transition-opacity duration-200 absolute inset-0 bg-[var(--background)]/60 backdrop-blur-sm"
+            " transition-opacity duration-200 absolute inset-0 bg-background/60 backdrop-blur-sm"
           }
           onClick={() => {
             if (!closeOnOverlayClick) return;
@@ -108,7 +108,7 @@ export default function Modal({
         className={cn(
           "relative w-full",
           maxW,
-          "max-h-[90vh] rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl transform transition-transform duration-200 flex flex-col",
+          "max-h-[90vh] rounded-2xl border border-border bg-[var(--surface)] shadow-xl transform transition-transform duration-200 flex flex-col",
         )}
         style={{
           transform: show ? "translate3d(0,0,0)" : "translate3d(0,8px,0)",
@@ -128,7 +128,7 @@ export default function Modal({
                 </div>
               )}
               {subtitle && (
-                <div className="text-sm text-[var(--foreground)]/60 mt-1">
+                <div className="text-sm text-foreground/60 mt-1">
                   {subtitle}
                 </div>
               )}
@@ -136,7 +136,7 @@ export default function Modal({
             {showCloseButton && (
               <button
                 onClick={handleClose}
-                className="flex-shrink-0 p-2 hover:bg-[var(--background)] rounded-lg transition-colors text-[var(--foreground)]/60 hover:text-[var(--foreground)]"
+                className="flex-shrink-0 p-2 hover:bg-background rounded-lg transition-colors text-foreground/60 hover:text-foreground"
                 aria-label="Close modal"
               >
                 <X size={20} />

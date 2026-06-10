@@ -16,7 +16,7 @@ export default function Header({
       <div className="flex items-center gap-3">
         <button
           onClick={onToggleSidebar}
-          className="h-9 w-9 flex items-center justify-center rounded-full border border-[var(--border)] hover:bg-[var(--foreground)]/5 transition-colors"
+          className="h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           <Icon name="menu" size={16} />
@@ -26,9 +26,9 @@ export default function Header({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search something..."
-            className="h-10 w-[28rem] rounded-full border border-[var(--border)] bg-[var(--background)] pl-9 pr-3 text-sm outline-none"
+            className="h-10 w-[28rem] rounded-full border border-border bg-background pl-9 pr-3 text-sm outline-none"
           />
-          <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--foreground)]/60">
+          <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground/60">
             <Icon name="search" size={16} />
           </div>
         </div>
@@ -57,7 +57,7 @@ function IconButton({
 }) {
   return (
     <button
-      className="h-9 w-9 flex items-center justify-center rounded-full border border-[var(--border)] hover:bg-[var(--foreground)]/5 transition-colors"
+      className="h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
       aria-label={label}
     >
       {children}

@@ -26,14 +26,14 @@ export function ProjectFundingProgress({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
       <div className="mb-4">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="text-lg font-bold text-[var(--foreground)]">
+          <h3 className="text-lg font-bold text-foreground">
             Funding Progress
           </h3>
-          <span className="text-sm font-semibold text-[var(--foreground)]">
+          <span className="text-sm font-semibold text-foreground">
             {formatPercentage(progress)}
           </span>
         </div>
@@ -46,7 +46,7 @@ export function ProjectFundingProgress({
           />
         </div>
       </div>
-      <div className="flex items-center justify-between text-sm text-[var(--muted)]">
+      <div className="flex items-center justify-between text-sm text-muted">
         <span>{formatCurrency(project.fundsRaised)} raised</span>
         <span>{formatCurrency(project.fundingGoal)} goal</span>
       </div>

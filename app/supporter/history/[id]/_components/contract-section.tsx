@@ -50,19 +50,19 @@ export function ContractSection({ transaction }: ContractSectionProps) {
       transition={{ duration: 0.5, delay: 0.3 }}
       className="space-y-4"
     >
-      <h2 className="text-2xl font-bold text-[var(--foreground)]">Contract</h2>
+      <h2 className="text-2xl font-bold text-foreground">Contract</h2>
 
-      <div className="p-6 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 space-y-4">
+      <div className="p-6 rounded-xl border border-border bg-background/50 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <div className="text-sm text-[var(--muted)]">Contract ID</div>
-            <div className="text-lg font-mono text-[var(--foreground)] mt-1">
+            <div className="text-sm text-muted">Contract ID</div>
+            <div className="text-lg font-mono text-foreground mt-1">
               {contract.contractId}
             </div>
           </div>
 
           <div>
-            <div className="text-sm text-[var(--muted)]">Status</div>
+            <div className="text-sm text-muted">Status</div>
             <div className="mt-1">
               <span
                 className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border ${getContractStatusColor(
@@ -75,24 +75,24 @@ export function ContractSection({ transaction }: ContractSectionProps) {
           </div>
 
           <div>
-            <div className="text-sm text-[var(--muted)]">Signed Date</div>
-            <div className="text-lg font-semibold text-[var(--foreground)] mt-1">
+            <div className="text-sm text-muted">Signed Date</div>
+            <div className="text-lg font-semibold text-foreground mt-1">
               {contract.signedAt ? (
                 formatDate(contract.signedAt)
               ) : (
-                <span className="text-[var(--muted)]">Not signed yet</span>
+                <span className="text-muted">Not signed yet</span>
               )}
             </div>
           </div>
         </div>
 
         {contract.url && (
-          <div className="pt-4 border-t border-[var(--border)]">
+          <div className="pt-4 border-t border-border">
             <a
               href={contract.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[var(--accent)] hover:underline"
+              className="inline-flex items-center gap-2 text-accent hover:underline"
             >
               <Icon name="file" size={20} />
               <span>View Contract</span>
@@ -103,4 +103,3 @@ export function ContractSection({ transaction }: ContractSectionProps) {
     </motion.div>
   );
 }
-

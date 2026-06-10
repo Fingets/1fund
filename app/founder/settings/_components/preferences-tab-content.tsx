@@ -43,12 +43,12 @@ export function PreferencesTabContent({
       animate={{ opacity: 1, y: 0 }}
       className="space-y-6"
     >
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+      <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-[var(--foreground)] mb-1">
+          <h2 className="text-xl font-bold text-foreground mb-1">
             Preferences
           </h2>
-          <p className="text-sm text-[var(--muted)]">
+          <p className="text-sm text-muted">
             Customize your application preferences
           </p>
         </div>
@@ -81,7 +81,7 @@ export function PreferencesTabContent({
           </div>
 
           {/* Save Button */}
-          <div className="flex justify-end pt-4 border-t border-[var(--border)]">
+          <div className="flex justify-end pt-4 border-t border-border">
             <button
               onClick={onSave}
               disabled={loading}

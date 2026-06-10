@@ -23,9 +23,9 @@ export function ProjectTeam({ team, delay = 0.6 }: ProjectTeamProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-[var(--foreground)] mb-6">Team</h3>
+      <h3 className="text-lg font-bold text-foreground mb-6">Team</h3>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {team.map((member, index) => (
           <motion.div
@@ -33,7 +33,7 @@ export function ProjectTeam({ team, delay = 0.6 }: ProjectTeamProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: delay + index * 0.1 }}
-            className="rounded-xl border border-[var(--border)] bg-[var(--background)] overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+            className="rounded-xl border border-border bg-background overflow-hidden shadow-sm hover:shadow-md transition-shadow"
           >
             {/* Image Section */}
             <div className="relative w-full h-64 bg-[var(--surface)] overflow-hidden">
@@ -56,11 +56,11 @@ export function ProjectTeam({ team, delay = 0.6 }: ProjectTeamProps) {
             {/* Content Section */}
             <div className="p-5">
               <div className="mb-3">
-                <h4 className="text-lg font-semibold text-[var(--foreground)] mb-1">
+                <h4 className="text-lg font-semibold text-foreground mb-1">
                   {member.name}
                 </h4>
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-[var(--accent)] font-medium">
+                  <p className="text-sm text-accent font-medium">
                     {member.role}
                   </p>
                   {(member.twitter || member.linkedin) && (
@@ -70,7 +70,7 @@ export function ProjectTeam({ team, delay = 0.6 }: ProjectTeamProps) {
                           href={member.twitter}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+                          className="text-muted hover:text-accent transition-colors"
                           aria-label="Twitter"
                         >
                           <Twitter size={16} />
@@ -81,7 +81,7 @@ export function ProjectTeam({ team, delay = 0.6 }: ProjectTeamProps) {
                           href={member.linkedin}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+                          className="text-muted hover:text-accent transition-colors"
                           aria-label="LinkedIn"
                         >
                           <Linkedin size={16} />
@@ -92,7 +92,7 @@ export function ProjectTeam({ team, delay = 0.6 }: ProjectTeamProps) {
                 </div>
               </div>
               {member.description && (
-                <p className="text-sm text-[var(--muted)] leading-relaxed">
+                <p className="text-sm text-muted leading-relaxed">
                   {member.description}
                 </p>
               )}

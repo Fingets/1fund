@@ -107,7 +107,7 @@ export default function ConfirmationModal({
         <div
           className={
             (show ? "opacity-100" : "opacity-0") +
-            " transition-opacity duration-200 absolute inset-0 bg-[var(--background)]/60 backdrop-blur-sm"
+            " transition-opacity duration-200 absolute inset-0 bg-background/60 backdrop-blur-sm"
           }
           onClick={() => {
             if (!closeOnOverlayClick) return;
@@ -120,7 +120,7 @@ export default function ConfirmationModal({
         className={cn(
           "relative w-full",
           maxW,
-          "rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-xl transform transition-transform duration-200",
+          "rounded-2xl border border-border bg-[var(--surface)] shadow-xl transform transition-transform duration-200",
         )}
         style={{
           transform: show ? "translate3d(0,0,0)" : "translate3d(0,8px,0)",
@@ -135,9 +135,7 @@ export default function ConfirmationModal({
           {iconName && <Icon name={iconName} size={18} />}
           <div id={titleId}>{title}</div>
         </div>
-        <div className="p-6 text-sm text-[var(--foreground)]/80">
-          {description}
-        </div>
+        <div className="p-6 text-sm text-foreground/80">{description}</div>
         <div className="border-t border-[var(--foreground)]/10 p-6">
           {footer ?? (
             <div className="grid grid-cols-2 gap-3 w-full">

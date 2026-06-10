@@ -67,7 +67,11 @@ export function PaymentMethodsSection({
 
     try {
       // Validation
-      if (!formData.bankName || !formData.accountNumber || !formData.routingNumber) {
+      if (
+        !formData.bankName ||
+        !formData.accountNumber ||
+        !formData.routingNumber
+      ) {
         toast.error("Please fill in all bank account fields");
         setLoading(false);
         return;
@@ -109,7 +113,7 @@ export function PaymentMethodsSection({
         paymentMethods.map((method) => ({
           ...method,
           isDefault: method.id === id,
-        }))
+        })),
       );
       toast.success("Default bank account updated");
     } catch (error) {
@@ -137,20 +141,20 @@ export function PaymentMethodsSection({
   };
 
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-xl font-bold text-[var(--foreground)] mb-1">
+          <h2 className="text-xl font-bold text-foreground mb-1">
             Bank Accounts
           </h2>
-          <p className="text-sm text-[var(--muted)]">
+          <p className="text-sm text-muted">
             Manage your bank accounts for fund withdrawals
           </p>
         </div>
         {!showAddForm && (
           <button
             onClick={() => setShowAddForm(true)}
-            className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)]/20 transition-colors"
+            className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-[var(--accent)] bg-[var(--accent)]/10 text-accent hover:bg-[var(--accent)]/20 transition-colors"
           >
             <Icon name="plus" size={16} />
             Add Bank Account
@@ -164,10 +168,10 @@ export function PaymentMethodsSection({
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
-          className="mb-6 p-5 rounded-xl border border-[var(--border)] bg-[var(--background)]"
+          className="mb-6 p-5 rounded-xl border border-border bg-background"
         >
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-[var(--foreground)]">
+            <h3 className="text-lg font-semibold text-foreground">
               Add Bank Account
             </h3>
             <button
@@ -180,7 +184,7 @@ export function PaymentMethodsSection({
                   accountType: "checking",
                 });
               }}
-              className="text-[var(--muted)] hover:text-[var(--foreground)]"
+              className="text-muted hover:text-foreground"
             >
               <Icon name="x" size={20} />
             </button>
@@ -218,7 +222,7 @@ export function PaymentMethodsSection({
               required
             />
             <div>
-              <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+              <label className="block text-sm font-medium text-foreground mb-2">
                 Account Type
               </label>
               <select
@@ -226,14 +230,14 @@ export function PaymentMethodsSection({
                 onChange={(e) =>
                   setFormData({ ...formData, accountType: e.target.value })
                 }
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
+                className="w-full rounded-lg border border-border bg-background px-4 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
               >
                 <option value="checking">Checking</option>
                 <option value="savings">Savings</option>
               </select>
             </div>
 
-            <div className="flex items-center justify-end gap-4 pt-4 border-t border-[var(--border)]">
+            <div className="flex items-center justify-end gap-4 pt-4 border-t border-border">
               <button
                 type="button"
                 onClick={() => {
@@ -245,7 +249,7 @@ export function PaymentMethodsSection({
                     accountType: "checking",
                   });
                 }}
-                className="px-4 py-2 text-sm font-medium rounded-lg border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--surface)] transition-colors"
+                className="px-4 py-2 text-sm font-medium rounded-lg border border-border bg-background hover:bg-[var(--surface)] transition-colors"
               >
                 Cancel
               </button>
@@ -264,7 +268,7 @@ export function PaymentMethodsSection({
         {paymentMethods.map((method) => (
           <div
             key={method.id}
-            className="p-5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--surface)] transition-colors"
+            className="p-5 rounded-xl border border-border bg-background hover:bg-[var(--surface)] transition-colors"
           >
             <div className="flex items-start justify-between">
               <div className="flex items-start gap-4 flex-1">
@@ -273,17 +277,19 @@ export function PaymentMethodsSection({
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="font-semibold text-[var(--foreground)]">
+                    <span className="font-semibold text-foreground">
                       {method.name}
                     </span>
                     {method.isDefault && (
-                      <span className="px-2 py-0.5 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]">
+                      <span className="px-2 py-0.5 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
                         Default
                       </span>
                     )}
                   </div>
-                  <div className="text-sm text-[var(--muted)] space-y-1">
-                    <div className="capitalize">{method.accountType} Account</div>
+                  <div className="text-sm text-muted space-y-1">
+                    <div className="capitalize">
+                      {method.accountType} Account
+                    </div>
                   </div>
                 </div>
               </div>
@@ -292,7 +298,7 @@ export function PaymentMethodsSection({
                   <button
                     onClick={() => handleSetDefault(method.id)}
                     disabled={loading}
-                    className="px-3 py-1.5 text-sm font-medium rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--background)] transition-colors disabled:opacity-50"
+                    className="px-3 py-1.5 text-sm font-medium rounded-lg border border-border bg-[var(--surface)] hover:bg-background transition-colors disabled:opacity-50"
                   >
                     Set as Default
                   </button>
@@ -300,7 +306,7 @@ export function PaymentMethodsSection({
                 <button
                   onClick={() => handleDelete(method.id)}
                   disabled={loading}
-                  className="p-1.5 text-[var(--muted)] hover:text-red-600 transition-colors disabled:opacity-50"
+                  className="p-1.5 text-muted hover:text-red-600 transition-colors disabled:opacity-50"
                 >
                   <Icon name="trash-2" size={18} />
                 </button>
@@ -311,15 +317,11 @@ export function PaymentMethodsSection({
 
         {paymentMethods.length === 0 && !showAddForm && (
           <div className="text-center py-12">
-            <Icon
-              name="bank"
-              size={48}
-              className="text-[var(--muted)] mx-auto mb-4"
-            />
-            <p className="text-[var(--muted)] mb-4">No bank accounts added yet</p>
+            <Icon name="bank" size={48} className="text-muted mx-auto mb-4" />
+            <p className="text-muted mb-4">No bank accounts added yet</p>
             <button
               onClick={() => setShowAddForm(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)]/20 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-[var(--accent)] bg-[var(--accent)]/10 text-accent hover:bg-[var(--accent)]/20 transition-colors"
             >
               <Icon name="plus" size={16} />
               Add Bank Account
@@ -330,4 +332,3 @@ export function PaymentMethodsSection({
     </div>
   );
 }
-

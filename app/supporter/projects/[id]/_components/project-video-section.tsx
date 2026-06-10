@@ -109,21 +109,21 @@ export function ProjectVideoSection({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, delay }}
         onClick={() => setIsModalOpen(true)}
-        className="w-full rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm hover:shadow-md transition-all hover:border-[var(--accent)]/50 group"
+        className="w-full rounded-xl border border-border bg-[var(--surface)] p-4 shadow-sm hover:shadow-md transition-all hover:border-[var(--accent)]/50 group"
       >
         <div className="flex items-center gap-3">
           <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-[var(--accent)]/10 flex items-center justify-center group-hover:bg-[var(--accent)]/20 transition-colors">
-            <Play className="w-6 h-6 text-[var(--accent)] fill-[var(--accent)]" />
+            <Play className="w-6 h-6 text-accent fill-[var(--accent)]" />
           </div>
           <div className="flex-1 text-left">
-            <h3 className="text-base font-semibold text-[var(--foreground)]">
+            <h3 className="text-base font-semibold text-foreground">
               Project Introduction Video
             </h3>
-            <p className="text-sm text-[var(--muted)] mt-0.5">
+            <p className="text-sm text-muted mt-0.5">
               Watch our project overview
             </p>
           </div>
-          <Play className="w-5 h-5 text-[var(--muted)] group-hover:text-[var(--accent)] transition-colors" />
+          <Play className="w-5 h-5 text-muted group-hover:text-accent transition-colors" />
         </div>
       </motion.button>
 
@@ -137,7 +137,7 @@ export function ProjectVideoSection({
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="absolute inset-0 bg-[var(--background)]/95 backdrop-blur-sm"
+                  className="absolute inset-0 bg-background/95 backdrop-blur-sm"
                   onClick={() => setIsModalOpen(false)}
                 />
 
@@ -147,12 +147,12 @@ export function ProjectVideoSection({
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.2 }}
-                  className="relative w-full max-w-7xl aspect-video bg-[var(--background)] rounded-lg overflow-hidden shadow-2xl border border-[var(--border)]"
+                  className="relative w-full max-w-7xl aspect-video bg-background rounded-lg overflow-hidden shadow-2xl border border-border"
                 >
                   {/* Close Button */}
                   <button
                     onClick={() => setIsModalOpen(false)}
-                    className="absolute top-4 right-4 z-10 p-2 rounded-full bg-[var(--background)]/80 backdrop-blur-sm hover:bg-[var(--background)] transition-colors text-[var(--foreground)]/60 hover:text-[var(--foreground)]"
+                    className="absolute top-4 right-4 z-10 p-2 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background transition-colors text-foreground/60 hover:text-foreground"
                     aria-label="Close video"
                   >
                     <X size={24} />
@@ -170,7 +170,9 @@ export function ProjectVideoSection({
                     </video>
                   ) : (
                     <iframe
-                      src={embedURL + (isYouTube ? "?autoplay=1" : "?autoplay=1")}
+                      src={
+                        embedURL + (isYouTube ? "?autoplay=1" : "?autoplay=1")
+                      }
                       className="w-full h-full"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
@@ -185,10 +187,7 @@ export function ProjectVideoSection({
         )}
 
       {/* Keyboard handler */}
-      {isModalOpen && (
-        <KeyboardHandler onClose={() => setIsModalOpen(false)} />
-      )}
+      {isModalOpen && <KeyboardHandler onClose={() => setIsModalOpen(false)} />}
     </>
   );
 }
-

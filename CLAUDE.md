@@ -56,7 +56,7 @@ When adding data, follow whichever pattern the surrounding feature already uses.
 
 ### Theming
 
-Pure CSS variables defined in `app/globals.css` (`--background`, `--foreground`, `--surface`, `--border`, `--accent`, …) exposed to Tailwind v4 via `@theme inline`. Reference them as `bg-[var(--surface)]`, `text-muted`, etc. Theme is a single light scheme (dark mode was removed — see commit "simplify theme management").
+Pure CSS variables defined in `app/globals.css` (`--background`, `--foreground`, `--surface`, `--muted`, `--border`, `--accent`, …) exposed to Tailwind v4 as color tokens via `@theme inline` (`--color-*`), which generates token utilities. **Prefer token utilities** — `bg-background`, `bg-surface`, `text-foreground`, `text-muted`, `border-border`, `bg-accent` — over the older arbitrary-value form (`bg-[var(--surface)]`, `text-[var(--muted)]`). A June 2026 migration converted most of the codebase to token utilities; some old-form classes remain (both forms resolve to the same vars — migrate them opportunistically when touching a file). Theme is a single light scheme (dark mode was removed — see commit "simplify theme management").
 
 ### Other conventions
 

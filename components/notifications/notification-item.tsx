@@ -29,7 +29,7 @@ export function NotificationItem({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.05 }}
-      className={`rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm hover:shadow-md transition-shadow ${
+      className={`rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm hover:shadow-md transition-shadow ${
         !notification.read ? "bg-[var(--accent)]/5" : ""
       }`}
     >
@@ -47,12 +47,10 @@ export function NotificationItem({
         <div className="flex-1">
           <div className="flex items-start justify-between mb-2">
             <div>
-              <h3 className="font-semibold text-[var(--foreground)] mb-1">
+              <h3 className="font-semibold text-foreground mb-1">
                 {notification.title}
               </h3>
-              <p className="text-sm text-[var(--muted)]">
-                {notification.message}
-              </p>
+              <p className="text-sm text-muted">{notification.message}</p>
             </div>
             {!notification.read && (
               <span className="flex h-2 w-2 rounded-full bg-[var(--accent)] ml-4 mt-2" />
@@ -60,20 +58,20 @@ export function NotificationItem({
           </div>
 
           <div className="flex items-center justify-between mt-4">
-            <span className="text-xs text-[var(--muted)]">
+            <span className="text-xs text-muted">
               {formatNotificationTime(notification.timestamp)}
             </span>
             <div className="flex items-center gap-2">
               <Link
                 href={`${projectBasePath}/${notification.projectId}`}
-                className="text-xs text-[var(--accent)] hover:underline"
+                className="text-xs text-accent hover:underline"
               >
                 View Project →
               </Link>
               {!notification.read && (
                 <button
                   onClick={() => onMarkAsRead(notification.id)}
-                  className="text-xs text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+                  className="text-xs text-muted hover:text-foreground transition-colors"
                 >
                   Mark as read
                 </button>

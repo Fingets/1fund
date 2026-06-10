@@ -30,29 +30,27 @@ type KPI = { label: string; value: string; sub?: string };
 
 export function SalesKPI({ items }: { items: KPI[] }) {
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="text-lg font-medium">Total Sale</div>
-        <button className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs">
+        <button className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs">
           Last 7 days
         </button>
       </div>
       <div className="mt-2 text-3xl font-semibold">$ 1,952,34</div>
-      <div className="mt-1 text-sm text-[var(--foreground)]/70">
+      <div className="mt-1 text-sm text-foreground/70">
         Yeah! your sales have surged by $723.12 from last month!
       </div>
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
         {items.map((x, i) => (
           <div
             key={x.label + i}
-            className="rounded-xl border border-[var(--border)] bg-[var(--background)]/60 px-4 py-3"
+            className="rounded-xl border border-border bg-background/60 px-4 py-3"
           >
-            <div className="text-xs text-[var(--foreground)]/70">{x.label}</div>
+            <div className="text-xs text-foreground/70">{x.label}</div>
             <div className="mt-1 text-xl font-semibold">{x.value}</div>
             {x.sub && (
-              <div className="mt-1 text-xs text-[var(--foreground)]/60">
-                {x.sub}
-              </div>
+              <div className="mt-1 text-xs text-foreground/60">{x.sub}</div>
             )}
           </div>
         ))}
@@ -107,18 +105,18 @@ export function OrderTrend() {
     [fg],
   );
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="text-lg font-medium">Total Order</div>
-        <button className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs">
+        <button className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs">
           •
         </button>
       </div>
       <div className="mt-2 text-2xl font-semibold">$ 467</div>
-      <div className="mt-1 text-sm text-[var(--foreground)]/70">
+      <div className="mt-1 text-sm text-foreground/70">
         Yeah! your order have surged by 25 from last month!
       </div>
-      <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-3 h-32">
+      <div className="mt-4 rounded-xl border border-border bg-background/60 p-3 h-32">
         <Line data={data} options={options as any} />
       </div>
     </div>
@@ -160,10 +158,10 @@ export function RevenueDonut() {
     [],
   );
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="text-lg font-medium">Revenue By Category</div>
-        <button className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs">
+        <button className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs">
           •••
         </button>
       </div>
@@ -247,14 +245,14 @@ export function WeeklyPerformance() {
     [fg],
   );
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="text-lg font-medium">Weekly Sales Performance</div>
-        <button className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 text-xs">
+        <button className="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-xs">
           This Week
         </button>
       </div>
-      <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/60 p-4 h-48">
+      <div className="mt-4 rounded-xl border border-border bg-background/60 p-4 h-48">
         <Bar data={data} options={options as any} />
       </div>
     </div>
@@ -300,7 +298,7 @@ export function TopProductsTable() {
   ];
 
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm">
       <div className="text-lg font-medium">Top Selling Products</div>
       <div className="mt-4">
         <DataTable<Product>

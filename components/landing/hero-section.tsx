@@ -65,7 +65,7 @@ export default function HeroSection() {
             transition={{ duration: 0.6 }}
             className="text-center space-y-8 mb-16 relative z-[100]"
           >
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-[var(--foreground)] leading-tight">
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight">
               <AnimatedText
                 text="Back local ideas."
                 splitBy="words"
@@ -83,7 +83,7 @@ export default function HeroSection() {
               />
             </h1>
 
-            <p className="text-lg md:text-xl text-[var(--muted)] max-w-3xl mx-auto leading-relaxed">
+            <p className="text-lg md:text-xl text-muted max-w-3xl mx-auto leading-relaxed">
               <AnimatedText
                 text="1Fund is Uzbekistan's crowdfunding marketplace. Support local projects and get exclusive rewards in return."
                 splitBy="words"
@@ -106,7 +106,7 @@ export default function HeroSection() {
                 href="/register"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
+                className="relative border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
               >
                 <span className="relative z-10">Start a Campaign</span>
                 {/* Double outline effect */}

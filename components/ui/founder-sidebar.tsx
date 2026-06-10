@@ -45,7 +45,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
       <div className="flex h-full flex-col">
         {/* Logo */}
         {!collapsed && (
-          <div className="px-4 py-6 border-b border-[var(--border)]">
+          <div className="px-4 py-6 border-b border-border">
             <Link href="/founder/dashboard" className="flex items-center gap-2">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
                 1
@@ -55,7 +55,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
           </div>
         )}
         {collapsed && (
-          <div className="px-2 py-6 border-b border-[var(--border)] flex justify-center">
+          <div className="px-2 py-6 border-b border-border flex justify-center">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
               1
             </div>
@@ -72,7 +72,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
           {FOUNDER_NAV_GROUPS.map((group) => (
             <div key={group.title} className="mb-5">
               {!collapsed && (
-                <div className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted)]">
+                <div className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-wider text-muted">
                   {group.title}
                 </div>
               )}
@@ -108,7 +108,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
         </div>
 
         {/* Secondary Navigation */}
-        <div className="px-4 pb-3 border-t border-[var(--border)] pt-3">
+        <div className="px-4 pb-3 border-t border-border pt-3">
           {FOUNDER_NAV_SECONDARY.map((item) => {
             const active = pathname.startsWith(item.href);
             return (

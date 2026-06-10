@@ -72,11 +72,11 @@ export default function FooterWithCTA() {
             transition={{ duration: 0.5 }}
           >
             <Link href="/" className="flex items-center mb-4">
-              <span className="text-xl font-bold text-[var(--foreground)] tracking-tight">
+              <span className="text-xl font-bold text-foreground tracking-tight">
                 1Fund
               </span>
             </Link>
-            <p className="text-sm text-[var(--muted)]">
+            <p className="text-sm text-muted">
               Uzbekistan&apos;s reward-based crowdfunding platform.
             </p>
           </motion.div>
@@ -88,23 +88,21 @@ export default function FooterWithCTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <h3 className="font-semibold text-[var(--foreground)] mb-4 text-sm">
-              Menu
-            </h3>
+            <h3 className="font-semibold text-foreground mb-4 text-sm">Menu</h3>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   {link.href.startsWith("#") ? (
                     <button
                       onClick={() => handleScrollTo(link.href)}
-                      className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+                      className="text-sm text-muted hover:text-foreground transition-colors"
                     >
                       {link.label}
                     </button>
                   ) : (
                     <Link
                       href={link.href}
-                      className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+                      className="text-sm text-muted hover:text-foreground transition-colors"
                     >
                       {link.label}
                     </Link>
@@ -121,7 +119,7 @@ export default function FooterWithCTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <h3 className="font-semibold text-[var(--foreground)] mb-4 text-sm">
+            <h3 className="font-semibold text-foreground mb-4 text-sm">
               Connect
             </h3>
             <ul className="space-y-2">
@@ -129,13 +127,15 @@ export default function FooterWithCTA() {
                 <li key={social.label}>
                   <a
                     href={social.href}
-                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    target={
+                      social.href.startsWith("http") ? "_blank" : undefined
+                    }
                     rel={
                       social.href.startsWith("http")
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
+                    className="text-sm text-muted hover:text-foreground transition-colors"
                   >
                     {social.label}
                   </a>
@@ -155,10 +155,10 @@ export default function FooterWithCTA() {
             className="space-y-4"
           >
             <div className="space-y-2">
-              <h3 className="font-semibold text-[var(--foreground)] text-sm">
+              <h3 className="font-semibold text-foreground text-sm">
                 Stay updated
               </h3>
-              <p className="text-sm text-[var(--muted)] leading-relaxed">
+              <p className="text-sm text-muted leading-relaxed">
                 Get notified about new campaigns and rewards.
               </p>
             </div>
@@ -171,7 +171,7 @@ export default function FooterWithCTA() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="relative z-10 w-full border border-[var(--foreground)] bg-transparent px-4 py-2 text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none transition-opacity"
+                  className="relative z-10 w-full border border-[var(--foreground)] bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-muted focus:outline-none transition-opacity"
                   required
                 />
                 {/* Double outline effect */}
@@ -181,7 +181,7 @@ export default function FooterWithCTA() {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-6 py-2 text-sm font-normal hover:opacity-90 transition-opacity whitespace-nowrap"
+                className="relative border border-[var(--foreground)] bg-transparent text-foreground px-6 py-2 text-sm font-normal hover:opacity-90 transition-opacity whitespace-nowrap"
               >
                 <span className="relative z-10">Subscribe</span>
                 {/* Double outline effect */}
@@ -194,7 +194,7 @@ export default function FooterWithCTA() {
               <motion.p
                 initial={{ opacity: 0, y: -10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-sm text-[var(--foreground)]"
+                className="text-sm text-foreground"
               >
                 Thank you for subscribing!
               </motion.p>
@@ -208,17 +208,17 @@ export default function FooterWithCTA() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="border-t border-[var(--border)] pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+          className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
         >
-          <p className="text-sm text-[var(--muted)]">
+          <p className="text-sm text-muted">
             © 2024 1Fund. All rights reserved.
           </p>
-          <div className="flex gap-6 text-sm text-[var(--muted)]">
+          <div className="flex gap-6 text-sm text-muted">
             {legalLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="hover:text-[var(--foreground)] transition-colors"
+                className="hover:text-foreground transition-colors"
               >
                 {link.label}
               </Link>

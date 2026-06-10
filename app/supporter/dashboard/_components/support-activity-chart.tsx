@@ -43,18 +43,16 @@ export function SupportActivityChart({
     };
   }, [data]);
 
-  const chartOptions = useLineChartOptions(
-    (value) => `${value} campaigns`,
-  );
+  const chartOptions = useLineChartOptions((value) => `${value} campaigns`);
 
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="lg:col-span-2 lg:row-span-1 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+      className="lg:col-span-2 lg:row-span-1 rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-[var(--foreground)] mb-3">
+      <h3 className="text-lg font-bold text-foreground mb-3">
         My Support Activity
       </h3>
       <div className="h-56">

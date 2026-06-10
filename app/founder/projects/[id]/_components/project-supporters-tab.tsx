@@ -34,9 +34,8 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
       (sum, inv) => sum + inv.pledgeAmount,
       0,
     );
-    const tiersClaimed = new Set(
-      projectSupporters.map((inv) => inv.rewardTier),
-    ).size;
+    const tiersClaimed = new Set(projectSupporters.map((inv) => inv.rewardTier))
+      .size;
 
     return {
       totalSupporters: projectSupporters.length,
@@ -69,12 +68,10 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0 }}
-          className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm"
+          className="rounded-xl border border-border bg-[var(--surface)] p-4 shadow-sm"
         >
-          <div className="text-xs text-[var(--muted)] mb-1">
-            Total Supporters
-          </div>
-          <div className="text-2xl font-bold text-[var(--foreground)]">
+          <div className="text-xs text-muted mb-1">Total Supporters</div>
+          <div className="text-2xl font-bold text-foreground">
             {summaryStats.totalSupporters}
           </div>
         </motion.div>
@@ -83,10 +80,10 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
-          className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm"
+          className="rounded-xl border border-border bg-[var(--surface)] p-4 shadow-sm"
         >
-          <div className="text-xs text-[var(--muted)] mb-1">Total Pledged</div>
-          <div className="text-2xl font-bold text-[var(--foreground)]">
+          <div className="text-xs text-muted mb-1">Total Pledged</div>
+          <div className="text-2xl font-bold text-foreground">
             {formatCurrency(summaryStats.totalPledged)}
           </div>
         </motion.div>
@@ -95,12 +92,10 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
-          className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm"
+          className="rounded-xl border border-border bg-[var(--surface)] p-4 shadow-sm"
         >
-          <div className="text-xs text-[var(--muted)] mb-1">
-            Reward Tiers Claimed
-          </div>
-          <div className="text-2xl font-bold text-[var(--foreground)]">
+          <div className="text-xs text-muted mb-1">Reward Tiers Claimed</div>
+          <div className="text-2xl font-bold text-foreground">
             {summaryStats.tiersClaimed}/{project.rewardsAvailable ?? 0}
           </div>
         </motion.div>
@@ -111,28 +106,28 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.3 }}
-        className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm overflow-hidden"
+        className="rounded-2xl border border-border bg-[var(--surface)] shadow-sm overflow-hidden"
       >
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-[var(--background)] border-b border-[var(--border)]">
+            <thead className="bg-background border-b border-border">
               <tr>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                   Supporter
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                   Pledge Amount
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                   Reward Tier
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                   Pledge Date
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+                <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
@@ -144,29 +139,25 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: index * 0.05 }}
-                  className="hover:bg-[var(--background)]/50 transition-colors"
+                  className="hover:bg-background/50 transition-colors"
                 >
                   <td className="px-6 py-4 whitespace-nowrap">
                     <div className="flex items-center gap-3">
                       <div className="h-10 w-10 rounded-full bg-[var(--accent)]/20 flex items-center justify-center">
-                        <Icon
-                          name="users"
-                          size={18}
-                          className="text-[var(--accent)]"
-                        />
+                        <Icon name="users" size={18} className="text-accent" />
                       </div>
                       <div>
-                        <div className="font-semibold text-[var(--foreground)]">
+                        <div className="font-semibold text-foreground">
                           {supporter.supporterName}
                         </div>
-                        <div className="text-sm text-[var(--muted)]">
+                        <div className="text-sm text-muted">
                           {supporter.supporterEmail}
                         </div>
                       </div>
                     </div>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="font-semibold text-[var(--foreground)]">
+                    <div className="font-semibold text-foreground">
                       {formatCurrency(supporter.pledgeAmount)}
                     </div>
                   </td>
@@ -175,11 +166,11 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
                       {supporter.rewardTier}
                     </span>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--muted)]">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
                     {formatDate(supporter.pledgeDate)}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
-                    <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]">
+                    <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
                       {supporter.status}
                     </span>
                   </td>
@@ -187,7 +178,7 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
                     <div className="flex items-center gap-2">
                       <Link
                         href={`/founder/messages?supporter=${supporter.supporterId}`}
-                        className="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] transition-colors"
+                        className="p-2 rounded-lg border border-border hover:bg-background transition-colors"
                         title="Send Message"
                       >
                         <Icon name="message" size={16} />

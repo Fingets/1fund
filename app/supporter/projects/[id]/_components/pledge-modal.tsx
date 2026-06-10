@@ -51,7 +51,7 @@ export function PledgeModal({
           <>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                <label className="block text-sm font-medium text-foreground mb-2">
                   Pledge Amount (UZS)
                 </label>
                 <input
@@ -59,10 +59,13 @@ export function PledgeModal({
                   value={pledgeAmount}
                   onChange={(e) => onPledgeAmountChange(e.target.value)}
                   placeholder="Enter amount"
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
+                  className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
                 />
-                <p className="text-xs text-[var(--muted)] mt-2">
-                  Minimum pledge: <span className="font-semibold text-[var(--foreground)]">{formatCurrency(minimumPledge)}</span>
+                <p className="text-xs text-muted mt-2">
+                  Minimum pledge:{" "}
+                  <span className="font-semibold text-foreground">
+                    {formatCurrency(minimumPledge)}
+                  </span>
                 </p>
               </div>
 
@@ -85,7 +88,7 @@ export function PledgeModal({
               </button>
               <button
                 onClick={() => onOpenChange(false)}
-                className="flex-1 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] px-6 py-3 text-sm font-normal hover:bg-[var(--background)] transition-colors rounded-lg"
+                className="flex-1 border border-border bg-[var(--surface)] text-foreground px-6 py-3 text-sm font-normal hover:bg-background transition-colors rounded-lg"
               >
                 Cancel
               </button>
@@ -96,22 +99,22 @@ export function PledgeModal({
         {pledgeStatus === "pending" && (
           <>
             <div className="space-y-4">
-              <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50">
+              <div className="p-4 rounded-xl border border-border bg-background/50">
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-[var(--muted)]">Pledge Amount</span>
-                  <span className="font-semibold text-[var(--foreground)]">
+                  <span className="text-muted">Pledge Amount</span>
+                  <span className="font-semibold text-foreground">
                     {formatCurrency(parseFloat(pledgeAmount))}
                   </span>
                 </div>
-                <div className="flex justify-between text-sm pt-2 border-t border-[var(--border)]">
-                  <span className="text-[var(--muted)]">Project</span>
-                  <span className="font-semibold text-[var(--foreground)]">
+                <div className="flex justify-between text-sm pt-2 border-t border-border">
+                  <span className="text-muted">Project</span>
+                  <span className="font-semibold text-foreground">
                     {project.name}
                   </span>
                 </div>
               </div>
 
-              <p className="text-sm text-[var(--muted)]">
+              <p className="text-sm text-muted">
                 This is a mock pledge simulation. In production, this would
                 process a real payment and update your portfolio.
               </p>
@@ -126,7 +129,7 @@ export function PledgeModal({
               </button>
               <button
                 onClick={onBackToAmountInput}
-                className="flex-1 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] px-6 py-3 text-sm font-normal hover:bg-[var(--background)] transition-colors rounded-lg"
+                className="flex-1 border border-border bg-[var(--surface)] text-foreground px-6 py-3 text-sm font-normal hover:bg-background transition-colors rounded-lg"
               >
                 Back
               </button>
@@ -139,10 +142,10 @@ export function PledgeModal({
             <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-[var(--accent)]/10 mb-4">
               <Loader size={32} />
             </div>
-            <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
+            <h3 className="text-lg font-semibold text-foreground mb-2">
               Processing Pledge...
             </h3>
-            <p className="text-sm text-[var(--muted)]">
+            <p className="text-sm text-muted">
               Please wait while we process your pledge.
             </p>
           </div>
@@ -153,10 +156,10 @@ export function PledgeModal({
             <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-green-500/10 mb-4">
               <Icon name="check" size={32} className="text-green-500" />
             </div>
-            <h3 className="text-lg font-semibold text-[var(--foreground)] mb-2">
+            <h3 className="text-lg font-semibold text-foreground mb-2">
               Pledge Confirmed!
             </h3>
-            <p className="text-sm text-[var(--muted)]">
+            <p className="text-sm text-muted">
               Your pledge has been successfully processed.
             </p>
           </div>

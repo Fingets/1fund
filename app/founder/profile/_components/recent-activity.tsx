@@ -36,43 +36,38 @@ const getActivityIcon = (type: ActivityItem["type"]) => {
   }
 };
 
-export function RecentActivity({
-  activities,
-  delay = 0,
-}: RecentActivityProps) {
+export function RecentActivity({ activities, delay = 0 }: RecentActivityProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">
+      <h2 className="text-xl font-bold text-foreground mb-6">
         Recent Activity
       </h2>
       <div className="space-y-4">
         {activities.length === 0 ? (
-          <p className="text-sm text-[var(--muted)] text-center py-8">
+          <p className="text-sm text-muted text-center py-8">
             No recent activity
           </p>
         ) : (
           activities.map((activity) => (
             <div
               key={activity.id}
-              className="flex items-start gap-3 pb-4 border-b border-[var(--border)] last:border-0 last:pb-0"
+              className="flex items-start gap-3 pb-4 border-b border-border last:border-0 last:pb-0"
             >
               <div className="flex-shrink-0 w-8 h-8 rounded-full bg-[var(--accent)]/10 flex items-center justify-center">
                 <Icon
                   name={getActivityIcon(activity.type)}
                   size={16}
-                  className="text-[var(--accent)]"
+                  className="text-accent"
                 />
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm text-[var(--foreground)]">
-                  {activity.title}
-                </p>
-                <p className="text-xs text-[var(--muted)] mt-1">
+                <p className="text-sm text-foreground">{activity.title}</p>
+                <p className="text-xs text-muted mt-1">
                   {formatTimeAgo(activity.timestamp)}
                 </p>
               </div>
@@ -83,4 +78,3 @@ export function RecentActivity({
     </motion.div>
   );
 }
-

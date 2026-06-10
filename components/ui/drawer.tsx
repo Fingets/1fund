@@ -93,7 +93,7 @@ export default function Drawer({
         <div
           className={
             (show ? "opacity-100" : "opacity-0") +
-            " transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] absolute inset-0 bg-[var(--background)]/60 backdrop-blur-sm"
+            " transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] absolute inset-0 bg-background/60 backdrop-blur-sm"
           }
           onClick={() =>
             closeOnOverlayClick &&
@@ -107,7 +107,7 @@ export default function Drawer({
           "absolute right-4 top-4 bottom-4 transform transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] rounded-3xl",
           width,
           variant === "default" &&
-            "drawer-panel bg-[var(--surface)] shadow-2xl border border-[var(--border)]",
+            "drawer-panel bg-[var(--surface)] shadow-2xl border border-border",
           variant === "plain" && "bg-transparent",
         )}
         style={{
@@ -125,7 +125,7 @@ export default function Drawer({
           <div
             className={cn(
               "flex items-center justify-between p-6",
-              variant === "default" && "border-b border-[var(--border)]",
+              variant === "default" && "border-b border-border",
             )}
           >
             <div>
@@ -133,13 +133,13 @@ export default function Drawer({
                 {title}
               </div>
               {subtitle && (
-                <div className="text-xs text-[var(--foreground)]/60 mt-1">
+                <div className="text-xs text-foreground/60 mt-1">
                   {subtitle}
                 </div>
               )}
             </div>
           </div>
-          <div className="flex-1 overflow-y-auto p-6 bg-[var(--background)]/40">
+          <div className="flex-1 overflow-y-auto p-6 bg-background/40">
             {children}
           </div>
           {footer && (
@@ -147,7 +147,7 @@ export default function Drawer({
               className={cn(
                 "sticky bottom-0 p-5 flex items-center justify-end gap-2 rounded-b-3xl",
                 variant === "default" &&
-                  "border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur",
+                  "border-t border-border bg-[var(--surface)]/95 backdrop-blur",
               )}
             >
               {footer}

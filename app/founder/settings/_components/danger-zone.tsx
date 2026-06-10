@@ -12,10 +12,8 @@ interface DangerZoneProps {
 export function DangerZone({ onDeleteClick }: DangerZoneProps) {
   return (
     <div className="rounded-2xl border border-red-200 bg-[var(--surface)] p-6 shadow-sm">
-      <h2 className="text-xl font-bold text-red-600 mb-4">
-        Danger Zone
-      </h2>
-      <p className="text-sm text-[var(--muted)] mb-4">
+      <h2 className="text-xl font-bold text-red-600 mb-4">Danger Zone</h2>
+      <p className="text-sm text-muted mb-4">
         Once you delete your account, there is no going back. Please be certain.
       </p>
       <button

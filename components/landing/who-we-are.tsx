@@ -16,14 +16,14 @@ export default function WhoWeAre() {
   const opacity = useTransform(
     scrollYProgress,
     [0, 0.3, 0.7, 1],
-    [0, 1, 1, 0.8]
+    [0, 1, 1, 0.8],
   );
 
   return (
     <section
       ref={sectionRef}
       id="about"
-      className="py-20 md:py-32 bg-[var(--background)]"
+      className="py-20 md:py-32 bg-background"
     >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -42,7 +42,7 @@ export default function WhoWeAre() {
               {/* Label */}
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-                <span className="text-base md:text-lg font-semibold text-[var(--foreground)]">
+                <span className="text-base md:text-lg font-semibold text-foreground">
                   Who we are
                 </span>
               </div>
@@ -77,7 +77,7 @@ export default function WhoWeAre() {
 
                 {/* Video Title */}
                 <div className="mt-4 flex items-center justify-between">
-                  <span className="text-base font-normal text-[var(--foreground)]">
+                  <span className="text-base font-normal text-foreground">
                     1Fund Showreel
                   </span>
                 </div>
@@ -93,24 +93,24 @@ export default function WhoWeAre() {
               className="space-y-8 flex flex-col justify-between"
             >
               {/* Heading */}
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--foreground)] leading-tight">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
                 Connecting creators with supporters
               </h2>
 
               {/* Paragraphs */}
               <div className="space-y-4">
-                <p className="text-base md:text-lg text-[var(--foreground)] leading-relaxed">
-                  We bring together creative projects and the people who want
-                  to see them happen. Creators post campaigns with a funding
-                  goal and rewards; supporters back the ideas they believe in
-                  and receive exclusive rewards when campaigns succeed —
-                  across Uzbekistan and the CIS.
+                <p className="text-base md:text-lg text-foreground leading-relaxed">
+                  We bring together creative projects and the people who want to
+                  see them happen. Creators post campaigns with a funding goal
+                  and rewards; supporters back the ideas they believe in and
+                  receive exclusive rewards when campaigns succeed — across
+                  Uzbekistan and the CIS.
                 </p>
-                <p className="text-base md:text-lg text-[var(--foreground)] leading-relaxed">
-                  Every campaign is all-or-nothing: if it reaches its goal,
-                  the creator gets funded and delivers the rewards. If it
-                  doesn't, every supporter receives a full refund. Simple,
-                  transparent, and safe for both sides.
+                <p className="text-base md:text-lg text-foreground leading-relaxed">
+                  Every campaign is all-or-nothing: if it reaches its goal, the
+                  creator gets funded and delivers the rewards. If it doesn't,
+                  every supporter receives a full refund. Simple, transparent,
+                  and safe for both sides.
                 </p>
               </div>
 
@@ -118,7 +118,7 @@ export default function WhoWeAre() {
               <motion.button
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative flex items-center gap-3 border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-8 py-4 text-sm font-normal hover:opacity-90 transition-opacity w-fit"
+                className="relative flex items-center gap-3 border border-[var(--foreground)] bg-transparent text-foreground px-8 py-4 text-sm font-normal hover:opacity-90 transition-opacity w-fit"
               >
                 <span className="relative z-10">About us</span>
                 <svg

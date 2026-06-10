@@ -70,7 +70,7 @@ export function VerificationTabContent({
     switch (status) {
       case "verified":
         return (
-          <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]">
+          <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
             Verified
           </span>
         );
@@ -82,7 +82,7 @@ export function VerificationTabContent({
         );
       default:
         return (
-          <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted)]">
+          <span className="px-3 py-1 text-xs font-medium rounded-full border border-border bg-background text-muted">
             Pending
           </span>
         );
@@ -96,13 +96,13 @@ export function VerificationTabContent({
       className="space-y-6"
     >
       {/* ID Verification */}
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+      <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-xl font-bold text-[var(--foreground)] mb-1">
+            <h2 className="text-xl font-bold text-foreground mb-1">
               Identity Verification
             </h2>
-            <p className="text-sm text-[var(--muted)]">
+            <p className="text-sm text-muted">
               Verify your identity with a government-issued ID
             </p>
           </div>
@@ -111,13 +111,13 @@ export function VerificationTabContent({
 
         <form onSubmit={handleVerifyID} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+            <label className="block text-sm font-medium text-foreground mb-2">
               ID Type
             </label>
             <select
               value={idType}
               onChange={(e) => setIdType(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent"
+              className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent"
             >
               <option value="passport">Passport</option>
               <option value="drivers-license">Driver's License</option>
@@ -134,14 +134,14 @@ export function VerificationTabContent({
             required
           />
 
-          <div className="flex items-start gap-3 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div className="flex items-start gap-3 p-4 rounded-xl bg-background border border-border">
             <Icon
               name="info"
               size={20}
-              className="text-[var(--accent)] flex-shrink-0 mt-0.5"
+              className="text-accent flex-shrink-0 mt-0.5"
             />
-            <div className="text-sm text-[var(--muted)]">
-              <p className="font-medium text-[var(--foreground)] mb-1">
+            <div className="text-sm text-muted">
+              <p className="font-medium text-foreground mb-1">
                 Why we need this
               </p>
               <p>
@@ -172,13 +172,13 @@ export function VerificationTabContent({
       </div>
 
       {/* Phone Verification */}
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+      <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-xl font-bold text-[var(--foreground)] mb-1">
+            <h2 className="text-xl font-bold text-foreground mb-1">
               Phone Number Verification
             </h2>
-            <p className="text-sm text-[var(--muted)]">
+            <p className="text-sm text-muted">
               Verify your phone number to receive important updates
             </p>
           </div>
@@ -195,14 +195,14 @@ export function VerificationTabContent({
             required
           />
 
-          <div className="flex items-start gap-3 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div className="flex items-start gap-3 p-4 rounded-xl bg-background border border-border">
             <Icon
               name="info"
               size={20}
-              className="text-[var(--accent)] flex-shrink-0 mt-0.5"
+              className="text-accent flex-shrink-0 mt-0.5"
             />
-            <div className="text-sm text-[var(--muted)]">
-              <p className="font-medium text-[var(--foreground)] mb-1">
+            <div className="text-sm text-muted">
+              <p className="font-medium text-foreground mb-1">
                 Verification Process
               </p>
               <p>

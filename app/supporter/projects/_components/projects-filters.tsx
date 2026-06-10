@@ -32,12 +32,12 @@ export function ProjectsFilters({
       initial={{ opacity: 0, y: -20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-4 shadow-sm"
     >
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-3">
           {hasActiveFilters && (
-            <p className="text-sm text-[var(--muted)]">
+            <p className="text-sm text-muted">
               {filteredCount} campaign{filteredCount !== 1 ? "s" : ""} found
             </p>
           )}
@@ -45,7 +45,7 @@ export function ProjectsFilters({
         {hasActiveFilters && (
           <button
             onClick={onResetFilters}
-            className="text-sm text-[var(--accent)] hover:underline"
+            className="text-sm text-accent hover:underline"
           >
             Reset
           </button>
@@ -55,7 +55,7 @@ export function ProjectsFilters({
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Category Filter */}
         <div>
-          <label className="block text-xs font-medium text-[var(--foreground)] mb-1.5">
+          <label className="block text-xs font-medium text-foreground mb-1.5">
             Category
           </label>
           <select
@@ -63,7 +63,7 @@ export function ProjectsFilters({
             onChange={(e) =>
               onFiltersChange({ ...filters, category: e.target.value })
             }
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
+            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
           >
             <option value="">All Categories</option>
             {categories.map((category) => (
@@ -76,7 +76,7 @@ export function ProjectsFilters({
 
         {/* Funding Goal Range */}
         <div>
-          <label className="block text-xs font-medium text-[var(--foreground)] mb-1.5">
+          <label className="block text-xs font-medium text-foreground mb-1.5">
             Funding Goal Range (UZS)
           </label>
           <div className="grid grid-cols-2 gap-2">
@@ -90,7 +90,7 @@ export function ProjectsFilters({
                   fundingGoalMin: e.target.value,
                 })
               }
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
             />
             <input
               type="number"
@@ -102,14 +102,14 @@ export function ProjectsFilters({
                   fundingGoalMax: e.target.value,
                 })
               }
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
+              className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
             />
           </div>
         </div>
 
         {/* Status Filter */}
         <div>
-          <label className="block text-xs font-medium text-[var(--foreground)] mb-1.5">
+          <label className="block text-xs font-medium text-foreground mb-1.5">
             Status
           </label>
           <select
@@ -117,7 +117,7 @@ export function ProjectsFilters({
             onChange={(e) =>
               onFiltersChange({ ...filters, status: e.target.value })
             }
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
+            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
           >
             <option value="">All Statuses</option>
             {statuses.map((status) => (

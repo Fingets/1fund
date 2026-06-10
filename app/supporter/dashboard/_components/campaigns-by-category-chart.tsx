@@ -51,9 +51,9 @@ export function CampaignsByCategoryChart({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="lg:col-span-1 lg:row-span-1 rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm flex flex-col"
+      className="lg:col-span-1 lg:row-span-1 rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm flex flex-col"
     >
-      <h3 className="text-lg font-bold text-[var(--foreground)] mb-3">
+      <h3 className="text-lg font-bold text-foreground mb-3">
         Campaigns by Category
       </h3>
       <div className="flex items-center justify-center">

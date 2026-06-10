@@ -50,13 +50,10 @@ export default function ProjectDetailPage() {
   if (!project) {
     return (
       <div className="text-center py-12">
-        <h2 className="text-2xl font-bold text-[var(--foreground)] mb-4">
+        <h2 className="text-2xl font-bold text-foreground mb-4">
           Project Not Found
         </h2>
-        <Link
-          href="/founder/projects"
-          className="text-[var(--accent)] hover:underline"
-        >
+        <Link href="/founder/projects" className="text-accent hover:underline">
           ← Back to Projects
         </Link>
       </div>
@@ -65,12 +62,12 @@ export default function ProjectDetailPage() {
 
   const progress = getProgressPercentage(
     project.fundsRaised,
-    project.fundingGoal
+    project.fundingGoal,
   );
 
   const { supporterCount, daysLeft } = useProjectAnalytics(
     project.id,
-    project.campaignEndDate
+    project.campaignEndDate,
   );
 
   return (
@@ -93,7 +90,9 @@ export default function ProjectDetailPage() {
 
         {activeTab === "analytics" && <ProjectAnalyticsTab project={project} />}
 
-        {activeTab === "supporters" && <ProjectSupportersTab project={project} />}
+        {activeTab === "supporters" && (
+          <ProjectSupportersTab project={project} />
+        )}
 
         {activeTab === "team" && project.team && (
           <ProjectTeam team={project.team} />

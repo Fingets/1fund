@@ -30,15 +30,15 @@ export function PersonalInfoForm({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h2 className="text-xl font-bold text-[var(--foreground)] mb-6">
+      <h2 className="text-xl font-bold text-foreground mb-6">
         Personal Information
       </h2>
       <form onSubmit={onSubmit} className="space-y-6">
         {/* Profile Picture */}
         <div className="flex items-center gap-6">
-          <div className="h-24 w-24 rounded-full bg-[var(--accent)]/20 flex items-center justify-center border-2 border-[var(--border)]">
+          <div className="h-24 w-24 rounded-full bg-[var(--accent)]/20 flex items-center justify-center border-2 border-border">
             {personalInfo.profilePicture ? (
               <img
                 src={personalInfo.profilePicture}
@@ -46,17 +46,17 @@ export function PersonalInfoForm({
                 className="h-full w-full rounded-full object-cover"
               />
             ) : (
-              <Icon name="users" size={32} className="text-[var(--accent)]" />
+              <Icon name="users" size={32} className="text-accent" />
             )}
           </div>
           <div>
             <button
               type="button"
-              className="border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-4 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
+              className="border border-[var(--foreground)] bg-transparent text-foreground px-4 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
             >
               Change Photo
             </button>
-            <p className="text-xs text-[var(--muted)] mt-2">
+            <p className="text-xs text-muted mt-2">
               JPG, PNG or GIF. Max size 2MB. (Mock upload)
             </p>
           </div>
@@ -99,7 +99,7 @@ export function PersonalInfoForm({
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+          <label className="block text-sm font-medium text-foreground mb-2">
             Bio
           </label>
           <textarea
@@ -108,7 +108,7 @@ export function PersonalInfoForm({
               onPersonalInfoChange({ ...personalInfo, bio: e.target.value })
             }
             rows={4}
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+            className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
             placeholder="Tell us about yourself..."
           />
         </div>

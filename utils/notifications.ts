@@ -42,10 +42,10 @@ export function getNotificationColor(type: NotificationType | string): string {
     case "investment_confirmed":
       return "bg-green-500/10 text-green-600";
     case "project_update":
-      return "bg-[var(--accent)]/10 text-[var(--accent)]";
+      return "bg-[var(--accent)]/10 text-accent";
     case "new_message":
       return "bg-blue-500/10 text-blue-600";
     default:
-      return "bg-[var(--accent)]/10 text-[var(--accent)]";
+      return "bg-[var(--accent)]/10 text-accent";
   }
 }

@@ -113,7 +113,7 @@ export default function DataTable<TData>({
   return (
     <div className="space-y-4">
       {/* Table */}
-      <div className="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border border-border bg-[var(--surface)] shadow-sm">
         <table className="w-full min-w-[640px] text-sm table-fixed">
           <thead className="bg-transparent">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -122,7 +122,7 @@ export default function DataTable<TData>({
                   <th
                     key={header.id}
                     className={cn(
-                      "py-3 text-left text-[var(--foreground)]/70 font-medium border-b border-[var(--foreground)]/10",
+                      "py-3 text-left text-foreground/70 font-medium border-b border-[var(--foreground)]/10",
                       header.column.id === "select" ||
                         header.column.id === "menu"
                         ? "px-2"
@@ -154,7 +154,7 @@ export default function DataTable<TData>({
                           header.getContext(),
                         )}
                         {header.column.getCanSort() && (
-                          <span className="text-[var(--foreground)]/50">
+                          <span className="text-foreground/50">
                             {{
                               asc: "↑",
                               desc: "↓",
@@ -173,7 +173,7 @@ export default function DataTable<TData>({
               <tr>
                 <td
                   colSpan={composedColumns.length}
-                  className="px-4 py-8 text-center text-[var(--foreground)]/50"
+                  className="px-4 py-8 text-center text-foreground/50"
                 >
                   No data available
                 </td>
@@ -224,7 +224,7 @@ export default function DataTable<TData>({
       {/* Pagination */}
       {showPagination && (
         <div className="flex items-center justify-between">
-          <div className="text-sm text-[var(--foreground)]/70">
+          <div className="text-sm text-foreground/70">
             Showing {table.getState().pagination.pageIndex * pageSize + 1} to{" "}
             {Math.min(
               (table.getState().pagination.pageIndex + 1) * pageSize,
@@ -236,14 +236,14 @@ export default function DataTable<TData>({
             <button
               onClick={() => table.setPageIndex(0)}
               disabled={!table.getCanPreviousPage()}
-              className="px-3 py-1 border border-[var(--border)] rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
+              className="px-3 py-1 border border-border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
             >
               {"<<"}
             </button>
             <button
               onClick={() => table.previousPage()}
               disabled={!table.getCanPreviousPage()}
-              className="px-3 py-1 border border-[var(--border)] rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
+              className="px-3 py-1 border border-border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
             >
               {"<"}
             </button>
@@ -254,14 +254,14 @@ export default function DataTable<TData>({
             <button
               onClick={() => table.nextPage()}
               disabled={!table.getCanNextPage()}
-              className="px-3 py-1 border border-[var(--border)] rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
+              className="px-3 py-1 border border-border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
             >
               {">"}
             </button>
             <button
               onClick={() => table.setPageIndex(table.getPageCount() - 1)}
               disabled={!table.getCanNextPage()}
-              className="px-3 py-1 border border-[var(--border)] rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
+              className="px-3 py-1 border border-border rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-[var(--foreground)]/5"
             >
               {">>"}
             </button>
@@ -304,7 +304,7 @@ function IndeterminateCheckbox({
             ? "bg-neutral-900 border-neutral-900 text-white"
             : indeterminate
               ? "bg-neutral-200 border-neutral-300"
-              : "bg-transparent border-[var(--border)]") +
+              : "bg-transparent border-border") +
           " h-5 w-5 rounded-lg border flex items-center justify-center"
         }
       >

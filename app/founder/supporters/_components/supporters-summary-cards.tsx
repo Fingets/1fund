@@ -24,12 +24,12 @@ export function SupportersSummaryCards({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+        className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
       >
-        <div className="text-xs font-medium text-[var(--muted)] uppercase tracking-wide mb-2">
+        <div className="text-xs font-medium text-muted uppercase tracking-wide mb-2">
           Total Supporters
         </div>
-        <div className="text-3xl font-bold text-[var(--foreground)]">
+        <div className="text-3xl font-bold text-foreground">
           {totalSupporters}
         </div>
       </motion.div>
@@ -38,12 +38,12 @@ export function SupportersSummaryCards({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
-        className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+        className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
       >
-        <div className="text-xs font-medium text-[var(--muted)] uppercase tracking-wide mb-2">
+        <div className="text-xs font-medium text-muted uppercase tracking-wide mb-2">
           Total Pledged
         </div>
-        <div className="text-3xl font-bold text-[var(--foreground)]">
+        <div className="text-3xl font-bold text-foreground">
           {formatCurrency(totalPledged)}
         </div>
       </motion.div>
@@ -52,14 +52,12 @@ export function SupportersSummaryCards({
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.2 }}
-        className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+        className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
       >
-        <div className="text-xs font-medium text-[var(--muted)] uppercase tracking-wide mb-2">
+        <div className="text-xs font-medium text-muted uppercase tracking-wide mb-2">
           Reward Tiers Claimed
         </div>
-        <div className="text-3xl font-bold text-[var(--foreground)]">
-          {tiersClaimed}
-        </div>
+        <div className="text-3xl font-bold text-foreground">{tiersClaimed}</div>
       </motion.div>
     </div>
   );

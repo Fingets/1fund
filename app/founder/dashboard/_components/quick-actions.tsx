@@ -59,8 +59,8 @@ export function QuickActions({ delay = 0.2 }: QuickActionsProps) {
             whileHover={{ scale: 1.02, y: -2 }}
             className={`p-6 rounded-3xl ${
               action.variant === "primary"
-                ? "border-2 border-dashed border-[var(--border)] bg-[var(--surface)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 transition-all"
-                : "border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--background)] transition-colors"
+                ? "border-2 border-dashed border-border bg-[var(--surface)] hover:border-[var(--accent)] hover:bg-[var(--accent)]/5 transition-all"
+                : "border border-border bg-[var(--surface)] hover:bg-background transition-colors"
             } cursor-pointer`}
           >
             <div className="flex items-center gap-3 mb-2">
@@ -76,16 +76,14 @@ export function QuickActions({ delay = 0.2 }: QuickActionsProps) {
                   size={20}
                   className={
                     action.variant === "primary"
-                      ? "text-[var(--accent)]"
-                      : "text-[var(--foreground)]"
+                      ? "text-accent"
+                      : "text-foreground"
                   }
                 />
               </div>
-              <h3 className="font-bold text-[var(--foreground)]">
-                {action.title}
-              </h3>
+              <h3 className="font-bold text-foreground">{action.title}</h3>
             </div>
-            <p className="text-sm text-[var(--muted)]">{action.description}</p>
+            <p className="text-sm text-muted">{action.description}</p>
           </motion.div>
         </Link>
       ))}

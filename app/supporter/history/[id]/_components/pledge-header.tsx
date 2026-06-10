@@ -33,12 +33,10 @@ export function PledgeHeader({ transaction }: PledgeHeaderProps) {
       {/* Transaction ID and Status */}
       <div className="flex items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold text-[var(--foreground)] underline decoration-2 underline-offset-4">
+          <h1 className="text-3xl md:text-4xl font-bold text-foreground underline decoration-2 underline-offset-4">
             {transaction.transactionId}
           </h1>
-          <p className="text-lg text-[var(--muted)] mt-2">
-            {transaction.projectName}
-          </p>
+          <p className="text-lg text-muted mt-2">{transaction.projectName}</p>
         </div>
         <div className="flex items-center gap-3">
           <span
@@ -46,29 +44,29 @@ export function PledgeHeader({ transaction }: PledgeHeaderProps) {
           >
             {formatFundingType()}
           </span>
-          <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]">
+          <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
             {transaction.status}
           </span>
         </div>
       </div>
 
       {/* Key Pledge Info */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl border border-border bg-background/50">
         <div>
-          <div className="text-sm text-[var(--muted)]">Pledge Amount</div>
-          <div className="text-xl font-semibold text-[var(--foreground)] mt-1">
+          <div className="text-sm text-muted">Pledge Amount</div>
+          <div className="text-xl font-semibold text-foreground mt-1">
             {formatCurrency(transaction.amount)}
           </div>
         </div>
         <div>
-          <div className="text-sm text-[var(--muted)]">Date</div>
-          <div className="text-xl font-semibold text-[var(--foreground)] mt-1">
+          <div className="text-sm text-muted">Date</div>
+          <div className="text-xl font-semibold text-foreground mt-1">
             {formatDate(transaction.date)}
           </div>
         </div>
         <div>
-          <div className="text-sm text-[var(--muted)]">Reward Tier</div>
-          <div className="text-xl font-semibold text-[var(--foreground)] mt-1">
+          <div className="text-sm text-muted">Reward Tier</div>
+          <div className="text-xl font-semibold text-foreground mt-1">
             {transaction.rewardTier || "—"}
           </div>
         </div>
@@ -76,4 +74,3 @@ export function PledgeHeader({ transaction }: PledgeHeaderProps) {
     </motion.div>
   );
 }
-

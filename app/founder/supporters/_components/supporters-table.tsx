@@ -43,31 +43,31 @@ export function SupportersTable({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm overflow-hidden"
+      className="rounded-2xl border border-border bg-[var(--surface)] shadow-sm overflow-hidden"
     >
       <div className="overflow-x-auto">
         <table className="w-full">
-          <thead className="bg-[var(--background)] border-b border-[var(--border)]">
+          <thead className="bg-background border-b border-border">
             <tr>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Supporter
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Project
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Pledge Amount
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Reward Tier
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Pledge Date
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Status
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Actions
               </th>
             </tr>
@@ -79,22 +79,18 @@ export function SupportersTable({
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: index * 0.05 }}
-                className="hover:bg-[var(--background)]/50 transition-colors"
+                className="hover:bg-background/50 transition-colors"
               >
                 <td className="px-6 py-4 whitespace-nowrap">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-full bg-[var(--accent)]/20 flex items-center justify-center">
-                      <Icon
-                        name="users"
-                        size={18}
-                        className="text-[var(--accent)]"
-                      />
+                      <Icon name="users" size={18} className="text-accent" />
                     </div>
                     <div>
-                      <div className="font-semibold text-[var(--foreground)]">
+                      <div className="font-semibold text-foreground">
                         {supporter.supporterName}
                       </div>
-                      <div className="text-sm text-[var(--muted)]">
+                      <div className="text-sm text-muted">
                         {supporter.supporterEmail}
                       </div>
                     </div>
@@ -103,13 +99,13 @@ export function SupportersTable({
                 <td className="px-6 py-4 whitespace-nowrap">
                   <Link
                     href={`/founder/projects/${supporter.projectId}`}
-                    className="text-[var(--accent)] hover:underline font-medium"
+                    className="text-accent hover:underline font-medium"
                   >
                     {supporter.projectName}
                   </Link>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="font-semibold text-[var(--foreground)]">
+                  <div className="font-semibold text-foreground">
                     {formatCurrency(supporter.pledgeAmount)}
                   </div>
                 </td>
@@ -118,11 +114,11 @@ export function SupportersTable({
                     {supporter.rewardTier}
                   </span>
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-[var(--muted)]">
+                <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
                   {formatDate(supporter.pledgeDate)}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]">
+                  <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
                     {supporter.status}
                   </span>
                 </td>
@@ -130,7 +126,7 @@ export function SupportersTable({
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/founder/messages?supporter=${supporter.supporterId}`}
-                      className="p-2 rounded-lg border border-[var(--border)] hover:bg-[var(--background)] transition-colors"
+                      className="p-2 rounded-lg border border-border hover:bg-background transition-colors"
                       title="Send Message"
                     >
                       <Icon name="message" size={16} />

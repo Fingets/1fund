@@ -13,7 +13,7 @@ export default function ComingSoon({
     <div className="flex h-[50vh] items-center justify-center">
       <div className="text-center">
         <div className="text-2xl font-semibold">{title}</div>
-        <div className="mt-2 text-[var(--foreground)]/70">{description}</div>
+        <div className="mt-2 text-foreground/70">{description}</div>
       </div>
     </div>
   );

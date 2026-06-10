@@ -25,30 +25,26 @@ export function ProjectMilestones({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay }}
-      className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm"
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-[var(--foreground)] mb-4">
-        Milestones
-      </h3>
+      <h3 className="text-lg font-bold text-foreground mb-4">Milestones</h3>
       <div className="space-y-4">
         {milestones.map((milestone) => (
           <div
             key={milestone.id}
-            className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50"
+            className="p-4 rounded-xl border border-border bg-background/50"
           >
             <div className="flex items-start justify-between mb-2">
-              <div className="font-semibold text-[var(--foreground)]">
+              <div className="font-semibold text-foreground">
                 {milestone.title}
               </div>
               {milestone.completion !== undefined && (
-                <div className="text-sm text-[var(--muted)]">
+                <div className="text-sm text-muted">
                   {milestone.completion}% complete
                 </div>
               )}
             </div>
-            <p className="text-sm text-[var(--muted)] mb-2">
-              {milestone.description}
-            </p>
+            <p className="text-sm text-muted mb-2">{milestone.description}</p>
             {milestone.completion !== undefined && (
               <div className="h-2 bg-[var(--border)] rounded-full overflow-hidden">
                 <div
@@ -58,7 +54,7 @@ export function ProjectMilestones({
               </div>
             )}
             {milestone.deadline && (
-              <div className="text-xs text-[var(--muted)] mt-2">
+              <div className="text-xs text-muted mt-2">
                 Deadline: {formatDate(milestone.deadline)}
               </div>
             )}

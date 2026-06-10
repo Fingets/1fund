@@ -88,23 +88,25 @@ export function PaymentHistorySection({
   loading: externalLoading,
 }: PaymentHistorySectionProps) {
   const [paymentHistory] = useState<PaymentHistoryItem[]>(mockPaymentHistory);
-  const [filter, setFilter] = useState<"all" | "pledge" | "withdrawal" | "refund">("all");
+  const [filter, setFilter] = useState<
+    "all" | "pledge" | "withdrawal" | "refund"
+  >("all");
 
   const filteredHistory = paymentHistory.filter(
-    (item) => filter === "all" || item.type === filter
+    (item) => filter === "all" || item.type === filter,
   );
 
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "completed":
         return (
-          <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]">
+          <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
             Completed
           </span>
         );
       case "pending":
         return (
-          <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted)]">
+          <span className="px-3 py-1 text-xs font-medium rounded-full border border-border bg-background text-muted">
             Pending
           </span>
         );
@@ -141,7 +143,7 @@ export function PaymentHistorySection({
       case "refund":
         return "text-purple-600 bg-purple-500/10";
       default:
-        return "text-[var(--muted)] bg-[var(--background)]";
+        return "text-muted bg-background";
     }
   };
 
@@ -150,30 +152,32 @@ export function PaymentHistorySection({
   };
 
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
       <div className="mb-6">
-        <h2 className="text-xl font-bold text-[var(--foreground)] mb-1">
+        <h2 className="text-xl font-bold text-foreground mb-1">
           Payment History
         </h2>
-        <p className="text-sm text-[var(--muted)] mb-4">
+        <p className="text-sm text-muted mb-4">
           View all your payment transactions and receipts
         </p>
 
         {/* Filter */}
         <div className="flex items-center gap-2">
-          {(["all", "pledge", "withdrawal", "refund"] as const).map((filterType) => (
-            <button
-              key={filterType}
-              onClick={() => setFilter(filterType)}
-              className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
-                filter === filterType
-                  ? "border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)]"
-                  : "border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--surface)]"
-              }`}
-            >
-              {filterType.charAt(0).toUpperCase() + filterType.slice(1)}
-            </button>
-          ))}
+          {(["all", "pledge", "withdrawal", "refund"] as const).map(
+            (filterType) => (
+              <button
+                key={filterType}
+                onClick={() => setFilter(filterType)}
+                className={`px-3 py-1.5 text-sm font-medium rounded-lg transition-colors ${
+                  filter === filterType
+                    ? "border border-[var(--accent)] bg-[var(--accent)]/10 text-accent"
+                    : "border border-border bg-background text-foreground hover:bg-[var(--surface)]"
+                }`}
+              >
+                {filterType.charAt(0).toUpperCase() + filterType.slice(1)}
+              </button>
+            ),
+          )}
         </div>
       </div>
 
@@ -181,21 +185,20 @@ export function PaymentHistorySection({
         {filteredHistory.map((item) => (
           <div
             key={item.id}
-            className="p-5 rounded-xl border border-[var(--border)] bg-[var(--background)] hover:bg-[var(--surface)] transition-colors"
+            className="p-5 rounded-xl border border-border bg-background hover:bg-[var(--surface)] transition-colors"
           >
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-start gap-4 flex-1">
-                <div className={`h-12 w-12 rounded-lg flex items-center justify-center flex-shrink-0 ${getTypeColor(item.type)}`}>
-                  <Icon
-                    name={getTypeIcon(item.type)}
-                    size={24}
-                  />
+                <div
+                  className={`h-12 w-12 rounded-lg flex items-center justify-center flex-shrink-0 ${getTypeColor(item.type)}`}
+                >
+                  <Icon name={getTypeIcon(item.type)} size={24} />
                 </div>
                 <div className="flex-1">
-                  <div className="font-semibold text-[var(--foreground)] mb-1">
+                  <div className="font-semibold text-foreground mb-1">
                     {item.description}
                   </div>
-                  <div className="text-sm text-[var(--muted)] space-y-1">
+                  <div className="text-sm text-muted space-y-1">
                     <div>{formatDate(item.date)}</div>
                     <div className="flex items-center gap-2">
                       <Icon name="credit-card" size={14} />
@@ -214,9 +217,13 @@ export function PaymentHistorySection({
               </div>
               <div className="flex flex-col items-end gap-2 ml-4">
                 <div className="text-right">
-                  <div className={`font-bold text-lg ${
-                    item.type === "withdrawal" ? "text-red-600" : "text-green-600"
-                  }`}>
+                  <div
+                    className={`font-bold text-lg ${
+                      item.type === "withdrawal"
+                        ? "text-red-600"
+                        : "text-green-600"
+                    }`}
+                  >
                     {item.type === "withdrawal" ? "-" : "+"}
                     {formatCurrency(Math.abs(item.amount))}
                   </div>
@@ -227,17 +234,17 @@ export function PaymentHistorySection({
 
             {/* Receipt Section */}
             {item.receipt ? (
-              <div className="mt-4 pt-4 border-t border-[var(--border)]">
+              <div className="mt-4 pt-4 border-t border-border">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="h-8 w-8 rounded-lg bg-green-500/10 flex items-center justify-center">
                       <Icon name="file" size={16} className="text-green-600" />
                     </div>
                     <div>
-                      <div className="text-sm font-medium text-[var(--foreground)]">
+                      <div className="text-sm font-medium text-foreground">
                         Receipt Available
                       </div>
-                      <div className="text-xs text-[var(--muted)]">
+                      <div className="text-xs text-muted">
                         {item.receipt.fileName} • Uploaded{" "}
                         {formatDate(item.receipt.uploadedAt)}
                       </div>
@@ -245,7 +252,7 @@ export function PaymentHistorySection({
                   </div>
                   <button
                     onClick={() => handleViewReceipt(item.receipt!.url)}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg border border-[var(--border)] bg-[var(--surface)] hover:bg-[var(--background)] transition-colors"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg border border-border bg-[var(--surface)] hover:bg-background transition-colors"
                   >
                     <Icon name="download" size={16} />
                     View Receipt
@@ -253,8 +260,8 @@ export function PaymentHistorySection({
                 </div>
               </div>
             ) : (
-              <div className="mt-4 pt-4 border-t border-[var(--border)]">
-                <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
+              <div className="mt-4 pt-4 border-t border-border">
+                <div className="flex items-center gap-2 text-sm text-muted">
                   <Icon name="alert-circle" size={16} />
                   <span>Receipt not available</span>
                 </div>
@@ -266,17 +273,10 @@ export function PaymentHistorySection({
 
       {filteredHistory.length === 0 && (
         <div className="text-center py-12">
-          <Icon
-            name="activity"
-            size={48}
-            className="text-[var(--muted)] mx-auto mb-4"
-          />
-          <p className="text-[var(--muted)]">
-            No payment history found for this filter
-          </p>
+          <Icon name="activity" size={48} className="text-muted mx-auto mb-4" />
+          <p className="text-muted">No payment history found for this filter</p>
         </div>
       )}
     </div>
   );
 }
-

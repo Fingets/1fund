@@ -71,7 +71,7 @@ export default function CategoriesGrid() {
   );
 
   return (
-    <section className="py-20 md:py-32 bg-[var(--background)]">
+    <section className="py-20 md:py-32 bg-background">
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Top Section: Label and Heading */}
         <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-12">
@@ -83,7 +83,7 @@ export default function CategoriesGrid() {
             className="flex items-center gap-2"
           >
             <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-            <span className="text-base md:text-lg font-semibold text-[var(--foreground)]">
+            <span className="text-base md:text-lg font-semibold text-foreground">
               Categories
             </span>
           </motion.div>
@@ -94,7 +94,7 @@ export default function CategoriesGrid() {
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--foreground)] leading-tight text-right">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
               Find campaigns you care about.
             </h2>
           </motion.div>
@@ -120,7 +120,7 @@ export default function CategoriesGrid() {
                   <motion.div
                     whileHover={{ y: -6 }}
                     whileTap={{ scale: 0.98 }}
-                    className="relative h-full rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden"
+                    className="relative h-full rounded-2xl border border-border bg-white p-6 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden"
                   >
                     {/* Gradient background on hover */}
                     <div
@@ -128,16 +128,13 @@ export default function CategoriesGrid() {
                     />
 
                     <div className="relative flex flex-col items-center text-center gap-3">
-                      <div className="h-12 w-12 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                        <CategoryIcon
-                          size={24}
-                          className="text-[var(--foreground)]"
-                        />
+                      <div className="h-12 w-12 rounded-2xl bg-background border border-border flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <CategoryIcon size={24} className="text-foreground" />
                       </div>
-                      <h3 className="font-semibold text-sm md:text-base text-[var(--foreground)]">
+                      <h3 className="font-semibold text-sm md:text-base text-foreground">
                         {category}
                       </h3>
-                      <p className="text-xs text-[var(--muted)]">
+                      <p className="text-xs text-muted">
                         {count > 0
                           ? `${count} campaign${count !== 1 ? "s" : ""}`
                           : "Explore"}

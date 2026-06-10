@@ -18,14 +18,12 @@ export default function PageHeader({
   right,
 }: Props) {
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm">
+    <div className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm">
       <div className="flex items-center justify-between">
         <div>
           <div className="text-xl font-semibold">{title}</div>
           {subtitle ? (
-            <div className="mt-1 text-sm text-[var(--foreground)]/70">
-              {subtitle}
-            </div>
+            <div className="mt-1 text-sm text-foreground/70">{subtitle}</div>
           ) : null}
         </div>
         {right ? (

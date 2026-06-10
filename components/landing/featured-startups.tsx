@@ -244,7 +244,7 @@ export default function FeaturedStartups() {
   const opacity = useTransform(
     scrollYProgress,
     [0, 0.2, 0.8, 1],
-    [0, 1, 1, 0.9]
+    [0, 1, 1, 0.9],
   );
 
   // Show featured projects (max 4)
@@ -264,7 +264,7 @@ export default function FeaturedStartups() {
       <section
         ref={sectionRef}
         id="campaigns"
-        className="py-20 md:py-32 bg-[var(--background)] relative"
+        className="py-20 md:py-32 bg-background relative"
       >
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
           {/* Top Section: Label and Heading */}
@@ -278,7 +278,7 @@ export default function FeaturedStartups() {
               className="flex items-center gap-2"
             >
               <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-              <span className="text-base md:text-lg font-semibold text-[var(--foreground)]">
+              <span className="text-base md:text-lg font-semibold text-foreground">
                 Featured Campaigns
               </span>
             </motion.div>
@@ -290,7 +290,7 @@ export default function FeaturedStartups() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--foreground)] leading-tight text-right">
+              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
                 Local ideas, backed by people like you.
               </h2>
             </motion.div>
@@ -330,10 +330,10 @@ export default function FeaturedStartups() {
                         }`}
                       >
                         <div
-                          className={`${cardColors[index % cardColors.length]} rounded-2xl aspect-[4/3] flex items-center justify-center border border-[var(--border)] hover:border-[var(--foreground)] transition-all overflow-hidden cursor-pointer`}
+                          className={`${cardColors[index % cardColors.length]} rounded-2xl aspect-[4/3] flex items-center justify-center border border-border hover:border-[var(--foreground)] transition-all overflow-hidden cursor-pointer`}
                         >
                           <div className="w-full h-full flex items-center justify-center p-8">
-                            <div className="w-48 h-48 text-[var(--foreground)]">
+                            <div className="w-48 h-48 text-foreground">
                               {getCardIllustration(index)}
                             </div>
                           </div>
@@ -349,7 +349,7 @@ export default function FeaturedStartups() {
                         {/* Project Type */}
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-                          <span className="text-sm font-normal text-[var(--foreground)] capitalize">
+                          <span className="text-sm font-normal text-foreground capitalize">
                             {project.fundingType.replace("-", " ")}
                           </span>
                         </div>
@@ -357,25 +357,25 @@ export default function FeaturedStartups() {
                         {/* Project Name */}
                         <motion.button
                           onClick={() => router.push("/register")}
-                          className="text-4xl md:text-5xl font-bold text-[var(--foreground)] underline decoration-2 underline-offset-8 text-left cursor-pointer hover:opacity-80 transition-opacity"
+                          className="text-4xl md:text-5xl font-bold text-foreground underline decoration-2 underline-offset-8 text-left cursor-pointer hover:opacity-80 transition-opacity"
                         >
                           {project.name}
                         </motion.button>
 
                         {/* Extended Description */}
-                        <p className="text-base md:text-lg text-[var(--foreground)] leading-relaxed">
+                        <p className="text-base md:text-lg text-foreground leading-relaxed">
                           {extendedDescription}
                         </p>
 
                         {/* Funding Progress */}
                         <div className="space-y-3">
-                          <div className="flex items-center justify-between text-sm font-medium text-[var(--foreground)]">
+                          <div className="flex items-center justify-between text-sm font-medium text-foreground">
                             <span>{project.progress}% funded</span>
                             <span>
                               {getDaysLeft(project.campaignEndDate)} days left
                             </span>
                           </div>
-                          <div className="h-2.5 w-full rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                          <div className="h-2.5 w-full rounded-full bg-background border border-border overflow-hidden">
                             <div
                               className="h-full rounded-full bg-emerald-500 transition-all"
                               style={{
@@ -383,7 +383,7 @@ export default function FeaturedStartups() {
                               }}
                             />
                           </div>
-                          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-[var(--muted)]">
+                          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted">
                             <span>
                               Goal: {formatCurrency(project.fundingGoal)}
                             </span>
@@ -404,7 +404,7 @@ export default function FeaturedStartups() {
                           {getProjectTags(project).map((tag, tagIndex) => (
                             <span
                               key={tagIndex}
-                              className="bg-[var(--background)] text-[var(--foreground)] px-4 py-2 rounded-lg text-sm font-normal border border-[var(--border)]"
+                              className="bg-background text-foreground px-4 py-2 rounded-lg text-sm font-normal border border-border"
                             >
                               {tag}
                             </span>
@@ -428,7 +428,7 @@ export default function FeaturedStartups() {
                 }}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-8 py-3 text-sm font-normal hover:opacity-90 transition-opacity"
+                className="relative border border-[var(--foreground)] bg-transparent text-foreground px-8 py-3 text-sm font-normal hover:opacity-90 transition-opacity"
               >
                 <span className="relative z-10">See all campaigns</span>
                 {/* Double outline effect */}

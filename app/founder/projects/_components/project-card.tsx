@@ -20,16 +20,16 @@ interface ProjectCardProps {
 export function ProjectCard({ project, index }: ProjectCardProps) {
   const progress = getProgressPercentage(
     project.fundsRaised,
-    project.fundingGoal
+    project.fundingGoal,
   );
 
   return (
-    <div className="group rounded-3xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm hover:border-[var(--accent)] transition-all">
+    <div className="group rounded-3xl border border-border bg-[var(--surface)] overflow-hidden shadow-sm hover:border-[var(--accent)] transition-all">
       {/* Project Header */}
       <div className="p-6 space-y-4">
         <div className="flex items-start justify-between">
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-[var(--foreground)] mb-1 group-hover:text-[var(--accent)] transition-colors">
+            <h3 className="text-xl font-bold text-foreground mb-1 group-hover:text-accent transition-colors">
               {project.name}
             </h3>
 
@@ -38,13 +38,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 {project.tags.slice(0, 3).map((tag, index) => (
                   <span
                     key={index}
-                    className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--muted)]"
+                    className="px-2 py-1 text-xs font-medium rounded-lg bg-background text-muted"
                   >
                     {tag}
                   </span>
                 ))}
                 {project.tags.length > 3 && (
-                  <span className="px-2 py-1 text-xs font-medium rounded-lg bg-[var(--background)] text-[var(--muted)]">
+                  <span className="px-2 py-1 text-xs font-medium rounded-lg bg-background text-muted">
                     +{project.tags.length - 3}
                   </span>
                 )}
@@ -53,17 +53,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
         </div>
 
-        <p className="text-sm text-[var(--muted)] line-clamp-2">
-          {project.description}
-        </p>
+        <p className="text-sm text-muted line-clamp-2">{project.description}</p>
 
         {/* Funding Progress */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-[var(--muted)]">Funding Progress</span>
-            <span className="font-semibold text-[var(--foreground)]">
-              {progress}%
-            </span>
+            <span className="text-muted">Funding Progress</span>
+            <span className="font-semibold text-foreground">{progress}%</span>
           </div>
           <div className="h-2 bg-[var(--border)] rounded-full overflow-hidden">
             <motion.div
@@ -73,31 +69,31 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               className="h-full bg-[var(--accent)]"
             />
           </div>
-          <div className="flex items-center justify-between text-xs text-[var(--muted)]">
+          <div className="flex items-center justify-between text-xs text-muted">
             <span>{formatCurrency(project.fundsRaised)} raised</span>
             <span>Goal: {formatCurrency(project.fundingGoal)}</span>
           </div>
         </div>
 
         {/* Campaign Info */}
-        <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--border)]">
+        <div className="grid grid-cols-2 gap-3 pt-3 border-t border-border">
           <div>
-            <div className="text-xs text-[var(--muted)] mb-1">Supporters</div>
-            <div className="text-lg font-bold text-[var(--foreground)]">
+            <div className="text-xs text-muted mb-1">Supporters</div>
+            <div className="text-lg font-bold text-foreground">
               {project.backersCount || 0}
             </div>
           </div>
           <div>
-            <div className="text-xs text-[var(--muted)] mb-1">Days Left</div>
-            <div className="text-lg font-bold text-[var(--foreground)]">
+            <div className="text-xs text-muted mb-1">Days Left</div>
+            <div className="text-lg font-bold text-foreground">
               {project.campaignEndDate
                 ? Math.max(
                     0,
                     Math.ceil(
                       (new Date(project.campaignEndDate).getTime() -
                         new Date().getTime()) /
-                        (1000 * 60 * 60 * 24)
-                    )
+                        (1000 * 60 * 60 * 24),
+                    ),
                   )
                 : 0}
             </div>
@@ -115,7 +111,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </Link>
         <Link
           href={`/founder/projects/${project.id}/edit`}
-          className="px-4 py-2.5 rounded-xl border border-[var(--border)] hover:bg-[var(--background)] transition-colors"
+          className="px-4 py-2.5 rounded-xl border border-border hover:bg-background transition-colors"
         >
           <Icon name="edit" size={18} />
         </Link>

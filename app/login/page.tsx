@@ -16,7 +16,7 @@ export default function LoginPage() {
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
-    {}
+    {},
   );
   const router = useRouter();
 
@@ -117,7 +117,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen flex">
       {/* Left Side - Image */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-[var(--background)]">
+      <div className="hidden lg:flex lg:w-1/2 relative bg-background">
         <div className="absolute inset-0 flex items-center justify-center p-12">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -149,7 +149,7 @@ export default function LoginPage() {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
                 1
               </div>
-              <span className="hidden sm:block text-lg font-semibold text-[var(--foreground)]">
+              <span className="hidden sm:block text-lg font-semibold text-foreground">
                 Fund
               </span>
             </motion.div>
@@ -164,12 +164,10 @@ export default function LoginPage() {
             className="w-full max-w-md"
           >
             <div className="mb-8">
-              <h1 className="text-3xl md:text-4xl font-bold text-[var(--foreground)] mb-2">
+              <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
                 Welcome back
               </h1>
-              <p className="text-[var(--muted)]">
-                Sign in to your account to continue
-              </p>
+              <p className="text-muted">Sign in to your account to continue</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -225,9 +223,9 @@ export default function LoginPage() {
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-[var(--border)] text-[var(--foreground)] focus:ring-[var(--foreground)] focus:ring-offset-0 cursor-pointer"
+                    className="w-4 h-4 rounded border-border text-foreground focus:ring-[var(--foreground)] focus:ring-offset-0 cursor-pointer"
                   />
-                  <span className="text-sm text-[var(--muted)] group-hover:text-[var(--foreground)] transition-colors">
+                  <span className="text-sm text-muted group-hover:text-foreground transition-colors">
                     Remember me
                   </span>
                 </label>
@@ -236,7 +234,7 @@ export default function LoginPage() {
                   onClick={() =>
                     toast.info("Password reset feature coming soon!")
                   }
-                  className="text-sm text-[var(--foreground)] hover:underline"
+                  className="text-sm text-foreground hover:underline"
                 >
                   Forgot password?
                 </button>
@@ -252,7 +250,7 @@ export default function LoginPage() {
                   disabled={loading}
                   whileHover={{ scale: loading ? 1 : 1.02 }}
                   whileTap={{ scale: loading ? 1 : 0.98 }}
-                  className="relative w-full border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="relative w-full border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="relative z-10">
                     {loading ? "Signing in..." : "Sign in"}
@@ -268,11 +266,11 @@ export default function LoginPage() {
                 transition={{ delay: 0.5 }}
                 className="text-center pt-4"
               >
-                <p className="text-sm text-[var(--muted)]">
+                <p className="text-sm text-muted">
                   Don't have an account?{" "}
                   <Link
                     href="/register"
-                    className="text-[var(--foreground)] font-medium hover:underline"
+                    className="text-foreground font-medium hover:underline"
                   >
                     Create account
                   </Link>

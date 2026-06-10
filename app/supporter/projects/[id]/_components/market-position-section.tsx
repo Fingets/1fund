@@ -22,37 +22,27 @@ export function MarketPositionSection({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, delay }}
-      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+      className="rounded-xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
-      <h3 className="text-base font-bold text-[var(--foreground)] mb-4">
+      <h3 className="text-base font-bold text-foreground mb-4">
         Market Position
       </h3>
       <div className="space-y-4">
         <div>
-          <div className="text-sm text-[var(--muted)] mb-1">Market Size</div>
-          <div className="font-semibold text-[var(--foreground)]">
-            {market.size}
-          </div>
+          <div className="text-sm text-muted mb-1">Market Size</div>
+          <div className="font-semibold text-foreground">{market.size}</div>
         </div>
         <div>
-          <div className="text-sm text-[var(--muted)] mb-1">Market Growth</div>
-          <div className="font-semibold text-[var(--foreground)]">
-            {market.growth}
-          </div>
+          <div className="text-sm text-muted mb-1">Market Growth</div>
+          <div className="font-semibold text-foreground">{market.growth}</div>
         </div>
         <div>
-          <div className="text-sm text-[var(--muted)] mb-1">
-            Competitive Position
-          </div>
-          <div className="font-semibold text-[var(--foreground)]">
-            {market.position}
-          </div>
+          <div className="text-sm text-muted mb-1">Competitive Position</div>
+          <div className="font-semibold text-foreground">{market.position}</div>
         </div>
-        <div className="pt-2 border-t border-[var(--border)]">
-          <div className="text-sm text-[var(--muted)] mb-1">
-            Direct Competitors
-          </div>
-          <div className="font-semibold text-[var(--foreground)]">
+        <div className="pt-2 border-t border-border">
+          <div className="text-sm text-muted mb-1">Direct Competitors</div>
+          <div className="font-semibold text-foreground">
             {market.competitors} identified
           </div>
         </div>

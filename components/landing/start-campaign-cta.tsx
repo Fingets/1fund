@@ -5,7 +5,7 @@ import Link from "next/link";
 
 export default function StartCampaignCTA() {
   return (
-    <section className="py-20 md:py-32 bg-[var(--background)]">
+    <section className="py-20 md:py-32 bg-background">
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -17,16 +17,16 @@ export default function StartCampaignCTA() {
           {/* Label */}
           <div className="flex items-center justify-center gap-2 mb-6">
             <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-            <span className="text-base md:text-lg font-semibold text-[var(--foreground)]">
+            <span className="text-base md:text-lg font-semibold text-foreground">
               For creators
             </span>
           </div>
 
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--foreground)] leading-tight mb-6 max-w-3xl mx-auto">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-6 max-w-3xl mx-auto">
             Have a product idea? Fund it with 1Fund.
           </h2>
 
-          <p className="text-base md:text-lg text-[var(--muted)] leading-relaxed max-w-2xl mx-auto mb-10">
+          <p className="text-base md:text-lg text-muted leading-relaxed max-w-2xl mx-auto mb-10">
             Set a funding goal, build reward tiers, and pick a deadline. If your
             community backs you, you get funded — no loans, no equity given
             away. If the goal isn&apos;t reached, nobody pays anything.

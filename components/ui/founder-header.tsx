@@ -61,7 +61,7 @@ export default function FounderHeader({
       <div className="flex items-center gap-3">
         <button
           onClick={onToggleSidebar}
-          className="h-9 w-9 flex items-center justify-center rounded-full border border-[var(--border)] hover:bg-[var(--foreground)]/5 transition-colors"
+          className="h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           <Icon name="menu" size={16} />
@@ -71,9 +71,9 @@ export default function FounderHeader({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search campaigns, supporters..."
-            className="h-10 w-[28rem] rounded-full border border-[var(--border)] bg-[var(--background)] pl-9 pr-3 text-sm outline-none"
+            className="h-10 w-[28rem] rounded-full border border-border bg-background pl-9 pr-3 text-sm outline-none"
           />
-          <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--foreground)]/60">
+          <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground/60">
             <Icon name="search" size={16} />
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function FounderHeader({
         <div className="relative" ref={notificationsRef}>
           <button
             onClick={() => setNotificationsOpen(!notificationsOpen)}
-            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] hover:bg-[var(--foreground)]/5 transition-colors"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           >
             <Icon name="bell" size={16} />
             {notificationsCount > 0 && (
@@ -95,22 +95,20 @@ export default function FounderHeader({
 
           {/* Notifications Dropdown */}
           {notificationsOpen && (
-            <div className="absolute right-0 mt-2 w-80 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-lg z-50 max-h-96 overflow-hidden flex flex-col">
-              <div className="p-4 border-b border-[var(--border)] flex items-center justify-between">
-                <h3 className="font-semibold text-[var(--foreground)]">
-                  Notifications
-                </h3>
+            <div className="absolute right-0 mt-2 w-80 rounded-xl border border-border bg-[var(--surface)] shadow-lg z-50 max-h-96 overflow-hidden flex flex-col">
+              <div className="p-4 border-b border-border flex items-center justify-between">
+                <h3 className="font-semibold text-foreground">Notifications</h3>
                 <Link
                   href="/founder/notifications"
                   onClick={() => setNotificationsOpen(false)}
-                  className="text-xs text-[var(--accent)] hover:underline"
+                  className="text-xs text-accent hover:underline"
                 >
                   View all →
                 </Link>
               </div>
               <div className="overflow-y-auto flex-1">
                 {notificationsCount === 0 ? (
-                  <div className="p-8 text-center text-sm text-[var(--muted)]">
+                  <div className="p-8 text-center text-sm text-muted">
                     No new notifications
                   </div>
                 ) : (
@@ -122,15 +120,15 @@ export default function FounderHeader({
                         key={notification.id}
                         href={`/founder/notifications`}
                         onClick={() => setNotificationsOpen(false)}
-                        className="block p-4 border-b border-[var(--border)] hover:bg-[var(--background)] transition-colors"
+                        className="block p-4 border-b border-border hover:bg-background transition-colors"
                       >
                         <div className="flex items-start gap-3">
                           <div className="flex-shrink-0 w-2 h-2 rounded-full bg-[var(--accent)] mt-2" />
                           <div className="flex-1 min-w-0">
-                            <div className="text-sm font-medium text-[var(--foreground)] mb-1">
+                            <div className="text-sm font-medium text-foreground mb-1">
                               {notification.title}
                             </div>
-                            <div className="text-xs text-[var(--muted)] line-clamp-2">
+                            <div className="text-xs text-muted line-clamp-2">
                               {notification.message}
                             </div>
                           </div>
@@ -146,10 +144,10 @@ export default function FounderHeader({
         {/* Profile */}
         <Link
           href="/founder/profile"
-          className="h-9 w-9 flex items-center justify-center rounded-full bg-[var(--accent)]/20 border border-[var(--border)] hover:bg-[var(--accent)]/30 transition-colors"
+          className="h-9 w-9 flex items-center justify-center rounded-full bg-[var(--accent)]/20 border border-border hover:bg-[var(--accent)]/30 transition-colors"
         >
           {user?.name ? (
-            <span className="text-xs font-medium text-[var(--accent)]">
+            <span className="text-xs font-medium text-accent">
               {user.name.charAt(0).toUpperCase()}
             </span>
           ) : (

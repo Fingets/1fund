@@ -17,10 +17,11 @@ export function ProfileBanner({
   personalInfo,
   onEditClick,
 }: ProfileBannerProps) {
-  const username = personalInfo.username || personalInfo.email?.split("@")[0] || "user";
+  const username =
+    personalInfo.username || personalInfo.email?.split("@")[0] || "user";
 
   return (
-    <div className="relative rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-sm">
+    <div className="relative rounded-2xl overflow-hidden border border-border bg-[var(--surface)] shadow-sm">
       {/* Banner Image */}
       <div className="relative h-48 bg-gradient-to-br from-[var(--accent)]/10 via-[var(--accent)]/5 to-[var(--background)]">
         {personalInfo.bannerImage ? (
@@ -47,18 +48,16 @@ export function ProfileBanner({
                 />
               ) : (
                 <div className="h-full w-full bg-[var(--accent)]/20 flex items-center justify-center">
-                  <Icon name="users" size={48} className="text-[var(--accent)]" />
+                  <Icon name="users" size={48} className="text-accent" />
                 </div>
               )}
             </div>
             <div className="pb-2">
-              <h1 className="text-2xl font-bold text-[var(--foreground)] mb-1">
+              <h1 className="text-2xl font-bold text-foreground mb-1">
                 {personalInfo.name || "User Name"}
               </h1>
-              <p className="text-sm text-[var(--muted)] mb-2">
-                @{username}
-              </p>
-              <div className="flex items-center gap-4 text-sm text-[var(--muted)]">
+              <p className="text-sm text-muted mb-2">@{username}</p>
+              <div className="flex items-center gap-4 text-sm text-muted">
                 {personalInfo.location && (
                   <div className="flex items-center gap-1">
                     <Icon name="location" size={14} />
@@ -75,7 +74,7 @@ export function ProfileBanner({
           {onEditClick && (
             <button
               onClick={onEditClick}
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--foreground)] hover:bg-[var(--accent)]/10 transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-[var(--surface)] px-4 py-2 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors shadow-sm"
             >
               <Icon name="edit" size={16} />
               Edit Profile
@@ -86,4 +85,3 @@ export function ProfileBanner({
     </div>
   );
 }
-

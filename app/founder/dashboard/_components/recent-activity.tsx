@@ -26,20 +26,20 @@ export function RecentActivitySection({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+      className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-bold text-[var(--foreground)] mb-0.5">
+          <h3 className="text-lg font-bold text-foreground mb-0.5">
             Recent Activity
           </h3>
-          <p className="text-xs text-[var(--muted)]">
+          <p className="text-xs text-muted">
             Latest updates from your projects
           </p>
         </div>
         <Link
           href="/founder/notifications"
-          className="text-sm text-[var(--accent)] hover:underline"
+          className="text-sm text-accent hover:underline"
         >
           View all →
         </Link>
@@ -49,30 +49,28 @@ export function RecentActivitySection({
           <motion.div
             key={activity.id}
             whileHover={{ scale: 1.01, x: 4 }}
-            className="flex items-start gap-4 p-4 rounded-2xl border border-[var(--border)] bg-[var(--background)]/50 hover:bg-[var(--background)] transition-colors"
+            className="flex items-start gap-4 p-4 rounded-2xl border border-border bg-background/50 hover:bg-background transition-colors"
           >
             <div className="flex-shrink-0 h-10 w-10 rounded-lg bg-[var(--foreground)]/5 flex items-center justify-center">
               <Icon
                 name={getActivityIcon(activity.type)}
                 size={20}
-                className="text-[var(--foreground)]"
+                className="text-foreground"
               />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-start justify-between gap-2 mb-1">
-                <h4 className="font-semibold text-[var(--foreground)]">
+                <h4 className="font-semibold text-foreground">
                   {activity.title}
                 </h4>
-                <span className="text-xs text-[var(--muted)] whitespace-nowrap">
+                <span className="text-xs text-muted whitespace-nowrap">
                   {formatTimeAgo(activity.timestamp)}
                 </span>
               </div>
-              <p className="text-sm text-[var(--muted)] mb-2">
-                {activity.description}
-              </p>
+              <p className="text-sm text-muted mb-2">{activity.description}</p>
               <Link
                 href={`/founder/projects/${activity.projectId}`}
-                className="text-xs text-[var(--accent)] hover:underline inline-flex items-center gap-1"
+                className="text-xs text-accent hover:underline inline-flex items-center gap-1"
               >
                 View {activity.projectName} →
               </Link>

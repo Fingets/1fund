@@ -23,28 +23,28 @@ export function ProjectPerformanceTable({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+      className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-[var(--foreground)] mb-4">
+      <h3 className="text-lg font-bold text-foreground mb-4">
         Project Performance Summary
       </h3>
       <div className="overflow-x-auto">
         <table className="w-full">
-          <thead className="bg-[var(--background)] border-b border-[var(--border)]">
+          <thead className="bg-background border-b border-border">
             <tr>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Project
               </th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Funding Progress
               </th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Supporters
               </th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Avg. Pledge
               </th>
-              <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
+              <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 Engagement Score
               </th>
             </tr>
@@ -53,10 +53,10 @@ export function ProjectPerformanceTable({
             {data.map((project) => (
               <tr
                 key={project.projectId}
-                className="hover:bg-[var(--background)]/50 transition-colors"
+                className="hover:bg-background/50 transition-colors"
               >
                 <td className="px-4 py-4">
-                  <div className="font-semibold text-[var(--foreground)]">
+                  <div className="font-semibold text-foreground">
                     {project.projectName}
                   </div>
                 </td>
@@ -68,18 +68,18 @@ export function ProjectPerformanceTable({
                         style={{ width: `${project.fundingProgress}%` }}
                       />
                     </div>
-                    <span className="text-sm font-semibold text-[var(--foreground)]">
+                    <span className="text-sm font-semibold text-foreground">
                       {project.fundingProgress}%
                     </span>
                   </div>
                 </td>
                 <td className="px-4 py-4">
-                  <div className="font-semibold text-[var(--foreground)]">
+                  <div className="font-semibold text-foreground">
                     {project.supporterCount}
                   </div>
                 </td>
                 <td className="px-4 py-4">
-                  <div className="font-semibold text-[var(--foreground)]">
+                  <div className="font-semibold text-foreground">
                     {formatCurrency(project.averagePledge)}
                   </div>
                 </td>
@@ -93,7 +93,7 @@ export function ProjectPerformanceTable({
                         }}
                       />
                     </div>
-                    <span className="text-sm font-semibold text-[var(--foreground)]">
+                    <span className="text-sm font-semibold text-foreground">
                       {project.engagementScore}/10
                     </span>
                   </div>

@@ -46,14 +46,12 @@ export function Input({
       )}
       <div
         className={cn(
-          "flex items-center gap-2 rounded-2xl border bg-[var(--background)]/60",
-          "border-[var(--border)] focus-within:border-[var(--accent)]/50",
+          "flex items-center gap-2 rounded-2xl border bg-background/60",
+          "border-border focus-within:border-[var(--accent)]/50",
           disabled && "opacity-50 cursor-not-allowed",
         )}
       >
-        {leading && (
-          <div className="pl-3 text-[var(--foreground)]/70">{leading}</div>
-        )}
+        {leading && <div className="pl-3 text-foreground/70">{leading}</div>}
         <input
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -63,14 +61,12 @@ export function Input({
           maxLength={maxLength}
           className="flex-1 bg-transparent px-4 py-2.5 outline-none"
         />
-        {trailing && (
-          <div className="pr-3 text-[var(--foreground)]/70">{trailing}</div>
-        )}
+        {trailing && <div className="pr-3 text-foreground/70">{trailing}</div>}
       </div>
       {error ? (
         <div className="text-xs text-red-600">{error}</div>
       ) : helperText ? (
-        <div className="text-xs text-[var(--foreground)]/60">{helperText}</div>
+        <div className="text-xs text-foreground/60">{helperText}</div>
       ) : null}
     </div>
   );
@@ -112,8 +108,8 @@ export function Select({
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
           className={cn(
-            "w-full appearance-none rounded-2xl border bg-[var(--background)]/60 px-4 py-2.5 pr-10 outline-none",
-            "border-[var(--border)] focus:border-[var(--accent)]/50",
+            "w-full appearance-none rounded-2xl border bg-background/60 px-4 py-2.5 pr-10 outline-none",
+            "border-border focus:border-[var(--accent)]/50",
             disabled && "opacity-50 cursor-not-allowed",
           )}
         >
@@ -124,7 +120,7 @@ export function Select({
             </option>
           ))}
         </select>
-        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--foreground)]/60">
+        <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-foreground/60">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
@@ -142,7 +138,7 @@ export function Select({
       {error ? (
         <div className="text-xs text-red-600">{error}</div>
       ) : helperText ? (
-        <div className="text-xs text-[var(--foreground)]/60">{helperText}</div>
+        <div className="text-xs text-foreground/60">{helperText}</div>
       ) : null}
     </div>
   );
@@ -183,15 +179,15 @@ export function Textarea({
         rows={rows}
         disabled={disabled}
         className={cn(
-          "w-full rounded-2xl border bg-[var(--background)]/60 px-4 py-2.5 outline-none resize-y",
-          "border-[var(--border)] focus:border-[var(--accent)]/50",
+          "w-full rounded-2xl border bg-background/60 px-4 py-2.5 outline-none resize-y",
+          "border-border focus:border-[var(--accent)]/50",
           disabled && "opacity-50 cursor-not-allowed",
         )}
       />
       {error ? (
         <div className="text-xs text-red-600">{error}</div>
       ) : helperText ? (
-        <div className="text-xs text-[var(--foreground)]/60">{helperText}</div>
+        <div className="text-xs text-foreground/60">{helperText}</div>
       ) : null}
     </div>
   );

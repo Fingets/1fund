@@ -13,12 +13,10 @@ export function PledgeNotFound() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[400px] space-y-6 text-center">
-      <Icon name="alert-circle" size={64} className="text-[var(--muted)]" />
+      <Icon name="alert-circle" size={64} className="text-muted" />
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold text-[var(--foreground)]">
-          Pledge Not Found
-        </h2>
-        <p className="text-[var(--muted)]">
+        <h2 className="text-2xl font-bold text-foreground">Pledge Not Found</h2>
+        <p className="text-muted">
           The pledge you're looking for doesn't exist or has been removed.
         </p>
       </div>
@@ -32,4 +30,3 @@ export function PledgeNotFound() {
     </div>
   );
 }
-
