@@ -28,6 +28,7 @@ import {
   ProjectAnalyticsTab,
   ProjectSupportersTab,
   PostUpdateModal,
+  PayoutStatusTracker,
   type ProjectTab,
 } from "./_components";
 import { useProjectData } from "../_hooks/use-projects-data";
@@ -83,6 +84,9 @@ export default function ProjectDetailPage() {
 
       {/* Funding Progress */}
       <ProjectFundingProgress project={project} progress={progress} />
+
+      {/* Payout Status (ended campaigns only) */}
+      <PayoutStatusTracker project={project} />
 
       {/* Tabs */}
       <ProjectTabs activeTab={activeTab} onTabChange={setActiveTab} />

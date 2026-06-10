@@ -404,5 +404,95 @@
         "slotsLeft": 5
       }
     ]
+  },
+  {
+    "id": "5",
+    "name": "Samarkand Ceramics Studio",
+    "description": "Handcrafted ceramic tableware reviving traditional Samarkand glazing techniques with a modern minimalist twist.",
+    "fullDescription": "Samarkand Ceramics Studio brings together five master potters to revive the region's centuries-old glazing techniques in a contemporary tableware collection. Our successful campaign funds a larger kiln, a small showroom, and the first production run of our signature plates, bowls, and tea sets. Every piece is hand-thrown and hand-glazed in our Samarkand workshop using locally sourced clay.",
+    "fundingType": "reward",
+    "category": "Creative",
+    "tags": [
+      "Handcraft",
+      "Ceramics",
+      "Local Heritage"
+    ],
+    "fundingGoal": 6000000,
+    "fundsRaised": 7200000,
+    "videoURL": "https://www.youtube.com/watch?v=example5",
+    "images": [
+      "/images/startups/ceramics.jpg"
+    ],
+    "team": [
+      {
+        "name": "Dilnoza Rakhimova",
+        "role": "Founder & Master Potter",
+        "description": "Third-generation ceramicist trained in Samarkand and Rishtan"
+      }
+    ],
+    "milestones": [
+      {
+        "id": "1",
+        "title": "Kiln Installation",
+        "description": "Install and calibrate the new high-capacity kiln",
+        "completion": 100,
+        "deadline": "2026-05-20"
+      },
+      {
+        "id": "2",
+        "title": "First Production Run",
+        "description": "Produce and ship the first 500 reward sets",
+        "completion": 30,
+        "deadline": "2026-08-31"
+      }
+    ],
+    "updates": [
+      {
+        "id": "u-5-1",
+        "title": "Funded! Production begins next week",
+        "body": "We did it — 120% of our goal! The new kiln arrives Monday and the first reward batch goes into production right after. Thank you, every one of you. Expect monthly photo updates from the workshop.",
+        "createdAt": "2026-06-05T11:00:00.000Z"
+      }
+    ],
+    "createdAt": "2026-04-01T00:00:00Z",
+    "updatedAt": "2026-06-05T11:00:00Z",
+    "campaignEndDate": "2026-06-04T00:00:00Z",
+    "mission": "To preserve Samarkand's ceramic heritage by making traditional craftsmanship part of everyday modern life.",
+    "vision": "A thriving studio where traditional Uzbek ceramics are crafted, taught, and shipped worldwide.",
+    "problem": "Traditional glazing techniques are disappearing as master potters retire without successors, and handmade ceramics struggle to compete with cheap imports.",
+    "solution": "A working studio that pairs master potters with apprentices and funds itself through a contemporary tableware line sold directly to supporters.",
+    "backersCount": 312,
+    "rewardsAvailable": 3,
+    "rewardTiersClaimed": 3,
+    "minimumContribution": 80000,
+    "rewardTiers": [
+      {
+        "id": "tier-5-1",
+        "name": "Tea Bowl",
+        "amountUZS": 80000,
+        "description": "One hand-glazed piala tea bowl in our signature turquoise glaze.",
+        "estimatedDelivery": "2026-09-01",
+        "quantityLimit": 600,
+        "slotsLeft": 0
+      },
+      {
+        "id": "tier-5-2",
+        "name": "Tea Set for Two",
+        "amountUZS": 350000,
+        "description": "Teapot and two pialas, gift-boxed with a card about the glazing technique.",
+        "estimatedDelivery": "2026-10-01",
+        "quantityLimit": 250,
+        "slotsLeft": 0
+      },
+      {
+        "id": "tier-5-3",
+        "name": "Full Dinner Collection",
+        "amountUZS": 1500000,
+        "description": "Twelve-piece dinner collection plus a studio visit and glazing workshop in Samarkand.",
+        "estimatedDelivery": "2026-12-01",
+        "quantityLimit": 40,
+        "slotsLeft": 0
+      }
+    ]
   }
 ]
