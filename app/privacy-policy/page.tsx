@@ -4,6 +4,11 @@ import { motion } from "framer-motion";
 import TopNavbar from "@/components/landing/top-navbar";
 import FooterWithCTA from "@/components/landing/footer-with-cta";
 
+/**
+ * NOTE (launch checklist): final wording pending lawyer review.
+ * Drafted for the reward-based, all-or-nothing launch — no equity
+ * investing or donation (Sadaqah Jariyah) offerings.
+ */
 export default function PrivacyPolicyPage() {
   return (
     <div className="relative w-full min-h-screen bg-[var(--background)] flex flex-col">
@@ -22,12 +27,7 @@ export default function PrivacyPolicyPage() {
               Privacy Policy
             </h1>
             <p className="text-base text-[var(--muted)]">
-              Last updated:{" "}
-              {new Date().toLocaleDateString("en-US", {
-                year: "numeric",
-                month: "long",
-                day: "numeric",
-              })}
+              Last updated: June 11, 2026
             </p>
           </motion.div>
 
@@ -43,12 +43,12 @@ export default function PrivacyPolicyPage() {
                 1. Introduction
               </h2>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
-                Welcome to 1Fund ("we," "our," or "us"). We are committed to
+                Welcome to 1Fund (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;). We are committed to
                 protecting your privacy and ensuring the security of your
                 personal information. This Privacy Policy explains how we
                 collect, use, disclose, and safeguard your information when you
-                use our platform, which connects investors with startups,
-                creators, and social initiatives.
+                use our reward-based crowdfunding platform, which connects
+                supporters with campaign creators.
               </p>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
                 By using 1Fund, you agree to the collection and use of
@@ -77,15 +77,16 @@ export default function PrivacyPolicyPage() {
                   <li>Account credentials and authentication information</li>
                   <li>
                     Profile information, including professional background and
-                    investment preferences
+                    campaign or pledge preferences
                   </li>
                   <li>
-                    Financial information necessary for investment transactions
-                    (processed securely through third-party payment processors)
+                    Payment information necessary for pledge transactions and
+                    refunds (processed securely through third-party payment
+                    processors such as Payme and Click)
                   </li>
                   <li>
-                    Documents and information submitted for project listings or
-                    investment applications
+                    Documents and information submitted for campaign listings
+                    or creator identity verification (KYC)
                   </li>
                   <li>
                     Communication records, including messages sent through our
@@ -123,8 +124,8 @@ export default function PrivacyPolicyPage() {
               </p>
               <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
                 <li>Provide, maintain, and improve our services</li>
-                <li>Process transactions and facilitate investments</li>
-                <li>Match investors with relevant startups and projects</li>
+                <li>Process pledges, payouts, and refunds</li>
+                <li>Match supporters with relevant campaigns</li>
                 <li>
                   Communicate with you about your account, transactions, and
                   platform updates
@@ -147,8 +148,8 @@ export default function PrivacyPolicyPage() {
               <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
                 <li>
                   <strong>With other users:</strong> Profile information and
-                  project details are visible to other users as necessary for
-                  the platform's functionality
+                  campaign details are visible to other users as necessary for
+                  the platform&apos;s functionality
                 </li>
                 <li>
                   <strong>Service providers:</strong> We share information with
@@ -221,7 +222,7 @@ export default function PrivacyPolicyPage() {
 
             <section className="space-y-4">
               <h2 className="text-2xl font-bold text-[var(--foreground)]">
-                8. Children's Privacy
+                8. Children&apos;s Privacy
               </h2>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
                 Our platform is not intended for individuals under the age of
@@ -250,7 +251,7 @@ export default function PrivacyPolicyPage() {
               <p className="text-base text-[var(--foreground)] leading-relaxed">
                 We may update this Privacy Policy from time to time. We will
                 notify you of any material changes by posting the new policy on
-                this page and updating the "Last updated" date. Your continued
+                this page and updating the &quot;Last updated&quot; date. Your continued
                 use of our platform after such changes constitutes acceptance of
                 the updated policy.
               </p>

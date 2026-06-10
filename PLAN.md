@@ -30,9 +30,10 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
   Done when: no stock/AI face images; circle avatar with first letter when no real photo.
   *Done notes: new shared `components/ui/initial-avatar.tsx` (circle, first letter, "?" fallback); supporter team section no longer force-maps stock photos; leadership list gained small avatars; 8 `/images/team/*.png` refs removed from `mock/founderProjects.json`; `public/images/team/` (3 stock faces, ~4.4 MB) deleted; real uploaded photos still render. Known leftovers for 1.5: `LeadershipTeamSection` is imported but never rendered (dead UI); wizard step-3 team list has no avatar fallback (only shows uploaded photos).*
 
-- [ ] **1.4 Legal pages pass**
+- [x] **1.4 Legal pages pass** (done 11 Jun 2026)
   Files: `web/app/terms-conditions/page.tsx` (equity + Sadaqah Jariyah references), `privacy-policy`, `code-of-conduct`.
   Done when: legal copy matches reward-only launch (flag final wording for lawyer review).
+  *Done notes: terms §2 rewritten (reward-only service description, intermediary disclaimer), §5 "Investment Terms" → "Pledges, Rewards, and Refunds" (nature of a pledge / all-or-nothing / KYC-aware judgment clause), §7 fees now states 5% creator fee + 2% supporter processing fee + no fees on failure (matches landing FAQ); privacy + code-of-conduct moved to supporter/campaign/pledge wording (KYC, Payme/Click, self-pledging prohibited); "Last updated" made static (was `new Date()` — always showed today); pre-existing unescaped-entity lint errors fixed; **lawyer-review TODO comment at top of each file — final wording still needs legal sign-off before launch**. tsc + lint clean.*
 
 - [ ] **1.5 Dead-code cleanup**
   Remove `components/landing/role-selection.tsx`, `how-it-works.tsx` old equity copy (rewritten in 2.1), `freelancer-*` components/constants, stale `constants/routes.ts` admin routes; update `web/CLAUDE.md` (roles are founder/supporter now, new mock filenames).

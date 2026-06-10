@@ -4,6 +4,11 @@ import { motion } from "framer-motion";
 import TopNavbar from "@/components/landing/top-navbar";
 import FooterWithCTA from "@/components/landing/footer-with-cta";
 
+/**
+ * NOTE (launch checklist): final wording pending lawyer review.
+ * Drafted for the reward-based, all-or-nothing launch — no equity
+ * investing or donation (Sadaqah Jariyah) offerings.
+ */
 export default function CodeOfConductPage() {
   return (
     <div className="relative w-full min-h-screen bg-[var(--background)] flex flex-col">
@@ -22,7 +27,7 @@ export default function CodeOfConductPage() {
               Code of Conduct
             </h1>
             <p className="text-base text-[var(--muted)]">
-              Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              Last updated: June 11, 2026
             </p>
           </motion.div>
 
@@ -38,7 +43,7 @@ export default function CodeOfConductPage() {
                 Our Commitment
               </h2>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
-                At 1Fund, we are committed to fostering a respectful, inclusive, and trustworthy community that connects investors with innovative startups, creators, and social initiatives. This Code of Conduct outlines the standards of behavior we expect from all members of our community.
+                At 1Fund, we are committed to fostering a respectful, inclusive, and trustworthy community that connects supporters with creators bringing new products and ideas to life. This Code of Conduct outlines the standards of behavior we expect from all members of our community.
               </p>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
                 By using our platform, you agree to uphold these principles and contribute to a positive environment for all participants.
@@ -77,7 +82,7 @@ export default function CodeOfConductPage() {
                   <li>Unwelcome sexual advances or inappropriate behavior</li>
                   <li>Intimidation, threats, or personal attacks</li>
                   <li>Stalking or following</li>
-                  <li>Publishing others' private information without consent</li>
+                  <li>Publishing others&apos; private information without consent</li>
                 </ul>
               </div>
             </section>
@@ -95,9 +100,8 @@ export default function CodeOfConductPage() {
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
                   <li>Profile information and credentials</li>
-                  <li>Project descriptions and funding goals</li>
-                  <li>Financial statements and business metrics</li>
-                  <li>Progress updates and milestones</li>
+                  <li>Campaign descriptions, funding goals, and reward details</li>
+                  <li>Progress updates and estimated delivery timelines</li>
                   <li>Communication with other users</li>
                 </ul>
               </div>
@@ -118,16 +122,16 @@ export default function CodeOfConductPage() {
               </h2>
               <div className="space-y-3">
                 <h3 className="text-xl font-semibold text-[var(--foreground)]">
-                  3.1 For Founders and Project Creators
+                  3.1 For Campaign Creators
                 </h3>
                 <p className="text-base text-[var(--foreground)] leading-relaxed">
-                  If you're raising funds or listing a project, you must:
+                  If you&apos;re raising funds for a campaign, you must:
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
-                  <li>Present your project honestly and accurately</li>
+                  <li>Present your campaign honestly and accurately</li>
                   <li>Use funds solely for stated purposes</li>
-                  <li>Provide regular updates to investors and backers</li>
-                  <li>Fulfill all commitments and obligations</li>
+                  <li>Provide regular progress updates to your supporters</li>
+                  <li>Fulfill the rewards you have promised</li>
                   <li>Respond promptly to inquiries and concerns</li>
                   <li>Respect intellectual property rights</li>
                 </ul>
@@ -135,18 +139,18 @@ export default function CodeOfConductPage() {
 
               <div className="space-y-3">
                 <h3 className="text-xl font-semibold text-[var(--foreground)]">
-                  3.2 For Investors
+                  3.2 For Supporters
                 </h3>
                 <p className="text-base text-[var(--foreground)] leading-relaxed">
-                  If you're investing or backing projects, you must:
+                  If you&apos;re pledging to campaigns, you must:
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
-                  <li>Conduct due diligence before investing</li>
+                  <li>Evaluate a campaign and its creator before pledging</li>
                   <li>Respect confidentiality when requested</li>
                   <li>Provide constructive feedback when appropriate</li>
-                  <li>Honor your investment commitments</li>
-                  <li>Respect the autonomy of project creators</li>
-                  <li>Understand and accept investment risks</li>
+                  <li>Honor your pledge commitments</li>
+                  <li>Respect the autonomy of campaign creators</li>
+                  <li>Understand that rewards may be delayed or changed</li>
                 </ul>
               </div>
             </section>
@@ -159,7 +163,7 @@ export default function CodeOfConductPage() {
                 Respect the privacy and confidentiality of others:
               </p>
               <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
-                <li>Do not share others' personal information without consent</li>
+                <li>Do not share others&apos; personal information without consent</li>
                 <li>Respect confidential business information</li>
                 <li>Use information obtained through the platform only for its intended purpose</li>
                 <li>Report privacy violations to our team</li>
@@ -174,7 +178,7 @@ export default function CodeOfConductPage() {
                 All users must comply with applicable laws and regulations, including:
               </p>
               <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
-                <li>Securities and investment regulations</li>
+                <li>Crowdfunding and payment services regulations</li>
                 <li>Anti-money laundering (AML) requirements</li>
                 <li>Know Your Customer (KYC) obligations</li>
                 <li>Tax reporting requirements</li>
@@ -193,7 +197,7 @@ export default function CodeOfConductPage() {
               <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
                 <li>Fraud, misrepresentation, or deception</li>
                 <li>Money laundering or financing illegal activities</li>
-                <li>Market manipulation or insider trading</li>
+                <li>Pledging to your own campaign to inflate its funding total</li>
                 <li>Spam, phishing, or unauthorized solicitation</li>
                 <li>Creating fake accounts or impersonating others</li>
                 <li>Attempting to circumvent platform security or policies</li>

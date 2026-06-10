@@ -4,6 +4,11 @@ import { motion } from "framer-motion";
 import TopNavbar from "@/components/landing/top-navbar";
 import FooterWithCTA from "@/components/landing/footer-with-cta";
 
+/**
+ * NOTE (launch checklist): final wording pending lawyer review.
+ * Drafted for the reward-based, all-or-nothing launch — no equity
+ * investing or donation (Sadaqah Jariyah) offerings.
+ */
 export default function TermsConditionsPage() {
   return (
     <div className="relative w-full min-h-screen bg-[var(--background)] flex flex-col">
@@ -22,7 +27,7 @@ export default function TermsConditionsPage() {
               Terms & Conditions
             </h1>
             <p className="text-base text-[var(--muted)]">
-              Last updated: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              Last updated: June 11, 2026
             </p>
           </motion.div>
 
@@ -38,7 +43,7 @@ export default function TermsConditionsPage() {
                 1. Acceptance of Terms
               </h2>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
-                By accessing or using 1Fund ("the Platform"), you agree to be bound by these Terms & Conditions ("Terms"). If you do not agree to these Terms, you may not access or use our services. These Terms apply to all users, including investors, founders, creators, and visitors.
+                By accessing or using 1Fund (&quot;the Platform&quot;), you agree to be bound by these Terms & Conditions (&quot;Terms&quot;). If you do not agree to these Terms, you may not access or use our services. These Terms apply to all users, including supporters, campaign creators, and visitors.
               </p>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
                 We reserve the right to modify these Terms at any time. Material changes will be notified through our platform or via email. Your continued use after such modifications constitutes acceptance of the updated Terms.
@@ -50,17 +55,17 @@ export default function TermsConditionsPage() {
                 2. Description of Service
               </h2>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
-                1Fund is an AI-powered platform that connects investors with startups, creators, and social initiatives. Our services include:
+                1Fund is a reward-based crowdfunding platform that connects supporters with creators bringing new products and ideas to life. Our services include:
               </p>
               <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
-                <li>Facilitating equity investments in startups</li>
-                <li>Enabling reward-based pre-orders for innovative products</li>
-                <li>Supporting donation crowdfunding, including Sadaqah Jariyah projects</li>
-                <li>Providing analytics, market insights, and matching services</li>
-                <li>Offering communication tools between investors and project creators</li>
+                <li>Hosting reward-based crowdfunding campaigns with a funding goal and deadline</li>
+                <li>Processing pledges through licensed third-party payment providers (such as Payme and Click)</li>
+                <li>Operating an all-or-nothing funding model: if a campaign does not reach its goal by its deadline, all pledges are refunded in full</li>
+                <li>Providing campaign discovery, analytics, and progress-tracking tools</li>
+                <li>Offering communication tools between supporters and campaign creators</li>
               </ul>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
-                We act as an intermediary platform and do not provide investment advice, guarantee returns, or assume responsibility for investment outcomes.
+                We act as an intermediary platform. We are not a party to the agreement between creators and supporters, we do not manufacture or deliver rewards, and we do not guarantee that any campaign will succeed or that rewards will be delivered as described.
               </p>
             </section>
 
@@ -107,7 +112,7 @@ export default function TermsConditionsPage() {
                 <li>Post false, misleading, or fraudulent information</li>
                 <li>Engage in spam, harassment, or abusive behavior</li>
                 <li>Attempt to gain unauthorized access to our systems</li>
-                <li>Interfere with or disrupt the platform's functionality</li>
+                <li>Interfere with or disrupt the platform&apos;s functionality</li>
                 <li>Use automated systems to access the platform without permission</li>
                 <li>Impersonate any person or entity</li>
                 <li>Solicit funds for illegal purposes</li>
@@ -116,69 +121,68 @@ export default function TermsConditionsPage() {
 
             <section className="space-y-4">
               <h2 className="text-2xl font-bold text-[var(--foreground)]">
-                5. Investment Terms
+                5. Pledges, Rewards, and Refunds
               </h2>
               <div className="space-y-3">
                 <h3 className="text-xl font-semibold text-[var(--foreground)]">
-                  5.1 Investment Risks
+                  5.1 Nature of a Pledge
                 </h3>
                 <p className="text-base text-[var(--foreground)] leading-relaxed">
-                  All investments carry inherent risks, including the potential loss of your entire investment. Past performance does not guarantee future results. You acknowledge that:
+                  A pledge is a contribution to a creator&apos;s campaign in exchange for a promised reward. It is not an investment and not a retail purchase from 1Fund. You acknowledge that:
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
-                  <li>Startup investments are highly speculative and illiquid</li>
-                  <li>You may lose your entire investment</li>
-                  <li>Returns are not guaranteed</li>
-                  <li>You should only invest what you can afford to lose</li>
-                  <li>You should seek independent financial advice before investing</li>
+                  <li>Pledging does not grant you equity, ownership, profit share, or any financial return</li>
+                  <li>Rewards may be delayed, modified, or in some cases not delivered</li>
+                  <li>The campaign creator — not 1Fund — is responsible for producing and delivering rewards</li>
+                  <li>You should only pledge amounts you are comfortable contributing</li>
                 </ul>
               </div>
 
               <div className="space-y-3">
                 <h3 className="text-xl font-semibold text-[var(--foreground)]">
-                  5.2 No Investment Advice
+                  5.2 All-or-Nothing Funding
                 </h3>
                 <p className="text-base text-[var(--foreground)] leading-relaxed">
-                  We do not provide investment, financial, legal, or tax advice. All information on the platform is for informational purposes only. You are solely responsible for your investment decisions.
+                  Every campaign sets a funding goal and a deadline. If the goal is reached by the deadline, the creator receives the funds raised (less the platform fee) and becomes obligated to fulfill the promised rewards. If the goal is not reached, the campaign fails and all pledges are refunded to supporters in full.
                 </p>
               </div>
 
               <div className="space-y-3">
                 <h3 className="text-xl font-semibold text-[var(--foreground)]">
-                  5.3 Due Diligence
+                  5.3 Your Own Judgment
                 </h3>
                 <p className="text-base text-[var(--foreground)] leading-relaxed">
-                  You are responsible for conducting your own due diligence before making any investment. We do not verify or guarantee the accuracy of information provided by project creators.
+                  We do not provide financial, legal, or tax advice. While creators pass identity verification (KYC) and campaigns are reviewed before going live, this review does not guarantee the accuracy of campaign information or the delivery of rewards. You are responsible for evaluating a campaign and its creator before pledging.
                 </p>
               </div>
             </section>
 
             <section className="space-y-4">
               <h2 className="text-2xl font-bold text-[var(--foreground)]">
-                6. Project Listings
+                6. Campaign Listings
               </h2>
               <div className="space-y-3">
                 <h3 className="text-xl font-semibold text-[var(--foreground)]">
                   6.1 Creator Responsibilities
                 </h3>
                 <p className="text-base text-[var(--foreground)] leading-relaxed">
-                  If you list a project on our platform, you agree to:
+                  If you create a campaign on our platform, you agree to:
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-base text-[var(--foreground)] ml-4">
-                  <li>Provide accurate and complete information about your project</li>
+                  <li>Provide accurate and complete information about your campaign</li>
                   <li>Use funds solely for the stated purposes</li>
-                  <li>Fulfill all obligations to investors and backers</li>
+                  <li>Fulfill the rewards promised to your supporters</li>
                   <li>Comply with all applicable laws and regulations</li>
-                  <li>Update backers regularly on project progress</li>
+                  <li>Post regular progress updates (at least monthly) for your supporters</li>
                 </ul>
               </div>
 
               <div className="space-y-3">
                 <h3 className="text-xl font-semibold text-[var(--foreground)]">
-                  6.2 Project Moderation
+                  6.2 Campaign Moderation
                 </h3>
                 <p className="text-base text-[var(--foreground)] leading-relaxed">
-                  We reserve the right to review, modify, or remove any project listing at our discretion. We may reject or remove projects that violate these Terms or our policies.
+                  We reserve the right to review, modify, or remove any campaign listing at our discretion. We may reject or remove campaigns that violate these Terms or our policies.
                 </p>
               </div>
             </section>
@@ -188,10 +192,10 @@ export default function TermsConditionsPage() {
                 7. Fees and Payments
               </h2>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
-                We may charge fees for certain services, including platform fees for successful transactions. All fees will be clearly disclosed before you complete a transaction. Payment processing is handled by third-party payment processors, and you agree to their terms and conditions.
+                If a campaign reaches its funding goal, 1Fund deducts a 5% platform fee from the total amount raised before transferring funds to the creator. Supporters pay a 2% payment processing fee on top of their pledge. If a campaign does not reach its goal, no fees are charged and all pledges are refunded in full. Payment processing is handled by third-party payment processors, and you agree to their terms and conditions.
               </p>
               <p className="text-base text-[var(--foreground)] leading-relaxed">
-                All fees are non-refundable unless otherwise stated or required by law. Refunds for investments are subject to the terms agreed upon with project creators.
+                Fees are disclosed before you complete a transaction. Fees on successful campaigns are non-refundable unless otherwise stated or required by law.
               </p>
             </section>
 
@@ -225,7 +229,7 @@ export default function TermsConditionsPage() {
                   9.2 Limitation of Liability
                 </h3>
                 <p className="text-base text-[var(--foreground)] leading-relaxed">
-                  To the maximum extent permitted by law, 1Fund and its affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or investment capital, arising from your use of the platform.
+                  To the maximum extent permitted by law, 1Fund and its affiliates shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of profits, data, or pledged funds, arising from your use of the platform.
                 </p>
               </div>
             </section>
