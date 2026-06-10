@@ -51,7 +51,8 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 - [x] **2.3 "Start a Campaign" creator section** — headline "Have a product idea? Fund it with 1Fund.", body per doc, button → `/register`. New `components/landing/start-campaign-cta.tsx`, mount before FAQ. (done 11 Jun 2026)
   *Done notes: centered white-card section ("For creators" label, doc headline, goal/rewards/deadline + no-loans-no-equity body, Start a Campaign → /register); mounted between Testimonials and FAQ.*
 
-- [ ] **2.4 All-or-Nothing badge component** — reusable `components/ui/all-or-nothing-badge.tsx`: "✓ Safe pledge: 100% refund if goal not reached". Place on landing cards, supporter campaign cards, project detail near Support button, pledge modal.
+- [x] **2.4 All-or-Nothing badge component** — reusable `components/ui/all-or-nothing-badge.tsx`: "✓ Safe pledge: 100% refund if goal not reached". Place on landing cards, supporter campaign cards, project detail near Support button, pledge modal. (done 11 Jun 2026)
+  *Done notes: emerald pill badge (lucide Check + copy, `className` pass-through); placed in all four spots — featured-startups funding block, supporter project-card above CTA, pledge-calculator under the Support button (centered full-width), pledge-modal amount step.*
 
 - [ ] **2.5 Category strip on landing** — reuse unused `categories-grid.tsx` with doc's six categories (Tech, Food & Drink, Fashion, Education, Social Impact, Creative), linking to browse with filter preselected.
 

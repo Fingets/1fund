@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { formatCurrency } from "@/utils/format";
 import { formatPercentage } from "@/utils/format";
+import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import type { Project } from "../_types/project.types";
 
 interface ProjectCardProps {
@@ -116,6 +117,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             {project.rewardPreview}
           </p>
         )}
+
+        <AllOrNothingBadge />
 
         {/* CTA Button - Compact */}
         <Link

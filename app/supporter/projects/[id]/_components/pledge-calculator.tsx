@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import type { Project } from "../../_types/project.types";
 
 interface PledgeCalculatorProps {
@@ -57,6 +58,8 @@ export function PledgeCalculator({
           >
             Support This Campaign
           </button>
+
+          <AllOrNothingBadge className="w-full justify-center" />
         </div>
       </div>
     </motion.div>

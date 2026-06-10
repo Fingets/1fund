@@ -4,6 +4,7 @@ import projectsData from "@/mock/projects.json";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
+import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 
 type Project = {
   id: string;
@@ -395,6 +396,7 @@ export default function FeaturedStartups() {
                               {project.rewardPreview}
                             </p>
                           )}
+                          <AllOrNothingBadge />
                         </div>
 
                         {/* Tags */}

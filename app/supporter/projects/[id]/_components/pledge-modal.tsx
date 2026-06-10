@@ -9,6 +9,7 @@ import Modal from "@/components/ui/modal";
 import { Icon } from "@/utils/icon-mapping";
 import Loader from "@/components/ui/loader";
 import { formatCurrency } from "@/utils/format";
+import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import type { Project, PledgeStatus } from "../../_types/project.types";
 
 interface PledgeModalProps {
@@ -70,6 +71,8 @@ export function PledgeModal({
                   Please enter a valid pledge amount greater than 0.
                 </p>
               )}
+
+              <AllOrNothingBadge />
             </div>
 
             <div className="flex gap-4 pt-4">
