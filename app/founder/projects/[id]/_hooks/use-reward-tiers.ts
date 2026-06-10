@@ -5,7 +5,7 @@
  * imported tiers if the mock API is unavailable.
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { getRewardTiers, saveRewardTiers } from "@/services/reward-tiers-service";
 import {
@@ -21,12 +21,14 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
   const [saving, setSaving] = useState(false);
   const [draft, setDraft] = useState<RewardTierDraft>(emptyTierDraft);
   const [editingTierId, setEditingTierId] = useState<string | null>(null);
+  // Once a mutation lands, a late-resolving mount GET must not overwrite it
+  const mutatedRef = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
     getRewardTiers(projectId)
       .then((data) => {
-        if (!cancelled) setTiers(data);
+        if (!cancelled && !mutatedRef.current) setTiers(data);
       })
       .catch(() => {
         // Mock API unavailable — keep the statically imported tiers
@@ -44,6 +46,7 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
       setSaving(true);
       try {
         const saved = await saveRewardTiers(projectId, next);
+        mutatedRef.current = true;
         setTiers(saved);
         return true;
       } catch {
@@ -72,6 +75,12 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
         existing.quantityLimit != null && existing.slotsLeft != null
           ? existing.quantityLimit - existing.slotsLeft
           : 0;
+      if (result.tier.quantityLimit != null && result.tier.quantityLimit < claimed) {
+        toast.error(
+          `Quantity limit can't be lower than the ${claimed} slot${claimed !== 1 ? "s" : ""} supporters have already claimed`,
+        );
+        return;
+      }
       const slotsLeft =
         result.tier.quantityLimit != null
           ? Math.max(0, result.tier.quantityLimit - claimed)

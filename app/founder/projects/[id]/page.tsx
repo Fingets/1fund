@@ -118,10 +118,13 @@ export default function ProjectDetailPage() {
         )}
       </div>
 
-      {/* Post Update Modal */}
+      {/* Post Update Modal (close attempts are ignored while a post is in flight) */}
       <PostUpdateModal
         open={showPostUpdateModal}
-        onOpenChange={setShowPostUpdateModal}
+        onOpenChange={(open) => {
+          if (!open && posting) return;
+          setShowPostUpdateModal(open);
+        }}
         projectName={project.name}
         posting={posting}
         onPost={postUpdate}

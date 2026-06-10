@@ -7,9 +7,11 @@
 
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
+import ConfirmationModal from "@/components/ui/confirmation-modal";
 import { useRewardTiers } from "../_hooks/use-reward-tiers";
 import type { Project, RewardTier } from "../../_types/project.types";
 
@@ -43,6 +45,18 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
     cancelEdit,
     removeTier,
   } = useRewardTiers(project.id, project.rewardTiers ?? []);
+  const [tierToDelete, setTierToDelete] = useState<RewardTier | null>(null);
+
+  const claimedCount = (tier: RewardTier): number =>
+    tier.quantityLimit != null && tier.slotsLeft != null
+      ? tier.quantityLimit - tier.slotsLeft
+      : 0;
+
+  const confirmDelete = async () => {
+    if (!tierToDelete) return;
+    await removeTier(tierToDelete.id);
+    setTierToDelete(null);
+  };
 
   return (
     <div className="space-y-6">
@@ -113,7 +127,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
                   </button>
                   <button
                     type="button"
-                    onClick={() => removeTier(tier.id)}
+                    onClick={() => setTierToDelete(tier)}
                     disabled={saving}
                     aria-label={`Remove tier ${tier.name}`}
                     className="p-2 rounded-lg hover:bg-background transition-colors disabled:opacity-50"
@@ -138,7 +152,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
           {editingTierId ? "Edit Tier" : "Add a Tier"}
         </h3>
         <p className="text-sm text-muted mb-4">
-          Changes are visible to supporters immediately.
+          Changes are saved to your campaign immediately.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -255,6 +269,39 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
           )}
         </div>
       </motion.div>
+
+      {/* Delete confirmation */}
+      <ConfirmationModal
+        open={tierToDelete !== null}
+        title="Remove reward tier?"
+        tone="danger"
+        confirmText="Remove Tier"
+        loading={saving}
+        description={
+          tierToDelete && (
+            <span>
+              {claimedCount(tierToDelete) > 0 && (
+                <>
+                  Supporters have already claimed{" "}
+                  <strong>{claimedCount(tierToDelete)}</strong> slot
+                  {claimedCount(tierToDelete) !== 1 ? "s" : ""} of{" "}
+                  <strong>{tierToDelete.name}</strong> — removing it erases
+                  that record.{" "}
+                </>
+              )}
+              {tiers.length === 1 && (
+                <>
+                  This is your only tier; without it supporters have nothing
+                  to pledge for.{" "}
+                </>
+              )}
+              This action can&apos;t be undone.
+            </span>
+          )
+        }
+        onConfirm={confirmDelete}
+        onCancel={() => setTierToDelete(null)}
+      />
     </div>
   );
 }

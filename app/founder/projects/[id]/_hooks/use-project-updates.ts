@@ -4,7 +4,7 @@
  * and posts new ones through the same route so they persist.
  */
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   getProjectUpdates,
@@ -16,13 +16,15 @@ export function useProjectUpdates(projectId: string) {
   const [updates, setUpdates] = useState<CampaignUpdate[]>([]);
   const [loading, setLoading] = useState(true);
   const [posting, setPosting] = useState(false);
+  // Once a post lands, a late-resolving mount GET must not overwrite it
+  const mutatedRef = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     getProjectUpdates(projectId)
       .then((data) => {
-        if (!cancelled) setUpdates(data);
+        if (!cancelled && !mutatedRef.current) setUpdates(data);
       })
       .catch(() => {
         // Mock API unavailable (e.g. static export) — timeline just stays empty
@@ -40,6 +42,7 @@ export function useProjectUpdates(projectId: string) {
       setPosting(true);
       try {
         const next = await postProjectUpdate(projectId, { title, body });
+        mutatedRef.current = true;
         setUpdates(next);
         toast.success("Update posted to your supporters");
         return true;

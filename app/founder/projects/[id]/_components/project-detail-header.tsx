@@ -20,8 +20,8 @@ export function ProjectDetailHeader({
   onPostUpdate,
 }: ProjectDetailHeaderProps) {
   return (
-    <div className="flex items-start justify-between">
-      <div className="space-y-2">
+    <div className="flex items-start justify-between gap-4 flex-wrap">
+      <div className="space-y-2 min-w-0">
         <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
           {project.name}
         </h1>
@@ -43,7 +43,7 @@ export function ProjectDetailHeader({
           </div>
         )}
       </div>
-      <div className="flex items-center gap-2 flex-shrink-0">
+      <div className="flex items-center gap-2 flex-wrap">
         {onPostUpdate && (
           <button
             onClick={onPostUpdate}

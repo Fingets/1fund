@@ -38,6 +38,7 @@ app/<role>/<feature>/
   _hooks/            # page-specific state & data hooks
   _types/            # page-specific TypeScript types
   _constants/        # page-specific constants (when present)
+  _utils/            # feature-private helpers shared by sibling pages (when present)
 ```
 
 `_`-prefixed folders are private to the feature (Next.js excludes them from routing). Promote code to the global `components/`, `hooks/`, `utils/`, `constants/` **only when actually reused** across features — don't pre-abstract.
@@ -46,7 +47,7 @@ app/<role>/<feature>/
 
 1. **Direct mock import (the common case).** Most feature pages get data from a `_hooks/use-*-data.ts` hook that imports a `mock/*.json` file (e.g. `founderProjects.json`, `supporterDashboard.json`, `supporterPledges.json`, `projectSupporters.json`, `pledgeHistory.json`) and returns it through `useMemo`. No network, no loading/error states. These hooks are the intended swap point for a future real API.
 
-2. **Mock API routes (auth + users only).** `services/*` call `apiFetch` (`services/api-client.ts`) → `app/api/mock/**/route.ts`. These handlers use `runtime = "nodejs"` and read/**write** the JSON files in `mock/` via `fs`. The `useFetch` hook (`hooks/use-fetch.ts`) wraps these for client components.
+2. **Mock API routes (auth, users, campaign updates, reward tiers).** `services/*` call `apiFetch` (`services/api-client.ts`) → `app/api/mock/**/route.ts`. These handlers use `runtime = "nodejs"` and read/**write** the JSON files in `mock/` via `fs`. The `useFetch` hook (`hooks/use-fetch.ts`) wraps the GET-style ones for client components. Note: `mock/founderProjects.json` serves **both** patterns at once — core project data is direct-imported (pattern 1), while its `updates[]` and `rewardTiers[]` are read/written through `app/api/mock/projects/[id]/{updates,tiers}`.
 
 When adding data, follow whichever pattern the surrounding feature already uses.
 
