@@ -27,7 +27,11 @@ export default function FounderLayout({
     (route) => pathname === route || pathname?.startsWith(`${route}/`),
   );
 
-  if (!isProtectedRoute) {
+  // Campaign preview renders the supporter-facing view in a new tab,
+  // without the founder shell chrome
+  const isPreviewRoute = pathname?.endsWith("/preview");
+
+  if (!isProtectedRoute || isPreviewRoute) {
     return <>{children}</>;
   }
 

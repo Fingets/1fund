@@ -53,6 +53,15 @@ export function ProjectDetailHeader({
             <span>Post Update</span>
           </button>
         )}
+        <a
+          href={`/founder/projects/${project.id}/preview`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors flex items-center gap-2"
+        >
+          <Icon name="eye" size={18} />
+          <span>Preview</span>
+        </a>
         <ShareMenu
           path={`/supporter/projects/${project.id}`}
           title={`Support ${project.name} on 1Fund`}
