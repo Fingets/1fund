@@ -1,6 +1,7 @@
 /**
  * Project Team Section Component
- * Displays team members with images, roles, and social links
+ * Displays team members with roles and social links; members without a real
+ * photo get an initial avatar (no stock placeholder faces).
  * Similar to founders team section but for supporter view
  */
 
@@ -8,6 +9,7 @@
 
 import { motion } from "framer-motion";
 import { Twitter, Linkedin } from "lucide-react";
+import { InitialAvatar } from "@/components/ui/initial-avatar";
 import type { TeamMember } from "../_types/project-growth.types";
 
 interface EnhancedTeamMember extends TeamMember {
@@ -30,17 +32,8 @@ export function ProjectTeamSection({
     return null;
   }
 
-  // Enhance team members with images from public/images/team/
-  // Maps to 1.png, 2.png, 3.png, cycling if there are more members than images
-  const enhancedTeam = team.map((member, index) => {
-    const imageIndex = (index % 3) + 1; // Cycle through 1, 2, 3
-    const imagePath = `/images/team/${imageIndex}.png`;
-    
-    return {
-      ...member,
-      image: imagePath,
-    } as EnhancedTeamMember;
-  });
+  // Only real photos from the data are shown; no placeholder images
+  const enhancedTeam = team as EnhancedTeamMember[];
 
   return (
     <motion.div
@@ -69,9 +62,10 @@ export function ProjectTeamSection({
                 />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-[var(--surface)] to-[var(--background)] flex items-center justify-center">
-                  <span className="text-6xl font-semibold text-[var(--accent)]">
-                    {member.name.charAt(0).toUpperCase()}
-                  </span>
+                  <InitialAvatar
+                    name={member.name}
+                    className="w-24 h-24 text-4xl"
+                  />
                 </div>
               )}
             </div>

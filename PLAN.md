@@ -25,9 +25,10 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
   Done when: step only asks goal (UZS), deadline, and category; no equity wording anywhere in the wizard.
   *Done notes: equity input + valuation auto-calc removed with 1.1; Step 4 now asks goal (positive UZS), campaign deadline (date input, min = tomorrow, must be future, with all-or-nothing refund hint), and category (select from new `PROJECT_CATEGORIES` in `_constants/project.constants.ts` — the doc's six: Tech, Food & Drink, Fashion, Education, Social Impact, Creative; mock data values are a subset). `CreateProjectFormData` gained `campaignDeadline`/`category`; founder `Project` type gained optional `category`. tsc + lint clean.*
 
-- [ ] **1.3 Team placeholder photos → initial avatars** (doc F2.4)
+- [x] **1.3 Team placeholder photos → initial avatars** (doc F2.4, done 10 Jun 2026)
   Files: `web/app/founder/projects/[id]/_components/project-team.tsx`, `web/app/supporter/projects/[id]/_components/project-team-section.tsx`, `leadership-team-section.tsx`.
   Done when: no stock/AI face images; circle avatar with first letter when no real photo.
+  *Done notes: new shared `components/ui/initial-avatar.tsx` (circle, first letter, "?" fallback); supporter team section no longer force-maps stock photos; leadership list gained small avatars; 8 `/images/team/*.png` refs removed from `mock/founderProjects.json`; `public/images/team/` (3 stock faces, ~4.4 MB) deleted; real uploaded photos still render. Known leftovers for 1.5: `LeadershipTeamSection` is imported but never rendered (dead UI); wizard step-3 team list has no avatar fallback (only shows uploaded photos).*
 
 - [ ] **1.4 Legal pages pass**
   Files: `web/app/terms-conditions/page.tsx` (equity + Sadaqah Jariyah references), `privacy-policy`, `code-of-conduct`.

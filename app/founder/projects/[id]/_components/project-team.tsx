@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import { Twitter, Linkedin } from "lucide-react";
+import { InitialAvatar } from "@/components/ui/initial-avatar";
 import type { TeamMember } from "../../_types/project.types";
 
 interface ProjectTeamProps {
@@ -44,9 +45,10 @@ export function ProjectTeam({ team, delay = 0.6 }: ProjectTeamProps) {
                 />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-[var(--surface)] to-[var(--background)] flex items-center justify-center">
-                  <span className="text-6xl font-semibold text-[var(--accent)]">
-                    {member.name.charAt(0).toUpperCase()}
-                  </span>
+                  <InitialAvatar
+                    name={member.name}
+                    className="w-24 h-24 text-4xl"
+                  />
                 </div>
               )}
             </div>

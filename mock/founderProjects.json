@@ -21,14 +21,12 @@
       {
         "name": "Sarah Chen",
         "role": "CEO & Co-founder",
-        "description": "Former Tesla engineer with 10 years in renewable energy",
-        "image": "/images/team/1.png"
+        "description": "Former Tesla engineer with 10 years in renewable energy"
       },
       {
         "name": "David Kim",
         "role": "CTO & Co-founder",
-        "description": "PhD in Materials Science, 15+ years in nanotechnology",
-        "image": "/images/team/2.png"
+        "description": "PhD in Materials Science, 15+ years in nanotechnology"
       }
     ],
     "milestones": [
@@ -88,14 +86,12 @@
       {
         "name": "Dr. Michael Rodriguez",
         "role": "CEO & Co-founder",
-        "description": "MD, PhD with 20 years in medical research",
-        "image": "/images/team/1.png"
+        "description": "MD, PhD with 20 years in medical research"
       },
       {
         "name": "Dr. Lisa Wang",
         "role": "Chief AI Officer",
-        "description": "Former Google AI researcher, PhD in Machine Learning",
-        "image": "/images/team/2.png"
+        "description": "Former Google AI researcher, PhD in Machine Learning"
       }
     ],
     "milestones": [
@@ -150,14 +146,12 @@
       {
         "name": "Emma Thompson",
         "role": "CEO & Co-founder",
-        "description": "Social entrepreneur with 8 years in non-profit management",
-        "image": "/images/team/1.png"
+        "description": "Social entrepreneur with 8 years in non-profit management"
       },
       {
         "name": "James Martinez",
         "role": "CTO & Co-founder",
-        "description": "Former Uber engineer, mobile app development expert",
-        "image": "/images/team/2.png"
+        "description": "Former Uber engineer, mobile app development expert"
       }
     ],
     "milestones": [
@@ -208,14 +202,12 @@
       {
         "name": "James Park",
         "role": "CEO & Co-founder",
-        "description": "Former NSA cryptographer with 15 years experience",
-        "image": "/images/team/1.png"
+        "description": "Former NSA cryptographer with 15 years experience"
       },
       {
         "name": "Dr. Rachel Kim",
         "role": "Chief Scientist",
-        "description": "PhD in Quantum Computing from MIT",
-        "image": "/images/team/2.png"
+        "description": "PhD in Quantum Computing from MIT"
       }
     ],
     "milestones": [
