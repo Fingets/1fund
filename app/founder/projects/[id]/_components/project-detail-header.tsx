@@ -7,6 +7,7 @@
 
 import Link from "next/link";
 import { Icon } from "@/utils/icon-mapping";
+import { ShareMenu } from "@/components/ui/share-menu";
 import type { Project } from "../../_types/project.types";
 
 interface ProjectDetailHeaderProps {
@@ -52,6 +53,10 @@ export function ProjectDetailHeader({
             <span>Post Update</span>
           </button>
         )}
+        <ShareMenu
+          path={`/supporter/projects/${project.id}`}
+          title={`Support ${project.name} on 1Fund`}
+        />
         <Link
           href={`/founder/projects/${project.id}/edit`}
           className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors flex items-center gap-2"
