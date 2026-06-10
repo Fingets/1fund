@@ -19,6 +19,7 @@ export default function TopNavbar() {
 
   const navLinks = [
     { label: "Campaigns", href: "#campaigns" },
+    { label: "How It Works", href: "#how-it-works" },
     { label: "About", href: "#about" },
     { label: "FAQ", href: "#faq" },
   ];

@@ -41,8 +41,9 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 
 ## Milestone 2 — Landing page new sections (≈2–3 days)
 
-- [ ] **2.1 "How It Works" section** ← doc calls this the most critical addition
+- [x] **2.1 "How It Works" section** ← doc calls this the most critical addition (done 11 Jun 2026)
   Rewrite unused `components/landing/how-it-works.tsx` for reward model — Supporters: browse → pledge via Payme/Click → reward or full refund; Creators: KYC → create campaign (goal, rewards, deadline) → funded on success (−5%). Mount in `app/page.tsx` after WhoWeAre; update navbar anchor.
+  *Done notes: created from scratch (old file deleted in 1.5) — two-column numbered journeys (4 supporter steps incl. Payme/Click + auto-refund; 4 creator steps incl. KYC, 5% fee, reward delivery) + all-or-nothing strip, landing visual language (label-dot header, white rounded-3xl card, framer-motion scroll effects); mounted after WhoWeAre; "How It Works" anchor added to top-navbar (`#how-it-works`).*
 
 - [ ] **2.2 Platform stats bar** — "50+ campaigns funded · 250,000,000 UZS+ raised · 1,200+ supporters" between sections; constants in one place for easy real-data update.
 
