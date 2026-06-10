@@ -11,7 +11,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 
-type Role = "founder" | "investor";
+type Role = "founder" | "supporter";
 
 export default function RegisterPage() {
   const [role, setRole] = useState<Role>("founder");
@@ -32,8 +32,8 @@ export default function RegisterPage() {
 
         if (userRole === "founder") {
           router.replace("/founder/dashboard");
-        } else if (userRole === "investor") {
-          router.replace("/investor/dashboard");
+        } else if (userRole === "supporter") {
+          router.replace("/supporter/dashboard");
         } else if (userRole === "admin" || userRole === "administrator") {
           router.replace("/admin/dashboard");
         }
@@ -99,7 +99,7 @@ export default function RegisterPage() {
       if (role === "founder") {
         router.push("/founder/dashboard");
       } else {
-        router.push("/investor/dashboard");
+        router.push("/supporter/dashboard");
       }
     } catch (e: any) {
       const errorMessage =
@@ -191,20 +191,20 @@ export default function RegisterPage() {
                       role === "founder" ? "var(--foreground)" : "var(--muted)",
                   }}
                 >
-                  Founder
+                  Creator
                 </button>
                 <button
                   type="button"
-                  onClick={() => setRole("investor")}
+                  onClick={() => setRole("supporter")}
                   className="relative flex-1 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors z-10"
                   style={{
                     color:
-                      role === "investor"
+                      role === "supporter"
                         ? "var(--foreground)"
                         : "var(--muted)",
                   }}
                 >
-                  Investor
+                  Supporter
                 </button>
               </div>
             </div>
@@ -214,7 +214,8 @@ export default function RegisterPage() {
                 Create account
               </h1>
               <p className="text-[var(--muted)]">
-                Sign up as a {role} to get started
+                Sign up as a {role === "founder" ? "creator" : "supporter"} to
+                get started
               </p>
             </div>
 

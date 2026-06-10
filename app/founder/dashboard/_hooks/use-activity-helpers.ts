@@ -8,7 +8,7 @@
  */
 export function getActivityIcon(type: string): string {
   switch (type) {
-    case "investment":
+    case "support":
       return "billing";
     case "message":
       return "message";

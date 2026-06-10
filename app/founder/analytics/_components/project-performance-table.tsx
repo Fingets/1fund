@@ -39,10 +39,10 @@ export function ProjectPerformanceTable({
                 Funding Progress
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
-                Investors
+                Supporters
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
-                Avg. Investment
+                Avg. Pledge
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-[var(--muted)] uppercase tracking-wider">
                 Engagement Score
@@ -75,12 +75,12 @@ export function ProjectPerformanceTable({
                 </td>
                 <td className="px-4 py-4">
                   <div className="font-semibold text-[var(--foreground)]">
-                    {project.investorCount}
+                    {project.supporterCount}
                   </div>
                 </td>
                 <td className="px-4 py-4">
                   <div className="font-semibold text-[var(--foreground)]">
-                    {formatCurrency(project.averageInvestment)}
+                    {formatCurrency(project.averagePledge)}
                   </div>
                 </td>
                 <td className="px-4 py-4">

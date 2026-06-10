@@ -1,0 +1,91 @@
+# 1Fund — Working Plan (Next Steps)
+
+**This is the working roadmap.** We execute tasks top-to-bottom within each milestone, tick checkboxes as we finish, and add notes inline. Background analysis lives in `IMPLEMENTATION-PLAN.md`; the original requirements are in `1fund-all-changes.docx`.
+
+**How to use:** `[x]` = done · `[~]` = in progress · `[ ]` = todo. Each task lists the target files and what "done" means. Don't reorder milestones without updating this header.
+
+---
+
+## ✅ Milestone 0 — Critical legal pivot (DONE 10 Jun 2026)
+
+All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choose-us, FAQ, campaign cards with progress/days-left/reward preview, nav/footer + Telegram, SEO), `/investor → /supporter` route + role rename, founder dashboard (stats, Supporters tab, analytics charts), supporter dashboard ("Support This Campaign", stats, charts, filters, Support History), mock data on reward model (UZS, tiers, localized names), testimonials, messages copy, Verification tab, My Projects status filter, funding type locked to reward, equity startups route removed. `tsc --noEmit` clean.
+
+---
+
+## Milestone 1 — Finish Important items (≈1–2 days)
+
+- [ ] **1.1 Create-wizard Step 6: "Company Documents" → "Reward Tiers" builder**
+  Files: `web/app/founder/projects/create/page.tsx`, `_hooks/use-create-project-form.ts`, `_constants/project.constants.ts` (`CREATE_PROJECT_STEPS`), `_types/project.types.ts` (`CreateProjectFormData`: drop `equityForSale`/`pricePerPercent`/`valuation`/`documents`, add `rewardTiers[]`).
+  Done when: creator can add/edit/remove tiers (name, amount UZS, description, estimated delivery, optional quantity limit); validation requires ≥1 tier; wizard step renamed.
+  *Note: doc 3.2 (Reward Tiers management page) builds on this — same tier model.*
+
+- [ ] **1.2 Wizard Step 4 "Funding Setup" — remove equity fields**
+  Files: `create/page.tsx` (~line 429 "funding goals and equity structure", "Equity for Sale (%)" input), `use-create-project-form.ts` (valuation auto-calc).
+  Done when: step only asks goal (UZS), deadline, and category; no equity wording anywhere in the wizard.
+
+- [ ] **1.3 Team placeholder photos → initial avatars** (doc F2.4)
+  Files: `web/app/founder/projects/[id]/_components/project-team.tsx`, `web/app/supporter/projects/[id]/_components/project-team-section.tsx`, `leadership-team-section.tsx`.
+  Done when: no stock/AI face images; circle avatar with first letter when no real photo.
+
+- [ ] **1.4 Legal pages pass**
+  Files: `web/app/terms-conditions/page.tsx` (equity + Sadaqah Jariyah references), `privacy-policy`, `code-of-conduct`.
+  Done when: legal copy matches reward-only launch (flag final wording for lawyer review).
+
+- [ ] **1.5 Dead-code cleanup**
+  Remove `components/landing/role-selection.tsx`, `how-it-works.tsx` old equity copy (rewritten in 2.1), `freelancer-*` components/constants, stale `constants/routes.ts` admin routes; update `web/CLAUDE.md` (roles are founder/supporter now, new mock filenames).
+
+## Milestone 2 — Landing page new sections (≈2–3 days)
+
+- [ ] **2.1 "How It Works" section** ← doc calls this the most critical addition
+  Rewrite unused `components/landing/how-it-works.tsx` for reward model — Supporters: browse → pledge via Payme/Click → reward or full refund; Creators: KYC → create campaign (goal, rewards, deadline) → funded on success (−5%). Mount in `app/page.tsx` after WhoWeAre; update navbar anchor.
+
+- [ ] **2.2 Platform stats bar** — "50+ campaigns funded · 250,000,000 UZS+ raised · 1,200+ supporters" between sections; constants in one place for easy real-data update.
+
+- [ ] **2.3 "Start a Campaign" creator section** — headline "Have a product idea? Fund it with 1Fund.", body per doc, button → `/register`. New `components/landing/start-campaign-cta.tsx`, mount before FAQ.
+
+- [ ] **2.4 All-or-Nothing badge component** — reusable `components/ui/all-or-nothing-badge.tsx`: "✓ Safe pledge: 100% refund if goal not reached". Place on landing cards, supporter campaign cards, project detail near Support button, pledge modal.
+
+- [ ] **2.5 Category strip on landing** — reuse unused `categories-grid.tsx` with doc's six categories (Tech, Food & Drink, Fashion, Education, Social Impact, Creative), linking to browse with filter preselected.
+
+## Milestone 3 — Founder dashboard features (≈3–4 days)
+
+- [ ] **3.1 Post Campaign Update** (legally required — Creator Agreement mandates monthly updates)
+  "Post Update" button on project detail → modal (title + body) → stored in `mock/founderProjects.json` `updates[]` → rendered on Overview tab timeline. Done when updates persist (mock API route pattern) and render.
+- [ ] **3.2 Reward Tiers management page** — `app/founder/projects/[id]` new "Rewards" tab: CRUD tiers, slots remaining; shares tier model from 1.1.
+- [ ] **3.3 Payout status tracker** — component on detail page for ended campaigns: ended → processing (3–5 days) → sent → received; shows amount = raised − 5%.
+- [ ] **3.4 Campaign share tools** — share button: copy link, Telegram (priority), WhatsApp, Instagram; `components/ui/share-menu.tsx`.
+- [ ] **3.5 Campaign preview button** — "Preview" on edit/create opening the supporter-facing view in a new tab.
+
+## Milestone 4 — Supporter dashboard features (≈3–4 days)
+
+- [ ] **4.1 My Rewards page** — `app/supporter/rewards/`: campaign, tier, expected delivery, status (Pending/In Production/Shipped/Delivered), Contact Creator; add to supporter nav; data: extend `mock/supporterPledges.json`.
+- [ ] **4.2 Refund status tracker** — for failed campaigns: goal not reached → refund initiated → completed, with expected date/amount (on My Rewards or Support History).
+- [ ] **4.3 Campaign updates feed** — dashboard section listing updates from pledged/saved campaigns (reads `updates[]` from 3.1); "New update" badge on cards.
+- [ ] **4.4 Reward tier preview on browse cards** — "From 150,000 UZS → early access" + slots remaining (data already in mocks; render in `projects/_components/project-card.tsx`).
+- [ ] **4.5 Pledge confirmation page** — after pledge modal success: thank-you, tier + delivery, TXN id, all-or-nothing reminder, share buttons. Route: `app/supporter/projects/[id]/confirmation`.
+
+## Milestone 5 — Full i18n UZ / RU / EN (≈4–6 days, after copy settles)
+
+- [ ] 5.1 Install `next-intl`, dictionary structure `messages/{uz,ru,en}.json`, locale provider in root layout, persisted choice.
+- [ ] 5.2 Language toggle in landing navbar + both dashboard shells (UZ / RU / EN next to Login, per doc).
+- [ ] 5.3 Extract strings: landing → founder dashboard → supporter dashboard (this order).
+- [ ] 5.4 UZ + RU translations (native review before launch).
+
+## Milestone 6 — Nice to have (post-launch)
+
+- [ ] 6.1 UZS/USD display toggle for international supporters.
+- [ ] 6.2 Featured Campaign highlight on homepage.
+- [ ] 6.3 "Recently Funded" success ticker.
+- [ ] 6.4 Campaign Performance Score (founder, after campaign ends).
+- [ ] 6.5 Supporter Engagement Score (founder).
+- [ ] 6.6 Loyalty badges — Community Supporter (3+), Champion Supporter (10+).
+- [ ] 6.7 Referral links with 1% pledge credit.
+
+---
+
+## Engineering notes
+
+- **Mock-data layer is the API swap point** — every `_hooks/use-*-data.ts` returns mock JSON; keep new features on the same pattern so backend integration stays one-file-per-feature.
+- **Mock API routes write to disk** — works locally, breaks on Vercel/serverless; revisit before deploy.
+- **Payments (Payme/Click) are copy-only** for now; real integration is a separate backend project.
+- After each milestone: `npx tsc --noEmit` + `npm run lint` + manual pass of changed screens, then tick boxes here and commit.

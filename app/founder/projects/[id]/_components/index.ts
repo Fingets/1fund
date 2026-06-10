@@ -12,5 +12,5 @@ export { ProjectActions } from "./project-actions";
 export { ProjectTabs } from "./project-tabs";
 export { ProjectOverviewTab } from "./project-overview-tab";
 export { ProjectAnalyticsTab } from "./project-analytics-tab";
-export { ProjectInvestorsTab } from "./project-investors-tab";
+export { ProjectSupportersTab } from "./project-supporters-tab";
 export type { ProjectTab } from "./project-tabs";

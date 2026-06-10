@@ -10,7 +10,7 @@ import { motion } from "framer-motion";
 export type ProjectTab =
   | "overview"
   | "analytics"
-  | "investors"
+  | "supporters"
   | "team"
   | "milestones";
 
@@ -23,7 +23,7 @@ export function ProjectTabs({ activeTab, onTabChange }: ProjectTabsProps) {
   const tabs: { value: ProjectTab; label: string }[] = [
     { value: "overview", label: "Overview" },
     { value: "analytics", label: "Analytics" },
-    { value: "investors", label: "Investors" },
+    { value: "supporters", label: "Supporters" },
     { value: "team", label: "Team" },
     { value: "milestones", label: "Milestones" },
   ];

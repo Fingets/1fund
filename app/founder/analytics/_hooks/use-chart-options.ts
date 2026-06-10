@@ -22,7 +22,7 @@ function useForegroundColor(): string {
 }
 
 /**
- * Returns chart options for line charts (funding, investors)
+ * Returns chart options for line charts (funding, supporters)
  */
 export function useLineChartOptions(
   valueFormatter?: (value: number) => string,
@@ -73,7 +73,7 @@ export function useLineChartOptions(
 }
 
 /**
- * Returns chart options for doughnut charts (equity distribution)
+ * Returns chart options for doughnut charts (reward tier breakdown)
  */
 export function useDoughnutChartOptions(): ChartOptions<"doughnut"> {
   return useMemo(

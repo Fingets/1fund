@@ -14,7 +14,7 @@ export default function FounderLayout({
   const protectedRoutes = [
     "/founder/dashboard",
     "/founder/projects",
-    "/founder/investors",
+    "/founder/supporters",
     "/founder/analytics",
     "/founder/messages",
     "/founder/notifications",

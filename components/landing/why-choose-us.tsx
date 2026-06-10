@@ -78,7 +78,7 @@ export default function WhyChooseUs() {
               className="md:col-span-9"
             >
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--foreground)] leading-tight text-right">
-                For Investors Seeking Secure, Transparent, And Consistent Growth
+                Built for Creators and Supporters in Uzbekistan
               </h2>
             </motion.div>
           </div>

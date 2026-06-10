@@ -11,16 +11,16 @@ export default function StructuredData() {
       "@type": "Organization",
       name: "1Fund",
       description:
-        "Platform connecting innovative founders with forward-thinking investors. Invest in startups and grow with them.",
+        "Uzbekistan's reward-based crowdfunding platform. Support local projects and get exclusive rewards in return.",
       url: typeof window !== "undefined" ? window.location.origin : "",
       logo:
         typeof window !== "undefined"
           ? `${window.location.origin}/logo.png`
           : "",
       sameAs: [
-        "https://twitter.com/1fund",
+        "https://t.me/1fund_uz",
+        "https://instagram.com/1fund.uz",
         "https://linkedin.com/company/1fund",
-        "https://facebook.com/1fund",
       ],
     };
 

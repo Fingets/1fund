@@ -18,7 +18,7 @@ export default function TopNavbar() {
   }, []);
 
   const navLinks = [
-    { label: "Startups", href: "#startups" },
+    { label: "Campaigns", href: "#campaigns" },
     { label: "About", href: "#about" },
     { label: "FAQ", href: "#faq" },
   ];
@@ -94,9 +94,17 @@ export default function TopNavbar() {
               </Link>
             </div>
             <div>
+              <button
+                onClick={() => handleScrollTo("#campaigns")}
+                className="px-6 py-2 border border-[var(--foreground)] bg-transparent text-[var(--foreground)] text-sm font-normal hover:opacity-90 transition-opacity rounded-sm"
+              >
+                Browse Campaigns
+              </button>
+            </div>
+            <div>
               <Link href="/register">
                 <button className="px-6 py-2 bg-[var(--foreground)] text-[var(--background)] text-sm font-normal hover:opacity-90 transition-opacity rounded-sm">
-                  Get started
+                  Start a Campaign
                 </button>
               </Link>
             </div>
@@ -160,12 +168,20 @@ export default function TopNavbar() {
                     </Link>
                   </div>
                   <div>
+                    <button
+                      onClick={() => handleScrollTo("#campaigns")}
+                      className="block w-full px-6 py-3 border border-[var(--foreground)] bg-transparent text-[var(--foreground)] text-sm font-normal hover:opacity-90 transition-opacity rounded-sm text-center"
+                    >
+                      Browse Campaigns
+                    </button>
+                  </div>
+                  <div>
                     <Link
                       href="/register"
                       onClick={() => setMobileMenuOpen(false)}
                       className="block px-6 py-3 bg-[var(--foreground)] text-[var(--background)] text-sm font-normal hover:opacity-90 transition-opacity rounded-sm text-center"
                     >
-                      Get started
+                      Start a Campaign
                     </Link>
                   </div>
                 </div>

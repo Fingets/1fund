@@ -70,7 +70,7 @@ export default function FounderHeader({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects, investors..."
+            placeholder="Search campaigns, supporters..."
             className="h-10 w-[28rem] rounded-full border border-[var(--border)] bg-[var(--background)] pl-9 pr-3 text-sm outline-none"
           />
           <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--foreground)]/60">

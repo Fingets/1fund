@@ -6,17 +6,17 @@
 export interface DashboardSummary {
   totalProjects: number;
   totalFundsRaised: number;
-  totalEquitySold: number;
-  activeInvestors: number;
+  activeCampaigns: number;
+  totalSupporters: number;
 }
 
 export interface DashboardAnalytics {
   totalProjectViews: number;
-  totalInvestorViews: number;
+  totalSupporterViews: number;
   averageProjectViews: number;
   conversionRate: number;
   engagementRate: number;
-  uniqueInvestorsViewed: number;
+  uniqueSupportersViewed: number;
 }
 
 export interface FundingProgressDataPoint {
@@ -26,7 +26,7 @@ export interface FundingProgressDataPoint {
 
 export interface RecentActivity {
   id: string;
-  type: "investment" | "message" | "milestone";
+  type: "support" | "message" | "milestone";
   title: string;
   description: string;
   timestamp: string;

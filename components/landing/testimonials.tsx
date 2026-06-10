@@ -8,12 +8,13 @@ import { useRouter } from "next/navigation";
 type Testimonial = {
   id: string;
   name: string;
-  role: "Investor" | "Founder";
-  projectInvestedIn: string;
+  role: "Supporter" | "Creator";
+  projectSupported: string;
   feedback: string;
+  location?: string;
   avatarURL: string;
-  investmentAmount?: number;
-  equityReceived?: number;
+  pledgeAmount?: number;
+  rewardTier?: string;
   fundsRaised?: number;
 };
 
@@ -77,7 +78,7 @@ export default function Testimonials() {
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--foreground)] leading-tight text-right">
-                Hear from founders and investors who found success on our
+                Hear from creators and supporters who found success on our
                 platform.
               </h2>
             </motion.div>
@@ -115,7 +116,7 @@ export default function Testimonials() {
                   </p>
                   <div className="mt-4 pt-4 border-t border-[var(--border)]">
                     <span className="text-xs text-[var(--foreground)]">
-                      {testimonial.projectInvestedIn}
+                      {testimonial.projectSupported}
                     </span>
                   </div>
                 </motion.button>
@@ -152,7 +153,7 @@ export default function Testimonials() {
                   </p>
                   <div className="mt-4 pt-4 border-t border-[var(--border)]">
                     <span className="text-xs text-[var(--foreground)]">
-                      {testimonial.projectInvestedIn}
+                      {testimonial.projectSupported}
                     </span>
                   </div>
                 </motion.button>

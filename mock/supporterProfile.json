@@ -1,0 +1,32 @@
+{
+  "personalInfo": {
+    "name": "John Investor",
+    "email": "john.investor@example.com",
+    "phone": "+1 (555) 987-6543",
+    "location": "New York, NY",
+    "bio": "Experienced investor focused on early-stage technology startups.",
+    "profilePicture": null
+  },
+  "kycStatus": {
+    "status": "verified",
+    "verificationDate": "2024-01-10",
+    "documentsSubmitted": true,
+    "identityVerified": true,
+    "addressVerified": true,
+    "accreditedSupporter": true
+  },
+  "supportPreferences": {
+    "minInvestment": 50000,
+    "maxInvestment": 500000,
+    "preferredIndustries": [
+      "Technology",
+      "Healthcare",
+      "Clean Energy"
+    ],
+    "preferredStages": [
+      "Seed",
+      "Series A"
+    ],
+    "investmentFocus": "Early-stage technology startups"
+  }
+}

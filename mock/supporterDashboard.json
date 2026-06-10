@@ -1,0 +1,86 @@
+{
+  "summary": {
+    "totalPledged": 1250000,
+    "campaignsSupported": 8,
+    "rewardsPending": 4,
+    "campaignsSaved": 15
+  },
+  "supportActivity": [
+    {
+      "month": "Jan",
+      "count": 1
+    },
+    {
+      "month": "Feb",
+      "count": 2
+    },
+    {
+      "month": "Mar",
+      "count": 4
+    },
+    {
+      "month": "Apr",
+      "count": 5
+    },
+    {
+      "month": "May",
+      "count": 7
+    },
+    {
+      "month": "Jun",
+      "count": 8
+    }
+  ],
+  "campaignsByCategory": [
+    {
+      "category": "Tech",
+      "count": 3
+    },
+    {
+      "category": "Social Impact",
+      "count": 2
+    },
+    {
+      "category": "Education",
+      "count": 2
+    },
+    {
+      "category": "Food & Drink",
+      "count": 1
+    }
+  ],
+  "supportedCampaigns": [
+    {
+      "id": "1",
+      "projectName": "EcoTech Solutions",
+      "pledgeAmount": 250000,
+      "rewardTier": "Early Bird",
+      "fundingStatus": "In Progress",
+      "progress": 67
+    },
+    {
+      "id": "2",
+      "projectName": "HealthAI Diagnostics",
+      "pledgeAmount": 200000,
+      "rewardTier": "Standard",
+      "fundingStatus": "In Progress",
+      "progress": 42
+    },
+    {
+      "id": "3",
+      "projectName": "FoodWaste Zero",
+      "pledgeAmount": 150000,
+      "rewardTier": "VIP Package",
+      "fundingStatus": "In Progress",
+      "progress": 88
+    },
+    {
+      "id": "4",
+      "projectName": "QuantumSecure",
+      "pledgeAmount": 300000,
+      "rewardTier": "Early Bird",
+      "fundingStatus": "In Progress",
+      "progress": 35
+    }
+  ]
+}

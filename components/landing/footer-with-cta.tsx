@@ -7,9 +7,15 @@ import Link from "next/link";
 
 const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "Startups", href: "#startups" },
+  { label: "Campaigns", href: "#campaigns" },
   { label: "About", href: "#about" },
   { label: "FAQ", href: "#faq" },
+];
+
+const socialLinks = [
+  { label: "Telegram", href: "https://t.me/1fund_uz" },
+  { label: "Instagram", href: "#" },
+  { label: "LinkedIn", href: "#" },
 ];
 
 const legalLinks = [
@@ -71,7 +77,7 @@ export default function FooterWithCTA() {
               </span>
             </Link>
             <p className="text-sm text-[var(--muted)]">
-              Connecting founders with investors.
+              Uzbekistan&apos;s reward-based crowdfunding platform.
             </p>
           </motion.div>
 
@@ -119,13 +125,19 @@ export default function FooterWithCTA() {
               Connect
             </h3>
             <ul className="space-y-2">
-              {["LinkedIn", "Twitter", "Instagram"].map((social) => (
-                <li key={social}>
+              {socialLinks.map((social) => (
+                <li key={social.label}>
                   <a
-                    href="#"
+                    href={social.href}
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      social.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     className="text-sm text-[var(--muted)] hover:text-[var(--foreground)] transition-colors"
                   >
-                    {social}
+                    {social.label}
                   </a>
                 </li>
               ))}
@@ -147,7 +159,7 @@ export default function FooterWithCTA() {
                 Stay updated
               </h3>
               <p className="text-sm text-[var(--muted)] leading-relaxed">
-                Get notified about new startups and opportunities.
+                Get notified about new campaigns and rewards.
               </p>
             </div>
 

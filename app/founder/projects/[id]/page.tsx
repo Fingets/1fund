@@ -25,7 +25,7 @@ import {
   ProjectTabs,
   ProjectOverviewTab,
   ProjectAnalyticsTab,
-  ProjectInvestorsTab,
+  ProjectSupportersTab,
   type ProjectTab,
 } from "./_components";
 import { useProjectData } from "../_hooks/use-projects-data";
@@ -68,7 +68,7 @@ export default function ProjectDetailPage() {
     project.fundingGoal
   );
 
-  const { investorCount, daysLeft } = useProjectAnalytics(
+  const { supporterCount, daysLeft } = useProjectAnalytics(
     project.id,
     project.campaignEndDate
   );
@@ -93,7 +93,7 @@ export default function ProjectDetailPage() {
 
         {activeTab === "analytics" && <ProjectAnalyticsTab project={project} />}
 
-        {activeTab === "investors" && <ProjectInvestorsTab project={project} />}
+        {activeTab === "supporters" && <ProjectSupportersTab project={project} />}
 
         {activeTab === "team" && project.team && (
           <ProjectTeam team={project.team} />

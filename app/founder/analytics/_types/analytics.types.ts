@@ -8,12 +8,12 @@ export interface FundingDataPoint {
   amount: number;
 }
 
-export interface EquityDistribution {
-  project: string;
-  equity: number;
+export interface RewardTierBreakdown {
+  tier: string;
+  count: number;
 }
 
-export interface InvestorGrowthDataPoint {
+export interface SupporterGrowthDataPoint {
   month: string;
   count: number;
 }
@@ -27,15 +27,15 @@ export interface ProjectPerformance {
   projectId: string;
   projectName: string;
   fundingProgress: number;
-  investorCount: number;
-  averageInvestment: number;
+  supporterCount: number;
+  averagePledge: number;
   engagementScore: number;
 }
 
 export interface FounderAnalyticsData {
   fundingOverTime: FundingDataPoint[];
-  equityDistribution: EquityDistribution[];
-  investorsCountGrowth: InvestorGrowthDataPoint[];
+  rewardTierBreakdown: RewardTierBreakdown[];
+  supportersCountGrowth: SupporterGrowthDataPoint[];
   milestoneCompletion: MilestoneCompletion[];
   projectPerformance: ProjectPerformance[];
 }

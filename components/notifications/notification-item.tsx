@@ -13,7 +13,7 @@ import {
 interface NotificationItemProps {
   notification: Notification;
   index: number;
-  projectBasePath: string; // e.g., "/founder/projects" or "/investor/projects"
+  projectBasePath: string; // e.g., "/founder/projects" or "/supporter/projects"
   onMarkAsRead: (id: string) => void;
 }
 

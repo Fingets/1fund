@@ -40,5 +40,5 @@ export interface ActivityOverview {
   recentActivity?: number;
   totalProjects?: number;
   totalInvestments?: number;
-  totalInvestors?: number;
+  totalSupporters?: number;
 }

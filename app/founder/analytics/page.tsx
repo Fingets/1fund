@@ -29,8 +29,8 @@ import {
 import {
   AnalyticsHeader,
   FundingOverTimeChart,
-  EquityDistributionChart,
-  InvestorsGrowthChart,
+  RewardTierBreakdownChart,
+  SupportersGrowthChart,
   MilestoneCompletionChart,
   ProjectPerformanceTable,
 } from "./_components";
@@ -69,13 +69,13 @@ export default function AnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <FundingOverTimeChart data={analyticsData.fundingOverTime} delay={0} />
 
-        <EquityDistributionChart
-          data={analyticsData.equityDistribution}
+        <RewardTierBreakdownChart
+          data={analyticsData.rewardTierBreakdown}
           delay={0.1}
         />
 
-        <InvestorsGrowthChart
-          data={analyticsData.investorsCountGrowth}
+        <SupportersGrowthChart
+          data={analyticsData.supportersCountGrowth}
           delay={0.2}
         />
 

@@ -7,7 +7,7 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { formatCurrency, formatPercentage } from "@/utils/format";
+import { formatCurrency } from "@/utils/format";
 import type { Project } from "../../_types/project.types";
 
 interface ProjectStatsCardsProps {
@@ -15,9 +15,6 @@ interface ProjectStatsCardsProps {
 }
 
 export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
-  // Calculate minimum investment amount (funding goal divided by max 30 investors)
-  const minimumInvestmentAmount = project.fundingGoal / 30;
-
   // Calculate days left until campaign ends
   const daysLeft = useMemo(() => {
     let campaignEndDate = project.campaignEndDate;
@@ -40,77 +37,28 @@ export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
   }, [project.campaignEndDate]);
 
   const getStats = () => {
-    if (project.fundingType === "equity") {
-      return [
-        {
-          label: "Funding Goal",
-          value: formatCurrency(project.fundingGoal),
-          delay: 0,
-        },
-        {
-          label: "Equity Sold",
-          value: formatPercentage(project.equitySold || 0),
-          delay: 0.1,
-        },
-        {
-          label: "Equity Remaining",
-          value: formatPercentage(project.equityRemaining || 0),
-          delay: 0.2,
-        },
-        {
-          label: "Days Left",
-          value: `${daysLeft} days`,
-          delay: 0.3,
-        },
-      ];
-    } else if (project.fundingType === "crowdfunding") {
-      return [
-        {
-          label: "Funding Goal",
-          value: formatCurrency(project.fundingGoal),
-          delay: 0,
-        },
-        {
-          label: "Backers",
-          value: project.backersCount?.toLocaleString() || "0",
-          delay: 0.1,
-        },
-        {
-          label: "Min Contribution",
-          value: formatCurrency(project.minimumContribution || 0),
-          delay: 0.2,
-        },
-        {
-          label: "Days Left",
-          value: `${daysLeft} days`,
-          delay: 0.3,
-        },
-      ];
-    } else {
-      // reward-based
-      return [
-        {
-          label: "Funding Goal",
-          value: formatCurrency(project.fundingGoal),
-          delay: 0,
-        },
-        {
-          label: "Backers",
-          value: project.backersCount?.toLocaleString() || "0",
-          delay: 0.1,
-        },
-        {
-          label: "Rewards Available",
-          value: project.rewardsAvailable?.toLocaleString() || "0",
-          delay: 0.2,
-        },
-        {
-          label: "Days Left",
-          value: `${daysLeft} days`,
-          delay: 0.3,
-        },
-      ];
-    }
+    return [
+      {
+        label: "Funding Goal",
+        value: formatCurrency(project.fundingGoal),
+        delay: 0,
+      },
+      {
+        label: "Total Supporters",
+        value: project.backersCount?.toLocaleString() || "0",
+        delay: 0.1,
+      },
+      {
+        label: "Reward Tiers Claimed",
+        value: `${project.rewardTiersClaimed ?? 0}/${project.rewardsAvailable ?? 0}`,
+        delay: 0.2,
+      },
+      {
+        label: "Days Left",
+        value: `${daysLeft} days`,
+        delay: 0.3,
+      },
+    ];
   };
 
   const stats = getStats();

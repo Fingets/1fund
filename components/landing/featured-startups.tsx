@@ -16,16 +16,19 @@ type Project = {
   fundingType: string;
   tags?: string[];
   founder: string;
-  // Equity-specific
-  equityForSale?: number;
-  equitySold?: number;
-  equityRemaining?: number;
-  // Crowdfunding & Reward-based
+  // Reward-based
   backersCount?: number;
   minimumContribution?: number;
-  // Reward-based specific
   rewardsAvailable?: number;
+  rewardPreview?: string;
   campaignEndDate?: string;
+};
+
+// Days remaining until campaign deadline (never negative)
+const getDaysLeft = (endDate?: string): number => {
+  if (!endDate) return 0;
+  const diff = new Date(endDate).getTime() - Date.now();
+  return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
 };
 
 // Pastel colors for cards
@@ -259,7 +262,7 @@ export default function FeaturedStartups() {
     <>
       <section
         ref={sectionRef}
-        id="startups"
+        id="campaigns"
         className="py-20 md:py-32 bg-[var(--background)] relative"
       >
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
@@ -275,7 +278,7 @@ export default function FeaturedStartups() {
             >
               <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
               <span className="text-base md:text-lg font-semibold text-[var(--foreground)]">
-                Featured Works
+                Featured Campaigns
               </span>
             </motion.div>
 
@@ -287,7 +290,7 @@ export default function FeaturedStartups() {
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--foreground)] leading-tight text-right">
-                We create solutions but most importantly we identify problems.
+                Local ideas, backed by people like you.
               </h2>
             </motion.div>
           </div>
@@ -363,6 +366,37 @@ export default function FeaturedStartups() {
                           {extendedDescription}
                         </p>
 
+                        {/* Funding Progress */}
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between text-sm font-medium text-[var(--foreground)]">
+                            <span>{project.progress}% funded</span>
+                            <span>
+                              {getDaysLeft(project.campaignEndDate)} days left
+                            </span>
+                          </div>
+                          <div className="h-2.5 w-full rounded-full bg-[var(--background)] border border-[var(--border)] overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-emerald-500 transition-all"
+                              style={{
+                                width: `${Math.min(project.progress, 100)}%`,
+                              }}
+                            />
+                          </div>
+                          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-[var(--muted)]">
+                            <span>
+                              Goal: {formatCurrency(project.fundingGoal)}
+                            </span>
+                            {typeof project.backersCount === "number" && (
+                              <span>{project.backersCount} supporters</span>
+                            )}
+                          </div>
+                          {project.rewardPreview && (
+                            <p className="text-sm font-medium text-emerald-700">
+                              {project.rewardPreview}
+                            </p>
+                          )}
+                        </div>
+
                         {/* Tags */}
                         <div className="flex flex-wrap gap-2">
                           {getProjectTags(project).map((tag, tagIndex) => (
@@ -385,7 +419,7 @@ export default function FeaturedStartups() {
             <div className="mt-12 pt-12 flex justify-center">
               <motion.button
                 onClick={() => {
-                  const element = document.querySelector("#startups");
+                  const element = document.querySelector("#campaigns");
                   if (element) {
                     element.scrollIntoView({ behavior: "smooth" });
                   }
@@ -394,7 +428,7 @@ export default function FeaturedStartups() {
                 whileTap={{ scale: 0.98 }}
                 className="relative border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-8 py-3 text-sm font-normal hover:opacity-90 transition-opacity"
               >
-                <span className="relative z-10">See all projects</span>
+                <span className="relative z-10">See all campaigns</span>
                 {/* Double outline effect */}
                 <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
               </motion.button>

@@ -1,0 +1,84 @@
+{
+  "pledges": [
+    {
+      "id": "1",
+      "projectName": "EcoTech Solutions",
+      "pledgeAmount": 250000,
+      "rewardTier": "Early Bird",
+      "projectStatus": "In Progress",
+      "progress": 67,
+      "category": "Tech",
+      "pledgeDate": "2026-01-15"
+    },
+    {
+      "id": "2",
+      "projectName": "HealthAI Diagnostics",
+      "pledgeAmount": 200000,
+      "rewardTier": "Standard",
+      "projectStatus": "In Progress",
+      "progress": 42,
+      "category": "Tech",
+      "pledgeDate": "2026-02-10"
+    },
+    {
+      "id": "3",
+      "projectName": "FoodWaste Zero",
+      "pledgeAmount": 150000,
+      "rewardTier": "VIP Package",
+      "projectStatus": "In Progress",
+      "progress": 88,
+      "category": "Social Impact",
+      "pledgeDate": "2026-03-05"
+    },
+    {
+      "id": "4",
+      "projectName": "QuantumSecure",
+      "pledgeAmount": 300000,
+      "rewardTier": "Early Bird",
+      "projectStatus": "In Progress",
+      "progress": 35,
+      "category": "Tech",
+      "pledgeDate": "2026-03-20"
+    },
+    {
+      "id": "5",
+      "projectName": "EduLearn VR",
+      "pledgeAmount": 100000,
+      "rewardTier": "Standard",
+      "projectStatus": "Completed",
+      "progress": 100,
+      "category": "Education",
+      "pledgeDate": "2026-04-02"
+    },
+    {
+      "id": "6",
+      "projectName": "GreenMobility",
+      "pledgeAmount": 75000,
+      "rewardTier": "Standard",
+      "projectStatus": "In Progress",
+      "progress": 28,
+      "category": "Transportation",
+      "pledgeDate": "2026-04-18"
+    },
+    {
+      "id": "7",
+      "projectName": "CraftUz Marketplace",
+      "pledgeAmount": 120000,
+      "rewardTier": "Early Bird",
+      "projectStatus": "Completed",
+      "progress": 105,
+      "category": "Creative",
+      "pledgeDate": "2026-05-01"
+    },
+    {
+      "id": "8",
+      "projectName": "TashkentEats",
+      "pledgeAmount": 55000,
+      "rewardTier": "Standard",
+      "projectStatus": "In Progress",
+      "progress": 54,
+      "category": "Food & Drink",
+      "pledgeDate": "2026-05-22"
+    }
+  ]
+}

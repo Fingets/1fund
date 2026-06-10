@@ -67,7 +67,7 @@ export default function HeroSection() {
           >
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-[var(--foreground)] leading-tight">
               <AnimatedText
-                text="Crafting human connection"
+                text="Back local ideas."
                 splitBy="words"
                 delay={0.2}
                 stagger={0.1}
@@ -75,7 +75,7 @@ export default function HeroSection() {
               />
               <br />
               <AnimatedText
-                text="through digital experience"
+                text="Get rewarded."
                 splitBy="words"
                 delay={0.8}
                 stagger={0.1}
@@ -85,7 +85,7 @@ export default function HeroSection() {
 
             <p className="text-lg md:text-xl text-[var(--muted)] max-w-3xl mx-auto leading-relaxed">
               <AnimatedText
-                text="1Fund is a strategic investment platform powered by data analytics, market research, and digital technology. Connect innovative founders with forward-thinking investors."
+                text="1Fund is Uzbekistan's crowdfunding marketplace. Support local projects and get exclusive rewards in return."
                 splitBy="words"
                 delay={1.0}
                 stagger={0.03}
@@ -93,15 +93,26 @@ export default function HeroSection() {
               />
             </p>
 
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="relative border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
-            >
-              <span className="relative z-10">Let's talk</span>
-              {/* Double outline effect */}
-              <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
-            </motion.button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <motion.a
+                href="#campaigns"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="relative bg-[var(--foreground)] text-white px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
+              >
+                <span className="relative z-10">Browse Campaigns</span>
+              </motion.a>
+              <motion.a
+                href="/register"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="relative border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
+              >
+                <span className="relative z-10">Start a Campaign</span>
+                {/* Double outline effect */}
+                <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
+              </motion.a>
+            </div>
           </motion.div>
         </div>
       </section>

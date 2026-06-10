@@ -18,32 +18,32 @@ const faqs: FAQItem[] = [
   {
     question: "How does the platform work?",
     answer:
-      "Our platform connects founders seeking investment with investors looking for opportunities. Founders create project listings with funding goals and equity offers. Investors browse projects, review details, and invest through our secure escrow system. Both parties can track progress and manage their investments in real-time.",
+      "Creators post campaigns with a funding goal, a deadline, and reward tiers. You browse campaigns, choose a reward tier you like, and pledge via Payme or Click. If the campaign reaches its goal, the creator gets funded and delivers your reward. If it doesn't, you receive a full refund — automatically.",
   },
   {
-    question: "Is my investment safe?",
+    question: "Is my pledge safe?",
     answer:
-      "Yes, we use a secure escrow system to protect all investments. Funds are held in escrow until milestones are met, and all transactions are transparent and tracked. We also conduct due diligence on all listed projects and verify founder identities to ensure platform integrity.",
+      "Yes. Your money is held securely until the campaign ends. Every campaign is all-or-nothing: funds are only released to the creator if the goal is reached. We also verify the identity of every creator before their campaign goes live.",
   },
   {
-    question: "Can I sell my equity later?",
+    question: "What if a campaign doesn't reach its goal?",
     answer:
-      "Yes, our platform includes a secondary market feature where investors can sell their equity stakes to other investors. This provides liquidity and flexibility for your investment portfolio. The process is streamlined and secure, with transparent pricing and transaction handling.",
+      "You get a 100% refund. With our all-or-nothing model, the creator receives nothing unless the campaign reaches its full goal by the deadline — so there is no risk of a half-funded project that can't deliver. Refunds are processed automatically to your original payment method.",
   },
   {
-    question: "How are founders verified?",
+    question: "How are creators verified?",
     answer:
-      "All founders go through a comprehensive verification process that includes identity verification, background checks, and business validation. We review business plans, financial projections, and conduct interviews to ensure legitimacy. Only verified founders can list projects on our platform.",
+      "All creators go through identity verification (KYC) and campaign review before going live. We check that the project is real, the rewards are deliverable, and the creator is who they say they are. Only verified creators can launch campaigns on 1Fund.",
   },
   {
     question: "What fees do you charge?",
     answer:
-      "For investors, there are no upfront fees. We charge a small transaction fee (typically 2-3%) only when an investment is successfully completed. For founders, we charge a listing fee and a small percentage of successfully raised funds. All fees are transparent and disclosed upfront.",
+      "Supporters pay a small +2% payment processing fee on top of their pledge. Creators pay a 5% platform fee — and only if their campaign succeeds. If a campaign doesn't reach its goal, nobody pays anything.",
   },
   {
-    question: "What happens if a project doesn't reach its funding goal?",
+    question: "When do I receive my reward?",
     answer:
-      "If a project doesn't reach its funding goal within the specified timeframe, all investments are automatically refunded to investors through our escrow system. Founders can also choose to extend their funding period or adjust their goals based on investor feedback.",
+      "Each reward tier shows an estimated delivery date set by the creator. After a successful campaign, creators post regular updates on production and delivery progress, and you can message them directly. If a reward is significantly delayed, our support team is there to help.",
   },
 ];
 
@@ -109,7 +109,7 @@ export default function FAQSection() {
           <div>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--foreground)] leading-tight text-right">
               <AnimatedText
-                text="Everything you need to know about investing in startups."
+                text="Everything about backing a campaign on 1Fund."
                 splitBy="words"
                 delay={0.2}
                 stagger={0.05}

@@ -30,14 +30,14 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
 
       <SummaryCard
         icon="dashboard"
-        value={`${summary.totalEquitySold}%`}
-        label="Total Equity Sold"
+        value={summary.activeCampaigns.toString()}
+        label="Active Campaigns"
       />
 
       <SummaryCard
         icon="users"
-        value={summary.activeInvestors.toString()}
-        label="Active Investors"
+        value={summary.totalSupporters.toString()}
+        label="Total Supporters"
       />
     </div>
   );

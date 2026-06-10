@@ -25,8 +25,8 @@ export function ActivityOverview({
       icon: "products",
     },
     {
-      label: "Total Investors",
-      value: overview.totalInvestors || 0,
+      label: "Total Supporters",
+      value: overview.totalSupporters || 0,
       icon: "users",
     },
     {

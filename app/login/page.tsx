@@ -29,8 +29,8 @@ export default function LoginPage() {
 
         if (role === "founder") {
           router.replace("/founder/dashboard");
-        } else if (role === "investor") {
-          router.replace("/investor/dashboard");
+        } else if (role === "supporter") {
+          router.replace("/supporter/dashboard");
         } else if (role === "admin" || role === "administrator") {
           router.replace("/admin/dashboard");
         }
@@ -82,8 +82,8 @@ export default function LoginPage() {
       const role = res.user?.role?.toLowerCase();
       if (role === "founder") {
         router.push("/founder/dashboard");
-      } else if (role === "investor") {
-        router.push("/investor/dashboard");
+      } else if (role === "supporter") {
+        router.push("/supporter/dashboard");
       } else if (role === "admin" || role === "administrator") {
         router.push("/admin/dashboard");
       } else {

@@ -3,11 +3,7 @@
  * Shared constants used across project pages
  */
 
-export const PROJECT_FUNDING_TYPES = [
-  "equity",
-  "crowdfunding",
-  "reward-based",
-] as const;
+export const PROJECT_FUNDING_TYPES = ["reward"] as const;
 
 export type ProjectFundingType = (typeof PROJECT_FUNDING_TYPES)[number];
 

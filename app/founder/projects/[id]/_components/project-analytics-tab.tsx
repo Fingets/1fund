@@ -23,7 +23,7 @@ import {
   useDoughnutChartOptions,
   CHART_COLORS,
 } from "@/app/founder/analytics/_hooks/use-chart-options";
-import projectInvestorsData from "@/mock/projectInvestors.json";
+import projectSupportersData from "@/mock/projectSupporters.json";
 import type { Project } from "../../_types/project.types";
 
 // Register Chart.js components
@@ -42,23 +42,24 @@ interface ProjectAnalyticsTabProps {
 }
 
 export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
-  // Get investors for this project
-  const projectInvestors = useMemo(() => {
-    return projectInvestorsData.filter((inv) => inv.projectId === project.id);
+  // Get supporters for this project
+  const projectSupporters = useMemo(() => {
+    return projectSupportersData.filter((inv) => inv.projectId === project.id);
   }, [project.id]);
+
+  const sortedSupporters = useMemo(() => {
+    return [...projectSupporters].sort(
+      (a, b) =>
+        new Date(a.pledgeDate).getTime() - new Date(b.pledgeDate).getTime()
+    );
+  }, [projectSupporters]);
 
   // Calculate funding over time for this project
   const fundingOverTime = useMemo(() => {
-    const sortedInvestors = [...projectInvestors].sort(
-      (a, b) =>
-        new Date(a.investmentDate).getTime() -
-        new Date(b.investmentDate).getTime()
-    );
-
     let cumulative = 0;
-    return sortedInvestors.map((inv) => {
-      cumulative += inv.amountInvested;
-      const date = new Date(inv.investmentDate);
+    return sortedSupporters.map((inv) => {
+      cumulative += inv.pledgeAmount;
+      const date = new Date(inv.pledgeDate);
       return {
         month: date.toLocaleDateString("en-US", {
           month: "short",
@@ -67,21 +68,33 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
         amount: cumulative,
       };
     });
-  }, [projectInvestors]);
+  }, [sortedSupporters]);
 
-  // Equity distribution
-  const equityDistribution = useMemo(() => {
-    const totalEquity = projectInvestors.reduce(
-      (sum, inv) => sum + inv.equityOwned,
-      0
-    );
-    const remainingEquity = project.equityForSale ?? 0 - totalEquity;
+  // Supporters over time (cumulative count)
+  const supportersOverTime = useMemo(() => {
+    return sortedSupporters.map((inv, index) => {
+      const date = new Date(inv.pledgeDate);
+      return {
+        month: date.toLocaleDateString("en-US", {
+          month: "short",
+          year: "numeric",
+        }),
+        count: index + 1,
+      };
+    });
+  }, [sortedSupporters]);
 
-    return [
-      { label: "Sold", value: totalEquity },
-      { label: "Remaining", value: remainingEquity },
-    ];
-  }, [projectInvestors, project.equityForSale]);
+  // Reward tier breakdown (which tiers are most popular)
+  const tierBreakdown = useMemo(() => {
+    const counts = new Map<string, number>();
+    projectSupporters.forEach((inv) => {
+      counts.set(inv.rewardTier, (counts.get(inv.rewardTier) ?? 0) + 1);
+    });
+    return Array.from(counts.entries()).map(([label, value]) => ({
+      label,
+      value,
+    }));
+  }, [projectSupporters]);
 
   // Chart data
   const fundingChartData = useMemo(() => {
@@ -105,21 +118,45 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
     };
   }, [fundingOverTime]);
 
-  const equityChartData = useMemo(() => {
+  const supportersChartData = useMemo(() => {
+    if (supportersOverTime.length === 0) return null;
     return {
-      labels: equityDistribution.map((item) => item.label),
+      labels: supportersOverTime.map((item) => item.month),
       datasets: [
         {
-          data: equityDistribution.map((item) => item.value),
+          label: "Supporters",
+          data: supportersOverTime.map((item) => item.count),
+          borderColor: CHART_COLORS.investors.line,
+          backgroundColor: CHART_COLORS.investors.fill,
+          tension: 0.4,
+          pointRadius: 4,
+          pointBackgroundColor: CHART_COLORS.investors.point,
+          pointBorderColor: "#fff",
+          pointBorderWidth: 2,
+          fill: true,
+        },
+      ],
+    };
+  }, [supportersOverTime]);
+
+  const tierChartData = useMemo(() => {
+    return {
+      labels: tierBreakdown.map((item) => item.label),
+      datasets: [
+        {
+          data: tierBreakdown.map((item) => item.value),
           backgroundColor: [
             CHART_COLORS.funding.line,
             CHART_COLORS.investors.line,
+            "#f59e0b",
+            "#8b5cf6",
+            "#ec4899",
           ],
           borderWidth: 0,
         },
       ],
     };
-  }, [equityDistribution]);
+  }, [tierBreakdown]);
 
   const lineChartOptions = useLineChartOptions();
   const doughnutChartOptions = useDoughnutChartOptions();
@@ -141,7 +178,7 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
                 Funding Over Time
               </h3>
               <p className="text-xs text-[var(--muted)]">
-                Track funding progress for this project
+                Track funding progress for this campaign
               </p>
             </div>
             <div className="h-64">
@@ -150,24 +187,49 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
           </motion.div>
         )}
 
-        {/* Equity Distribution */}
+        {/* Supporters Over Time */}
+        {supportersChartData && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
+          >
+            <div className="mb-3">
+              <h3 className="text-lg font-bold text-[var(--foreground)] mb-0.5">
+                Supporters Over Time
+              </h3>
+              <p className="text-xs text-[var(--muted)]">
+                How your supporter base is growing
+              </p>
+            </div>
+            <div className="h-64">
+              <Line
+                data={supportersChartData}
+                options={lineChartOptions as any}
+              />
+            </div>
+          </motion.div>
+        )}
+
+        {/* Reward Tier Breakdown */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
+          transition={{ delay: 0.2 }}
           className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-sm"
         >
           <div className="mb-3">
             <h3 className="text-lg font-bold text-[var(--foreground)] mb-0.5">
-              Equity Distribution
+              Reward Tier Breakdown
             </h3>
             <p className="text-xs text-[var(--muted)]">
-              Equity sold vs remaining
+              Which reward tiers are most popular
             </p>
           </div>
           <div className="h-64 flex items-center justify-center">
             <Doughnut
-              data={equityChartData}
+              data={tierChartData}
               options={doughnutChartOptions as any}
             />
           </div>

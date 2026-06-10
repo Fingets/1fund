@@ -1,39 +1,40 @@
 /**
- * Funding Type Filter Component
- * Filter buttons for project funding type
+ * Campaign Status Filter Component
+ * Filter buttons for campaign status
  */
 
 "use client";
 
-interface FundingTypeFilterProps {
-  selectedFundingType: string;
-  onFundingTypeChange: (fundingType: string) => void;
+interface StatusFilterProps {
+  selectedStatus: string;
+  onStatusChange: (status: string) => void;
 }
 
 export function StatusFilter({
-  selectedFundingType,
-  onFundingTypeChange,
-}: FundingTypeFilterProps) {
-  const fundingTypes = [
-    { value: "all", label: "All Projects" },
-    { value: "equity", label: "Equity" },
-    { value: "crowdfunding", label: "Crowdfunding" },
-    { value: "reward-based", label: "Reward-based" },
+  selectedStatus,
+  onStatusChange,
+}: StatusFilterProps) {
+  const statuses = [
+    { value: "all", label: "All" },
+    { value: "active", label: "Active" },
+    { value: "successful", label: "Successful" },
+    { value: "ended", label: "Ended" },
+    { value: "draft", label: "Draft" },
   ];
 
   return (
     <div className="flex items-center gap-3">
-      {fundingTypes.map((type) => (
+      {statuses.map((status) => (
         <button
-          key={type.value}
-          onClick={() => onFundingTypeChange(type.value)}
+          key={status.value}
+          onClick={() => onStatusChange(status.value)}
           className={`px-4 py-2 rounded-xl text-sm font-medium transition-colors ${
-            selectedFundingType === type.value
+            selectedStatus === status.value
               ? "bg-[var(--accent)] text-[var(--accent-contrast)]"
               : "bg-[var(--surface)] border border-[var(--border)] hover:bg-[var(--background)]"
           }`}
         >
-          {type.label}
+          {status.label}
         </button>
       ))}
     </div>

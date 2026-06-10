@@ -94,26 +94,23 @@ export default function WhoWeAre() {
             >
               {/* Heading */}
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--foreground)] leading-tight">
-                Connecting founders with investors
+                Connecting creators with supporters
               </h2>
 
               {/* Paragraphs */}
               <div className="space-y-4">
                 <p className="text-base md:text-lg text-[var(--foreground)] leading-relaxed">
-                  We bridge the gap between innovative startups and strategic
-                  investors, creating meaningful connections that drive growth
-                  and success. Our platform leverages data analytics and market
-                  insights to support equity investments, reward-based
-                  pre-orders, and donation crowdfunding—matching promising
-                  ventures, creators, and social initiatives with the right
-                  supporters across Uzbekistan and the CIS.
+                  We bring together creative projects and the people who want
+                  to see them happen. Creators post campaigns with a funding
+                  goal and rewards; supporters back the ideas they believe in
+                  and receive exclusive rewards when campaigns succeed —
+                  across Uzbekistan and the CIS.
                 </p>
                 <p className="text-base md:text-lg text-[var(--foreground)] leading-relaxed">
-                  Through transparent processes and strategic guidance, we help
-                  transform bold ideas into thriving businesses while enabling
-                  investment opportunities, innovative products, and charitable
-                  projects, including Sadaqah Jariyah, to reach their full
-                  potential.
+                  Every campaign is all-or-nothing: if it reaches its goal,
+                  the creator gets funded and delivers the rewards. If it
+                  doesn't, every supporter receives a full refund. Simple,
+                  transparent, and safe for both sides.
                 </p>
               </div>
 

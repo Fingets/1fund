@@ -3,10 +3,10 @@
  */
 
 import { useMemo } from "react";
-import projectInvestorsData from "@/mock/projectInvestors.json";
+import projectSupportersData from "@/mock/projectSupporters.json";
 
 interface UseProjectAnalyticsReturn {
-  investorCount: number;
+  supporterCount: number;
   daysLeft: number;
 }
 
@@ -17,8 +17,8 @@ export function useProjectAnalytics(
   projectId: string,
   campaignEndDate?: string,
 ): UseProjectAnalyticsReturn {
-  const investorCount = useMemo(() => {
-    return projectInvestorsData.filter((inv) => inv.projectId === projectId)
+  const supporterCount = useMemo(() => {
+    return projectSupportersData.filter((inv) => inv.projectId === projectId)
       .length;
   }, [projectId]);
 
@@ -42,7 +42,7 @@ export function useProjectAnalytics(
   }, [campaignEndDate]);
 
   return {
-    investorCount,
+    supporterCount,
     daysLeft,
   };
 }

@@ -4,15 +4,19 @@
     "name": "EcoTech Solutions",
     "description": "Revolutionary solar panel technology that increases efficiency by 40% through advanced nanotechnology and innovative materials.",
     "fullDescription": "EcoTech Solutions is revolutionizing the solar energy industry with our cutting-edge nanotechnology-enhanced solar panels. Our proprietary design increases energy conversion efficiency by 40% compared to traditional panels while reducing manufacturing costs by 25%. We've developed a unique material composition that captures more sunlight throughout the day, including low-light conditions. Our panels are designed for both residential and commercial applications, with a focus on scalability and sustainability. We've already secured partnerships with three major installation companies and have completed successful pilot programs in California and Texas.",
-    "fundingType": "equity",
-    "tags": ["Clean Energy", "Solar Technology", "Nanotechnology", "Sustainability"],
-    "fundingGoal": 500000,
-    "fundsRaised": 325000,
-    "equityForSale": 15,
-    "equitySold": 9.75,
-    "equityRemaining": 5.25,
+    "fundingType": "reward",
+    "tags": [
+      "Clean Energy",
+      "Solar Technology",
+      "Nanotechnology",
+      "Sustainability"
+    ],
+    "fundingGoal": 8000000,
+    "fundsRaised": 5360000,
     "videoURL": "https://www.youtube.com/watch?v=example1",
-    "images": ["/images/startups/ecotech.jpg"],
+    "images": [
+      "/images/startups/ecotech.jpg"
+    ],
     "team": [
       {
         "name": "Sarah Chen",
@@ -52,31 +56,34 @@
     ],
     "createdAt": "2024-01-15T00:00:00Z",
     "updatedAt": "2024-06-15T10:30:00Z",
-    "minimumInvestmentAmount": 5000,
-    "campaignEndDate": "2024-09-15T00:00:00Z",
-    "equityRange": {
-      "min": 0.5,
-      "max": 15
-    },
+    "campaignEndDate": "2026-06-22T00:00:00Z",
     "mission": "To revolutionize solar energy accessibility through innovative nanotechnology, making clean energy affordable and efficient for everyone.",
     "vision": "A world where clean, renewable solar energy is the primary power source, reducing carbon emissions and creating a sustainable future for generations to come.",
     "problem": "Traditional solar panels are inefficient, expensive, and have limited effectiveness in low-light conditions. The solar energy industry needs breakthrough technology to make renewable energy more accessible and cost-effective.",
-    "solution": "Our nanotechnology-enhanced solar panels increase efficiency by 40% while reducing costs by 25%. We've developed a unique material composition that captures more sunlight throughout the day, including low-light conditions, making solar energy more viable for both residential and commercial applications."
+    "solution": "Our nanotechnology-enhanced solar panels increase efficiency by 40% while reducing costs by 25%. We've developed a unique material composition that captures more sunlight throughout the day, including low-light conditions, making solar energy more viable for both residential and commercial applications.",
+    "backersCount": 84,
+    "rewardsAvailable": 5,
+    "rewardTiersClaimed": 3,
+    "minimumContribution": 150000
   },
   {
     "id": "2",
     "name": "HealthAI Diagnostics",
     "description": "AI-powered medical diagnostics platform for early disease detection using machine learning algorithms.",
     "fullDescription": "HealthAI Diagnostics leverages cutting-edge artificial intelligence to revolutionize early disease detection and diagnosis. Our platform analyzes medical images, patient records, and laboratory results using deep learning algorithms trained on millions of validated cases. We can identify patterns and anomalies that might be missed by human practitioners, enabling faster diagnosis and more accurate treatment decisions. Our system has achieved 94% accuracy in detecting early-stage cancers and cardiovascular conditions. We're currently working with five major hospital networks and have processed over 50,000 patient cases. Our goal is to make advanced diagnostic capabilities accessible to healthcare facilities worldwide, ultimately saving lives and reducing healthcare costs.",
-    "fundingType": "equity",
-    "tags": ["Healthcare", "AI", "Machine Learning", "Medical Diagnostics"],
-    "fundingGoal": 750000,
-    "fundsRaised": 315000,
-    "equityForSale": 20,
-    "equitySold": 8.4,
-    "equityRemaining": 11.6,
+    "fundingType": "reward",
+    "tags": [
+      "Healthcare",
+      "AI",
+      "Machine Learning",
+      "Medical Diagnostics"
+    ],
+    "fundingGoal": 12000000,
+    "fundsRaised": 5040000,
     "videoURL": "https://www.youtube.com/watch?v=example2",
-    "images": ["/images/startups/healthai.jpg"],
+    "images": [
+      "/images/startups/healthai.jpg"
+    ],
     "team": [
       {
         "name": "Dr. Michael Rodriguez",
@@ -109,30 +116,36 @@
     ],
     "createdAt": "2024-02-01T00:00:00Z",
     "updatedAt": "2024-06-15T09:15:00Z",
-    "minimumInvestmentAmount": 10000,
-    "campaignEndDate": "2024-10-01T00:00:00Z",
-    "equityRange": {
-      "min": 1,
-      "max": 20
-    },
+    "campaignEndDate": "2026-07-01T00:00:00Z",
     "mission": "To democratize access to advanced medical diagnostics through AI, enabling early disease detection and saving lives worldwide.",
     "vision": "A healthcare system where AI-powered diagnostics are accessible to all medical facilities, dramatically improving early disease detection rates and patient outcomes globally.",
     "problem": "Early disease detection is critical but often missed due to human limitations in analyzing complex medical data. Many diseases are diagnosed too late, reducing treatment effectiveness and survival rates.",
-    "solution": "Our AI-powered platform analyzes medical images, patient records, and lab results using deep learning algorithms trained on millions of validated cases. We achieve 94% accuracy in detecting early-stage cancers and cardiovascular conditions, enabling faster and more accurate diagnoses."
+    "solution": "Our AI-powered platform analyzes medical images, patient records, and lab results using deep learning algorithms trained on millions of validated cases. We achieve 94% accuracy in detecting early-stage cancers and cardiovascular conditions, enabling faster and more accurate diagnoses.",
+    "backersCount": 56,
+    "rewardsAvailable": 4,
+    "rewardTiersClaimed": 2,
+    "minimumContribution": 200000
   },
   {
     "id": "3",
     "name": "FoodWaste Zero",
     "description": "Mobile app connecting restaurants with food banks to reduce waste and fight hunger simultaneously.",
     "fullDescription": "FoodWaste Zero addresses two critical social and environmental challenges: food waste and hunger. Our mobile platform connects restaurants, cafes, and catering companies with local food banks, shelters, and community organizations in real-time. When restaurants have surplus food, they can instantly notify nearby organizations through our app. Our smart matching algorithm considers location, food type, quantity, and pickup requirements to ensure efficient food redistribution. Since our launch, we've facilitated the donation of over 500,000 meals, reducing food waste by 40% for participating restaurants. We're currently active in 50 cities across the US and are expanding rapidly. Our platform helps businesses reduce waste disposal costs, gain tax benefits, and contribute to their communities while addressing the growing problem of food insecurity.",
-    "fundingType": "crowdfunding",
-    "tags": ["Social Impact", "Food Waste", "Mobile App", "Sustainability"],
-    "fundingGoal": 300000,
-    "fundsRaised": 264000,
+    "fundingType": "reward",
+    "tags": [
+      "Social Impact",
+      "Food Waste",
+      "Mobile App",
+      "Sustainability"
+    ],
+    "fundingGoal": 5000000,
+    "fundsRaised": 4400000,
     "backersCount": 1247,
-    "minimumContribution": 25,
+    "minimumContribution": 50000,
     "videoURL": "https://www.youtube.com/watch?v=example3",
-    "images": ["/images/startups/foodwaste.jpg"],
+    "images": [
+      "/images/startups/foodwaste.jpg"
+    ],
     "team": [
       {
         "name": "Emma Thompson",
@@ -165,31 +178,32 @@
     ],
     "createdAt": "2024-01-20T00:00:00Z",
     "updatedAt": "2024-06-14T16:45:00Z",
-    "minimumInvestmentAmount": 3000,
-    "campaignEndDate": "2024-08-20T00:00:00Z",
-    "equityRange": {
-      "min": 0.3,
-      "max": 12
-    },
+    "campaignEndDate": "2026-06-19T00:00:00Z",
     "mission": "To eliminate food waste while fighting hunger by connecting surplus food with those in need, creating a sustainable solution for both environmental and social challenges.",
     "vision": "A world where no food goes to waste and no one goes hungry, with a seamless network connecting food donors and recipients in real-time.",
     "problem": "Millions of tons of food are wasted annually while millions of people face food insecurity. Restaurants struggle with waste disposal costs, and food banks lack real-time information about available donations.",
-    "solution": "Our mobile platform connects restaurants, cafes, and catering companies with local food banks and shelters in real-time. Our smart matching algorithm ensures efficient food redistribution, helping businesses reduce waste costs while addressing food insecurity. We've already facilitated the donation of over 500,000 meals."
+    "solution": "Our mobile platform connects restaurants, cafes, and catering companies with local food banks and shelters in real-time. Our smart matching algorithm ensures efficient food redistribution, helping businesses reduce waste costs while addressing food insecurity. We've already facilitated the donation of over 500,000 meals.",
+    "rewardsAvailable": 3,
+    "rewardTiersClaimed": 3
   },
   {
     "id": "4",
     "name": "QuantumSecure",
     "description": "Next-generation cybersecurity using quantum encryption technology to protect sensitive data from emerging threats.",
     "fullDescription": "QuantumSecure is at the forefront of post-quantum cryptography, developing encryption solutions that will remain secure even when quantum computers become a reality. Traditional encryption methods will become vulnerable to quantum computing attacks, but our quantum-resistant algorithms provide unparalleled security for financial institutions, government agencies, and enterprises. We've developed a proprietary encryption protocol that combines classical cryptography with quantum key distribution, creating a hybrid system that's both secure today and future-proof. Our solution is already being tested by two major banks and a government agency. We offer both software solutions and hardware security modules (HSMs) for organizations that need the highest level of protection. With cyber threats becoming increasingly sophisticated, our technology is essential for protecting critical infrastructure and sensitive data in the quantum computing era.",
-    "fundingType": "equity",
-    "tags": ["Cybersecurity", "Quantum Computing", "Encryption", "Enterprise Security"],
-    "fundingGoal": 1000000,
-    "fundsRaised": 350000,
-    "equityForSale": 18,
-    "equitySold": 6.3,
-    "equityRemaining": 11.7,
+    "fundingType": "reward",
+    "tags": [
+      "Cybersecurity",
+      "Quantum Computing",
+      "Encryption",
+      "Enterprise Security"
+    ],
+    "fundingGoal": 15000000,
+    "fundsRaised": 5250000,
     "videoURL": "https://www.youtube.com/watch?v=example4",
-    "images": ["/images/startups/quantum.jpg"],
+    "images": [
+      "/images/startups/quantum.jpg"
+    ],
     "team": [
       {
         "name": "James Park",
@@ -222,15 +236,14 @@
     ],
     "createdAt": "2024-03-01T00:00:00Z",
     "updatedAt": "2024-06-14T14:20:00Z",
-    "minimumInvestmentAmount": 15000,
-    "campaignEndDate": "2024-11-01T00:00:00Z",
-    "equityRange": {
-      "min": 1.5,
-      "max": 18
-    },
+    "campaignEndDate": "2026-07-10T00:00:00Z",
     "mission": "To protect critical infrastructure and sensitive data from emerging quantum computing threats through next-generation encryption technology.",
     "vision": "A secure digital future where all sensitive data is protected by quantum-resistant encryption, ensuring privacy and security in the quantum computing era.",
     "problem": "Traditional encryption methods will become vulnerable when quantum computers become mainstream, putting financial institutions, government agencies, and enterprises at risk of catastrophic data breaches.",
-    "solution": "We've developed quantum-resistant encryption algorithms that combine classical cryptography with quantum key distribution. Our hybrid system provides unparalleled security today and remains future-proof against quantum computing attacks. Our solution is already being tested by major banks and government agencies."
+    "solution": "We've developed quantum-resistant encryption algorithms that combine classical cryptography with quantum key distribution. Our hybrid system provides unparalleled security today and remains future-proof against quantum computing attacks. Our solution is already being tested by major banks and government agencies.",
+    "backersCount": 38,
+    "rewardsAvailable": 5,
+    "rewardTiersClaimed": 1,
+    "minimumContribution": 250000
   }
 ]

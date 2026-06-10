@@ -34,13 +34,13 @@ import { useProjectsFilter } from "./_hooks/use-projects-filter";
  * 4. Composes UI components
  */
 export default function MyProjects() {
-  const [fundingTypeFilter, setFundingTypeFilter] = useState<string>("all");
+  const [statusFilter, setStatusFilter] = useState<string>("all");
 
   // Data layer - single source of truth
   const projects = useProjectsData();
 
   // Filtering
-  const filteredProjects = useProjectsFilter(projects, fundingTypeFilter);
+  const filteredProjects = useProjectsFilter(projects, statusFilter);
 
   return (
     <div className="space-y-6">
@@ -49,13 +49,13 @@ export default function MyProjects() {
 
       {/* Funding Type Filter */}
       <StatusFilter
-        selectedFundingType={fundingTypeFilter}
-        onFundingTypeChange={setFundingTypeFilter}
+        selectedStatus={statusFilter}
+        onStatusChange={setStatusFilter}
       />
 
       {/* Projects Grid or Empty State */}
       {filteredProjects.length === 0 ? (
-        <ProjectsEmptyState statusFilter={fundingTypeFilter} />
+        <ProjectsEmptyState statusFilter={statusFilter} />
       ) : (
         <ProjectsGrid projects={filteredProjects} />
       )}

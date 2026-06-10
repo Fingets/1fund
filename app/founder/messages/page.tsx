@@ -8,7 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 type Message = {
   id: string;
-  sender: "founder" | "investor";
+  sender: "founder" | "supporter";
   senderName: string;
   text: string;
   timestamp: string;
@@ -19,7 +19,7 @@ type Conversation = {
   projectId: string;
   projectName: string;
   founderName: string;
-  investorName: string;
+  supporterName: string;
   lastMessage: string;
   lastMessageTime: string;
   unreadCount: number;
@@ -27,11 +27,11 @@ type Conversation = {
 };
 
 export default function MessagesPage() {
-  // Transform conversations for founder view (swap founder/investor names)
+  // Transform conversations for founder view (swap founder/supporter names)
   const conversations = useMemo(() => {
     return (messagesData.conversations as any[]).map((conv) => ({
       ...conv,
-      investorName: conv.founderName, // In the mock data, founderName is actually the investor
+      supporterName: conv.founderName, // In the mock data, founderName is actually the supporter
       founderName: "You", // This will be the current founder
     })) as Conversation[];
   }, []);
@@ -97,14 +97,14 @@ export default function MessagesPage() {
           Messages
         </h1>
         <p className="text-[var(--muted)]">
-          Communicate with investors about your projects
+          Communicate with supporters about your campaigns
         </p>
       </div>
 
       {conversations.length === 0 ? (
         <DataEmpty
           title="No messages yet"
-          description="Investors will be able to message you once they invest in your projects."
+          description="Supporters will be able to message you once they back your campaigns."
           icon="empty"
         />
       ) : (
@@ -140,7 +140,7 @@ export default function MessagesPage() {
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between mb-1">
                           <div className="font-semibold text-[var(--foreground)] truncate">
-                            {conversation.investorName}
+                            {conversation.supporterName}
                           </div>
                           {conversation.unreadCount > 0 && (
                             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-medium text-[var(--accent-contrast)] flex-shrink-0 ml-2">
@@ -183,7 +183,7 @@ export default function MessagesPage() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-[var(--foreground)]">
-                        {selectedConversation.investorName}
+                        {selectedConversation.supporterName}
                       </h3>
                       <p className="text-xs text-[var(--muted)]">
                         {selectedConversation.projectName}

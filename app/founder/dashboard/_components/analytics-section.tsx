@@ -30,17 +30,17 @@ export function AnalyticsSection({
     },
     {
       icon: "users",
-      label: "Investor Views",
-      value: analytics.totalInvestorViews.toLocaleString(),
-      description: "Total views by investors",
+      label: "Supporter Views",
+      value: analytics.totalSupporterViews.toLocaleString(),
+      description: "Total views by supporters",
       color: "text-green-600",
       bgColor: "bg-green-100",
     },
     {
       icon: "dashboard",
-      label: "Unique Investors",
-      value: analytics.uniqueInvestorsViewed.toString(),
-      description: "Unique investors who viewed your projects",
+      label: "Unique Supporters",
+      value: analytics.uniqueSupportersViewed.toString(),
+      description: "Unique supporters who viewed your campaigns",
       color: "text-purple-600",
       bgColor: "bg-purple-100",
     },
@@ -56,7 +56,7 @@ export function AnalyticsSection({
       icon: "billing",
       label: "Conversion Rate",
       value: formatPercentage(analytics.conversionRate),
-      description: "Investors who viewed vs invested",
+      description: "Supporters who viewed vs pledged",
       color: "text-indigo-600",
       bgColor: "bg-indigo-100",
     },
@@ -82,7 +82,7 @@ export function AnalyticsSection({
           Project Analytics
         </h2>
         <p className="text-sm text-[var(--muted)]">
-          Track how investors discover and engage with your projects
+          Track how supporters discover and engage with your campaigns
         </p>
       </div>
 

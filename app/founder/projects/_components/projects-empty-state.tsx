@@ -16,7 +16,6 @@ interface ProjectsEmptyStateProps {
 export function ProjectsEmptyState({ statusFilter }: ProjectsEmptyStateProps) {
   const getFundingTypeLabel = (type: string) => {
     if (type === "all") return "all";
-    if (type === "equity") return "equity";
     if (type === "crowdfunding") return "crowdfunding";
     if (type === "reward-based") return "reward-based";
     return type;

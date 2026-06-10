@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "1Fund - The AI-Powered Platform for Investing in Startups",
+  title: "1Fund — Uzbekistan's Reward-Based Crowdfunding Platform",
   description:
-    "1Fund is the AI-powered platform for investing in startups. It connects you with top startups and helps you find the perfect investment for you.",
+    "1Fund is Uzbekistan's crowdfunding marketplace. Support local projects and get exclusive rewards in return — or launch your own campaign.",
 };
 
 export default function RootLayout({

@@ -1,64 +1,55 @@
 [
   {
     "id": "1",
-    "name": "Robert Martinez",
-    "role": "Investor",
-    "projectInvestedIn": "EcoTech Solutions",
-    "feedback": "Investing in EcoTech was one of my best decisions. The team is innovative, transparent, and the platform made the entire process seamless. I've already seen promising returns and the company is growing rapidly.",
-    "avatarURL": "/images/testimonials/robert.jpg",
-    "investmentAmount": 50000,
-    "equityReceived": 1.5
+    "name": "Jasur T.",
+    "role": "Supporter",
+    "location": "Tashkent",
+    "projectSupported": "EcoTech Solutions",
+    "feedback": "I supported a local tech startup for 150,000 UZS and received their product 2 months before it hit stores. The full refund guarantee gave me the confidence to try crowdfunding for the first time.",
+    "avatarURL": "/images/testimonials/jasur.jpg",
+    "pledgeAmount": 150000,
+    "rewardTier": "Early Bird"
   },
   {
     "id": "2",
-    "name": "Jennifer Lee",
-    "role": "Founder",
-    "projectInvestedIn": "HealthAI Diagnostics",
-    "feedback": "This platform gave us access to investors who truly understood our vision. The escrow system provided security for both sides, and we successfully raised our seed round faster than expected.",
-    "avatarURL": "/images/testimonials/jennifer.jpg",
-    "fundsRaised": 315000
+    "name": "Nodira K.",
+    "role": "Supporter",
+    "location": "Samarkand",
+    "projectSupported": "FoodWaste Zero",
+    "feedback": "Backing FoodWaste Zero was so easy — I paid with Payme in under a minute. When the campaign reached its goal, I got my reward exactly when promised, and the creator posted updates every week.",
+    "avatarURL": "/images/testimonials/nodira.jpg",
+    "pledgeAmount": 50000,
+    "rewardTier": "Standard"
   },
   {
     "id": "3",
-    "name": "Thomas Anderson",
-    "role": "Investor",
-    "projectInvestedIn": "FoodWaste Zero",
-    "feedback": "I love how easy it is to discover impactful startups here. FoodWaste Zero aligned perfectly with my values, and the platform's transparency helped me make an informed investment decision.",
-    "avatarURL": "/images/testimonials/thomas.jpg",
-    "investmentAmount": 25000,
-    "equityReceived": 1.0
+    "name": "Алишер М.",
+    "role": "Creator",
+    "location": "Namangan",
+    "projectSupported": "EduLearn VR",
+    "feedback": "We raised 10,000,000 UZS from nearly 900 supporters. The platform handled payments and verification so we could focus on building. We only paid the fee after our campaign succeeded.",
+    "avatarURL": "/images/testimonials/alisher.jpg",
+    "fundsRaised": 10000000
   },
   {
     "id": "4",
-    "name": "Maria Garcia",
-    "role": "Founder",
-    "projectInvestedIn": "EduLearn VR",
-    "feedback": "As a first-time founder, I was nervous about fundraising. This platform guided me through every step, connected me with the right investors, and we're now building something amazing together.",
-    "avatarURL": "/images/testimonials/maria.jpg",
-    "fundsRaised": 330000
+    "name": "Зарина У.",
+    "role": "Supporter",
+    "location": "Fergana",
+    "projectSupported": "EduLearn VR",
+    "feedback": "My pledge came with 6 months of VR classes for my kids. Watching the campaign hit its goal felt like being part of something — and the all-or-nothing model means there is zero risk.",
+    "avatarURL": "/images/testimonials/zarina.jpg",
+    "pledgeAmount": 100000,
+    "rewardTier": "Standard"
   },
   {
     "id": "5",
-    "name": "Alex Chen",
-    "role": "Investor",
-    "projectInvestedIn": "QuantumSecure",
-    "feedback": "The due diligence tools and project tracking features are excellent. I can monitor my investments in real-time and stay connected with founders. Highly recommend for serious investors.",
-    "avatarURL": "/images/testimonials/alex.jpg",
-    "investmentAmount": 100000,
-    "equityReceived": 1.8
-  },
-  {
-    "id": "6",
-    "name": "Sophie Brown",
-    "role": "Founder",
-    "projectInvestedIn": "GreenMobility",
-    "feedback": "The community here is incredible. Not only did we raise funds, but we also gained valuable mentors and advisors through the platform. It's more than just a funding tool.",
-    "avatarURL": "/images/testimonials/sophie.jpg",
-    "fundsRaised": 224000
+    "name": "Bekzod R.",
+    "role": "Creator",
+    "location": "Tashkent",
+    "projectSupported": "GreenMobility",
+    "feedback": "1Fund let us test demand before committing to production. Our supporters pre-ordered ride minutes, and the campaign page made it simple to share everything on Telegram.",
+    "avatarURL": "/images/testimonials/bekzod.jpg",
+    "fundsRaised": 2520000
   }
 ]
-
-
-
-
-

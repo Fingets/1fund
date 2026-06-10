@@ -63,7 +63,7 @@ const mockActivities: ActivityItem[] = [
 
 const mockActivityOverview: ActivityOverview = {
   totalProjects: 4,
-  totalInvestors: 12,
+  totalSupporters: 12,
   recentActivity: 3,
 };
 

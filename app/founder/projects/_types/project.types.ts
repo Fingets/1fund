@@ -7,7 +7,7 @@ export interface Project {
   id: string;
   name: string;
   description: string;
-  fundingType: "equity" | "crowdfunding" | "reward-based";
+  fundingType: "reward";
   fundingGoal: number;
   fundsRaised: number;
   images: string[];
@@ -18,22 +18,12 @@ export interface Project {
   documents?: CompanyDocument[];
   // Campaign info
   campaignEndDate?: string;
-  // Equity-specific fields
-  equityForSale?: number;
-  equitySold?: number;
-  equityRemaining?: number;
-  equityRange?: {
-    min: number;
-    max: number;
-  };
-  // Crowdfunding & Reward-based fields
+  // Reward-based fields
   backersCount?: number;
   minimumContribution?: number;
-  // Reward-based specific fields
   rewardsAvailable?: number;
-  // Analytics
-  investorCount?: number;
-  minimumInvestmentAmount?: number;
+  rewardTiersClaimed?: number;
+  rewardPreview?: string;
   mission?: string;
   vision?: string;
   problem?: string;

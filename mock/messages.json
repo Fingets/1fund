@@ -5,7 +5,7 @@
       "projectId": "1",
       "projectName": "EcoTech Solutions",
       "founderName": "Sarah Chen",
-      "lastMessage": "Thank you for your investment! We're making great progress.",
+      "lastMessage": "Thank you for your support! We're making great progress.",
       "lastMessageTime": "2024-06-10T14:30:00Z",
       "unreadCount": 2,
       "messages": [
@@ -13,12 +13,12 @@
           "id": "msg-1",
           "sender": "founder",
           "senderName": "Sarah Chen",
-          "text": "Hello! Thank you for investing in EcoTech Solutions.",
+          "text": "Hello! Thank you for supporting EcoTech Solutions.",
           "timestamp": "2024-06-10T10:00:00Z"
         },
         {
           "id": "msg-2",
-          "sender": "investor",
+          "sender": "supporter",
           "senderName": "You",
           "text": "Happy to be part of this journey!",
           "timestamp": "2024-06-10T10:15:00Z"
@@ -34,7 +34,7 @@
           "id": "msg-4",
           "sender": "founder",
           "senderName": "Sarah Chen",
-          "text": "Thank you for your investment! We're making great progress.",
+          "text": "Thank you for your support! We're making great progress.",
           "timestamp": "2024-06-10T14:30:00Z"
         }
       ]
@@ -57,7 +57,7 @@
         },
         {
           "id": "msg-6",
-          "sender": "investor",
+          "sender": "supporter",
           "senderName": "You",
           "text": "Looking forward to hearing about it!",
           "timestamp": "2024-06-09T09:30:00Z"
@@ -89,7 +89,7 @@
         },
         {
           "id": "msg-9",
-          "sender": "investor",
+          "sender": "supporter",
           "senderName": "You",
           "text": "The social impact aspect really resonated with me.",
           "timestamp": "2024-06-08T08:30:00Z"

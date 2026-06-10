@@ -9,7 +9,7 @@ interface AnalyticsHeaderProps {
 
 export function AnalyticsHeader({
   title = "Analytics",
-  description = "Comprehensive insights into your projects' performance, funding progress, and investor engagement.",
+  description = "Comprehensive insights into your projects' performance, funding progress, and supporter engagement.",
 }: AnalyticsHeaderProps) {
   return (
     <div className="space-y-2">

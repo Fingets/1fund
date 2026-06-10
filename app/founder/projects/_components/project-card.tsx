@@ -79,71 +79,29 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
         </div>
 
-        {/* Funding Type Specific Info */}
+        {/* Campaign Info */}
         <div className="grid grid-cols-2 gap-3 pt-3 border-t border-[var(--border)]">
-          {project.fundingType === "equity" && (
-            <>
-              <div>
-                <div className="text-xs text-[var(--muted)] mb-1">
-                  Equity Sold
-                </div>
-                <div className="text-lg font-bold text-[var(--foreground)]">
-                  {project.equitySold || 0}%
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-[var(--muted)] mb-1">
-                  Remaining
-                </div>
-                <div className="text-lg font-bold text-[var(--foreground)]">
-                  {project.equityRemaining || 0}%
-                </div>
-              </div>
-            </>
-          )}
-          {project.fundingType === "crowdfunding" && (
-            <>
-              <div>
-                <div className="text-xs text-[var(--muted)] mb-1">Backers</div>
-                <div className="text-lg font-bold text-[var(--foreground)]">
-                  {project.backersCount || 0}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-[var(--muted)] mb-1">
-                  Days Left
-                </div>
-                <div className="text-lg font-bold text-[var(--foreground)]">
-                  {project.campaignEndDate
-                    ? Math.max(
-                        0,
-                        Math.ceil(
-                          (new Date(project.campaignEndDate).getTime() -
-                            new Date().getTime()) /
-                            (1000 * 60 * 60 * 24)
-                        )
-                      )
-                    : 0}
-                </div>
-              </div>
-            </>
-          )}
-          {project.fundingType === "reward-based" && (
-            <>
-              <div>
-                <div className="text-xs text-[var(--muted)] mb-1">Backers</div>
-                <div className="text-lg font-bold text-[var(--foreground)]">
-                  {project.backersCount || 0}
-                </div>
-              </div>
-              <div>
-                <div className="text-xs text-[var(--muted)] mb-1">Rewards</div>
-                <div className="text-lg font-bold text-[var(--foreground)]">
-                  {project.rewardsAvailable || 0}
-                </div>
-              </div>
-            </>
-          )}
+          <div>
+            <div className="text-xs text-[var(--muted)] mb-1">Supporters</div>
+            <div className="text-lg font-bold text-[var(--foreground)]">
+              {project.backersCount || 0}
+            </div>
+          </div>
+          <div>
+            <div className="text-xs text-[var(--muted)] mb-1">Days Left</div>
+            <div className="text-lg font-bold text-[var(--foreground)]">
+              {project.campaignEndDate
+                ? Math.max(
+                    0,
+                    Math.ceil(
+                      (new Date(project.campaignEndDate).getTime() -
+                        new Date().getTime()) /
+                        (1000 * 60 * 60 * 24)
+                    )
+                  )
+                : 0}
+            </div>
+          </div>
         </div>
       </div>
 

@@ -9,7 +9,7 @@ interface DashboardHeaderProps {
 
 export function DashboardHeader({
   title = "Welcome back!",
-  description = "Here's a comprehensive view of your startup projects, funding progress, and investor activity.",
+  description = "Here's a comprehensive view of your startup projects, funding progress, and supporter activity.",
 }: DashboardHeaderProps) {
   return (
     <div className="space-y-2">
