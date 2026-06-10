@@ -4,6 +4,7 @@ import TopNavbar from "@/components/landing/top-navbar";
 import HeroSection from "@/components/landing/hero-section";
 import WhoWeAre from "@/components/landing/who-we-are";
 import HowItWorks from "@/components/landing/how-it-works";
+import StatsBar from "@/components/landing/stats-bar";
 import WhyChooseUs from "@/components/landing/why-choose-us";
 import FeaturedStartups from "@/components/landing/featured-startups";
 import Testimonials from "@/components/landing/testimonials";
@@ -27,6 +28,7 @@ export default function Home() {
             <HeroSection />
             <WhoWeAre />
             <HowItWorks />
+            <StatsBar />
             <WhyChooseUs />
             <FeaturedStartups />
             <Testimonials />

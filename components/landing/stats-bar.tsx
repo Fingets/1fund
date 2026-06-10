@@ -1,0 +1,40 @@
+"use client";
+
+import { motion } from "framer-motion";
+import { PLATFORM_STATS } from "@/constants/landing-stats";
+
+export default function StatsBar() {
+  return (
+    <section className="bg-[var(--background)]" aria-label="Platform statistics">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-50px" }}
+          transition={{ duration: 0.6 }}
+          className="bg-[var(--foreground)] rounded-3xl px-8 py-10 md:px-12 md:py-12"
+        >
+          <dl className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+            {PLATFORM_STATS.map((stat, index) => (
+              <motion.div
+                key={stat.label}
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="text-center md:border-r md:border-white/15 last:border-r-0"
+              >
+                <dd className="text-3xl md:text-4xl font-bold text-[var(--background)] mb-2">
+                  {stat.value}
+                </dd>
+                <dt className="text-sm md:text-base text-[var(--background)]/70">
+                  {stat.label}
+                </dt>
+              </motion.div>
+            ))}
+          </dl>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
