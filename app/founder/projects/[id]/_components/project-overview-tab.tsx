@@ -6,13 +6,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import type { Project } from "../../_types/project.types";
+import { UpdatesTimeline } from "./updates-timeline";
+import type { CampaignUpdate, Project } from "../../_types/project.types";
 
 interface ProjectOverviewTabProps {
   project: Project;
+  updates: CampaignUpdate[];
+  updatesLoading: boolean;
 }
 
-export function ProjectOverviewTab({ project }: ProjectOverviewTabProps) {
+export function ProjectOverviewTab({
+  project,
+  updates,
+  updatesLoading,
+}: ProjectOverviewTabProps) {
   return (
     <div className="space-y-6">
       {/* Problem & Solution */}
@@ -64,6 +71,9 @@ export function ProjectOverviewTab({ project }: ProjectOverviewTabProps) {
           {project.fullDescription || project.description}
         </p>
       </motion.div>
+
+      {/* Campaign Updates Timeline */}
+      <UpdatesTimeline updates={updates} loading={updatesLoading} />
     </div>
   );
 }

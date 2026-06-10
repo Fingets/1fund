@@ -1,0 +1,68 @@
+/**
+ * Updates Timeline Component
+ * Renders campaign updates (newest first) on the Overview tab.
+ */
+
+"use client";
+
+import { motion } from "framer-motion";
+import type { CampaignUpdate } from "../../_types/project.types";
+
+interface UpdatesTimelineProps {
+  updates: CampaignUpdate[];
+  loading: boolean;
+}
+
+function formatUpdateDate(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+export function UpdatesTimeline({ updates, loading }: UpdatesTimelineProps) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.3 }}
+      className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
+    >
+      <h3 className="text-lg font-bold text-foreground mb-4">
+        Campaign Updates
+      </h3>
+
+      {loading ? (
+        <p className="text-sm text-muted">Loading updates…</p>
+      ) : updates.length === 0 ? (
+        <p className="text-sm text-muted">
+          No updates posted yet. Supporters expect at least one update per
+          month — use the Post Update button to share your progress.
+        </p>
+      ) : (
+        <ol className="relative border-l border-border ml-2 space-y-6">
+          {updates.map((update) => (
+            <li key={update.id} className="pl-6 relative">
+              <span
+                aria-hidden="true"
+                className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[var(--accent)]"
+              />
+              <div className="text-xs text-muted mb-1">
+                {formatUpdateDate(update.createdAt)}
+              </div>
+              <h4 className="text-base font-semibold text-foreground mb-1">
+                {update.title}
+              </h4>
+              <p className="text-sm text-muted leading-relaxed whitespace-pre-wrap">
+                {update.body}
+              </p>
+            </li>
+          ))}
+        </ol>
+      )}
+    </motion.div>
+  );
+}

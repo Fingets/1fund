@@ -10,6 +10,8 @@ export { ProjectTeam } from "./project-team";
 export { ProjectMilestones } from "./project-milestones";
 export { ProjectTabs } from "./project-tabs";
 export { ProjectOverviewTab } from "./project-overview-tab";
+export { PostUpdateModal } from "./post-update-modal";
+export { UpdatesTimeline } from "./updates-timeline";
 export { ProjectAnalyticsTab } from "./project-analytics-tab";
 export { ProjectSupportersTab } from "./project-supporters-tab";
 export type { ProjectTab } from "./project-tabs";

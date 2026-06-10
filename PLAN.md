@@ -59,8 +59,9 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 
 ## Milestone 3 — Founder dashboard features (≈3–4 days)
 
-- [ ] **3.1 Post Campaign Update** (legally required — Creator Agreement mandates monthly updates)
+- [x] **3.1 Post Campaign Update** (legally required — Creator Agreement mandates monthly updates) (done 11 Jun 2026)
   "Post Update" button on project detail → modal (title + body) → stored in `mock/founderProjects.json` `updates[]` → rendered on Overview tab timeline. Done when updates persist (mock API route pattern) and render.
+  *Done notes: `CampaignUpdate` type + `Project.updates`; GET/POST `app/api/mock/projects/[id]/updates` (nodejs runtime, fs read/write, validates title+body, newest-first); `services/project-updates-service.ts` + `_hooks/use-project-updates.ts` (fetch on mount, toast on post); Post Update button in detail header, modal (title + textarea + monthly-commitment reminder), timeline section on Overview tab with empty-state nudge; 2 seed updates for project 1. POST verified end-to-end against the dev server (persists to JSON, file restored after test). Also removed `use-project-analytics.ts` (results were unused; fixed a pre-existing rules-of-hooks error on this page).*
 - [ ] **3.2 Reward Tiers management page** — `app/founder/projects/[id]` new "Rewards" tab: CRUD tiers, slots remaining; shares tier model from 1.1.
 - [ ] **3.3 Payout status tracker** — component on detail page for ended campaigns: ended → processing (3–5 days) → sent → received; shows amount = raised − 5%.
 - [ ] **3.4 Campaign share tools** — share button: copy link, Telegram (priority), WhatsApp, Instagram; `components/ui/share-menu.tsx`.

@@ -1,6 +1,6 @@
 /**
  * Project Detail Header Component
- * Displays project title, badges, and edit button
+ * Displays project title, badges, and action buttons
  */
 
 "use client";
@@ -11,9 +11,13 @@ import type { Project } from "../../_types/project.types";
 
 interface ProjectDetailHeaderProps {
   project: Project;
+  onPostUpdate?: () => void;
 }
 
-export function ProjectDetailHeader({ project }: ProjectDetailHeaderProps) {
+export function ProjectDetailHeader({
+  project,
+  onPostUpdate,
+}: ProjectDetailHeaderProps) {
   return (
     <div className="flex items-start justify-between">
       <div className="space-y-2">
@@ -38,13 +42,24 @@ export function ProjectDetailHeader({ project }: ProjectDetailHeaderProps) {
           </div>
         )}
       </div>
-      <Link
-        href={`/founder/projects/${project.id}/edit`}
-        className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors flex items-center gap-2"
-      >
-        <Icon name="edit" size={18} />
-        <span>Edit</span>
-      </Link>
+      <div className="flex items-center gap-2 flex-shrink-0">
+        {onPostUpdate && (
+          <button
+            onClick={onPostUpdate}
+            className="px-4 py-2 rounded-xl border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 transition-opacity flex items-center gap-2"
+          >
+            <Icon name="message" size={18} />
+            <span>Post Update</span>
+          </button>
+        )}
+        <Link
+          href={`/founder/projects/${project.id}/edit`}
+          className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors flex items-center gap-2"
+        >
+          <Icon name="edit" size={18} />
+          <span>Edit</span>
+        </Link>
+      </div>
     </div>
   );
 }

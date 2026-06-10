@@ -16,6 +16,7 @@ export interface Project {
   fullDescription?: string;
   team?: TeamMember[];
   milestones?: Milestone[];
+  updates?: CampaignUpdate[];
   // Campaign info
   campaignEndDate?: string;
   // Reward-based fields
@@ -46,6 +47,14 @@ export interface Milestone {
   description: string;
   deadline: string;
   completion?: number;
+}
+
+/** Progress update posted by the creator (Creator Agreement mandates at least monthly) */
+export interface CampaignUpdate {
+  id: string;
+  title: string;
+  body: string;
+  createdAt: string; // ISO date-time
 }
 
 export interface RewardTier {

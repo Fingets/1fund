@@ -26,11 +26,12 @@ import {
   ProjectOverviewTab,
   ProjectAnalyticsTab,
   ProjectSupportersTab,
+  PostUpdateModal,
   type ProjectTab,
 } from "./_components";
 import { useProjectData } from "../_hooks/use-projects-data";
 import { getProgressPercentage } from "../_hooks/use-project-progress";
-import { useProjectAnalytics } from "./_hooks/use-project-analytics";
+import { useProjectUpdates } from "./_hooks/use-project-updates";
 
 /**
  * Project Detail Page Component
@@ -46,6 +47,9 @@ export default function ProjectDetailPage() {
   const projectId = params?.id as string;
   const project = useProjectData(projectId);
   const [activeTab, setActiveTab] = useState<ProjectTab>("overview");
+  const [showPostUpdateModal, setShowPostUpdateModal] = useState(false);
+  const { updates, loading, posting, postUpdate } =
+    useProjectUpdates(projectId);
 
   if (!project) {
     return (
@@ -65,15 +69,13 @@ export default function ProjectDetailPage() {
     project.fundingGoal,
   );
 
-  const { supporterCount, daysLeft } = useProjectAnalytics(
-    project.id,
-    project.campaignEndDate,
-  );
-
   return (
     <div className="space-y-6">
       {/* Header */}
-      <ProjectDetailHeader project={project} />
+      <ProjectDetailHeader
+        project={project}
+        onPostUpdate={() => setShowPostUpdateModal(true)}
+      />
 
       {/* Stats Cards */}
       <ProjectStatsCards project={project} />
@@ -86,7 +88,13 @@ export default function ProjectDetailPage() {
 
       {/* Tab Content */}
       <div className="mt-6">
-        {activeTab === "overview" && <ProjectOverviewTab project={project} />}
+        {activeTab === "overview" && (
+          <ProjectOverviewTab
+            project={project}
+            updates={updates}
+            updatesLoading={loading}
+          />
+        )}
 
         {activeTab === "analytics" && <ProjectAnalyticsTab project={project} />}
 
@@ -102,6 +110,15 @@ export default function ProjectDetailPage() {
           <ProjectMilestones milestones={project.milestones} />
         )}
       </div>
+
+      {/* Post Update Modal */}
+      <PostUpdateModal
+        open={showPostUpdateModal}
+        onOpenChange={setShowPostUpdateModal}
+        projectName={project.name}
+        posting={posting}
+        onPost={postUpdate}
+      />
     </div>
   );
 }

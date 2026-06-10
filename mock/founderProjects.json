@@ -52,6 +52,20 @@
         "deadline": "2024-12-31"
       }
     ],
+    "updates": [
+      {
+        "id": "u-1-2",
+        "title": "Pilot production line is up and running",
+        "body": "Big week for the team — our pilot production line in Tashkent assembled the first 50 panels. Early efficiency tests match our lab results, and we are on track for the reward delivery dates we promised. Next up: certification paperwork and packaging design.",
+        "createdAt": "2026-06-05T09:30:00.000Z"
+      },
+      {
+        "id": "u-1-1",
+        "title": "We hit 50% of our goal — thank you!",
+        "body": "Halfway there in just three weeks! Thank you to every supporter who pledged so far. We have used the momentum to lock in our materials supplier, which means no price changes for any reward tier regardless of what happens with import costs.",
+        "createdAt": "2026-05-18T14:00:00.000Z"
+      }
+    ],
     "createdAt": "2024-01-15T00:00:00Z",
     "updatedAt": "2024-06-15T10:30:00Z",
     "campaignEndDate": "2026-06-22T00:00:00Z",
