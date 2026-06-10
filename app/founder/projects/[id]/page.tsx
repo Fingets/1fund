@@ -24,6 +24,7 @@ import {
   ProjectMilestones,
   ProjectTabs,
   ProjectOverviewTab,
+  ProjectRewardsTab,
   ProjectAnalyticsTab,
   ProjectSupportersTab,
   PostUpdateModal,
@@ -95,6 +96,8 @@ export default function ProjectDetailPage() {
             updatesLoading={loading}
           />
         )}
+
+        {activeTab === "rewards" && <ProjectRewardsTab project={project} />}
 
         {activeTab === "analytics" && <ProjectAnalyticsTab project={project} />}
 

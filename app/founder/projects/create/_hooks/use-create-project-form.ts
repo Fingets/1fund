@@ -13,6 +13,12 @@ import type {
   RewardTier,
   RewardTierDraft,
 } from "../../_types/project.types";
+import {
+  emptyTierDraft,
+  draftFromTier,
+  isTierDraftDirty,
+  tierFromDraft,
+} from "../../_utils/reward-tiers";
 
 const initialFormData: CreateProjectFormData = {
   name: "",
@@ -37,14 +43,6 @@ function getMinCampaignDeadline(): string {
   const day = String(d.getDate()).padStart(2, "0");
   return `${d.getFullYear()}-${month}-${day}`;
 }
-
-const emptyTierDraft: RewardTierDraft = {
-  name: "",
-  amountUZS: "",
-  description: "",
-  estimatedDelivery: "",
-  quantityLimit: "",
-};
 
 export function useCreateProjectForm() {
   const router = useRouter();
@@ -143,47 +141,15 @@ export function useCreateProjectForm() {
   };
 
   const saveTier = () => {
-    const name = newTier.name.trim();
-    const description = newTier.description.trim();
-    const amount = Number(newTier.amountUZS);
-
-    if (!name) {
-      toast.error("Tier name is required");
+    const result = tierFromDraft(newTier);
+    if (!result.ok) {
+      toast.error(result.error);
       return;
-    }
-    if (
-      !newTier.amountUZS ||
-      !Number.isInteger(amount) ||
-      amount <= 0
-    ) {
-      toast.error("Pledge amount must be a whole number of UZS greater than 0");
-      return;
-    }
-    if (!description) {
-      toast.error("Reward description is required");
-      return;
-    }
-    if (!newTier.estimatedDelivery) {
-      toast.error("Estimated delivery date is required");
-      return;
-    }
-    let quantityLimit: number | undefined;
-    if (newTier.quantityLimit.trim()) {
-      const limit = Number(newTier.quantityLimit);
-      if (!Number.isInteger(limit) || limit <= 0) {
-        toast.error("Quantity limit must be a positive whole number");
-        return;
-      }
-      quantityLimit = limit;
     }
 
     const tier: RewardTier = {
+      ...result.tier,
       id: editingTierId ?? Date.now().toString(),
-      name,
-      amountUZS: amount,
-      description,
-      estimatedDelivery: newTier.estimatedDelivery,
-      quantityLimit,
     };
     setFormData((prev) => ({
       ...prev,
@@ -198,13 +164,7 @@ export function useCreateProjectForm() {
   const editTier = (id: string) => {
     const tier = formData.rewardTiers.find((t) => t.id === id);
     if (!tier) return;
-    setNewTier({
-      name: tier.name,
-      amountUZS: String(tier.amountUZS),
-      description: tier.description,
-      estimatedDelivery: tier.estimatedDelivery,
-      quantityLimit: tier.quantityLimit != null ? String(tier.quantityLimit) : "",
-    });
+    setNewTier(draftFromTier(tier));
     setEditingTierId(id);
   };
 
@@ -282,10 +242,7 @@ export function useCreateProjectForm() {
   };
 
   const handleSubmit = async () => {
-    const tierDraftDirty = Object.values(newTier).some(
-      (value) => value.trim() !== ""
-    );
-    if (tierDraftDirty) {
+    if (isTierDraftDirty(newTier)) {
       toast.error(
         'You have an unsaved reward tier — click "Add Reward Tier" or clear the form first'
       );

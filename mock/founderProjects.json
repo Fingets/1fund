@@ -76,7 +76,52 @@
     "backersCount": 84,
     "rewardsAvailable": 5,
     "rewardTiersClaimed": 3,
-    "minimumContribution": 150000
+    "minimumContribution": 150000,
+    "rewardTiers": [
+      {
+        "id": "tier-1-1",
+        "name": "Early Supporter",
+        "amountUZS": 150000,
+        "description": "Your name on our supporter wall plus exclusive behind-the-scenes production updates.",
+        "estimatedDelivery": "2026-09-15"
+      },
+      {
+        "id": "tier-1-2",
+        "name": "Mini Panel Kit",
+        "amountUZS": 400000,
+        "description": "A 10W desktop solar charging panel built with our nanotech cells — charge your phone from your windowsill.",
+        "estimatedDelivery": "2026-10-01",
+        "quantityLimit": 200,
+        "slotsLeft": 64
+      },
+      {
+        "id": "tier-1-3",
+        "name": "Home Starter",
+        "amountUZS": 1200000,
+        "description": "One 150W rooftop panel with a step-by-step installation guide and mounting hardware.",
+        "estimatedDelivery": "2026-11-01",
+        "quantityLimit": 150,
+        "slotsLeft": 41
+      },
+      {
+        "id": "tier-1-4",
+        "name": "Dual Pack Early Bird",
+        "amountUZS": 2200000,
+        "description": "Two 150W panels plus our smart energy monitor at an early-bird price.",
+        "estimatedDelivery": "2026-11-01",
+        "quantityLimit": 80,
+        "slotsLeft": 0
+      },
+      {
+        "id": "tier-1-5",
+        "name": "Founding Patron",
+        "amountUZS": 5000000,
+        "description": "Full four-panel home kit, professional installation visit in Tashkent, and a founding patron plaque.",
+        "estimatedDelivery": "2027-01-15",
+        "quantityLimit": 25,
+        "slotsLeft": 9
+      }
+    ]
   },
   {
     "id": "2",
@@ -134,7 +179,43 @@
     "backersCount": 56,
     "rewardsAvailable": 4,
     "rewardTiersClaimed": 2,
-    "minimumContribution": 200000
+    "minimumContribution": 200000,
+    "rewardTiers": [
+      {
+        "id": "tier-2-1",
+        "name": "Supporter",
+        "amountUZS": 200000,
+        "description": "Your name in the app credits and our monthly research newsletter.",
+        "estimatedDelivery": "2026-09-01"
+      },
+      {
+        "id": "tier-2-2",
+        "name": "Beta Access",
+        "amountUZS": 500000,
+        "description": "Six months of early access to the HealthAI screening app before public launch.",
+        "estimatedDelivery": "2026-10-15",
+        "quantityLimit": 300,
+        "slotsLeft": 187
+      },
+      {
+        "id": "tier-2-3",
+        "name": "Family Plan",
+        "amountUZS": 1500000,
+        "description": "A one-year family account (up to 5 members) with priority screening support.",
+        "estimatedDelivery": "2026-11-01",
+        "quantityLimit": 120,
+        "slotsLeft": 58
+      },
+      {
+        "id": "tier-2-4",
+        "name": "Clinic Partner",
+        "amountUZS": 8000000,
+        "description": "On-site pilot setup for one clinic, including staff training and three months of support.",
+        "estimatedDelivery": "2027-01-10",
+        "quantityLimit": 10,
+        "slotsLeft": 6
+      }
+    ]
   },
   {
     "id": "3",
@@ -152,6 +233,33 @@
     "fundsRaised": 4400000,
     "backersCount": 1247,
     "minimumContribution": 50000,
+    "rewardTiers": [
+      {
+        "id": "tier-3-1",
+        "name": "Friend of the Mission",
+        "amountUZS": 50000,
+        "description": "Sticker pack and a personalized impact report showing the meals your pledge helped rescue.",
+        "estimatedDelivery": "2026-08-15"
+      },
+      {
+        "id": "tier-3-2",
+        "name": "Zero-Waste Kit",
+        "amountUZS": 180000,
+        "description": "Branded tote bag and a reusable container set used by our partner restaurants.",
+        "estimatedDelivery": "2026-09-15",
+        "quantityLimit": 500,
+        "slotsLeft": 212
+      },
+      {
+        "id": "tier-3-3",
+        "name": "Community Hero",
+        "amountUZS": 1000000,
+        "description": "Sponsor 200 rescued meals in your name and get your logo featured in the app for a year.",
+        "estimatedDelivery": "2026-10-01",
+        "quantityLimit": 50,
+        "slotsLeft": 18
+      }
+    ],
     "videoURL": "https://www.youtube.com/watch?v=example3",
     "images": [
       "/images/startups/foodwaste.jpg"
@@ -250,6 +358,51 @@
     "backersCount": 38,
     "rewardsAvailable": 5,
     "rewardTiersClaimed": 1,
-    "minimumContribution": 250000
+    "minimumContribution": 250000,
+    "rewardTiers": [
+      {
+        "id": "tier-4-1",
+        "name": "Crypto Curious",
+        "amountUZS": 250000,
+        "description": "Our post-quantum cryptography whitepaper and an invite to a live Q&A webinar with the founders.",
+        "estimatedDelivery": "2026-09-01"
+      },
+      {
+        "id": "tier-4-2",
+        "name": "Password Vault",
+        "amountUZS": 600000,
+        "description": "A two-year personal license for our quantum-resistant password vault.",
+        "estimatedDelivery": "2026-10-15",
+        "quantityLimit": 400,
+        "slotsLeft": 233
+      },
+      {
+        "id": "tier-4-3",
+        "name": "Hardware Key",
+        "amountUZS": 1800000,
+        "description": "Our quantum-resistant USB security key with lifetime firmware updates.",
+        "estimatedDelivery": "2026-12-01",
+        "quantityLimit": 250,
+        "slotsLeft": 97
+      },
+      {
+        "id": "tier-4-4",
+        "name": "Team License",
+        "amountUZS": 4500000,
+        "description": "A 10-seat business license for two years, including onboarding support.",
+        "estimatedDelivery": "2026-12-01",
+        "quantityLimit": 60,
+        "slotsLeft": 31
+      },
+      {
+        "id": "tier-4-5",
+        "name": "Enterprise Pilot",
+        "amountUZS": 15000000,
+        "description": "A hardware security module pilot for your organization with hands-on integration support.",
+        "estimatedDelivery": "2027-03-01",
+        "quantityLimit": 8,
+        "slotsLeft": 5
+      }
+    ]
   }
 ]
