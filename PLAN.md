@@ -14,14 +14,16 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 
 ## Milestone 1 — Finish Important items (≈1–2 days)
 
-- [ ] **1.1 Create-wizard Step 6: "Company Documents" → "Reward Tiers" builder**
+- [x] **1.1 Create-wizard Step 6: "Company Documents" → "Reward Tiers" builder** (done 10 Jun 2026)
   Files: `web/app/founder/projects/create/page.tsx`, `_hooks/use-create-project-form.ts`, `_constants/project.constants.ts` (`CREATE_PROJECT_STEPS`), `_types/project.types.ts` (`CreateProjectFormData`: drop `equityForSale`/`pricePerPercent`/`valuation`/`documents`, add `rewardTiers[]`).
   Done when: creator can add/edit/remove tiers (name, amount UZS, description, estimated delivery, optional quantity limit); validation requires ≥1 tier; wizard step renamed.
-  *Note: doc 3.2 (Reward Tiers management page) builds on this — same tier model.*
+  *Note: doc 3.2 (Reward Tiers management page) builds on this — same tier model (`RewardTier` in `_types/project.types.ts`: id, name, amountUZS, description, estimatedDelivery, quantityLimit?, slotsLeft?).*
+  *Done notes: dead `CompanyDocument` type + `Project.documents` removed; success-modal copy moved to reward wording; wizard header + projects-list header "investors" → "supporters" (M0 leftovers); unsaved-tier-draft guard at submit; tsc + lint + prod build clean.*
 
-- [ ] **1.2 Wizard Step 4 "Funding Setup" — remove equity fields**
+- [~] **1.2 Wizard Step 4 "Funding Setup" — remove equity fields**
   Files: `create/page.tsx` (~line 429 "funding goals and equity structure", "Equity for Sale (%)" input), `use-create-project-form.ts` (valuation auto-calc).
   Done when: step only asks goal (UZS), deadline, and category; no equity wording anywhere in the wizard.
+  *Progress: equity input, valuation auto-calc, and equity wording already removed with 1.1 (forced by the type change); goal now validated as a positive number. Remaining: add campaign deadline + category inputs to Step 4.*
 
 - [ ] **1.3 Team placeholder photos → initial avatars** (doc F2.4)
   Files: `web/app/founder/projects/[id]/_components/project-team.tsx`, `web/app/supporter/projects/[id]/_components/project-team-section.tsx`, `leadership-team-section.tsx`.

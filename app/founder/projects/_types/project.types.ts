@@ -15,10 +15,10 @@ export interface Project {
   fullDescription?: string;
   team?: TeamMember[];
   milestones?: Milestone[];
-  documents?: CompanyDocument[];
   // Campaign info
   campaignEndDate?: string;
   // Reward-based fields
+  rewardTiers?: RewardTier[];
   backersCount?: number;
   minimumContribution?: number;
   rewardsAvailable?: number;
@@ -47,12 +47,23 @@ export interface Milestone {
   completion?: number;
 }
 
-export interface CompanyDocument {
+export interface RewardTier {
   id: string;
   name: string;
-  file: File | string; // File object or URL string
-  type: string; // e.g., "registration", "license", "tax", etc.
-  uploadedAt?: string;
+  amountUZS: number;
+  description: string;
+  estimatedDelivery: string; // ISO date string; displayed as month + year
+  quantityLimit?: number; // undefined = unlimited
+  slotsLeft?: number;
+}
+
+/** String-typed tier fields while being edited in the create wizard form */
+export interface RewardTierDraft {
+  name: string;
+  amountUZS: string;
+  description: string;
+  estimatedDelivery: string;
+  quantityLimit: string;
 }
 
 export interface CreateProjectFormData {
@@ -69,10 +80,6 @@ export interface CreateProjectFormData {
   team: TeamMember[];
   // Funding Setup
   fundingGoal: string;
-  equityForSale: string;
-  pricePerPercent: string;
-  // Auto-calculated valuation (mock)
-  valuation: number;
-  // Company Documents
-  documents: CompanyDocument[];
+  // Reward Tiers
+  rewardTiers: RewardTier[];
 }

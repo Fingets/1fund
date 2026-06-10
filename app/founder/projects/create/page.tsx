@@ -14,9 +14,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { toast } from "sonner";
 import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/utils/icon-mapping";
+import { formatCurrency } from "@/utils/format";
 import ConfirmationModal from "@/components/ui/confirmation-modal";
 import {
   CreateProjectHeader,
@@ -38,8 +38,9 @@ export default function CreateProjectPage() {
     milestones,
     newMilestone,
     setNewMilestone,
-    selectedDocumentType,
-    setSelectedDocumentType,
+    newTier,
+    setNewTier,
+    editingTierId,
     loading,
     handleInputChange,
     addTeamMember,
@@ -48,14 +49,17 @@ export default function CreateProjectPage() {
     removeMilestone,
     handleImageUpload,
     handleTeamMemberImageUpload,
-    handleDocumentUpload,
-    removeDocument,
+    saveTier,
+    editTier,
+    cancelTierEdit,
+    removeTier,
     addTag,
     removeTag,
     handleNext,
     handlePrevious,
     handleSubmit,
     handleSuccessConfirm,
+    handleSuccessClose,
   } = useCreateProjectForm();
 
   return (
@@ -426,7 +430,7 @@ export default function CreateProjectPage() {
             <div>
               <h2 className="text-2xl font-semibold mb-2">Funding Setup</h2>
               <p className="text-sm text-[var(--muted)]">
-                Define your funding goals and equity structure
+                Define your funding goal
               </p>
             </div>
 
@@ -435,29 +439,9 @@ export default function CreateProjectPage() {
               type="number"
               value={formData.fundingGoal}
               onChange={(value) => handleInputChange("fundingGoal", value)}
-              placeholder="500000"
+              placeholder="50000000"
               required
             />
-
-            <Input
-              label="Equity for Sale (%)"
-              type="number"
-              value={formData.equityForSale}
-              onChange={(value) => handleInputChange("equityForSale", value)}
-              placeholder="15"
-              required
-            />
-
-            {formData.valuation > 0 && (
-              <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50">
-                <div className="text-sm text-[var(--muted)] mb-1">
-                  Auto-calculated Valuation (Mock)
-                </div>
-                <div className="text-2xl font-bold text-[var(--foreground)]">
-                  ${formData.valuation.toLocaleString()}
-                </div>
-              </div>
-            )}
           </div>
         )}
 
@@ -551,113 +535,158 @@ export default function CreateProjectPage() {
           </div>
         )}
 
-        {/* Step 6: Company Documents */}
+        {/* Step 6: Reward Tiers */}
         {currentStep === 6 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-semibold mb-2">Company Documents</h2>
+              <h2 className="text-2xl font-semibold mb-2">Reward Tiers</h2>
               <p className="text-sm text-[var(--muted)]">
-                Upload your company registration documents to verify your startup is registered with the Uzbekistan government. We will review these documents before your project goes live.
+                Define what supporters receive for their pledge. Add at least
+                one tier — each tier needs a pledge amount and a reward you can
+                deliver if your campaign succeeds.
               </p>
             </div>
 
             <div className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
-                  Document Type <span className="text-red-500">*</span>
-                </label>
-                <select
-                  value={selectedDocumentType}
-                  onChange={(e) => setSelectedDocumentType(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
-                >
-                  <option value="">Select document type</option>
-                  <option value="registration">Company Registration Certificate</option>
-                  <option value="license">Business License</option>
-                  <option value="tax">Tax Registration Document</option>
-                  <option value="charter">Company Charter</option>
-                  <option value="other">Other Official Document</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
-                  Upload Document <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="file"
-                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                  className="hidden"
-                  id="document-upload"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      handleDocumentUpload(file, selectedDocumentType);
-                      // Reset file input
-                      e.target.value = "";
-                    }
-                  }}
+              <div className="grid md:grid-cols-2 gap-4">
+                <Input
+                  label="Tier Name"
+                  value={newTier.name}
+                  onChange={(value) => setNewTier({ ...newTier, name: value })}
+                  required
+                  placeholder="e.g., Early Bird"
                 />
-                <label
-                  htmlFor="document-upload"
-                  className="w-full rounded-xl border-2 border-dashed border-[var(--border)] bg-[var(--background)] px-4 py-8 text-center hover:border-[var(--accent)] transition-colors cursor-pointer block"
-                >
-                  <Icon
-                    name="products"
-                    size={32}
-                    className="mx-auto mb-2 text-[var(--muted)]"
-                  />
-                  <p className="text-sm text-[var(--muted)]">
-                    Click to upload document
-                  </p>
-                  <p className="text-xs text-[var(--muted)] mt-1">
-                    PDF, DOC, DOCX, JPG, PNG up to 10MB
-                  </p>
+                <Input
+                  label="Pledge Amount (UZS)"
+                  type="number"
+                  value={newTier.amountUZS}
+                  onChange={(value) =>
+                    setNewTier({ ...newTier, amountUZS: value })
+                  }
+                  required
+                  placeholder="150000"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                  Reward Description <span className="text-red-500">*</span>
                 </label>
+                <textarea
+                  value={newTier.description}
+                  onChange={(e) =>
+                    setNewTier({ ...newTier, description: e.target.value })
+                  }
+                  rows={2}
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+                  placeholder="What does a supporter get at this tier? e.g., One product unit + early access"
+                />
+              </div>
+              <div className="grid md:grid-cols-2 gap-4">
+                <Input
+                  label="Estimated Delivery"
+                  type="date"
+                  value={newTier.estimatedDelivery}
+                  onChange={(value) =>
+                    setNewTier({ ...newTier, estimatedDelivery: value })
+                  }
+                  required
+                />
+                <Input
+                  label="Quantity Limit (optional)"
+                  type="number"
+                  value={newTier.quantityLimit}
+                  onChange={(value) =>
+                    setNewTier({ ...newTier, quantityLimit: value })
+                  }
+                  placeholder="Leave empty for unlimited"
+                />
+              </div>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={saveTier}
+                  className="px-4 py-2 rounded-xl border border-[var(--border)] hover:bg-[var(--background)] transition-colors text-sm font-medium"
+                >
+                  {editingTierId ? "Update Tier" : "Add Reward Tier"}
+                </button>
+                {editingTierId && (
+                  <button
+                    type="button"
+                    onClick={cancelTierEdit}
+                    className="px-4 py-2 rounded-xl text-[var(--muted)] hover:text-[var(--foreground)] transition-colors text-sm font-medium"
+                  >
+                    Cancel
+                  </button>
+                )}
               </div>
             </div>
 
-            {formData.documents.length > 0 && (
+            {formData.rewardTiers.length > 0 ? (
               <div className="space-y-3 pt-4 border-t border-[var(--border)]">
                 <div className="text-sm font-medium text-[var(--foreground)] mb-2">
-                  Uploaded Documents ({formData.documents.length})
+                  Reward Tiers ({formData.rewardTiers.length})
                 </div>
-                {formData.documents.map((doc) => (
+                {formData.rewardTiers.map((tier) => (
                   <div
-                    key={doc.id}
-                    className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 flex items-center justify-between"
+                    key={tier.id}
+                    className={`p-4 rounded-xl border bg-[var(--background)]/50 flex items-start justify-between gap-4 ${
+                      editingTierId === tier.id
+                        ? "border-[var(--accent)]"
+                        : "border-[var(--border)]"
+                    }`}
                   >
-                    <div className="flex items-center gap-3 flex-1 min-w-0">
-                      <Icon
-                        name="products"
-                        size={20}
-                        className="text-[var(--muted)] flex-shrink-0"
-                      />
-                      <div className="flex-1 min-w-0">
-                        <div className="font-medium text-[var(--foreground)] truncate">
-                          {doc.name}
-                        </div>
-                        <div className="text-xs text-[var(--muted)] capitalize">
-                          {doc.type.replace("_", " ")}
-                        </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="font-semibold text-[var(--foreground)]">
+                          {tier.name}
+                        </span>
+                        <span className="text-sm font-medium text-[var(--accent)]">
+                          {formatCurrency(tier.amountUZS)}
+                        </span>
+                      </div>
+                      <div className="text-sm text-[var(--muted)] mt-1">
+                        {tier.description}
+                      </div>
+                      <div className="text-xs text-[var(--muted)] mt-2">
+                        Estimated delivery:{" "}
+                        {new Date(
+                          `${tier.estimatedDelivery}T00:00:00`
+                        ).toLocaleDateString("en-US", {
+                          month: "long",
+                          year: "numeric",
+                        })}{" "}
+                        ·{" "}
+                        {tier.quantityLimit
+                          ? `Limited to ${tier.quantityLimit}`
+                          : "Unlimited"}
                       </div>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => removeDocument(doc.id)}
-                      className="p-2 rounded-lg hover:bg-[var(--surface)] transition-colors flex-shrink-0"
-                    >
-                      <Icon name="trash" size={18} />
-                    </button>
+                    <div className="flex items-center gap-1 flex-shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => editTier(tier.id)}
+                        className="p-2 rounded-lg hover:bg-[var(--surface)] transition-colors"
+                        aria-label={`Edit tier ${tier.name}`}
+                      >
+                        <Icon name="edit" size={18} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => removeTier(tier.id)}
+                        className="p-2 rounded-lg hover:bg-[var(--surface)] transition-colors"
+                        aria-label={`Remove tier ${tier.name}`}
+                      >
+                        <Icon name="trash" size={18} />
+                      </button>
+                    </div>
                   </div>
                 ))}
               </div>
-            )}
-
-            {formData.documents.length === 0 && (
+            ) : (
               <div className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50">
                 <p className="text-sm text-[var(--muted)] text-center">
-                  No documents uploaded yet. Please upload at least one company registration document.
+                  No reward tiers yet. Add at least one tier supporters can
+                  pledge for.
                 </p>
               </div>
             )}
@@ -676,24 +705,24 @@ export default function CreateProjectPage() {
 
       <ConfirmationModal
         open={showSuccessModal}
-        onCancel={() => {}}
+        onCancel={handleSuccessClose}
         onConfirm={handleSuccessConfirm}
         title="Project Submitted Successfully"
         description={
           <div className="space-y-3">
             <p>
-              Your project has been submitted successfully! We have received your company documents and project details.
+              Your project has been submitted successfully! We have received your campaign details and reward tiers.
             </p>
             <div className="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)]">
               <p className="text-sm font-medium text-[var(--foreground)] mb-1">
                 ⚠️ Important Notice
               </p>
               <p className="text-sm text-[var(--muted)]">
-                Your project is currently under review. Our team will verify your company registration documents with the Uzbekistan government to ensure authenticity. Once approved, your project will be available on the website and dashboard for investors to view.
+                Your project is currently under review. Our team will check your campaign details and reward tiers to make sure they meet our guidelines. Once approved, your project will be available on the website and dashboard for supporters to view.
               </p>
             </div>
             <p className="text-sm text-[var(--muted)]">
-              You can check the status of your project in the "Submitted" section of your projects list. We'll notify you once the review is complete.
+              You can check the status of your project in the &quot;Submitted&quot; section of your projects list. We&apos;ll notify you once the review is complete.
             </p>
           </div>
         }

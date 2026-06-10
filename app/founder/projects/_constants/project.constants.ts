@@ -20,5 +20,5 @@ export const CREATE_PROJECT_STEPS = [
   { number: 3, title: "Team" },
   { number: 4, title: "Funding Setup" },
   { number: 5, title: "Milestones" },
-  { number: 6, title: "Company Documents" },
+  { number: 6, title: "Reward Tiers" },
 ] as const;

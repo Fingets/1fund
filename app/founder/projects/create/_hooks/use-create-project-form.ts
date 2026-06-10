@@ -10,7 +10,8 @@ import type {
   CreateProjectFormData,
   TeamMember,
   Milestone,
-  CompanyDocument,
+  RewardTier,
+  RewardTierDraft,
 } from "../../_types/project.types";
 
 const initialFormData: CreateProjectFormData = {
@@ -23,10 +24,15 @@ const initialFormData: CreateProjectFormData = {
   images: [],
   team: [],
   fundingGoal: "",
-  equityForSale: "",
-  pricePerPercent: "",
-  valuation: 0,
-  documents: [],
+  rewardTiers: [],
+};
+
+const emptyTierDraft: RewardTierDraft = {
+  name: "",
+  amountUZS: "",
+  description: "",
+  estimatedDelivery: "",
+  quantityLimit: "",
 };
 
 export function useCreateProjectForm() {
@@ -50,26 +56,12 @@ export function useCreateProjectForm() {
     description: "",
     deadline: "",
   });
-  const [selectedDocumentType, setSelectedDocumentType] = useState<string>("");
+  const [newTier, setNewTier] = useState<RewardTierDraft>(emptyTierDraft);
+  const [editingTierId, setEditingTierId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleInputChange = (field: string, value: string | number) => {
-    setFormData((prev) => {
-      const updated = { ...prev, [field]: value };
-      // Auto-calculate valuation when funding goal or equity changes
-      if (field === "fundingGoal" || field === "equityForSale") {
-        const goal =
-          field === "fundingGoal" ? Number(value) : Number(prev.fundingGoal);
-        const equity =
-          field === "equityForSale"
-            ? Number(value)
-            : Number(prev.equityForSale);
-        if (goal && equity && equity > 0) {
-          updated.valuation = Math.round((goal / equity) * 100);
-        }
-      }
-      return updated;
-    });
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const addTeamMember = () => {
@@ -139,31 +131,85 @@ export function useCreateProjectForm() {
     );
   };
 
-  const handleDocumentUpload = (file: File, type: string) => {
-    if (!type) {
-      toast.error("Please select a document type first");
+  const saveTier = () => {
+    const name = newTier.name.trim();
+    const description = newTier.description.trim();
+    const amount = Number(newTier.amountUZS);
+
+    if (!name) {
+      toast.error("Tier name is required");
       return;
     }
-    const document: CompanyDocument = {
-      id: Date.now().toString(),
-      name: file.name,
-      file: file,
-      type: type,
-      uploadedAt: new Date().toISOString(),
+    if (
+      !newTier.amountUZS ||
+      !Number.isInteger(amount) ||
+      amount <= 0
+    ) {
+      toast.error("Pledge amount must be a whole number of UZS greater than 0");
+      return;
+    }
+    if (!description) {
+      toast.error("Reward description is required");
+      return;
+    }
+    if (!newTier.estimatedDelivery) {
+      toast.error("Estimated delivery date is required");
+      return;
+    }
+    let quantityLimit: number | undefined;
+    if (newTier.quantityLimit.trim()) {
+      const limit = Number(newTier.quantityLimit);
+      if (!Number.isInteger(limit) || limit <= 0) {
+        toast.error("Quantity limit must be a positive whole number");
+        return;
+      }
+      quantityLimit = limit;
+    }
+
+    const tier: RewardTier = {
+      id: editingTierId ?? Date.now().toString(),
+      name,
+      amountUZS: amount,
+      description,
+      estimatedDelivery: newTier.estimatedDelivery,
+      quantityLimit,
     };
     setFormData((prev) => ({
       ...prev,
-      documents: [...prev.documents, document],
+      rewardTiers: editingTierId
+        ? prev.rewardTiers.map((t) => (t.id === editingTierId ? tier : t))
+        : [...prev.rewardTiers, tier],
     }));
-    setSelectedDocumentType(""); // Reset document type after upload
-    toast.success(`Document "${file.name}" uploaded (Mock)`);
+    setNewTier(emptyTierDraft);
+    setEditingTierId(null);
   };
 
-  const removeDocument = (id: string) => {
+  const editTier = (id: string) => {
+    const tier = formData.rewardTiers.find((t) => t.id === id);
+    if (!tier) return;
+    setNewTier({
+      name: tier.name,
+      amountUZS: String(tier.amountUZS),
+      description: tier.description,
+      estimatedDelivery: tier.estimatedDelivery,
+      quantityLimit: tier.quantityLimit != null ? String(tier.quantityLimit) : "",
+    });
+    setEditingTierId(id);
+  };
+
+  const cancelTierEdit = () => {
+    setNewTier(emptyTierDraft);
+    setEditingTierId(null);
+  };
+
+  const removeTier = (id: string) => {
     setFormData((prev) => ({
       ...prev,
-      documents: prev.documents.filter((doc) => doc.id !== id),
+      rewardTiers: prev.rewardTiers.filter((t) => t.id !== id),
     }));
+    if (editingTierId === id) {
+      cancelTierEdit();
+    }
   };
 
   const addTag = (tag: string) => {
@@ -194,12 +240,16 @@ export function useCreateProjectForm() {
         return true; // Media is optional
       case 3:
         return true; // Team is optional
-      case 4:
-        return !!(formData.fundingGoal && formData.equityForSale);
+      case 4: {
+        const goal = Number(formData.fundingGoal);
+        return (
+          formData.fundingGoal !== "" && Number.isFinite(goal) && goal > 0
+        );
+      }
       case 5:
         return true; // Milestones are optional
       case 6:
-        return formData.documents.length > 0; // At least one document required
+        return formData.rewardTiers.length > 0; // At least one reward tier required
       default:
         return false;
     }
@@ -218,8 +268,17 @@ export function useCreateProjectForm() {
   };
 
   const handleSubmit = async () => {
+    const tierDraftDirty = Object.values(newTier).some(
+      (value) => value.trim() !== ""
+    );
+    if (tierDraftDirty) {
+      toast.error(
+        'You have an unsaved reward tier — click "Add Reward Tier" or clear the form first'
+      );
+      return;
+    }
     if (!validateStep(currentStep)) {
-      toast.error("Please complete all required fields");
+      toast.error("Add at least one reward tier before submitting");
       return;
     }
 
@@ -228,7 +287,7 @@ export function useCreateProjectForm() {
       // Simulate API call - in real app, this would create project with status "Submitted"
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setShowSuccessModal(true);
-    } catch (error) {
+    } catch {
       toast.error("Failed to create project");
     } finally {
       setLoading(false);
@@ -240,6 +299,10 @@ export function useCreateProjectForm() {
     router.push("/founder/projects");
   };
 
+  const handleSuccessClose = () => {
+    setShowSuccessModal(false);
+  };
+
   return {
     currentStep,
     showSuccessModal,
@@ -249,8 +312,9 @@ export function useCreateProjectForm() {
     milestones,
     newMilestone,
     setNewMilestone,
-    selectedDocumentType,
-    setSelectedDocumentType,
+    newTier,
+    setNewTier,
+    editingTierId,
     loading,
     handleInputChange,
     addTeamMember,
@@ -259,8 +323,10 @@ export function useCreateProjectForm() {
     removeMilestone,
     handleImageUpload,
     handleTeamMemberImageUpload,
-    handleDocumentUpload,
-    removeDocument,
+    saveTier,
+    editTier,
+    cancelTierEdit,
+    removeTier,
     addTag,
     removeTag,
     validateStep,
@@ -268,5 +334,6 @@ export function useCreateProjectForm() {
     handlePrevious,
     handleSubmit,
     handleSuccessConfirm,
+    handleSuccessClose,
   };
 }

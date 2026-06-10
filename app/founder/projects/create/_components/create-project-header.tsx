@@ -9,7 +9,7 @@ export function CreateProjectHeader() {
         Create New Project
       </h1>
       <p className="text-base md:text-lg text-[var(--muted)] max-w-3xl leading-relaxed">
-        Share your startup vision and start raising funds from investors.
+        Share your idea and start raising funds from supporters.
       </p>
     </div>
   );

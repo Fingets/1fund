@@ -16,7 +16,7 @@ interface ProjectsHeaderProps {
 
 export function ProjectsHeader({
   title = "My Projects",
-  description = "Manage your startup projects, track funding progress, and connect with investors.",
+  description = "Manage your startup projects, track funding progress, and connect with supporters.",
 }: ProjectsHeaderProps) {
   return (
     <div className="flex items-center justify-between">
