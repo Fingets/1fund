@@ -8,7 +8,6 @@ export { SettingsTabs } from "./settings-tabs";
 export { ToggleSwitch } from "./toggle-switch";
 export { ChangePasswordForm } from "./change-password-form";
 export { SecurityPreferencesForm } from "./security-preferences-form";
-export { NotificationPreferencesForm } from "./notification-preferences-form";
 export { SecurityTabContent } from "./security-tab-content";
 export { PreferencesTabContent } from "./preferences-tab-content";
 export { VerificationTabContent } from "./verification-tab-content";

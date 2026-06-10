@@ -26,7 +26,6 @@ import {
   MarketPositionSection,
   MilestonesSection,
   StrategicRoadmapSection,
-  LeadershipTeamSection,
   ProjectVideoSection,
   ProjectTeamSection,
 } from "./_components";

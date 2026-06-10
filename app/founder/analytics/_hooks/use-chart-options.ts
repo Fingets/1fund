@@ -147,7 +147,7 @@ export const CHART_COLORS = {
     fill: "#E3F2FD",
     point: "#64B5F6",
   },
-  investors: {
+  supporters: {
     line: "#81C784",
     fill: "#C8E6C9",
     point: "#66BB6A",

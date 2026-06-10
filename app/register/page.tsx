@@ -34,8 +34,6 @@ export default function RegisterPage() {
           router.replace("/founder/dashboard");
         } else if (userRole === "supporter") {
           router.replace("/supporter/dashboard");
-        } else if (userRole === "admin" || userRole === "administrator") {
-          router.replace("/admin/dashboard");
         }
       } catch (e) {
         localStorage.removeItem("auth");

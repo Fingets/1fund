@@ -12,6 +12,5 @@ export { PledgeModal } from "./pledge-modal";
 export { MarketPositionSection } from "./market-position-section";
 export { MilestonesSection } from "./milestones-section";
 export { StrategicRoadmapSection } from "./strategic-roadmap-section";
-export { LeadershipTeamSection } from "./leadership-team-section";
 export { ProjectVideoSection } from "./project-video-section";
 export { ProjectTeamSection } from "./project-team-section";

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-1Fund — a frontend-only MVP for a startup-investing marketplace. Next.js 16 (App Router) + React 19 + TypeScript (strict) + Tailwind CSS v4. There is **no real backend**: data comes from JSON files in `mock/`, and "auth" is faked. Two user roles are actually built — **founder** and **investor**.
+1Fund — a frontend-only MVP for a reward-based, all-or-nothing crowdfunding platform (UZS currency; if a campaign misses its funding goal by the deadline, all pledges are refunded). Next.js 16 (App Router) + React 19 + TypeScript (strict) + Tailwind CSS v4. There is **no real backend**: data comes from JSON files in `mock/`, and "auth" is faked. Two user roles are actually built — **founder** (campaign creator) and **supporter** (pledger). The working roadmap is `PLAN.md`.
 
 ## Commands
 
@@ -44,7 +44,7 @@ app/<role>/<feature>/
 
 ### Two distinct data-flow patterns (important)
 
-1. **Direct mock import (the common case).** Most feature pages get data from a `_hooks/use-*-data.ts` hook that imports a `mock/*.json` file and returns it through `useMemo`. No network, no loading/error states. These hooks are the intended swap point for a future real API.
+1. **Direct mock import (the common case).** Most feature pages get data from a `_hooks/use-*-data.ts` hook that imports a `mock/*.json` file (e.g. `founderProjects.json`, `supporterDashboard.json`, `supporterPledges.json`, `projectSupporters.json`, `pledgeHistory.json`) and returns it through `useMemo`. No network, no loading/error states. These hooks are the intended swap point for a future real API.
 
 2. **Mock API routes (auth + users only).** `services/*` call `apiFetch` (`services/api-client.ts`) → `app/api/mock/**/route.ts`. These handlers use `runtime = "nodejs"` and read/**write** the JSON files in `mock/` via `fs`. The `useFetch` hook (`hooks/use-fetch.ts`) wraps these for client components.
 
@@ -68,7 +68,7 @@ Pure CSS variables defined in `app/globals.css` (`--background`, `--foreground`,
 
 ## Gotchas / dead references
 
-- **`constants/routes.ts` is stale** — it points at `/admin/*` and `/users`, and `login`/`register` redirect `admin` roles to `/admin/dashboard`, but **there is no `app/admin` directory**. Don't trust it as a source of truth for routes; the real routes are under `app/founder` and `app/investor`.
-- **`freelancer-*` components/constants exist but have no routes** (`components/ui/freelancer-*`, `constants/freelancer-nav.ts`) — leftover scaffolding.
-- **`package.json` `name` is `"admin"`** — also a leftover; ignore it.
+- **`package.json` `name` is `"admin"`** — a leftover from scaffolding; ignore it. (The admin/freelancer/equity-era dead code — `constants/routes.ts`, `constants/nav.ts`, `freelancer-*`, `admin-shell`, `client-shell`, old landing `navbar`/`footer`/`cta-section`/`how-it-works`/`role-selection` — was deleted in the Milestone 1 cleanup; the real routes are only `app/founder/*` and `app/supporter/*`.)
+- **`components/landing/how-it-works.tsx` does not exist yet** — PLAN.md task 2.1 will create it for the reward model; the landing nav has no "How It Works" anchor until then.
 - The mock API routes write to JSON on disk, which won't work on a read-only/serverless filesystem (e.g. Vercel). Fine for local dev only.
+- Legal pages (`terms-conditions`, `privacy-policy`, `code-of-conduct`) carry a `NOTE (launch checklist)` doc comment above the page component: final wording needs lawyer review before launch.

@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
 import ConfirmationModal from "@/components/ui/confirmation-modal";
+import { InitialAvatar } from "@/components/ui/initial-avatar";
 import {
   CreateProjectHeader,
   ProgressSteps,
@@ -376,15 +377,20 @@ export default function CreateProjectPage() {
                     key={index}
                     className="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 flex items-start gap-4"
                   >
-                    {member.image && (
-                      <div className="flex-shrink-0">
+                    <div className="flex-shrink-0">
+                      {member.image ? (
                         <img
                           src={member.image}
                           alt={member.name}
                           className="w-16 h-16 rounded-full object-cover border-2 border-[var(--border)]"
                         />
-                      </div>
-                    )}
+                      ) : (
+                        <InitialAvatar
+                          name={member.name}
+                          className="w-16 h-16 text-2xl"
+                        />
+                      )}
+                    </div>
                     <div className="flex-1 min-w-0">
                       <div className="font-semibold text-[var(--foreground)]">
                         {member.name}

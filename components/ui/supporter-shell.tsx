@@ -25,7 +25,7 @@ export default function InvestorShell({
     }
 
     if (auth) {
-      // Check if user is actually an investor
+      // Check if user is actually a supporter
       try {
         const authData = JSON.parse(auth);
         const userRole = authData?.user?.role?.toLowerCase();

@@ -8,7 +8,6 @@ export { ProjectFundingProgress } from "./project-funding-progress";
 export { ProjectDescription } from "./project-description";
 export { ProjectTeam } from "./project-team";
 export { ProjectMilestones } from "./project-milestones";
-export { ProjectActions } from "./project-actions";
 export { ProjectTabs } from "./project-tabs";
 export { ProjectOverviewTab } from "./project-overview-tab";
 export { ProjectAnalyticsTab } from "./project-analytics-tab";

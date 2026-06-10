@@ -126,11 +126,11 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
         {
           label: "Supporters",
           data: supportersOverTime.map((item) => item.count),
-          borderColor: CHART_COLORS.investors.line,
-          backgroundColor: CHART_COLORS.investors.fill,
+          borderColor: CHART_COLORS.supporters.line,
+          backgroundColor: CHART_COLORS.supporters.fill,
           tension: 0.4,
           pointRadius: 4,
-          pointBackgroundColor: CHART_COLORS.investors.point,
+          pointBackgroundColor: CHART_COLORS.supporters.point,
           pointBorderColor: "#fff",
           pointBorderWidth: 2,
           fill: true,
@@ -147,7 +147,7 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
           data: tierBreakdown.map((item) => item.value),
           backgroundColor: [
             CHART_COLORS.funding.line,
-            CHART_COLORS.investors.line,
+            CHART_COLORS.supporters.line,
             "#f59e0b",
             "#8b5cf6",
             "#ec4899",

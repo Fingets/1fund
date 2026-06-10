@@ -31,8 +31,6 @@ export default function LoginPage() {
           router.replace("/founder/dashboard");
         } else if (role === "supporter") {
           router.replace("/supporter/dashboard");
-        } else if (role === "admin" || role === "administrator") {
-          router.replace("/admin/dashboard");
         }
       } catch (e) {
         localStorage.removeItem("auth");
@@ -84,8 +82,6 @@ export default function LoginPage() {
         router.push("/founder/dashboard");
       } else if (role === "supporter") {
         router.push("/supporter/dashboard");
-      } else if (role === "admin" || role === "administrator") {
-        router.push("/admin/dashboard");
       } else {
         router.push("/");
       }
