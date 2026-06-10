@@ -7,6 +7,7 @@ import HowItWorks from "@/components/landing/how-it-works";
 import StatsBar from "@/components/landing/stats-bar";
 import WhyChooseUs from "@/components/landing/why-choose-us";
 import FeaturedStartups from "@/components/landing/featured-startups";
+import CategoriesGrid from "@/components/landing/categories-grid";
 import Testimonials from "@/components/landing/testimonials";
 import StartCampaignCTA from "@/components/landing/start-campaign-cta";
 import FAQSection from "@/components/landing/faq-section";
@@ -32,6 +33,7 @@ export default function Home() {
             <StatsBar />
             <WhyChooseUs />
             <FeaturedStartups />
+            <CategoriesGrid />
             <Testimonials />
             <StartCampaignCTA />
             <FAQSection />

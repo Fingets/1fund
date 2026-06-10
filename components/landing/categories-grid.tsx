@@ -1,83 +1,43 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { Icon } from "@/utils/icon-mapping";
+import {
+  Cpu,
+  UtensilsCrossed,
+  Shirt,
+  GraduationCap,
+  HeartHandshake,
+  Palette,
+  type LucideIcon,
+} from "lucide-react";
+import projectsData from "@/mock/projects.json";
+import {
+  PROJECT_CATEGORIES,
+  type ProjectCategory,
+} from "@/constants/categories";
 
-const categories = [
-  {
-    name: "Web Development",
-    icon: "dashboard",
-    count: 124,
-    color: "from-blue-500/20 to-cyan-500/20",
-  },
-  {
-    name: "Mobile Apps",
-    icon: "dashboard",
-    count: 89,
-    color: "from-purple-500/20 to-pink-500/20",
-  },
-  {
-    name: "UI/UX Design",
-    icon: "dashboard",
-    count: 156,
-    color: "from-pink-500/20 to-rose-500/20",
-  },
-  {
-    name: "Copywriting",
-    icon: "dashboard",
-    count: 78,
+// Presentational metadata for each canonical category
+const categoryMeta: Record<
+  ProjectCategory,
+  { icon: LucideIcon; color: string }
+> = {
+  Tech: { icon: Cpu, color: "from-blue-500/20 to-cyan-500/20" },
+  "Food & Drink": {
+    icon: UtensilsCrossed,
     color: "from-orange-500/20 to-amber-500/20",
   },
-  {
-    name: "Data Analyst",
-    icon: "dashboard",
-    count: 45,
-    color: "from-green-500/20 to-emerald-500/20",
-  },
-  {
-    name: "Virtual Assistant",
-    icon: "dashboard",
-    count: 92,
+  Fashion: { icon: Shirt, color: "from-pink-500/20 to-rose-500/20" },
+  Education: {
+    icon: GraduationCap,
     color: "from-indigo-500/20 to-blue-500/20",
   },
-  {
-    name: "Graphic Design",
-    icon: "dashboard",
-    count: 134,
-    color: "from-red-500/20 to-orange-500/20",
+  "Social Impact": {
+    icon: HeartHandshake,
+    color: "from-green-500/20 to-emerald-500/20",
   },
-  {
-    name: "Marketing",
-    icon: "dashboard",
-    count: 167,
-    color: "from-teal-500/20 to-cyan-500/20",
-  },
-  {
-    name: "Video Editing",
-    icon: "dashboard",
-    count: 56,
-    color: "from-violet-500/20 to-purple-500/20",
-  },
-  {
-    name: "SEO Specialist",
-    icon: "dashboard",
-    count: 73,
-    color: "from-yellow-500/20 to-orange-500/20",
-  },
-  {
-    name: "Content Writing",
-    icon: "dashboard",
-    count: 98,
-    color: "from-cyan-500/20 to-blue-500/20",
-  },
-  {
-    name: "Project Management",
-    icon: "dashboard",
-    count: 61,
-    color: "from-emerald-500/20 to-teal-500/20",
-  },
-];
+  Creative: { icon: Palette, color: "from-violet-500/20 to-purple-500/20" },
+};
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -90,90 +50,104 @@ const containerVariants = {
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 30, scale: 0.9 },
+  hidden: { opacity: 0, y: 30 },
   visible: {
     opacity: 1,
     y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.5,
-      ease: [0.22, 1, 0.36, 1],
-    },
+    transition: { duration: 0.5 },
   },
 };
 
 export default function CategoriesGrid() {
+  // Live campaign counts from the same mock data the browse page uses
+  const campaignCounts = (projectsData as { category?: string }[]).reduce(
+    (counts, project) => {
+      if (project.category) {
+        counts[project.category] = (counts[project.category] || 0) + 1;
+      }
+      return counts;
+    },
+    {} as Record<string, number>,
+  );
+
   return (
-    <section className="py-20 md:py-32 bg-[var(--background)] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-[var(--foreground)] mb-4">
-            Explore{" "}
-            <span className="bg-gradient-to-r from-[var(--accent)] to-[var(--accent)]/70 bg-clip-text text-transparent">
-              Job Categories
+    <section className="py-20 md:py-32 bg-[var(--background)]">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Top Section: Label and Heading */}
+        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-12">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6 }}
+            className="flex items-center gap-2"
+          >
+            <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
+            <span className="text-base md:text-lg font-semibold text-[var(--foreground)]">
+              Categories
             </span>
-          </h2>
-          <p className="text-lg md:text-xl text-[var(--muted)] max-w-2xl mx-auto">
-            Discover opportunities across different fields and find the perfect
-            match for your skills
-          </p>
-        </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: "-100px" }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-[var(--foreground)] leading-tight text-right">
+              Find campaigns you care about.
+            </h2>
+          </motion.div>
+        </div>
 
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6"
         >
-          {categories.map((category) => (
-            <motion.div
-              key={category.name}
-              variants={itemVariants as unknown as Variants}
-            >
-              <Link
-                href={`/jobs?category=${encodeURIComponent(category.name)}`}
-                className="group block"
-              >
-                <motion.div
-                  whileHover={{ y: -8, scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="relative rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden"
-                >
-                  {/* Gradient background on hover */}
-                  <motion.div
-                    className={`absolute inset-0 bg-gradient-to-br ${category.color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
-                  />
+          {PROJECT_CATEGORIES.map((category) => {
+            const { icon: CategoryIcon, color } = categoryMeta[category];
+            const count = campaignCounts[category] || 0;
 
-                  <div className="relative flex flex-col items-center text-center">
-                    <motion.div
-                      whileHover={{ rotate: [0, -10, 10, -10, 0] }}
-                      transition={{ duration: 0.5 }}
-                      className="h-16 w-16 rounded-2xl bg-gradient-to-br from-[var(--accent)]/20 to-[var(--accent)]/10 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300"
-                    >
-                      <Icon
-                        name={category.icon}
-                        size={32}
-                        className="text-[var(--accent)]"
-                      />
-                    </motion.div>
-                    <h3 className="font-bold text-lg text-[var(--foreground)] mb-2 group-hover:text-[var(--accent)] transition-colors">
-                      {category.name}
-                    </h3>
-                    <p className="text-sm font-medium text-[var(--muted)]">
-                      {category.count} jobs
-                    </p>
-                  </div>
-                </motion.div>
-              </Link>
-            </motion.div>
-          ))}
+            return (
+              <motion.div key={category} variants={itemVariants}>
+                <Link
+                  href={`/supporter/projects?category=${encodeURIComponent(category)}`}
+                  className="group block h-full"
+                >
+                  <motion.div
+                    whileHover={{ y: -6 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="relative h-full rounded-2xl border border-[var(--border)] bg-white p-6 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden"
+                  >
+                    {/* Gradient background on hover */}
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-br ${color} opacity-0 group-hover:opacity-100 transition-opacity duration-300`}
+                    />
+
+                    <div className="relative flex flex-col items-center text-center gap-3">
+                      <div className="h-12 w-12 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <CategoryIcon
+                          size={24}
+                          className="text-[var(--foreground)]"
+                        />
+                      </div>
+                      <h3 className="font-semibold text-sm md:text-base text-[var(--foreground)]">
+                        {category}
+                      </h3>
+                      <p className="text-xs text-[var(--muted)]">
+                        {count > 0
+                          ? `${count} campaign${count !== 1 ? "s" : ""}`
+                          : "Explore"}
+                      </p>
+                    </div>
+                  </motion.div>
+                </Link>
+              </motion.div>
+            );
+          })}
         </motion.div>
       </div>
     </section>

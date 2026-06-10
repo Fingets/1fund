@@ -4,6 +4,7 @@
  */
 
 import { useMemo, useState } from "react";
+import { PROJECT_CATEGORIES } from "@/constants/categories";
 import type { Project, ProjectFilterState } from "../_types/project.types";
 
 const initialFilterState: ProjectFilterState = {
@@ -31,18 +32,19 @@ function getCampaignStatus(project: Project): string {
 
 /**
  * Hook to manage campaign filtering
+ * @param initialCategory preselected category (e.g. from a landing-page link)
  */
-export function useProjectsFilter(projects: Project[]) {
-  const [filters, setFilters] =
-    useState<ProjectFilterState>(initialFilterState);
+export function useProjectsFilter(projects: Project[], initialCategory = "") {
+  const [filters, setFilters] = useState<ProjectFilterState>({
+    ...initialFilterState,
+    category: initialCategory,
+  });
 
-  const categories = useMemo(
-    () =>
-      Array.from(
-        new Set(projects.map((p) => p.category).filter(Boolean)),
-      ) as string[],
-    [projects],
-  );
+  // Canonical categories first, then any extra values present in the data
+  const categories = useMemo(() => {
+    const fromData = projects.map((p) => p.category).filter(Boolean) as string[];
+    return Array.from(new Set([...PROJECT_CATEGORIES, ...fromData]));
+  }, [projects]);
 
   const statuses = ["Active", "Ending Soon", "Fully Funded"];
 

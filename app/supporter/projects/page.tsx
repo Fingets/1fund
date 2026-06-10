@@ -15,19 +15,23 @@
 
 "use client";
 
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { ProjectsFilters, ProjectsGrid } from "./_components";
 import { useProjectsData } from "./_hooks/use-projects-data";
 import { useProjectsFilter } from "./_hooks/use-projects-filter";
 
 /**
- * Browse Projects Page Component
+ * Browse Projects Content
  *
  * Minimal orchestration layer that:
- * 1. Fetches projects data via custom hook
- * 2. Manages filtering via custom hook
- * 3. Composes UI components
+ * 1. Reads the optional ?category= preselect (landing category strip links)
+ * 2. Fetches projects data via custom hook
+ * 3. Manages filtering via custom hook
+ * 4. Composes UI components
  */
-export default function BrowseProjects() {
+function BrowseProjectsContent() {
+  const searchParams = useSearchParams();
   const projects = useProjectsData();
   const {
     filters,
@@ -37,7 +41,7 @@ export default function BrowseProjects() {
     filteredProjects,
     hasActiveFilters,
     resetFilters,
-  } = useProjectsFilter(projects);
+  } = useProjectsFilter(projects, searchParams.get("category") ?? "");
 
   return (
     <div className="space-y-6">
@@ -55,5 +59,14 @@ export default function BrowseProjects() {
       {/* Projects Grid */}
       <ProjectsGrid projects={filteredProjects} />
     </div>
+  );
+}
+
+// useSearchParams requires a Suspense boundary for static rendering
+export default function BrowseProjects() {
+  return (
+    <Suspense>
+      <BrowseProjectsContent />
+    </Suspense>
   );
 }

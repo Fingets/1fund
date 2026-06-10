@@ -7,16 +7,8 @@ export const PROJECT_FUNDING_TYPES = ["reward"] as const;
 
 export type ProjectFundingType = (typeof PROJECT_FUNDING_TYPES)[number];
 
-export const PROJECT_CATEGORIES = [
-  "Tech",
-  "Food & Drink",
-  "Fashion",
-  "Education",
-  "Social Impact",
-  "Creative",
-] as const;
-
-export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+// Promoted to a global constant (also used by the landing category strip)
+export { PROJECT_CATEGORIES, type ProjectCategory } from "@/constants/categories";
 
 export const PROJECT_STATUSES = [
   "Active",
