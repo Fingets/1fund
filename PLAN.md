@@ -48,7 +48,8 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 - [x] **2.2 Platform stats bar** — "50+ campaigns funded · 250,000,000 UZS+ raised · 1,200+ supporters" between sections; constants in one place for easy real-data update. (done 11 Jun 2026)
   *Done notes: `constants/landing-stats.ts` (single source of truth, swap for API later) + `components/landing/stats-bar.tsx` (dark rounded band, 3-column `dl`); mounted between How It Works and Why Choose Us.*
 
-- [ ] **2.3 "Start a Campaign" creator section** — headline "Have a product idea? Fund it with 1Fund.", body per doc, button → `/register`. New `components/landing/start-campaign-cta.tsx`, mount before FAQ.
+- [x] **2.3 "Start a Campaign" creator section** — headline "Have a product idea? Fund it with 1Fund.", body per doc, button → `/register`. New `components/landing/start-campaign-cta.tsx`, mount before FAQ. (done 11 Jun 2026)
+  *Done notes: centered white-card section ("For creators" label, doc headline, goal/rewards/deadline + no-loans-no-equity body, Start a Campaign → /register); mounted between Testimonials and FAQ.*
 
 - [ ] **2.4 All-or-Nothing badge component** — reusable `components/ui/all-or-nothing-badge.tsx`: "✓ Safe pledge: 100% refund if goal not reached". Place on landing cards, supporter campaign cards, project detail near Support button, pledge modal.
 

@@ -8,6 +8,7 @@ import StatsBar from "@/components/landing/stats-bar";
 import WhyChooseUs from "@/components/landing/why-choose-us";
 import FeaturedStartups from "@/components/landing/featured-startups";
 import Testimonials from "@/components/landing/testimonials";
+import StartCampaignCTA from "@/components/landing/start-campaign-cta";
 import FAQSection from "@/components/landing/faq-section";
 import FooterWithCTA from "@/components/landing/footer-with-cta";
 import StructuredData from "@/components/landing/structured-data";
@@ -32,6 +33,7 @@ export default function Home() {
             <WhyChooseUs />
             <FeaturedStartups />
             <Testimonials />
+            <StartCampaignCTA />
             <FAQSection />
             <FooterWithCTA />
           </main>
