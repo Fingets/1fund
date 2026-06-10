@@ -56,7 +56,7 @@ When adding data, follow whichever pattern the surrounding feature already uses.
 
 ### Theming
 
-Pure CSS variables defined in `app/globals.css` (`--background`, `--foreground`, `--surface`, `--border`, `--accent`, …) exposed to Tailwind v4 via `@theme inline`. Reference them as `bg-[var(--surface)]`, `text-[var(--muted)]`, etc. Theme is a single light scheme (dark mode was removed — see commit "simplify theme management").
+Pure CSS variables defined in `app/globals.css` (`--background`, `--foreground`, `--surface`, `--border`, `--accent`, …) exposed to Tailwind v4 via `@theme inline`. Reference them as `bg-[var(--surface)]`, `text-muted`, etc. Theme is a single light scheme (dark mode was removed — see commit "simplify theme management").
 
 ### Other conventions
 
@@ -69,6 +69,6 @@ Pure CSS variables defined in `app/globals.css` (`--background`, `--foreground`,
 ## Gotchas / dead references
 
 - **`package.json` `name` is `"admin"`** — a leftover from scaffolding; ignore it. (The admin/freelancer/equity-era dead code — `constants/routes.ts`, `constants/nav.ts`, `freelancer-*`, `admin-shell`, `client-shell`, old landing `navbar`/`footer`/`cta-section`/`how-it-works`/`role-selection` — was deleted in the Milestone 1 cleanup; the real routes are only `app/founder/*` and `app/supporter/*`.)
-- **`components/landing/how-it-works.tsx` does not exist yet** — PLAN.md task 2.1 will create it for the reward model; the landing nav has no "How It Works" anchor until then.
+- **Landing copy is the source of truth for product numbers** — the FAQ, How It Works, and legal pages all state the 5% creator fee, 2% supporter processing fee, and all-or-nothing refund; keep them in sync when any of those change. Platform stats live in `constants/landing-stats.ts`.
 - The mock API routes write to JSON on disk, which won't work on a read-only/serverless filesystem (e.g. Vercel). Fine for local dev only.
 - Legal pages (`terms-conditions`, `privacy-policy`, `code-of-conduct`) carry a `NOTE (launch checklist)` doc comment above the page component: final wording needs lawyer review before launch.

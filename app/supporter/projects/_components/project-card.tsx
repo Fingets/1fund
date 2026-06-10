@@ -23,27 +23,27 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
-      className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden shadow-sm hover:border-[var(--accent)] transition-colors"
+      className="group rounded-xl border border-border bg-[var(--surface)] overflow-hidden shadow-sm hover:border-[var(--accent)] transition-colors"
     >
       {/* Project Content - Compact */}
       <div className="p-4 space-y-3">
         {/* Funding Type */}
         <div className="flex items-center gap-1.5">
           <span className="w-1 h-1 bg-[var(--foreground)] rounded-full"></span>
-          <span className="text-xs text-[var(--muted)] capitalize">
+          <span className="text-xs text-muted capitalize">
             {project.fundingType.replace("-", " ")}
           </span>
         </div>
 
         {/* Project Name */}
         <Link href={`/supporter/projects/${project.id}`}>
-          <h3 className="text-base font-bold text-[var(--foreground)] underline decoration-1 underline-offset-2 group-hover:text-[var(--accent)] transition-colors line-clamp-1">
+          <h3 className="text-base font-bold text-foreground underline decoration-1 underline-offset-2 group-hover:text-accent transition-colors line-clamp-1">
             {project.name}
           </h3>
         </Link>
 
         {/* Description */}
-        <p className="text-xs text-[var(--foreground)] leading-relaxed line-clamp-2 overflow-hidden">
+        <p className="text-xs text-foreground leading-relaxed line-clamp-2 overflow-hidden">
           {project.shortDescription}
         </p>
 
@@ -53,13 +53,13 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             {project.tags.slice(0, 2).map((tag, index) => (
               <span
                 key={index}
-                className="px-2 py-0.5 text-xs font-medium rounded bg-[var(--background)] text-[var(--muted)]"
+                className="px-2 py-0.5 text-xs font-medium rounded bg-background text-muted"
               >
                 {tag}
               </span>
             ))}
             {project.tags.length > 2 && (
-              <span className="px-2 py-0.5 text-xs font-medium rounded bg-[var(--background)] text-[var(--muted)]">
+              <span className="px-2 py-0.5 text-xs font-medium rounded bg-background text-muted">
                 +{project.tags.length - 2}
               </span>
             )}
@@ -69,8 +69,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Funding Progress */}
         <div className="space-y-1.5">
           <div className="flex justify-between text-xs">
-            <span className="text-[var(--muted)]">Progress</span>
-            <span className="font-semibold text-[var(--foreground)]">
+            <span className="text-muted">Progress</span>
+            <span className="font-semibold text-foreground">
               {formatPercentage(project.progress)}
             </span>
           </div>
@@ -83,28 +83,24 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         {/* Campaign Info */}
-        <div className="grid grid-cols-2 gap-3 pt-2 border-t border-[var(--border)]">
+        <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border">
           <div>
-            <div className="text-xs text-[var(--muted)] mb-0.5">
-              Supporters
-            </div>
-            <div className="text-sm font-bold text-[var(--foreground)]">
+            <div className="text-xs text-muted mb-0.5">Supporters</div>
+            <div className="text-sm font-bold text-foreground">
               {project.backersCount || 0}
             </div>
           </div>
           <div>
-            <div className="text-xs text-[var(--muted)] mb-0.5">
-              Days Left
-            </div>
-            <div className="text-sm font-bold text-[var(--foreground)]">
+            <div className="text-xs text-muted mb-0.5">Days Left</div>
+            <div className="text-sm font-bold text-foreground">
               {project.campaignEndDate
                 ? Math.max(
                     0,
                     Math.ceil(
                       (new Date(project.campaignEndDate).getTime() -
                         new Date().getTime()) /
-                        (1000 * 60 * 60 * 24)
-                    )
+                        (1000 * 60 * 60 * 24),
+                    ),
                   )
                 : 0}
             </div>
@@ -118,14 +114,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </p>
         )}
 
-        <AllOrNothingBadge />
+        <AllOrNothingBadge variant="panel" />
 
         {/* CTA Button - Compact */}
         <Link
           href={`/supporter/projects/${project.id}`}
           className="block w-full"
         >
-          <button className="w-full border border-[var(--foreground)] bg-transparent text-[var(--foreground)] px-4 py-2 text-xs font-normal hover:opacity-90 transition-opacity">
+          <button className="w-full border border-[var(--foreground)] bg-transparent text-foreground px-4 py-2 text-xs font-normal hover:opacity-90 transition-opacity">
             View Project
           </button>
         </Link>

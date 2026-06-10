@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import type { Project } from "../../_types/project.types";
 
 interface ProjectHeaderProps {
@@ -29,22 +30,25 @@ export function ProjectHeader({
     >
       {/* Project Name and Action Buttons */}
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl md:text-4xl font-bold text-[var(--foreground)] underline decoration-2 underline-offset-4">
+        <h1 className="text-3xl md:text-4xl font-bold text-foreground underline decoration-2 underline-offset-4">
           {project.name}
         </h1>
-        <div className="flex items-center gap-3">
-          <Link
-            href={`/supporter/messages?project=${project.id}`}
-            className="inline-flex items-center gap-2 border border-[var(--border)] bg-[var(--surface)] text-[var(--foreground)] px-6 py-3 text-sm font-normal hover:bg-[var(--background)] transition-colors rounded-lg whitespace-nowrap"
-          >
-            Message Creator
-          </Link>
-          <button
-            onClick={onSupportClick}
-            className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg whitespace-nowrap"
-          >
-            Support This Campaign
-          </button>
+        <div className="flex flex-col items-end gap-2">
+          <div className="flex items-center gap-3">
+            <Link
+              href={`/supporter/messages?project=${project.id}`}
+              className="inline-flex items-center gap-2 border border-border bg-[var(--surface)] text-foreground px-6 py-3 text-sm font-normal hover:bg-background transition-colors rounded-lg whitespace-nowrap"
+            >
+              Message Creator
+            </Link>
+            <button
+              onClick={onSupportClick}
+              className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg whitespace-nowrap"
+            >
+              Support This Campaign
+            </button>
+          </div>
+          <AllOrNothingBadge />
         </div>
       </div>
 
@@ -53,7 +57,7 @@ export function ProjectHeader({
         {tags.map((tag, index) => (
           <span
             key={index}
-            className="bg-[var(--background)] text-[var(--foreground)] px-3 py-1.5 rounded-lg text-xs font-normal border border-[var(--border)]"
+            className="bg-background text-foreground px-3 py-1.5 rounded-lg text-xs font-normal border border-border"
           >
             {tag}
           </span>

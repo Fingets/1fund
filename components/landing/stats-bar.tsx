@@ -5,7 +5,7 @@ import { PLATFORM_STATS } from "@/constants/landing-stats";
 
 export default function StatsBar() {
   return (
-    <section className="bg-[var(--background)]" aria-label="Platform statistics">
+    <section className="bg-background" aria-label="Platform statistics">
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -22,14 +22,16 @@ export default function StatsBar() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="text-center md:border-r md:border-white/15 last:border-r-0"
+                className="flex flex-col-reverse text-center md:border-r md:border-white/15 last:border-r-0"
               >
-                <dd className="text-3xl md:text-4xl font-bold text-[var(--background)] mb-2">
-                  {stat.value}
-                </dd>
+                {/* flex-col-reverse keeps the value visually on top while the
+                    dt precedes its dd in the DOM, as the dl content model requires */}
                 <dt className="text-sm md:text-base text-[var(--background)]/70">
                   {stat.label}
                 </dt>
+                <dd className="text-3xl md:text-2xl lg:text-4xl font-bold text-[var(--background)] mb-2">
+                  {stat.value}
+                </dd>
               </motion.div>
             ))}
           </dl>
