@@ -26,6 +26,7 @@ import {
 import { useCreateProjectForm } from "./_hooks/use-create-project-form";
 import {
   PROJECT_FUNDING_TYPES,
+  PROJECT_CATEGORIES,
 } from "../_constants/project.constants";
 
 export default function CreateProjectPage() {
@@ -33,6 +34,7 @@ export default function CreateProjectPage() {
     currentStep,
     showSuccessModal,
     formData,
+    minCampaignDeadline,
     newTeamMember,
     setNewTeamMember,
     milestones,
@@ -430,7 +432,7 @@ export default function CreateProjectPage() {
             <div>
               <h2 className="text-2xl font-semibold mb-2">Funding Setup</h2>
               <p className="text-sm text-[var(--muted)]">
-                Define your funding goal
+                Set your funding goal, campaign deadline, and category
               </p>
             </div>
 
@@ -442,6 +444,48 @@ export default function CreateProjectPage() {
               placeholder="50000000"
               required
             />
+
+            <div className="grid md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                  Campaign Deadline <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="date"
+                  value={formData.campaignDeadline}
+                  min={minCampaignDeadline}
+                  onChange={(e) =>
+                    handleInputChange("campaignDeadline", e.target.value)
+                  }
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  required
+                />
+                <p className="text-xs text-[var(--muted)] mt-1.5">
+                  If the goal isn&apos;t reached by this date, all supporters
+                  are refunded in full.
+                </p>
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-[var(--foreground)] mb-2">
+                  Category <span className="text-red-500">*</span>
+                </label>
+                <select
+                  value={formData.category}
+                  onChange={(e) =>
+                    handleInputChange("category", e.target.value)
+                  }
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  required
+                >
+                  <option value="">Select category</option>
+                  {PROJECT_CATEGORIES.map((category) => (
+                    <option key={category} value={category}>
+                      {category}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
           </div>
         )}
 

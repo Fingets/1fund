@@ -11,6 +11,7 @@ export interface Project {
   fundingGoal: number;
   fundsRaised: number;
   images: string[];
+  category?: string;
   tags?: string[];
   fullDescription?: string;
   team?: TeamMember[];
@@ -80,6 +81,8 @@ export interface CreateProjectFormData {
   team: TeamMember[];
   // Funding Setup
   fundingGoal: string;
+  campaignDeadline: string;
+  category: string;
   // Reward Tiers
   rewardTiers: RewardTier[];
 }

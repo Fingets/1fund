@@ -24,8 +24,19 @@ const initialFormData: CreateProjectFormData = {
   images: [],
   team: [],
   fundingGoal: "",
+  campaignDeadline: "",
+  category: "",
   rewardTiers: [],
 };
+
+/** Earliest selectable campaign deadline (tomorrow, local time) as yyyy-mm-dd */
+function getMinCampaignDeadline(): string {
+  const d = new Date();
+  d.setDate(d.getDate() + 1);
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${month}-${day}`;
+}
 
 const emptyTierDraft: RewardTierDraft = {
   name: "",
@@ -242,9 +253,12 @@ export function useCreateProjectForm() {
         return true; // Team is optional
       case 4: {
         const goal = Number(formData.fundingGoal);
-        return (
-          formData.fundingGoal !== "" && Number.isFinite(goal) && goal > 0
-        );
+        const goalValid =
+          formData.fundingGoal !== "" && Number.isFinite(goal) && goal > 0;
+        const deadlineValid =
+          formData.campaignDeadline !== "" &&
+          new Date(`${formData.campaignDeadline}T00:00:00`) > new Date();
+        return goalValid && deadlineValid && !!formData.category;
       }
       case 5:
         return true; // Milestones are optional
@@ -307,6 +321,7 @@ export function useCreateProjectForm() {
     currentStep,
     showSuccessModal,
     formData,
+    minCampaignDeadline: getMinCampaignDeadline(),
     newTeamMember,
     setNewTeamMember,
     milestones,

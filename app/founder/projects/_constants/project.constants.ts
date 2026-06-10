@@ -7,6 +7,17 @@ export const PROJECT_FUNDING_TYPES = ["reward"] as const;
 
 export type ProjectFundingType = (typeof PROJECT_FUNDING_TYPES)[number];
 
+export const PROJECT_CATEGORIES = [
+  "Tech",
+  "Food & Drink",
+  "Fashion",
+  "Education",
+  "Social Impact",
+  "Creative",
+] as const;
+
+export type ProjectCategory = (typeof PROJECT_CATEGORIES)[number];
+
 export const PROJECT_STATUSES = [
   "Active",
   "Funded",
