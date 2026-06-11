@@ -112,6 +112,21 @@
       "totalPledged": "Total Pledged",
       "tiersClaimed": "Reward Tiers Claimed"
     },
+    "engagement": {
+      "title": "Supporter Engagement Score",
+      "repeatSummary": "{repeat} of {total} supporters have backed more than one of your campaigns.",
+      "grades": {
+        "excellent": "Excellent",
+        "good": "Good",
+        "fair": "Fair",
+        "needsWork": "Needs work"
+      },
+      "factors": {
+        "loyalty": "Repeat backers",
+        "highValue": "High-value tiers",
+        "depth": "Average pledge depth"
+      }
+    },
     "filter": {
       "label": "Filter by Project:",
       "allProjects": "All Projects"

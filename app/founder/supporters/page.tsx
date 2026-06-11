@@ -19,6 +19,7 @@ import { useState } from "react";
 import {
   SupportersHeader,
   SupportersSummaryCards,
+  SupporterEngagementCard,
   ProjectFilter,
   SupportersTable,
 } from "./_components";
@@ -56,6 +57,9 @@ export default function SupportersPage() {
         totalPledged={totalPledged}
         tiersClaimed={tiersClaimed}
       />
+
+      {/* Supporter base engagement (all supporters, independent of filter) */}
+      <SupporterEngagementCard supporters={supporters} />
 
       {/* Project Filter */}
       <ProjectFilter
