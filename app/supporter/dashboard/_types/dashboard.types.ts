@@ -35,6 +35,15 @@ export interface SupporterDashboardData {
   supportedCampaigns: SupportedCampaign[];
 }
 
+export interface CampaignUpdateFeedItem {
+  id: string;
+  projectId: string;
+  projectName: string;
+  title: string;
+  body: string;
+  createdAt: string;
+}
+
 export interface PledgeItem {
   id: string;
   projectName: string;

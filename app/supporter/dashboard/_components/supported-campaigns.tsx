@@ -12,11 +12,14 @@ import type { SupportedCampaign } from "../_types/dashboard.types";
 
 interface SupportedCampaignsProps {
   campaigns: SupportedCampaign[];
+  /** Campaign ids with a recently posted creator update */
+  newUpdateProjectIds?: Set<string>;
   delay?: number;
 }
 
 export function SupportedCampaigns({
   campaigns,
+  newUpdateProjectIds,
   delay = 0.4,
 }: SupportedCampaignsProps) {
   return (
@@ -45,8 +48,15 @@ export function SupportedCampaigns({
               whileHover={{ scale: 1.02, y: -2 }}
               className="p-5 rounded-2xl border border-border bg-background/50 hover:bg-background transition-colors"
             >
-              <div className="font-semibold text-foreground mb-2 group-hover:underline transition-colors">
-                {campaign.projectName}
+              <div className="flex items-start justify-between gap-2 mb-2">
+                <div className="font-semibold text-foreground group-hover:underline transition-colors">
+                  {campaign.projectName}
+                </div>
+                {newUpdateProjectIds?.has(campaign.id) && (
+                  <span className="flex-shrink-0 px-2 py-0.5 text-xs font-medium rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700">
+                    New update
+                  </span>
+                )}
               </div>
               <div className="text-xs text-muted mb-3">
                 {formatCurrency(campaign.pledgeAmount)} • {campaign.rewardTier}

@@ -169,6 +169,14 @@
         "deadline": "2024-11-30"
       }
     ],
+    "updates": [
+      {
+        "id": "u-2-1",
+        "title": "Pilot expanded to two more clinics",
+        "body": "Our screening pilot is now running in five clinics across Tashkent. Early data from the new sites matches our 94% detection accuracy, and the feedback from clinicians is shaping the beta app you'll receive as a reward.",
+        "createdAt": "2026-06-08T10:00:00.000Z"
+      }
+    ],
     "createdAt": "2024-02-01T00:00:00Z",
     "updatedAt": "2024-06-15T09:15:00Z",
     "campaignEndDate": "2026-07-01T00:00:00Z",
@@ -290,6 +298,14 @@
         "description": "Launch in 100 cities nationwide",
         "completion": 50,
         "deadline": "2024-12-31"
+      }
+    ],
+    "updates": [
+      {
+        "id": "u-3-1",
+        "title": "Final week — and a new partner city",
+        "body": "With 8 days left we're at 88% of our goal, and we just signed Bukhara as our next partner city. If we cross the line, Zero-Waste Kits ship in September as planned. Share the campaign if you can — every pledge counts now.",
+        "createdAt": "2026-06-10T15:30:00.000Z"
       }
     ],
     "createdAt": "2024-01-20T00:00:00Z",

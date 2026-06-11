@@ -29,6 +29,7 @@ import {
 } from "chart.js";
 import {
   CampaignsByCategoryChart,
+  CampaignUpdatesFeed,
   DashboardHeader,
   SummaryCards,
   SupportActivityChart,
@@ -38,6 +39,7 @@ import {
   useDashboardData,
   usePledgesData,
 } from "./_hooks/use-dashboard-data";
+import { useCampaignUpdatesFeed } from "./_hooks/use-campaign-updates-feed";
 
 // Register Chart.js components globally
 ChartJS.register(
@@ -63,6 +65,7 @@ export default function SupporterDashboard() {
   // Data layer - single source of truth
   const dashboardData = useDashboardData();
   const pledges = usePledgesData();
+  const { feed, projectsWithNewUpdates } = useCampaignUpdatesFeed();
 
   return (
     <div className="space-y-6">
@@ -83,8 +86,12 @@ export default function SupporterDashboard() {
         {/* Campaigns I'm Supporting */}
         <SupportedCampaigns
           campaigns={dashboardData.supportedCampaigns}
+          newUpdateProjectIds={projectsWithNewUpdates}
           delay={0.4}
         />
+
+        {/* Updates From Your Campaigns */}
+        <CampaignUpdatesFeed feed={feed} delay={0.5} />
       </div>
     </div>
   );
