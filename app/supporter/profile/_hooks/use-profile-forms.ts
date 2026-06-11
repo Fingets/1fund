@@ -42,7 +42,8 @@ const mockActivities: ActivityItem[] = [
 ];
 
 const mockActivityOverview: ActivityOverview = {
-  campaignsSupported: 8,
+  // Matches the canonical 10 pledges (supporterDashboard / supporterPledges)
+  campaignsSupported: 10,
   activeProjects: 5,
   recentActivity: 3,
 };

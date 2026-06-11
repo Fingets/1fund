@@ -70,7 +70,9 @@ export default function SupporterDashboard() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <DashboardHeader />
+      <DashboardHeader
+        campaignsSupported={dashboardData.summary.campaignsSupported}
+      />
 
       {/* Summary Cards */}
       <SummaryCards summary={dashboardData.summary} />

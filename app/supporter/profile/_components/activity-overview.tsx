@@ -8,6 +8,7 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
+import { LoyaltyBadge } from "@/components/ui/loyalty-badge";
 import type { ActivityOverview } from "../_types/profile.types";
 
 interface ActivityOverviewProps {
@@ -46,9 +47,12 @@ export function ActivityOverview({
       transition={{ duration: 0.5, delay }}
       className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
+      <div className="flex items-center justify-between gap-3 flex-wrap mb-6">
+        <h2 className="text-xl font-bold text-foreground">{t("title")}</h2>
+        <LoyaltyBadge campaignsSupported={overview.campaignsSupported || 0} />
+      </div>
       <div className="grid grid-cols-3 gap-4">
-        {stats.map((stat, index) => (
+        {stats.map((stat) => (
           <div
             key={stat.label}
             className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border"

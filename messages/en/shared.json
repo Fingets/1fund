@@ -60,6 +60,18 @@
   "loader": {
     "loading": "Loading"
   },
+  "loyalty": {
+    "tiers": {
+      "community": {
+        "label": "Community Supporter",
+        "description": "Earned for backing 3 or more campaigns"
+      },
+      "champion": {
+        "label": "Champion Supporter",
+        "description": "Earned for backing 10 or more campaigns"
+      }
+    }
+  },
   "notifications": {
     "header": {
       "title": "Notifications",
