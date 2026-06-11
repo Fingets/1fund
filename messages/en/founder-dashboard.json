@@ -1,1 +1,140 @@
-{}
+{
+  "dashboard": {
+    "header": {
+      "title": "Welcome back!",
+      "description": "Here’s a comprehensive view of your startup projects, funding progress, and supporter activity."
+    },
+    "summaryCards": {
+      "totalProjects": "Total Projects",
+      "totalFundsRaised": "Total Funds Raised",
+      "activeCampaigns": "Active Campaigns",
+      "totalSupporters": "Total Supporters"
+    },
+    "analyticsSection": {
+      "title": "Project Analytics",
+      "subtitle": "Track how supporters discover and engage with your campaigns",
+      "metrics": {
+        "totalProjectViews": {
+          "label": "Total Project Views",
+          "description": "Total times your projects were viewed"
+        },
+        "supporterViews": {
+          "label": "Supporter Views",
+          "description": "Total views by supporters"
+        },
+        "uniqueSupporters": {
+          "label": "Unique Supporters",
+          "description": "Unique supporters who viewed your campaigns"
+        },
+        "averageViewsPerProject": {
+          "label": "Average Views per Project",
+          "description": "Average views across all projects"
+        },
+        "conversionRate": {
+          "label": "Conversion Rate",
+          "description": "Supporters who viewed vs pledged"
+        },
+        "engagementRate": {
+          "label": "Engagement Rate",
+          "description": "Overall engagement with your projects"
+        }
+      }
+    },
+    "fundingProgressChart": {
+      "title": "Funding Progress Overview",
+      "subtitle": "Track your total funding across all projects over time",
+      "datasetLabel": "Funds Raised"
+    },
+    "recentActivity": {
+      "title": "Recent Activity",
+      "subtitle": "Latest updates from your projects",
+      "viewAll": "View all →",
+      "viewProject": "View {projectName} →"
+    },
+    "quickActions": {
+      "createProject": {
+        "title": "Create New Project",
+        "description": "Launch your next startup project and start raising funds"
+      },
+      "manageProjects": {
+        "title": "Manage Projects",
+        "description": "View and edit your existing projects"
+      },
+      "viewAnalytics": {
+        "title": "View Analytics",
+        "description": "Detailed insights and performance metrics"
+      }
+    }
+  },
+  "analytics": {
+    "header": {
+      "title": "Analytics",
+      "description": "Comprehensive insights into your projects’ performance, funding progress, and supporter engagement."
+    },
+    "fundingOverTime": {
+      "title": "Funding Over Time",
+      "subtitle": "Track total funding raised across all projects",
+      "datasetLabel": "Funds Raised"
+    },
+    "rewardTierBreakdown": {
+      "title": "Reward Tier Breakdown"
+    },
+    "supportersGrowth": {
+      "title": "Supporters Count Growth",
+      "subtitle": "Track the growth of your supporter base",
+      "datasetLabel": "Supporters",
+      "tooltipValue": "{count, plural, one {# supporter} other {# supporters}}"
+    },
+    "milestoneCompletion": {
+      "title": "Milestone Completion by Project",
+      "subtitle": "Overall milestone progress percentage",
+      "datasetLabel": "Completion %",
+      "tooltipComplete": "{value}% complete"
+    },
+    "performanceTable": {
+      "title": "Project Performance Summary",
+      "headers": {
+        "project": "Project",
+        "fundingProgress": "Funding Progress",
+        "supporters": "Supporters",
+        "avgPledge": "Avg. Pledge",
+        "engagementScore": "Engagement Score"
+      }
+    }
+  },
+  "supporters": {
+    "header": {
+      "title": "Supporters",
+      "description": "Manage your supporters and track ownership distribution across all projects."
+    },
+    "summaryCards": {
+      "totalSupporters": "Total Supporters",
+      "totalPledged": "Total Pledged",
+      "tiersClaimed": "Reward Tiers Claimed"
+    },
+    "filter": {
+      "label": "Filter by Project:",
+      "allProjects": "All Projects"
+    },
+    "table": {
+      "empty": {
+        "title": "No supporters found",
+        "descriptionAll": "Supporters will appear here once they invest in your projects",
+        "descriptionProject": "No supporters found for {projectName}"
+      },
+      "headers": {
+        "supporter": "Supporter",
+        "project": "Project",
+        "pledgeAmount": "Pledge Amount",
+        "rewardTier": "Reward Tier",
+        "pledgeDate": "Pledge Date",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "sendMessage": "Send Message",
+      "status": {
+        "confirmed": "Confirmed"
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
 import { getProgressPercentage } from "../_hooks/use-project-progress";
@@ -18,6 +19,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
+  const t = useTranslations("founderProjects.card");
   const progress = getProgressPercentage(
     project.fundsRaised,
     project.fundingGoal,
@@ -58,7 +60,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Funding Progress */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted">Funding Progress</span>
+            <span className="text-muted">{t("fundingProgress")}</span>
             <span className="font-semibold text-foreground">{progress}%</span>
           </div>
           <div className="h-2 bg-[var(--border)] rounded-full overflow-hidden">
@@ -70,21 +72,25 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             />
           </div>
           <div className="flex items-center justify-between text-xs text-muted">
-            <span>{formatCurrency(project.fundsRaised)} raised</span>
-            <span>Goal: {formatCurrency(project.fundingGoal)}</span>
+            <span>
+              {t("raised", { amount: formatCurrency(project.fundsRaised) })}
+            </span>
+            <span>
+              {t("goal", { amount: formatCurrency(project.fundingGoal) })}
+            </span>
           </div>
         </div>
 
         {/* Campaign Info */}
         <div className="grid grid-cols-2 gap-3 pt-3 border-t border-border">
           <div>
-            <div className="text-xs text-muted mb-1">Supporters</div>
+            <div className="text-xs text-muted mb-1">{t("supporters")}</div>
             <div className="text-lg font-bold text-foreground">
               {project.backersCount || 0}
             </div>
           </div>
           <div>
-            <div className="text-xs text-muted mb-1">Days Left</div>
+            <div className="text-xs text-muted mb-1">{t("daysLeft")}</div>
             <div className="text-lg font-bold text-foreground">
               {project.campaignEndDate
                 ? Math.max(
@@ -107,7 +113,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           href={`/founder/projects/${project.id}`}
           className="flex-1 px-4 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] font-medium text-center hover:opacity-90 transition-opacity"
         >
-          View Details
+          {t("viewDetails")}
         </Link>
         <Link
           href={`/founder/projects/${project.id}/edit`}

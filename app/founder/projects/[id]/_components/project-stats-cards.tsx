@@ -7,6 +7,7 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { formatCurrency } from "@/utils/format";
 import type { Project } from "../../_types/project.types";
 
@@ -15,6 +16,7 @@ interface ProjectStatsCardsProps {
 }
 
 export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
+  const t = useTranslations("founderProjectDetail.stats");
   // Calculate days left until campaign ends
   const daysLeft = useMemo(() => {
     let campaignEndDate = project.campaignEndDate;
@@ -39,23 +41,27 @@ export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
   const getStats = () => {
     return [
       {
-        label: "Funding Goal",
+        key: "fundingGoal",
+        label: t("fundingGoal"),
         value: formatCurrency(project.fundingGoal),
         delay: 0,
       },
       {
-        label: "Total Supporters",
+        key: "totalSupporters",
+        label: t("totalSupporters"),
         value: project.backersCount?.toLocaleString() || "0",
         delay: 0.1,
       },
       {
-        label: "Reward Tiers Claimed",
+        key: "rewardTiersClaimed",
+        label: t("rewardTiersClaimed"),
         value: `${project.rewardTiersClaimed ?? 0}/${project.rewardsAvailable ?? 0}`,
         delay: 0.2,
       },
       {
-        label: "Days Left",
-        value: `${daysLeft} days`,
+        key: "daysLeft",
+        label: t("daysLeft"),
+        value: t("daysValue", { count: daysLeft }),
         delay: 0.3,
       },
     ];
@@ -67,7 +73,7 @@ export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
     <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
       {stats.map((stat) => (
         <motion.div
-          key={stat.label}
+          key={stat.key}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: stat.delay }}

@@ -17,11 +17,12 @@ export const PROJECT_STATUSES = [
   "Submitted",
 ] as const;
 
+// `titleKey` resolves under the "founderProjects.create.steps" namespace
 export const CREATE_PROJECT_STEPS = [
-  { number: 1, title: "Basic Information" },
-  { number: 2, title: "Media" },
-  { number: 3, title: "Team" },
-  { number: 4, title: "Funding Setup" },
-  { number: 5, title: "Milestones" },
-  { number: 6, title: "Reward Tiers" },
+  { number: 1, titleKey: "basicInformation" },
+  { number: 2, titleKey: "media" },
+  { number: 3, titleKey: "team" },
+  { number: 4, titleKey: "fundingSetup" },
+  { number: 5, titleKey: "milestones" },
+  { number: 6, titleKey: "rewardTiers" },
 ] as const;

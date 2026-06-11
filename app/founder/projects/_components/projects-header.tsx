@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 
 interface ProjectsHeaderProps {
@@ -14,18 +15,17 @@ interface ProjectsHeaderProps {
   description?: string;
 }
 
-export function ProjectsHeader({
-  title = "My Projects",
-  description = "Manage your startup projects, track funding progress, and connect with supporters.",
-}: ProjectsHeaderProps) {
+export function ProjectsHeader({ title, description }: ProjectsHeaderProps) {
+  const t = useTranslations("founderProjects.header");
+
   return (
     <div className="flex items-center justify-between">
       <div className="space-y-2">
         <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-          {title}
+          {title ?? t("title")}
         </h1>
         <p className="text-base md:text-lg text-muted max-w-3xl leading-relaxed">
-          {description}
+          {description ?? t("description")}
         </p>
       </div>
       <Link href="/founder/projects/create">
@@ -35,7 +35,7 @@ export function ProjectsHeader({
           className="px-6 py-3 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] font-semibold hover:opacity-90 transition-opacity flex items-center gap-2"
         >
           <Icon name="products" size={18} />
-          <span>Create Project</span>
+          <span>{t("createButton")}</span>
         </motion.button>
       </Link>
     </div>

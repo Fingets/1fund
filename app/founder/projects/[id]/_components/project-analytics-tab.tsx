@@ -18,6 +18,7 @@ import {
 } from "chart.js";
 import { Line, Doughnut } from "react-chartjs-2";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import {
   useLineChartOptions,
   useDoughnutChartOptions,
@@ -42,6 +43,7 @@ interface ProjectAnalyticsTabProps {
 }
 
 export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
+  const t = useTranslations("founderProjectDetail.analytics");
   // Get supporters for this project
   const projectSupporters = useMemo(() => {
     return projectSupportersData.filter((inv) => inv.projectId === project.id);
@@ -103,7 +105,7 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
       labels: fundingOverTime.map((item) => item.month),
       datasets: [
         {
-          label: "Funds Raised",
+          label: t("fundingOverTime.datasetLabel"),
           data: fundingOverTime.map((item) => item.amount),
           borderColor: CHART_COLORS.funding.line,
           backgroundColor: CHART_COLORS.funding.fill,
@@ -116,7 +118,7 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
         },
       ],
     };
-  }, [fundingOverTime]);
+  }, [fundingOverTime, t]);
 
   const supportersChartData = useMemo(() => {
     if (supportersOverTime.length === 0) return null;
@@ -124,7 +126,7 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
       labels: supportersOverTime.map((item) => item.month),
       datasets: [
         {
-          label: "Supporters",
+          label: t("supportersOverTime.datasetLabel"),
           data: supportersOverTime.map((item) => item.count),
           borderColor: CHART_COLORS.supporters.line,
           backgroundColor: CHART_COLORS.supporters.fill,
@@ -137,7 +139,7 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
         },
       ],
     };
-  }, [supportersOverTime]);
+  }, [supportersOverTime, t]);
 
   const tierChartData = useMemo(() => {
     return {
@@ -175,11 +177,9 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
           >
             <div className="mb-3">
               <h3 className="text-lg font-bold text-foreground mb-0.5">
-                Funding Over Time
+                {t("fundingOverTime.title")}
               </h3>
-              <p className="text-xs text-muted">
-                Track funding progress for this campaign
-              </p>
+              <p className="text-xs text-muted">{t("fundingOverTime.subtitle")}</p>
             </div>
             <div className="h-64">
               <Line data={fundingChartData} options={lineChartOptions as any} />
@@ -197,10 +197,10 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
           >
             <div className="mb-3">
               <h3 className="text-lg font-bold text-foreground mb-0.5">
-                Supporters Over Time
+                {t("supportersOverTime.title")}
               </h3>
               <p className="text-xs text-muted">
-                How your supporter base is growing
+                {t("supportersOverTime.subtitle")}
               </p>
             </div>
             <div className="h-64">
@@ -221,11 +221,9 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
         >
           <div className="mb-3">
             <h3 className="text-lg font-bold text-foreground mb-0.5">
-              Reward Tier Breakdown
+              {t("tierBreakdown.title")}
             </h3>
-            <p className="text-xs text-muted">
-              Which reward tiers are most popular
-            </p>
+            <p className="text-xs text-muted">{t("tierBreakdown.subtitle")}</p>
           </div>
           <div className="h-64 flex items-center justify-center">
             <Doughnut

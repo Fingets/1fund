@@ -1,1 +1,161 @@
-{}
+{
+  "header": {
+    "title": "Settings",
+    "description": "Manage your account security and preferences"
+  },
+  "tabs": {
+    "security": "Security",
+    "verification": "Verification",
+    "payment": "Payment",
+    "preferences": "Preferences"
+  },
+  "changePassword": {
+    "title": "Change Password",
+    "currentPasswordLabel": "Current Password",
+    "newPasswordLabel": "New Password",
+    "confirmPasswordLabel": "Confirm New Password",
+    "submit": "Change Password",
+    "submitting": "Changing...",
+    "toasts": {
+      "fillAllFields": "Please fill in all password fields",
+      "mismatch": "New passwords do not match",
+      "minLength": "Password must be at least 8 characters long",
+      "success": "Password changed successfully (Mock)",
+      "error": "Failed to change password"
+    }
+  },
+  "securityPreferences": {
+    "title": "Security Preferences",
+    "twoFactor": {
+      "label": "Two-Factor Authentication",
+      "description": "Add an extra layer of security to your account"
+    },
+    "loginAlerts": {
+      "label": "Login Alerts",
+      "description": "Get notified when someone logs into your account"
+    },
+    "submit": "Save Settings",
+    "submitting": "Saving...",
+    "toasts": {
+      "success": "Security settings updated successfully (Mock)",
+      "error": "Failed to update security settings"
+    }
+  },
+  "verification": {
+    "status": {
+      "pending": "Pending",
+      "verified": "Verified",
+      "rejected": "Rejected"
+    },
+    "identity": {
+      "title": "Identity Verification",
+      "description": "Verify your identity with a government-issued ID",
+      "idTypeLabel": "ID Type",
+      "idTypeOptions": {
+        "passport": "Passport",
+        "driversLicense": "Driver’s License",
+        "nationalId": "National ID"
+      },
+      "idNumberLabel": "ID Number",
+      "idNumberPlaceholder": "Enter your ID number",
+      "infoTitle": "Why we need this",
+      "infoBody": "Identity verification is required for compliance and security purposes. Your information is encrypted and securely stored.",
+      "submit": "Submit Verification",
+      "submitting": "Submitting..."
+    },
+    "phone": {
+      "title": "Phone Number Verification",
+      "description": "Verify your phone number to receive important updates",
+      "label": "Phone Number",
+      "placeholder": "+1 (555) 123-4567",
+      "infoTitle": "Verification Process",
+      "infoBody": "We’ll send a verification code to your phone number via SMS. Enter the code to complete verification.",
+      "submit": "Send Verification Code",
+      "submitting": "Sending..."
+    },
+    "toasts": {
+      "idNumberRequired": "Please enter your ID number",
+      "idSubmitSuccess": "ID verification submitted successfully",
+      "idSubmitError": "Failed to submit ID verification",
+      "phoneRequired": "Please enter your phone number",
+      "phoneCodeSent": "Phone verification code sent",
+      "phoneCodeError": "Failed to send verification code"
+    }
+  },
+  "payment": {
+    "history": {
+      "title": "Payment History",
+      "description": "View all withdrawals from your bank account with receipts",
+      "receiptAvailable": "Receipt Available",
+      "receiptUploaded": "{fileName} • Uploaded {date}",
+      "viewReceipt": "View Receipt",
+      "receiptNotUploaded": "Receipt not yet uploaded",
+      "empty": "No payment history yet"
+    },
+    "status": {
+      "completed": "Completed",
+      "pending": "Pending",
+      "failed": "Failed"
+    }
+  },
+  "paymentMethods": {
+    "title": "Bank Accounts",
+    "description": "Manage your bank accounts for fund withdrawals",
+    "addButton": "Add Bank Account",
+    "form": {
+      "title": "Add Bank Account",
+      "bankNameLabel": "Bank Name",
+      "bankNamePlaceholder": "Chase Bank",
+      "accountNumberLabel": "Account Number",
+      "accountNumberPlaceholder": "1234567890",
+      "routingNumberLabel": "Routing Number",
+      "routingNumberPlaceholder": "123456789",
+      "accountTypeLabel": "Account Type",
+      "accountTypeOptions": {
+        "checking": "Checking",
+        "savings": "Savings"
+      },
+      "cancel": "Cancel",
+      "submit": "Add Bank Account"
+    },
+    "list": {
+      "defaultBadge": "Default",
+      "accountType": "{type, select, checking {Checking} savings {Savings} other {{type}}} Account",
+      "setAsDefault": "Set as Default",
+      "empty": "No bank accounts added yet"
+    },
+    "toasts": {
+      "fillAllFields": "Please fill in all bank account fields",
+      "addSuccess": "Bank account added successfully",
+      "addError": "Failed to add bank account",
+      "defaultUpdated": "Default bank account updated",
+      "defaultUpdateError": "Failed to update default bank account",
+      "removeConfirm": "Are you sure you want to remove this bank account?",
+      "removeSuccess": "Bank account removed",
+      "removeError": "Failed to remove bank account"
+    }
+  },
+  "preferences": {
+    "title": "Preferences",
+    "description": "Customize your application preferences",
+    "language": {
+      "label": "Preferred Language",
+      "helperText": "Select your preferred language for the application interface"
+    },
+    "emailNotifications": {
+      "label": "Email Notifications",
+      "description": "Receive notifications via email"
+    },
+    "save": "Save Preferences",
+    "saving": "Saving...",
+    "toasts": {
+      "success": "Preferences updated successfully (Mock)",
+      "error": "Failed to update preferences"
+    }
+  },
+  "dangerZone": {
+    "title": "Danger Zone",
+    "description": "Once you delete your account, there is no going back. Please be certain.",
+    "deleteButton": "Delete Account"
+  }
+}

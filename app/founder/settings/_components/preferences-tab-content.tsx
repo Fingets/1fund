@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Select } from "@/components/ui/form-controls";
 import { ToggleSwitch } from "./toggle-switch";
 import { Icon } from "@/utils/icon-mapping";
@@ -30,6 +31,8 @@ export function PreferencesTabContent({
   onSave,
   loading = false,
 }: PreferencesTabContentProps) {
+  const t = useTranslations("founderSettings.preferences");
+
   const handleLanguageChange = (language: string) => {
     onPreferencesChange({
       ...preferences,
@@ -46,19 +49,17 @@ export function PreferencesTabContent({
       <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
         <div className="mb-6">
           <h2 className="text-xl font-bold text-foreground mb-1">
-            Preferences
+            {t("title")}
           </h2>
-          <p className="text-sm text-muted">
-            Customize your application preferences
-          </p>
+          <p className="text-sm text-muted">{t("description")}</p>
         </div>
 
         <div className="space-y-6">
           {/* Language Selector */}
           <div>
             <Select
-              label="Preferred Language"
-              helperText="Select your preferred language for the application interface"
+              label={t("language.label")}
+              helperText={t("language.helperText")}
               value={preferences.language}
               onChange={handleLanguageChange}
               options={languageOptions}
@@ -75,8 +76,8 @@ export function PreferencesTabContent({
                   emailNotifications: enabled,
                 })
               }
-              label="Email Notifications"
-              description="Receive notifications via email"
+              label={t("emailNotifications.label")}
+              description={t("emailNotifications.description")}
             />
           </div>
 
@@ -87,7 +88,7 @@ export function PreferencesTabContent({
               disabled={loading}
               className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-6 py-2.5 text-sm font-medium text-white hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {loading ? <>Saving...</> : <>Save Preferences</>}
+              {loading ? <>{t("saving")}</> : <>{t("save")}</>}
             </button>
           </div>
         </div>

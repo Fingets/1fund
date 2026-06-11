@@ -5,6 +5,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import ActionButton from "@/components/ui/action-button";
 
 interface StepNavigationProps {
@@ -22,6 +23,7 @@ export function StepNavigation({
   onNext,
   onSubmit,
 }: StepNavigationProps) {
+  const t = useTranslations("founderProjects.create.navigation");
   const isLastStep = currentStep === 6;
 
   return (
@@ -32,7 +34,7 @@ export function StepNavigation({
         disabled={currentStep === 1}
         className="px-6 py-2.5 rounded-xl border border-border hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        Previous
+        {t("previous")}
       </button>
 
       {!isLastStep && onNext ? (
@@ -41,13 +43,13 @@ export function StepNavigation({
           onClick={onNext}
           className="px-6 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 transition-opacity"
         >
-          Next
+          {t("next")}
         </button>
       ) : (
         onSubmit && (
           <ActionButton
             onClick={onSubmit}
-            label="Create Project"
+            label={t("submit")}
             disabled={loading}
           />
         )

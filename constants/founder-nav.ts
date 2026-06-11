@@ -1,22 +1,25 @@
+// Nav label keys resolve under the "founderShell.sidebar" namespace
+// (messages/en/founder-shell.json) and are translated at the render site.
+
 // Top navigation items for founder dashboard
 export const FOUNDER_TOP_NAV_ITEMS = [
-  { label: "Overview", href: "/founder/dashboard", icon: "dashboard" },
-  { label: "My Projects", href: "/founder/projects", icon: "products" },
-  { label: "Messages", href: "/founder/messages", icon: "message" },
+  { labelKey: "overview", href: "/founder/dashboard", icon: "dashboard" },
+  { labelKey: "myProjects", href: "/founder/projects", icon: "products" },
+  { labelKey: "messages", href: "/founder/messages", icon: "message" },
 ];
 
 // Sidebar navigation groups
 export const FOUNDER_NAV_GROUPS = [
   {
-    title: "MAIN MENU",
+    titleKey: "mainMenu",
     items: [
-      { label: "Overview", href: "/founder/dashboard" },
-      { label: "My Projects", href: "/founder/projects" },
-      { label: "Messages", href: "/founder/messages" },
+      { labelKey: "overview", href: "/founder/dashboard" },
+      { labelKey: "myProjects", href: "/founder/projects" },
+      { labelKey: "messages", href: "/founder/messages" },
     ],
   },
 ];
 
 export const FOUNDER_NAV_SECONDARY = [
-  { label: "Settings", href: "/founder/settings" },
+  { labelKey: "settings", href: "/founder/settings" },
 ];

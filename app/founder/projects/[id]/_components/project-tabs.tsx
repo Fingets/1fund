@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 export type ProjectTab =
   | "overview"
@@ -21,13 +22,14 @@ interface ProjectTabsProps {
 }
 
 export function ProjectTabs({ activeTab, onTabChange }: ProjectTabsProps) {
+  const t = useTranslations("founderProjectDetail.tabs");
   const tabs: { value: ProjectTab; label: string }[] = [
-    { value: "overview", label: "Overview" },
-    { value: "rewards", label: "Rewards" },
-    { value: "analytics", label: "Analytics" },
-    { value: "supporters", label: "Supporters" },
-    { value: "team", label: "Team" },
-    { value: "milestones", label: "Milestones" },
+    { value: "overview", label: t("overview") },
+    { value: "rewards", label: t("rewards") },
+    { value: "analytics", label: t("analytics") },
+    { value: "supporters", label: t("supporters") },
+    { value: "team", label: t("team") },
+    { value: "milestones", label: t("milestones") },
   ];
 
   return (

@@ -1,1 +1,104 @@
-{}
+{
+  "profile": {
+    "banner": {
+      "bannerAlt": "Banner",
+      "profileAlt": "Profile",
+      "nameFallback": "User Name",
+      "usernameFallback": "user",
+      "followers": "Followers: {count}",
+      "following": "Following: {count}",
+      "editProfile": "Edit Profile"
+    },
+    "header": {
+      "title": "Profile",
+      "description": "Manage your personal information and startup details",
+      "editProfile": "Edit Profile",
+      "cancel": "Cancel"
+    },
+    "infoForm": {
+      "title": "Personal Information",
+      "profileAlt": "Profile",
+      "changePhoto": "Change Photo",
+      "photoHint": "JPG, PNG or GIF. Max size 2MB. (Mock upload)",
+      "fullNameLabel": "Full Name",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "+1 (555) 123-4567",
+      "locationLabel": "Location",
+      "locationPlaceholder": "City, Country",
+      "bioLabel": "Bio",
+      "bioPlaceholder": "Tell us about yourself...",
+      "saving": "Saving...",
+      "saveChanges": "Save Changes"
+    },
+    "infoView": {
+      "title": "Personal Information",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "websiteLabel": "Website",
+      "facebookLabel": "Facebook",
+      "twitterLabel": "X (Twitter)",
+      "linkedinLabel": "LinkedIn",
+      "notProvided": "Not provided",
+      "connectTwitter": "Connect with Twitter"
+    },
+    "startupForm": {
+      "title": "Startup Information",
+      "companyNameLabel": "Company Name",
+      "websiteLabel": "Website",
+      "industryLabel": "Industry",
+      "industryPlaceholder": "e.g., Clean Energy, Healthcare",
+      "descriptionLabel": "Company Description",
+      "descriptionPlaceholder": "Describe your startup...",
+      "saving": "Saving...",
+      "saveChanges": "Save Changes"
+    },
+    "activityOverview": {
+      "title": "Activity Overview",
+      "totalProjects": "Total Projects",
+      "totalSupporters": "Total Supporters",
+      "recentActivity": "Recent Activity"
+    },
+    "recentActivity": {
+      "title": "Recent Activity",
+      "empty": "No recent activity",
+      "timeAgo": {
+        "justNow": "just now",
+        "minutes": "{count}m ago",
+        "hours": "{count}h ago",
+        "days": "{count}d ago",
+        "weeks": "{count, plural, one {# week ago} other {# weeks ago}}",
+        "months": "{count, plural, one {# month ago} other {# months ago}}",
+        "years": "{count, plural, one {# year ago} other {# years ago}}"
+      }
+    },
+    "verification": {
+      "title": "Verification Status",
+      "accountVerification": "Account Verification",
+      "accountVerificationHint": "Identity and business verification status",
+      "notVerified": "Not Verified"
+    },
+    "toasts": {
+      "profileUpdated": "Profile updated successfully (Mock)",
+      "profileUpdateFailed": "Failed to update profile",
+      "startupUpdated": "Startup information updated successfully (Mock)",
+      "startupUpdateFailed": "Failed to update startup information"
+    }
+  },
+  "messages": {
+    "title": "Messages",
+    "description": "Communicate with supporters about your campaigns",
+    "empty": {
+      "title": "No messages yet",
+      "description": "Supporters will be able to message you once they back your campaigns."
+    },
+    "conversations": "Conversations",
+    "you": "You",
+    "yesterday": "Yesterday",
+    "inputPlaceholder": "Type a message...",
+    "selectConversation": "Select a conversation to start chatting"
+  },
+  "notifications": {
+    "description": "Stay updated on your projects, investments, and messages"
+  }
+}

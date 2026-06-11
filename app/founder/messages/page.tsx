@@ -4,6 +4,7 @@ import DataEmpty from "@/components/ui/data-empty";
 import messagesData from "@/mock/messages.json";
 import { Icon } from "@/utils/icon-mapping";
 import { AnimatePresence } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 type Message = {
@@ -27,14 +28,16 @@ type Conversation = {
 };
 
 export default function MessagesPage() {
+  const t = useTranslations("founderMisc.messages");
+
   // Transform conversations for founder view (swap founder/supporter names)
   const conversations = useMemo(() => {
     return (messagesData.conversations as any[]).map((conv) => ({
       ...conv,
       supporterName: conv.founderName, // In the mock data, founderName is actually the supporter
-      founderName: "You", // This will be the current founder
+      founderName: t("you"), // This will be the current founder
     })) as Conversation[];
-  }, []);
+  }, [t]);
 
   const [selectedConversationId, setSelectedConversationId] = useState<
     string | null
@@ -58,7 +61,7 @@ export default function MessagesPage() {
         minute: "2-digit",
       });
     } else if (diffInHours < 48) {
-      return "Yesterday";
+      return t("yesterday");
     } else {
       return date.toLocaleDateString("en-US", {
         month: "short",
@@ -94,17 +97,15 @@ export default function MessagesPage() {
       {/* Page Header */}
       <div className="mb-6">
         <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-          Messages
+          {t("title")}
         </h1>
-        <p className="text-muted">
-          Communicate with supporters about your campaigns
-        </p>
+        <p className="text-muted">{t("description")}</p>
       </div>
 
       {conversations.length === 0 ? (
         <DataEmpty
-          title="No messages yet"
-          description="Supporters will be able to message you once they back your campaigns."
+          title={t("empty.title")}
+          description={t("empty.description")}
           icon="empty"
         />
       ) : (
@@ -113,7 +114,7 @@ export default function MessagesPage() {
           <div className="rounded-2xl border border-border bg-[var(--surface)] shadow-sm overflow-hidden flex flex-col">
             <div className="p-4 border-b border-border">
               <h2 className="text-lg font-bold text-foreground">
-                Conversations
+                {t("conversations")}
               </h2>
             </div>
             <div className="flex-1 overflow-y-auto">
@@ -264,7 +265,7 @@ export default function MessagesPage() {
                             handleSendMessage();
                           }
                         }}
-                        placeholder="Type a message..."
+                        placeholder={t("inputPlaceholder")}
                         className="w-full px-4 py-3 text-sm outline-none bg-transparent"
                       />
                     </div>
@@ -284,9 +285,7 @@ export default function MessagesPage() {
                   <div className="h-16 w-16 rounded-full bg-[var(--accent)]/10 flex items-center justify-center mx-auto mb-4">
                     <Icon name="message" size={32} className="text-accent" />
                   </div>
-                  <p className="text-muted">
-                    Select a conversation to start chatting
-                  </p>
+                  <p className="text-muted">{t("selectConversation")}</p>
                 </div>
               </div>
             )}

@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type {
   CreateProjectFormData,
@@ -46,6 +47,8 @@ function getMinCampaignDeadline(): string {
 
 export function useCreateProjectForm() {
   const router = useRouter();
+  const t = useTranslations("founderProjects.create.toasts");
+  const tTierValidation = useTranslations("founderProjects.tierValidation");
   const [currentStep, setCurrentStep] = useState(1);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [formData, setFormData] =
@@ -108,7 +111,7 @@ export function useCreateProjectForm() {
     reader.onloadend = () => {
       const imageUrl = reader.result as string;
       callback(imageUrl);
-      toast.success("Team member image uploaded (Mock)");
+      toast.success(t("teamImageUploaded"));
     };
     reader.readAsDataURL(file);
   };
@@ -135,15 +138,14 @@ export function useCreateProjectForm() {
   };
 
   const handleImageUpload = () => {
-    toast.info(
-      "Image upload is simulated. In a real app, this would upload to cloud storage."
-    );
+    toast.info(t("imageUploadSimulated"));
   };
 
   const saveTier = () => {
     const result = tierFromDraft(newTier);
     if (!result.ok) {
-      toast.error(result.error);
+      // result.error is a message key under founderProjects.tierValidation
+      toast.error(tTierValidation(result.error));
       return;
     }
 
@@ -233,7 +235,7 @@ export function useCreateProjectForm() {
     if (validateStep(currentStep)) {
       setCurrentStep((prev) => Math.min(prev + 1, 6));
     } else {
-      toast.error("Please fill in all required fields");
+      toast.error(t("fillRequiredFields"));
     }
   };
 
@@ -243,13 +245,11 @@ export function useCreateProjectForm() {
 
   const handleSubmit = async () => {
     if (isTierDraftDirty(newTier)) {
-      toast.error(
-        'You have an unsaved reward tier — click "Add Reward Tier" or clear the form first'
-      );
+      toast.error(t("unsavedTier"));
       return;
     }
     if (!validateStep(currentStep)) {
-      toast.error("Add at least one reward tier before submitting");
+      toast.error(t("addTierBeforeSubmit"));
       return;
     }
 
@@ -259,7 +259,7 @@ export function useCreateProjectForm() {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setShowSuccessModal(true);
     } catch {
-      toast.error("Failed to create project");
+      toast.error(t("createFailed"));
     } finally {
       setLoading(false);
     }

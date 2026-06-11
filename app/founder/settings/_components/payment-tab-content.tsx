@@ -7,6 +7,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
@@ -78,6 +79,7 @@ const mockPaymentHistory: PaymentHistoryItem[] = [
 export function PaymentTabContent({
   loading: externalLoading,
 }: PaymentTabContentProps) {
+  const t = useTranslations("founderSettings.payment");
   const [paymentHistory] = useState<PaymentHistoryItem[]>(mockPaymentHistory);
 
   const getStatusBadge = (status: string) => {
@@ -85,19 +87,19 @@ export function PaymentTabContent({
       case "completed":
         return (
           <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
-            Completed
+            {t("status.completed")}
           </span>
         );
       case "pending":
         return (
           <span className="px-3 py-1 text-xs font-medium rounded-full border border-border bg-background text-muted">
-            Pending
+            {t("status.pending")}
           </span>
         );
       case "failed":
         return (
           <span className="px-3 py-1 text-xs font-medium rounded-full border border-red-500/50 bg-red-500/10 text-red-600">
-            Failed
+            {t("status.failed")}
           </span>
         );
       default:
@@ -122,11 +124,9 @@ export function PaymentTabContent({
       <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
         <div className="mb-6">
           <h2 className="text-xl font-bold text-foreground mb-1">
-            Payment History
+            {t("history.title")}
           </h2>
-          <p className="text-sm text-muted">
-            View all withdrawals from your bank account with receipts
-          </p>
+          <p className="text-sm text-muted">{t("history.description")}</p>
         </div>
 
         <div className="space-y-4">
@@ -187,11 +187,13 @@ export function PaymentTabContent({
                       </div>
                       <div>
                         <div className="text-sm font-medium text-foreground">
-                          Receipt Available
+                          {t("history.receiptAvailable")}
                         </div>
                         <div className="text-xs text-muted">
-                          {item.receipt.fileName} • Uploaded{" "}
-                          {formatDate(item.receipt.uploadedAt)}
+                          {t("history.receiptUploaded", {
+                            fileName: item.receipt.fileName,
+                            date: formatDate(item.receipt.uploadedAt),
+                          })}
                         </div>
                       </div>
                     </div>
@@ -200,7 +202,7 @@ export function PaymentTabContent({
                       className="inline-flex items-center gap-2 px-3 py-1.5 text-sm font-medium rounded-lg border border-border bg-[var(--surface)] hover:bg-background transition-colors"
                     >
                       <Icon name="download" size={16} />
-                      View Receipt
+                      {t("history.viewReceipt")}
                     </button>
                   </div>
                 </div>
@@ -208,7 +210,7 @@ export function PaymentTabContent({
                 <div className="mt-4 pt-4 border-t border-border">
                   <div className="flex items-center gap-2 text-sm text-muted">
                     <Icon name="alert-circle" size={16} />
-                    <span>Receipt not yet uploaded</span>
+                    <span>{t("history.receiptNotUploaded")}</span>
                   </div>
                 </div>
               )}
@@ -223,7 +225,7 @@ export function PaymentTabContent({
               size={48}
               className="text-muted mx-auto mb-4"
             />
-            <p className="text-muted">No payment history yet</p>
+            <p className="text-muted">{t("history.empty")}</p>
           </div>
         )}
       </div>

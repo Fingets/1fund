@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import type { PersonalInfo } from "../_types/profile.types";
 
@@ -18,6 +19,7 @@ export function PersonalInfoView({
   personalInfo,
   delay = 0,
 }: PersonalInfoViewProps) {
+  const t = useTranslations("founderMisc.profile.infoView");
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -26,35 +28,33 @@ export function PersonalInfoView({
       className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
       <div className="flex items-center gap-2 mb-6">
-        <h2 className="text-xl font-bold text-foreground">
-          Personal Information
-        </h2>
+        <h2 className="text-xl font-bold text-foreground">{t("title")}</h2>
         <Icon name="edit" size={16} className="text-muted" />
       </div>
 
       <div className="space-y-4">
         <div>
           <label className="block text-sm font-medium text-muted mb-1">
-            Email
+            {t("emailLabel")}
           </label>
           <p className="text-base text-foreground">
-            {personalInfo.email || "Not provided"}
+            {personalInfo.email || t("notProvided")}
           </p>
         </div>
 
         <div>
           <label className="block text-sm font-medium text-muted mb-1">
-            Phone
+            {t("phoneLabel")}
           </label>
           <p className="text-base text-foreground">
-            {personalInfo.phone || "Not provided"}
+            {personalInfo.phone || t("notProvided")}
           </p>
         </div>
 
         {personalInfo.website && (
           <div>
             <label className="block text-sm font-medium text-muted mb-1">
-              Website
+              {t("websiteLabel")}
             </label>
             <a
               href={
@@ -75,7 +75,7 @@ export function PersonalInfoView({
         {personalInfo.facebook && (
           <div>
             <label className="block text-sm font-medium text-muted mb-1">
-              Facebook
+              {t("facebookLabel")}
             </label>
             <a
               href={
@@ -96,7 +96,7 @@ export function PersonalInfoView({
         {personalInfo.twitter ? (
           <div>
             <label className="block text-sm font-medium text-muted mb-1">
-              X (Twitter)
+              {t("twitterLabel")}
             </label>
             <a
               href={
@@ -108,16 +108,16 @@ export function PersonalInfoView({
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg border border-border bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors"
             >
-              Connect with Twitter
+              {t("connectTwitter")}
             </a>
           </div>
         ) : (
           <div>
             <label className="block text-sm font-medium text-muted mb-1">
-              X (Twitter)
+              {t("twitterLabel")}
             </label>
             <button className="inline-flex items-center gap-2 rounded-lg border border-border bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors">
-              Connect with Twitter
+              {t("connectTwitter")}
             </button>
           </div>
         )}
@@ -125,7 +125,7 @@ export function PersonalInfoView({
         {personalInfo.linkedin && (
           <div>
             <label className="block text-sm font-medium text-muted mb-1">
-              LinkedIn
+              {t("linkedinLabel")}
             </label>
             <a
               href={

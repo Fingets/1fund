@@ -7,6 +7,7 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Bar } from "react-chartjs-2";
 import { useBarChartOptions, CHART_COLORS } from "../_hooks/use-chart-options";
 import type { MilestoneCompletion } from "../_types/analytics.types";
@@ -20,19 +21,21 @@ export function MilestoneCompletionChart({
   data,
   delay = 0.3,
 }: MilestoneCompletionChartProps) {
+  const t = useTranslations("founderDashboard.analytics.milestoneCompletion");
+
   const chartData = useMemo(() => {
     return {
       labels: data.map((item) => item.project),
       datasets: [
         {
-          label: "Completion %",
+          label: t("datasetLabel"),
           data: data.map((item) => item.percentage),
           backgroundColor: CHART_COLORS.pastel.slice(0, data.length),
           borderRadius: 6,
         },
       ],
     };
-  }, [data]);
+  }, [data, t]);
 
   const chartOptions = useBarChartOptions();
 
@@ -45,11 +48,9 @@ export function MilestoneCompletionChart({
     >
       <div className="mb-3">
         <h3 className="text-lg font-bold text-foreground mb-0.5">
-          Milestone Completion by Project
+          {t("title")}
         </h3>
-        <p className="text-xs text-muted">
-          Overall milestone progress percentage
-        </p>
+        <p className="text-xs text-muted">{t("subtitle")}</p>
       </div>
       <div className="h-64">
         <Bar data={chartData} options={chartOptions as any} />

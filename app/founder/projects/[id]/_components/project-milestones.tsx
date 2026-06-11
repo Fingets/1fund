@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { formatDate } from "@/utils/date";
 import type { Milestone } from "../../_types/project.types";
 
@@ -18,6 +19,7 @@ export function ProjectMilestones({
   milestones,
   delay = 0.7,
 }: ProjectMilestonesProps) {
+  const t = useTranslations("founderProjectDetail.milestones");
   if (!milestones || milestones.length === 0) return null;
 
   return (
@@ -27,7 +29,7 @@ export function ProjectMilestones({
       transition={{ delay }}
       className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-foreground mb-4">Milestones</h3>
+      <h3 className="text-lg font-bold text-foreground mb-4">{t("title")}</h3>
       <div className="space-y-4">
         {milestones.map((milestone) => (
           <div
@@ -40,7 +42,7 @@ export function ProjectMilestones({
               </div>
               {milestone.completion !== undefined && (
                 <div className="text-sm text-muted">
-                  {milestone.completion}% complete
+                  {t("complete", { percent: milestone.completion })}
                 </div>
               )}
             </div>
@@ -55,7 +57,7 @@ export function ProjectMilestones({
             )}
             {milestone.deadline && (
               <div className="text-xs text-muted mt-2">
-                Deadline: {formatDate(milestone.deadline)}
+                {t("deadline", { date: formatDate(milestone.deadline) })}
               </div>
             )}
           </div>

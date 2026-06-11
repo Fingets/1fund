@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 interface ProjectFilterProps {
   selectedProject: string;
@@ -20,6 +21,8 @@ export function ProjectFilter({
   onProjectChange,
   delay = 0,
 }: ProjectFilterProps) {
+  const t = useTranslations("founderDashboard.supporters.filter");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -29,14 +32,14 @@ export function ProjectFilter({
     >
       <div className="flex items-center gap-4">
         <label className="text-sm font-medium text-foreground">
-          Filter by Project:
+          {t("label")}
         </label>
         <select
           value={selectedProject}
           onChange={(e) => onProjectChange(e.target.value)}
           className="flex-1 max-w-xs rounded-lg border border-border bg-background px-4 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
         >
-          <option value="all">All Projects</option>
+          <option value="all">{t("allProjects")}</option>
           {projects.map((project) => (
             <option key={project} value={project}>
               {project}

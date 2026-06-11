@@ -6,6 +6,7 @@
 "use client";
 
 import { Icon } from "@/utils/icon-mapping";
+import { useTranslations } from "next-intl";
 import type { PersonalInfo } from "../_types/profile.types";
 
 interface ProfileBannerProps {
@@ -17,8 +18,11 @@ export function ProfileBanner({
   personalInfo,
   onEditClick,
 }: ProfileBannerProps) {
+  const t = useTranslations("founderMisc.profile.banner");
   const username =
-    personalInfo.username || personalInfo.email?.split("@")[0] || "user";
+    personalInfo.username ||
+    personalInfo.email?.split("@")[0] ||
+    t("usernameFallback");
 
   return (
     <div className="relative rounded-2xl overflow-hidden border border-border bg-[var(--surface)] shadow-sm">
@@ -27,7 +31,7 @@ export function ProfileBanner({
         {personalInfo.bannerImage ? (
           <img
             src={personalInfo.bannerImage}
-            alt="Banner"
+            alt={t("bannerAlt")}
             className="w-full h-full object-cover"
           />
         ) : (
@@ -43,7 +47,7 @@ export function ProfileBanner({
               {personalInfo.profilePicture ? (
                 <img
                   src={personalInfo.profilePicture}
-                  alt="Profile"
+                  alt={t("profileAlt")}
                   className="h-full w-full object-cover"
                 />
               ) : (
@@ -54,7 +58,7 @@ export function ProfileBanner({
             </div>
             <div className="pb-2">
               <h1 className="text-2xl font-bold text-foreground mb-1">
-                {personalInfo.name || "User Name"}
+                {personalInfo.name || t("nameFallback")}
               </h1>
               <p className="text-sm text-muted mb-2">@{username}</p>
               <div className="flex items-center gap-4 text-sm text-muted">
@@ -65,8 +69,12 @@ export function ProfileBanner({
                   </div>
                 )}
                 <div className="flex items-center gap-4">
-                  <span>Followers: {personalInfo.followers || 0}</span>
-                  <span>Following: {personalInfo.following || 0}</span>
+                  <span>
+                    {t("followers", { count: personalInfo.followers || 0 })}
+                  </span>
+                  <span>
+                    {t("following", { count: personalInfo.following || 0 })}
+                  </span>
                 </div>
               </div>
             </div>
@@ -77,7 +85,7 @@ export function ProfileBanner({
               className="inline-flex items-center gap-2 rounded-xl border border-border bg-[var(--surface)] px-4 py-2 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors shadow-sm"
             >
               <Icon name="edit" size={16} />
-              Edit Profile
+              {t("editProfile")}
             </button>
           )}
         </div>

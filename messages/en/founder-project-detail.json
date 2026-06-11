@@ -1,1 +1,181 @@
-{}
+{
+  "notFound": {
+    "title": "Project Not Found",
+    "backToProjects": "← Back to Projects"
+  },
+  "preview": {
+    "banner": "Preview — this is how supporters see your campaign. Pledges made here are mock interactions.",
+    "backToDashboard": "Back to dashboard"
+  },
+  "header": {
+    "postUpdate": "Post Update",
+    "preview": "Preview",
+    "edit": "Edit",
+    "shareTitle": "Support {name} on 1Fund",
+    "fundingType": {
+      "reward": "reward"
+    }
+  },
+  "stats": {
+    "fundingGoal": "Funding Goal",
+    "totalSupporters": "Total Supporters",
+    "rewardTiersClaimed": "Reward Tiers Claimed",
+    "daysLeft": "Days Left",
+    "daysValue": "{count, plural, one {# day} other {# days}}"
+  },
+  "fundingProgress": {
+    "title": "Funding Progress",
+    "raised": "{amount} raised",
+    "goal": "{amount} goal"
+  },
+  "payout": {
+    "failedTitle": "Campaign Ended — Goal Not Reached",
+    "failedBody": "Your campaign ended on {date} at {raised} of its {goal} goal. Under the all-or-nothing model, every supporter receives a full automatic refund and no fees are charged. You can refine your idea and launch a new campaign anytime.",
+    "title": "Payout Status",
+    "subtitle": "Campaign ended {date} — funded at {percent}%",
+    "feeBreakdown": "{gross} raised − 5% platform fee ({fee})",
+    "currentBadge": "Current",
+    "steps": {
+      "ended": {
+        "title": "Campaign ended",
+        "description": "Your campaign reached its goal"
+      },
+      "processing": {
+        "title": "Processing payout",
+        "description": "Funds are being prepared (3–5 business days)"
+      },
+      "sent": {
+        "title": "Payout sent",
+        "description": "Bank transfer on its way to your account"
+      },
+      "received": {
+        "title": "Received",
+        "description": "Funds available in your account"
+      }
+    }
+  },
+  "tabs": {
+    "overview": "Overview",
+    "rewards": "Rewards",
+    "analytics": "Analytics",
+    "supporters": "Supporters",
+    "team": "Team",
+    "milestones": "Milestones"
+  },
+  "overview": {
+    "problem": "Problem",
+    "solution": "Solution",
+    "description": "Description"
+  },
+  "description": {
+    "title": "Description"
+  },
+  "updates": {
+    "title": "Campaign Updates",
+    "loading": "Loading updates…",
+    "empty": "No updates posted yet. Supporters expect at least one update per month — use the Post Update button to share your progress.",
+    "toastPosted": "Update posted to your supporters",
+    "toastPostFailed": "Failed to post update. Please try again."
+  },
+  "postUpdateModal": {
+    "title": "Post Update",
+    "titleLabel": "Title",
+    "titlePlaceholder": "e.g. Production has started!",
+    "bodyLabel": "Update",
+    "bodyPlaceholder": "Share your progress with your supporters — what happened, what’s next, and how it affects reward delivery.",
+    "helper": "Posted updates are visible to all your supporters. Remember: you committed to posting at least one update per month.",
+    "submit": "Post Update",
+    "submitting": "Posting...",
+    "cancel": "Cancel",
+    "validationError": "Please fill in both the title and the update text."
+  },
+  "rewards": {
+    "title": "Reward Tiers",
+    "tierCount": "{count, plural, one {# tier} other {# tiers}}",
+    "loading": "Loading reward tiers…",
+    "empty": "No reward tiers yet — supporters need at least one tier to pledge for. Add your first tier below.",
+    "slotsUnlimited": "Unlimited",
+    "slotsLeft": "{left} of {limit} left",
+    "estimatedDelivery": "Estimated delivery: {date}",
+    "editTierAria": "Edit tier {name}",
+    "removeTierAria": "Remove tier {name}",
+    "form": {
+      "editTitle": "Edit Tier",
+      "addTitle": "Add a Tier",
+      "subtitle": "Changes are saved to your campaign immediately.",
+      "nameLabel": "Tier Name",
+      "namePlaceholder": "e.g. Early Bird",
+      "amountLabel": "Pledge Amount (UZS)",
+      "amountPlaceholder": "150000",
+      "descriptionLabel": "Reward Description",
+      "descriptionPlaceholder": "What does a supporter at this tier receive?",
+      "deliveryLabel": "Estimated Delivery",
+      "limitLabel": "Quantity Limit",
+      "limitOptional": "(optional)",
+      "limitPlaceholder": "Leave empty for unlimited",
+      "saving": "Saving…",
+      "updateTier": "Update Tier",
+      "addTier": "Add Tier",
+      "cancel": "Cancel"
+    },
+    "deleteModal": {
+      "title": "Remove reward tier?",
+      "confirm": "Remove Tier",
+      "claimedWarning": "Supporters have already claimed <strong>{count}</strong> {count, plural, one {slot} other {slots}} of <strong>{name}</strong> — removing it erases that record.",
+      "onlyTierWarning": "This is your only tier; without it supporters have nothing to pledge for.",
+      "cannotUndo": "This action can’t be undone."
+    },
+    "toast": {
+      "saveFailed": "Failed to save reward tiers. Please try again.",
+      "limitBelowClaimed": "Quantity limit can’t be lower than the {count, plural, one {# slot} other {# slots}} supporters have already claimed",
+      "updated": "Reward tier updated",
+      "added": "Reward tier added",
+      "removed": "Reward tier removed"
+    }
+  },
+  "analytics": {
+    "fundingOverTime": {
+      "title": "Funding Over Time",
+      "subtitle": "Track funding progress for this campaign",
+      "datasetLabel": "Funds Raised"
+    },
+    "supportersOverTime": {
+      "title": "Supporters Over Time",
+      "subtitle": "How your supporter base is growing",
+      "datasetLabel": "Supporters"
+    },
+    "tierBreakdown": {
+      "title": "Reward Tier Breakdown",
+      "subtitle": "Which reward tiers are most popular"
+    }
+  },
+  "supporters": {
+    "emptyTitle": "No supporters found",
+    "emptyDescription": "Nobody has supported {name} yet. Supporters will appear here once they back your campaign.",
+    "totalSupporters": "Total Supporters",
+    "totalPledged": "Total Pledged",
+    "rewardTiersClaimed": "Reward Tiers Claimed",
+    "table": {
+      "supporter": "Supporter",
+      "pledgeAmount": "Pledge Amount",
+      "rewardTier": "Reward Tier",
+      "pledgeDate": "Pledge Date",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "confirmed": "Confirmed"
+    },
+    "sendMessage": "Send Message"
+  },
+  "team": {
+    "title": "Team",
+    "twitterAria": "Twitter",
+    "linkedinAria": "LinkedIn"
+  },
+  "milestones": {
+    "title": "Milestones",
+    "complete": "{percent}% complete",
+    "deadline": "Deadline: {date}"
+  }
+}

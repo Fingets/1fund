@@ -5,6 +5,8 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
+
 interface StatusFilterProps {
   selectedStatus: string;
   onStatusChange: (status: string) => void;
@@ -14,12 +16,15 @@ export function StatusFilter({
   selectedStatus,
   onStatusChange,
 }: StatusFilterProps) {
+  const t = useTranslations("founderProjects.statusFilter");
+
+  // `value` is data (used by the filter hook) — only the label is translated
   const statuses = [
-    { value: "all", label: "All" },
-    { value: "active", label: "Active" },
-    { value: "successful", label: "Successful" },
-    { value: "ended", label: "Ended" },
-    { value: "draft", label: "Draft" },
+    { value: "all", labelKey: "all" },
+    { value: "active", labelKey: "active" },
+    { value: "successful", labelKey: "successful" },
+    { value: "ended", labelKey: "ended" },
+    { value: "draft", labelKey: "draft" },
   ];
 
   return (
@@ -34,7 +39,7 @@ export function StatusFilter({
               : "bg-[var(--surface)] border border-border hover:bg-background"
           }`}
         >
-          {status.label}
+          {t(status.labelKey)}
         </button>
       ))}
     </div>

@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatPercentage } from "@/utils/format";
 import type { DashboardAnalytics } from "../_types/dashboard.types";
@@ -19,52 +20,54 @@ export function AnalyticsSection({
   analytics,
   delay = 0.2,
 }: AnalyticsSectionProps) {
+  const t = useTranslations("founderDashboard.dashboard.analyticsSection");
+
   const metrics = [
     {
       icon: "eye",
-      label: "Total Project Views",
+      label: t("metrics.totalProjectViews.label"),
       value: analytics.totalProjectViews.toLocaleString(),
-      description: "Total times your projects were viewed",
+      description: t("metrics.totalProjectViews.description"),
       color: "text-blue-600",
       bgColor: "bg-blue-100",
     },
     {
       icon: "users",
-      label: "Supporter Views",
+      label: t("metrics.supporterViews.label"),
       value: analytics.totalSupporterViews.toLocaleString(),
-      description: "Total views by supporters",
+      description: t("metrics.supporterViews.description"),
       color: "text-green-600",
       bgColor: "bg-green-100",
     },
     {
       icon: "dashboard",
-      label: "Unique Supporters",
+      label: t("metrics.uniqueSupporters.label"),
       value: analytics.uniqueSupportersViewed.toString(),
-      description: "Unique supporters who viewed your campaigns",
+      description: t("metrics.uniqueSupporters.description"),
       color: "text-purple-600",
       bgColor: "bg-purple-100",
     },
     {
       icon: "activity",
-      label: "Average Views per Project",
+      label: t("metrics.averageViewsPerProject.label"),
       value: analytics.averageProjectViews.toLocaleString(),
-      description: "Average views across all projects",
+      description: t("metrics.averageViewsPerProject.description"),
       color: "text-orange-600",
       bgColor: "bg-orange-100",
     },
     {
       icon: "billing",
-      label: "Conversion Rate",
+      label: t("metrics.conversionRate.label"),
       value: formatPercentage(analytics.conversionRate),
-      description: "Supporters who viewed vs pledged",
+      description: t("metrics.conversionRate.description"),
       color: "text-indigo-600",
       bgColor: "bg-indigo-100",
     },
     {
       icon: "message",
-      label: "Engagement Rate",
+      label: t("metrics.engagementRate.label"),
       value: formatPercentage(analytics.engagementRate),
-      description: "Overall engagement with your projects",
+      description: t("metrics.engagementRate.description"),
       color: "text-pink-600",
       bgColor: "bg-pink-100",
     },
@@ -78,12 +81,8 @@ export function AnalyticsSection({
       className="space-y-4"
     >
       <div>
-        <h2 className="text-xl font-bold text-foreground mb-1">
-          Project Analytics
-        </h2>
-        <p className="text-sm text-muted">
-          Track how supporters discover and engage with your campaigns
-        </p>
+        <h2 className="text-xl font-bold text-foreground mb-1">{t("title")}</h2>
+        <p className="text-sm text-muted">{t("subtitle")}</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">

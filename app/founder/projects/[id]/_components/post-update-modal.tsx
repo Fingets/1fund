@@ -7,6 +7,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import Modal from "@/components/ui/modal";
 
@@ -25,12 +26,13 @@ export function PostUpdateModal({
   posting,
   onPost,
 }: PostUpdateModalProps) {
+  const t = useTranslations("founderProjectDetail.postUpdateModal");
   const [title, setTitle] = useState("");
   const [body, setBody] = useState("");
 
   const handleSubmit = async () => {
     if (!title.trim() || !body.trim()) {
-      toast.error("Please fill in both the title and the update text.");
+      toast.error(t("validationError"));
       return;
     }
     const success = await onPost(title.trim(), body.trim());
@@ -45,7 +47,7 @@ export function PostUpdateModal({
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title="Post Update"
+      title={t("title")}
       subtitle={projectName}
       size="lg"
     >
@@ -55,14 +57,14 @@ export function PostUpdateModal({
             htmlFor="update-title"
             className="block text-sm font-medium text-foreground mb-2"
           >
-            Title
+            {t("titleLabel")}
           </label>
           <input
             id="update-title"
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g. Production has started!"
+            placeholder={t("titlePlaceholder")}
             maxLength={120}
             className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
           />
@@ -73,20 +75,17 @@ export function PostUpdateModal({
             htmlFor="update-body"
             className="block text-sm font-medium text-foreground mb-2"
           >
-            Update
+            {t("bodyLabel")}
           </label>
           <textarea
             id="update-body"
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            placeholder="Share your progress with your supporters — what happened, what's next, and how it affects reward delivery."
+            placeholder={t("bodyPlaceholder")}
             rows={6}
             className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors resize-y"
           />
-          <p className="text-xs text-muted mt-2">
-            Posted updates are visible to all your supporters. Remember: you
-            committed to posting at least one update per month.
-          </p>
+          <p className="text-xs text-muted mt-2">{t("helper")}</p>
         </div>
 
         <div className="flex gap-4 pt-2">
@@ -95,14 +94,14 @@ export function PostUpdateModal({
             disabled={posting}
             className="flex-1 border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed rounded-lg"
           >
-            {posting ? "Posting..." : "Post Update"}
+            {posting ? t("submitting") : t("submit")}
           </button>
           <button
             onClick={() => onOpenChange(false)}
             disabled={posting}
             className="flex-1 border border-border bg-[var(--surface)] text-foreground px-6 py-3 text-sm font-normal hover:bg-background transition-colors rounded-lg disabled:opacity-50"
           >
-            Cancel
+            {t("cancel")}
           </button>
         </div>
       </div>

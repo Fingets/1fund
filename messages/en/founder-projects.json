@@ -1,1 +1,219 @@
-{}
+{
+  "header": {
+    "title": "My Projects",
+    "description": "Manage your startup projects, track funding progress, and connect with supporters.",
+    "createButton": "Create Project"
+  },
+  "statusFilter": {
+    "all": "All",
+    "active": "Active",
+    "successful": "Successful",
+    "ended": "Ended",
+    "draft": "Draft"
+  },
+  "card": {
+    "fundingProgress": "Funding Progress",
+    "raised": "{amount} raised",
+    "goal": "Goal: {amount}",
+    "supporters": "Supporters",
+    "daysLeft": "Days Left",
+    "viewDetails": "View Details"
+  },
+  "emptyState": {
+    "title": "No projects found",
+    "createFirstHint": "Create your first project to get started",
+    "noFilteredProjects": "No {filter} projects found",
+    "filters": {
+      "active": "active",
+      "successful": "successful",
+      "ended": "ended",
+      "draft": "draft"
+    },
+    "createFirstButton": "Create Your First Project"
+  },
+  "tierValidation": {
+    "nameRequired": "Tier name is required",
+    "amountInvalid": "Pledge amount must be a whole number of UZS greater than 0",
+    "descriptionRequired": "Reward description is required",
+    "deliveryRequired": "Estimated delivery date is required",
+    "quantityInvalid": "Quantity limit must be a positive whole number"
+  },
+  "create": {
+    "header": {
+      "title": "Create New Project",
+      "subtitle": "Share your idea and start raising funds from supporters."
+    },
+    "steps": {
+      "basicInformation": "Basic Information",
+      "media": "Media",
+      "team": "Team",
+      "fundingSetup": "Funding Setup",
+      "milestones": "Milestones",
+      "rewardTiers": "Reward Tiers"
+    },
+    "navigation": {
+      "previous": "Previous",
+      "next": "Next",
+      "submit": "Create Project"
+    },
+    "step1": {
+      "subtitle": "Tell us about your startup project",
+      "projectName": {
+        "label": "Project Name",
+        "placeholder": "e.g., EcoTech Solutions"
+      },
+      "fundingType": {
+        "label": "Funding Type",
+        "placeholder": "Select funding type",
+        "options": {
+          "reward": "Reward"
+        }
+      },
+      "shortDescription": {
+        "label": "Short Description",
+        "placeholder": "A brief one-liner about your project..."
+      },
+      "fullDescription": {
+        "label": "Full Description",
+        "placeholder": "Detailed description of your startup, vision, and goals..."
+      },
+      "tags": {
+        "label": "Tags",
+        "placeholder": "Add a tag (e.g., AI, Fintech, Green Energy)",
+        "addButton": "Add"
+      }
+    },
+    "step2": {
+      "subtitle": "Add visuals and videos to showcase your project",
+      "videoUrl": {
+        "label": "Video URL (YouTube/Vimeo)"
+      },
+      "images": {
+        "label": "Project Images",
+        "uploadButton": "Click to upload images (Mock upload)",
+        "formatHint": "PNG, JPG up to 10MB each"
+      }
+    },
+    "step3": {
+      "subtitle": "Add your team members and their roles",
+      "name": {
+        "label": "Name",
+        "placeholder": "John Doe"
+      },
+      "role": {
+        "label": "Role",
+        "placeholder": "CEO & Co-founder"
+      },
+      "description": {
+        "label": "Description",
+        "placeholder": "Brief background and expertise..."
+      },
+      "twitterLabel": "Twitter (optional)",
+      "linkedinLabel": "LinkedIn (optional)",
+      "photo": {
+        "label": "Photo",
+        "previewAlt": "Team member preview",
+        "changePhoto": "Change photo",
+        "uploadPhoto": "Click to upload photo",
+        "formatHint": "PNG, JPG up to 5MB"
+      },
+      "addButton": "Add Team Member",
+      "list": {
+        "twitter": "Twitter",
+        "linkedin": "LinkedIn"
+      }
+    },
+    "step4": {
+      "subtitle": "Set your funding goal, campaign deadline, and category",
+      "fundingGoal": {
+        "label": "Funding Goal (UZS)",
+        "placeholder": "50000000"
+      },
+      "campaignDeadline": {
+        "label": "Campaign Deadline",
+        "helper": "If the goal isn’t reached by this date, all supporters are refunded in full."
+      },
+      "category": {
+        "label": "Category",
+        "placeholder": "Select category"
+      },
+      "categories": {
+        "tech": "Tech",
+        "foodDrink": "Food & Drink",
+        "fashion": "Fashion",
+        "education": "Education",
+        "socialImpact": "Social Impact",
+        "creative": "Creative"
+      }
+    },
+    "step5": {
+      "subtitle": "Define key milestones for your project (optional)",
+      "milestoneTitle": {
+        "label": "Milestone Title",
+        "placeholder": "Product Launch"
+      },
+      "deadline": {
+        "label": "Deadline"
+      },
+      "description": {
+        "label": "Description",
+        "placeholder": "Milestone description..."
+      },
+      "addButton": "Add Milestone",
+      "list": {
+        "deadline": "Deadline: {date}"
+      }
+    },
+    "step6": {
+      "subtitle": "Define what supporters receive for their pledge. Add at least one tier — each tier needs a pledge amount and a reward you can deliver if your campaign succeeds.",
+      "tierName": {
+        "label": "Tier Name",
+        "placeholder": "e.g., Early Bird"
+      },
+      "pledgeAmount": {
+        "label": "Pledge Amount (UZS)",
+        "placeholder": "150000"
+      },
+      "rewardDescription": {
+        "label": "Reward Description",
+        "placeholder": "What does a supporter get at this tier? e.g., One product unit + early access"
+      },
+      "estimatedDelivery": {
+        "label": "Estimated Delivery"
+      },
+      "quantityLimit": {
+        "label": "Quantity Limit (optional)",
+        "placeholder": "Leave empty for unlimited"
+      },
+      "updateTierButton": "Update Tier",
+      "addTierButton": "Add Reward Tier",
+      "cancelButton": "Cancel",
+      "list": {
+        "title": "Reward Tiers ({count})",
+        "estimatedDelivery": "Estimated delivery: {date}",
+        "limitedTo": "Limited to {count}",
+        "unlimited": "Unlimited",
+        "editAria": "Edit tier {name}",
+        "removeAria": "Remove tier {name}"
+      },
+      "empty": "No reward tiers yet. Add at least one tier supporters can pledge for."
+    },
+    "successModal": {
+      "title": "Project Submitted Successfully",
+      "intro": "Your project has been submitted successfully! We have received your campaign details and reward tiers.",
+      "noticeTitle": "⚠️ Important Notice",
+      "noticeBody": "Your project is currently under review. Our team will check your campaign details and reward tiers to make sure they meet our guidelines. Once approved, your project will be available on the website and dashboard for supporters to view.",
+      "statusHint": "You can check the status of your project in the \"Submitted\" section of your projects list. We’ll notify you once the review is complete.",
+      "confirm": "View Projects",
+      "cancel": "Close"
+    },
+    "toasts": {
+      "teamImageUploaded": "Team member image uploaded (Mock)",
+      "imageUploadSimulated": "Image upload is simulated. In a real app, this would upload to cloud storage.",
+      "fillRequiredFields": "Please fill in all required fields",
+      "unsavedTier": "You have an unsaved reward tier — click \"Add Reward Tier\" or clear the form first",
+      "addTierBeforeSubmit": "Add at least one reward tier before submitting",
+      "createFailed": "Failed to create project"
+    }
+  }
+}

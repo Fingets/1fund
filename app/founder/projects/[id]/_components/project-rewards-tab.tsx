@@ -9,6 +9,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency, formatDelivery } from "@/utils/format";
 import ConfirmationModal from "@/components/ui/confirmation-modal";
@@ -19,13 +20,8 @@ interface ProjectRewardsTabProps {
   project: Project;
 }
 
-function slotsLabel(tier: RewardTier): string {
-  if (tier.quantityLimit == null) return "Unlimited";
-  const left = tier.slotsLeft ?? tier.quantityLimit;
-  return `${left} of ${tier.quantityLimit} left`;
-}
-
 export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
+  const t = useTranslations("founderProjectDetail.rewards");
   const {
     tiers,
     loading,
@@ -39,6 +35,12 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
     removeTier,
   } = useRewardTiers(project.id, project.rewardTiers ?? []);
   const [tierToDelete, setTierToDelete] = useState<RewardTier | null>(null);
+
+  const slotsLabel = (tier: RewardTier): string => {
+    if (tier.quantityLimit == null) return t("slotsUnlimited");
+    const left = tier.slotsLeft ?? tier.quantityLimit;
+    return t("slotsLeft", { left, limit: tier.quantityLimit });
+  };
 
   const claimedCount = (tier: RewardTier): number =>
     tier.quantityLimit != null && tier.slotsLeft != null
@@ -60,19 +62,16 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
         className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
       >
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-bold text-foreground">Reward Tiers</h3>
+          <h3 className="text-lg font-bold text-foreground">{t("title")}</h3>
           <span className="text-sm text-muted">
-            {tiers.length} tier{tiers.length !== 1 ? "s" : ""}
+            {t("tierCount", { count: tiers.length })}
           </span>
         </div>
 
         {loading ? (
-          <p className="text-sm text-muted">Loading reward tiers…</p>
+          <p className="text-sm text-muted">{t("loading")}</p>
         ) : tiers.length === 0 ? (
-          <p className="text-sm text-muted">
-            No reward tiers yet — supporters need at least one tier to pledge
-            for. Add your first tier below.
-          </p>
+          <p className="text-sm text-muted">{t("empty")}</p>
         ) : (
           <div className="space-y-3">
             {tiers.map((tier) => (
@@ -105,7 +104,9 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
                   </div>
                   <p className="text-sm text-muted">{tier.description}</p>
                   <p className="text-xs text-muted">
-                    Estimated delivery: {formatDelivery(tier.estimatedDelivery)}
+                    {t("estimatedDelivery", {
+                      date: formatDelivery(tier.estimatedDelivery),
+                    })}
                   </p>
                 </div>
                 <div className="flex items-center gap-1 flex-shrink-0">
@@ -113,7 +114,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
                     type="button"
                     onClick={() => editTier(tier.id)}
                     disabled={saving}
-                    aria-label={`Edit tier ${tier.name}`}
+                    aria-label={t("editTierAria", { name: tier.name })}
                     className="p-2 rounded-lg hover:bg-background transition-colors disabled:opacity-50"
                   >
                     <Icon name="edit" size={16} />
@@ -122,7 +123,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
                     type="button"
                     onClick={() => setTierToDelete(tier)}
                     disabled={saving}
-                    aria-label={`Remove tier ${tier.name}`}
+                    aria-label={t("removeTierAria", { name: tier.name })}
                     className="p-2 rounded-lg hover:bg-background transition-colors disabled:opacity-50"
                   >
                     <Icon name="trash" size={16} />
@@ -142,11 +143,9 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
         className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
       >
         <h3 className="text-lg font-bold text-foreground mb-1">
-          {editingTierId ? "Edit Tier" : "Add a Tier"}
+          {editingTierId ? t("form.editTitle") : t("form.addTitle")}
         </h3>
-        <p className="text-sm text-muted mb-4">
-          Changes are saved to your campaign immediately.
-        </p>
+        <p className="text-sm text-muted mb-4">{t("form.subtitle")}</p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
@@ -154,14 +153,14 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               htmlFor="tier-name"
               className="block text-sm font-medium text-foreground mb-2"
             >
-              Tier Name
+              {t("form.nameLabel")}
             </label>
             <input
               id="tier-name"
               type="text"
               value={draft.name}
               onChange={(e) => setDraft({ ...draft, name: e.target.value })}
-              placeholder="e.g. Early Bird"
+              placeholder={t("form.namePlaceholder")}
               className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
             />
           </div>
@@ -170,7 +169,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               htmlFor="tier-amount"
               className="block text-sm font-medium text-foreground mb-2"
             >
-              Pledge Amount (UZS)
+              {t("form.amountLabel")}
             </label>
             <input
               id="tier-amount"
@@ -180,7 +179,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               onChange={(e) =>
                 setDraft({ ...draft, amountUZS: e.target.value })
               }
-              placeholder="150000"
+              placeholder={t("form.amountPlaceholder")}
               className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
             />
           </div>
@@ -189,7 +188,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               htmlFor="tier-description"
               className="block text-sm font-medium text-foreground mb-2"
             >
-              Reward Description
+              {t("form.descriptionLabel")}
             </label>
             <textarea
               id="tier-description"
@@ -197,7 +196,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               onChange={(e) =>
                 setDraft({ ...draft, description: e.target.value })
               }
-              placeholder="What does a supporter at this tier receive?"
+              placeholder={t("form.descriptionPlaceholder")}
               rows={3}
               className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors resize-y"
             />
@@ -207,7 +206,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               htmlFor="tier-delivery"
               className="block text-sm font-medium text-foreground mb-2"
             >
-              Estimated Delivery
+              {t("form.deliveryLabel")}
             </label>
             <input
               id="tier-delivery"
@@ -224,8 +223,10 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               htmlFor="tier-limit"
               className="block text-sm font-medium text-foreground mb-2"
             >
-              Quantity Limit{" "}
-              <span className="text-muted font-normal">(optional)</span>
+              {t("form.limitLabel")}{" "}
+              <span className="text-muted font-normal">
+                {t("form.limitOptional")}
+              </span>
             </label>
             <input
               id="tier-limit"
@@ -235,7 +236,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               onChange={(e) =>
                 setDraft({ ...draft, quantityLimit: e.target.value })
               }
-              placeholder="Leave empty for unlimited"
+              placeholder={t("form.limitPlaceholder")}
               className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
             />
           </div>
@@ -248,7 +249,11 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
             disabled={saving}
             className="px-6 py-3 rounded-lg border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {saving ? "Saving…" : editingTierId ? "Update Tier" : "Add Tier"}
+            {saving
+              ? t("form.saving")
+              : editingTierId
+                ? t("form.updateTier")
+                : t("form.addTier")}
           </button>
           {editingTierId && (
             <button
@@ -257,7 +262,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               disabled={saving}
               className="px-6 py-3 rounded-lg border border-border bg-[var(--surface)] text-foreground text-sm font-normal hover:bg-background transition-colors disabled:opacity-50"
             >
-              Cancel
+              {t("form.cancel")}
             </button>
           )}
         </div>
@@ -266,29 +271,26 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
       {/* Delete confirmation */}
       <ConfirmationModal
         open={tierToDelete !== null}
-        title="Remove reward tier?"
+        title={t("deleteModal.title")}
         tone="danger"
-        confirmText="Remove Tier"
+        confirmText={t("deleteModal.confirm")}
         loading={saving}
         description={
           tierToDelete && (
             <span>
               {claimedCount(tierToDelete) > 0 && (
                 <>
-                  Supporters have already claimed{" "}
-                  <strong>{claimedCount(tierToDelete)}</strong> slot
-                  {claimedCount(tierToDelete) !== 1 ? "s" : ""} of{" "}
-                  <strong>{tierToDelete.name}</strong> — removing it erases
-                  that record.{" "}
+                  {t.rich("deleteModal.claimedWarning", {
+                    count: claimedCount(tierToDelete),
+                    name: tierToDelete.name,
+                    strong: (chunks) => <strong>{chunks}</strong>,
+                  })}{" "}
                 </>
               )}
               {tiers.length === 1 && (
-                <>
-                  This is your only tier; without it supporters have nothing
-                  to pledge for.{" "}
-                </>
+                <>{t("deleteModal.onlyTierWarning")} </>
               )}
-              This action can&apos;t be undone.
+              {t("deleteModal.cannotUndo")}
             </span>
           )
         }

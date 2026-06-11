@@ -2,28 +2,30 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   FOUNDER_NAV_GROUPS,
   FOUNDER_NAV_SECONDARY,
 } from "@/constants/founder-nav";
 import { Icon } from "@/utils/icon-mapping";
 
-const iconName = (label: string): string => {
+const iconName = (labelKey: string): string => {
   const iconMap: Record<string, string> = {
-    Overview: "dashboard",
-    "My Projects": "products",
-    "Create Project": "products",
-    Investors: "users",
-    Analytics: "activity",
-    Messages: "message",
-    Notifications: "bell",
-    Profile: "users",
-    Settings: "settings",
+    overview: "dashboard",
+    myProjects: "products",
+    createProject: "products",
+    investors: "users",
+    analytics: "activity",
+    messages: "message",
+    notifications: "bell",
+    profile: "users",
+    settings: "settings",
   };
-  return iconMap[label] || "default";
+  return iconMap[labelKey] || "default";
 };
 
 export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
+  const t = useTranslations("founderShell.sidebar");
   const pathname = usePathname();
   const router = useRouter();
 
@@ -70,10 +72,10 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
           }
         >
           {FOUNDER_NAV_GROUPS.map((group) => (
-            <div key={group.title} className="mb-5">
+            <div key={group.titleKey} className="mb-5">
               {!collapsed && (
                 <div className="px-2 pb-2 text-[10px] font-semibold uppercase tracking-wider text-muted">
-                  {group.title}
+                  {t(`groups.${group.titleKey}`)}
                 </div>
               )}
               <nav className="space-y-1">
@@ -82,7 +84,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
                     item.href !== "#" && pathname.startsWith(item.href);
                   return (
                     <Link
-                      key={item.href + item.label}
+                      key={item.href + item.labelKey}
                       href={item.href}
                       className={
                         (collapsed
@@ -94,10 +96,12 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
                       }
                     >
                       <span className="inline-flex h-6 w-6 items-center justify-center">
-                        <Icon name={iconName(item.label)} size={20} />
+                        <Icon name={iconName(item.labelKey)} size={20} />
                       </span>
                       {!collapsed && (
-                        <span className="text-[15px]">{item.label}</span>
+                        <span className="text-[15px]">
+                          {t(`nav.${item.labelKey}`)}
+                        </span>
                       )}
                     </Link>
                   );
@@ -125,10 +129,12 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
                 }
               >
                 <span className="inline-flex h-6 w-6 items-center justify-center">
-                  <Icon name={iconName(item.label)} size={20} />
+                  <Icon name={iconName(item.labelKey)} size={20} />
                 </span>
                 {!collapsed && (
-                  <span className="text-[15px]">{item.label}</span>
+                  <span className="text-[15px]">
+                    {t(`nav.${item.labelKey}`)}
+                  </span>
                 )}
               </Link>
             );
@@ -141,7 +147,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
               <span className="inline-flex h-6 w-6 items-center justify-center">
                 <Icon name="logout" size={20} />
               </span>
-              <span className="text-[15px]">Logout</span>
+              <span className="text-[15px]">{t("logout")}</span>
             </button>
           )}
           {collapsed && (

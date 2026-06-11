@@ -8,8 +8,10 @@ import {
   NotificationFilters,
   NotificationsList,
 } from "@/components/notifications";
+import { useTranslations } from "next-intl";
 
 export default function NotificationsPage() {
+  const t = useTranslations("founderMisc.notifications");
   const notifications = notificationsData.notifications as Notification[];
   const {
     filterRead,
@@ -23,7 +25,7 @@ export default function NotificationsPage() {
   return (
     <div className="space-y-8">
       <NotificationHeader
-        description="Stay updated on your projects, investments, and messages"
+        description={t("description")}
         unreadCount={unreadCount}
         onMarkAllAsRead={handleMarkAllAsRead}
       />

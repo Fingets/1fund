@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatTimeAgo } from "@/utils/time";
 import { getActivityIcon } from "../_hooks/use-activity-helpers";
@@ -21,6 +22,8 @@ export function RecentActivitySection({
   activities,
   delay = 0.1,
 }: RecentActivityProps) {
+  const t = useTranslations("founderDashboard.dashboard.recentActivity");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -31,17 +34,15 @@ export function RecentActivitySection({
       <div className="mb-4 flex items-center justify-between">
         <div>
           <h3 className="text-lg font-bold text-foreground mb-0.5">
-            Recent Activity
+            {t("title")}
           </h3>
-          <p className="text-xs text-muted">
-            Latest updates from your projects
-          </p>
+          <p className="text-xs text-muted">{t("subtitle")}</p>
         </div>
         <Link
           href="/founder/notifications"
           className="text-sm text-accent hover:underline"
         >
-          View all →
+          {t("viewAll")}
         </Link>
       </div>
       <div className="space-y-3">
@@ -72,7 +73,7 @@ export function RecentActivitySection({
                 href={`/founder/projects/${activity.projectId}`}
                 className="text-xs text-accent hover:underline inline-flex items-center gap-1"
               >
-                View {activity.projectName} →
+                {t("viewProject", { projectName: activity.projectName })}
               </Link>
             </div>
           </motion.div>

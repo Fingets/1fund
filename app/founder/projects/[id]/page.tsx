@@ -16,6 +16,7 @@
 import { useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import {
   ProjectDetailHeader,
   ProjectStatsCards,
@@ -45,6 +46,7 @@ import { useProjectUpdates } from "./_hooks/use-project-updates";
  * 4. Handles not found state
  */
 export default function ProjectDetailPage() {
+  const t = useTranslations("founderProjectDetail.notFound");
   const params = useParams();
   const projectId = params?.id as string;
   const project = useProjectData(projectId);
@@ -57,10 +59,10 @@ export default function ProjectDetailPage() {
     return (
       <div className="text-center py-12">
         <h2 className="text-2xl font-bold text-foreground mb-4">
-          Project Not Found
+          {t("title")}
         </h2>
         <Link href="/founder/projects" className="text-accent hover:underline">
-          ← Back to Projects
+          {t("backToProjects")}
         </Link>
       </div>
     );

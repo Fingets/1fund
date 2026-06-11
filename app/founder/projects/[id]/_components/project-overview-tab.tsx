@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { UpdatesTimeline } from "./updates-timeline";
 import type { CampaignUpdate, Project } from "../../_types/project.types";
 
@@ -20,6 +21,7 @@ export function ProjectOverviewTab({
   updates,
   updatesLoading,
 }: ProjectOverviewTabProps) {
+  const t = useTranslations("founderProjectDetail.overview");
   return (
     <div className="space-y-6">
       {/* Problem & Solution */}
@@ -33,7 +35,7 @@ export function ProjectOverviewTab({
               className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
             >
               <h3 className="text-lg font-bold text-foreground mb-3">
-                Problem
+                {t("problem")}
               </h3>
               <p className="text-sm text-muted leading-relaxed whitespace-pre-wrap">
                 {project.problem}
@@ -49,7 +51,7 @@ export function ProjectOverviewTab({
               className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
             >
               <h3 className="text-lg font-bold text-foreground mb-3">
-                Solution
+                {t("solution")}
               </h3>
               <p className="text-sm text-muted leading-relaxed whitespace-pre-wrap">
                 {project.solution}
@@ -66,7 +68,9 @@ export function ProjectOverviewTab({
         transition={{ delay: 0.2 }}
         className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
       >
-        <h3 className="text-lg font-bold text-foreground mb-4">Description</h3>
+        <h3 className="text-lg font-bold text-foreground mb-4">
+          {t("description")}
+        </h3>
         <p className="text-sm text-muted leading-relaxed whitespace-pre-wrap">
           {project.fullDescription || project.description}
         </p>

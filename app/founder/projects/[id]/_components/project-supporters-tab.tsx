@@ -8,6 +8,7 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import DataEmpty from "@/components/ui/data-empty";
 import { formatCurrency } from "@/utils/format";
@@ -20,7 +21,13 @@ interface ProjectSupportersTabProps {
   project: Project;
 }
 
+/** Maps supporter status data values to translation keys (display only) */
+const STATUS_KEYS: Record<string, string> = {
+  Confirmed: "confirmed",
+};
+
 export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
+  const t = useTranslations("founderProjectDetail.supporters");
   // Get supporters for this project
   const projectSupporters = useMemo(() => {
     return projectSupportersData.filter(
@@ -52,8 +59,8 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
         transition={{ delay: 0 }}
       >
         <DataEmpty
-          title="No supporters found"
-          description={`Nobody has supported ${project.name} yet. Supporters will appear here once they back your campaign.`}
+          title={t("emptyTitle")}
+          description={t("emptyDescription", { name: project.name })}
           icon="users"
         />
       </motion.div>
@@ -70,7 +77,7 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
           transition={{ delay: 0 }}
           className="rounded-xl border border-border bg-[var(--surface)] p-4 shadow-sm"
         >
-          <div className="text-xs text-muted mb-1">Total Supporters</div>
+          <div className="text-xs text-muted mb-1">{t("totalSupporters")}</div>
           <div className="text-2xl font-bold text-foreground">
             {summaryStats.totalSupporters}
           </div>
@@ -82,7 +89,7 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
           transition={{ delay: 0.1 }}
           className="rounded-xl border border-border bg-[var(--surface)] p-4 shadow-sm"
         >
-          <div className="text-xs text-muted mb-1">Total Pledged</div>
+          <div className="text-xs text-muted mb-1">{t("totalPledged")}</div>
           <div className="text-2xl font-bold text-foreground">
             {formatCurrency(summaryStats.totalPledged)}
           </div>
@@ -94,7 +101,9 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
           transition={{ delay: 0.2 }}
           className="rounded-xl border border-border bg-[var(--surface)] p-4 shadow-sm"
         >
-          <div className="text-xs text-muted mb-1">Reward Tiers Claimed</div>
+          <div className="text-xs text-muted mb-1">
+            {t("rewardTiersClaimed")}
+          </div>
           <div className="text-2xl font-bold text-foreground">
             {summaryStats.tiersClaimed}/{project.rewardsAvailable ?? 0}
           </div>
@@ -113,22 +122,22 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
             <thead className="bg-background border-b border-border">
               <tr>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                  Supporter
+                  {t("table.supporter")}
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                  Pledge Amount
+                  {t("table.pledgeAmount")}
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                  Reward Tier
+                  {t("table.rewardTier")}
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                  Pledge Date
+                  {t("table.pledgeDate")}
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                  Status
+                  {t("table.status")}
                 </th>
                 <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                  Actions
+                  {t("table.actions")}
                 </th>
               </tr>
             </thead>
@@ -171,7 +180,9 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
-                      {supporter.status}
+                      {STATUS_KEYS[supporter.status]
+                        ? t(`status.${STATUS_KEYS[supporter.status]}`)
+                        : supporter.status}
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
@@ -179,7 +190,7 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
                       <Link
                         href={`/founder/messages?supporter=${supporter.supporterId}`}
                         className="p-2 rounded-lg border border-border hover:bg-background transition-colors"
-                        title="Send Message"
+                        title={t("sendMessage")}
                       >
                         <Icon name="message" size={16} />
                       </Link>

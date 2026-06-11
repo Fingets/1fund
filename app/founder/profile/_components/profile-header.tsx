@@ -4,6 +4,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 
 interface ProfileHeaderProps {
@@ -15,19 +16,20 @@ interface ProfileHeaderProps {
 }
 
 export function ProfileHeader({
-  title = "Profile",
-  description = "Manage your personal information and startup details",
+  title,
+  description,
   isEditing = false,
   onEditClick,
   onCancelClick,
 }: ProfileHeaderProps) {
+  const t = useTranslations("founderMisc.profile.header");
   return (
     <div className="flex items-start justify-between">
       <div>
         <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-          {title}
+          {title ?? t("title")}
         </h1>
-        <p className="text-muted">{description}</p>
+        <p className="text-muted">{description ?? t("description")}</p>
       </div>
       {!isEditing && onEditClick && (
         <button
@@ -35,7 +37,7 @@ export function ProfileHeader({
           className="inline-flex items-center gap-2 rounded-xl border border-border bg-[var(--surface)] px-4 py-2 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors"
         >
           <Icon name="edit" size={16} />
-          Edit Profile
+          {t("editProfile")}
         </button>
       )}
       {isEditing && onCancelClick && (
@@ -43,7 +45,7 @@ export function ProfileHeader({
           onClick={onCancelClick}
           className="inline-flex items-center gap-2 rounded-xl border border-border bg-[var(--surface)] px-4 py-2 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors"
         >
-          Cancel
+          {t("cancel")}
         </button>
       )}
     </div>

@@ -5,6 +5,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
   getProjectUpdates,
@@ -13,6 +14,7 @@ import {
 import type { CampaignUpdate } from "../../_types/project.types";
 
 export function useProjectUpdates(projectId: string) {
+  const t = useTranslations("founderProjectDetail.updates");
   const [updates, setUpdates] = useState<CampaignUpdate[]>([]);
   const [loading, setLoading] = useState(true);
   const [posting, setPosting] = useState(false);
@@ -44,16 +46,16 @@ export function useProjectUpdates(projectId: string) {
         const next = await postProjectUpdate(projectId, { title, body });
         mutatedRef.current = true;
         setUpdates(next);
-        toast.success("Update posted to your supporters");
+        toast.success(t("toastPosted"));
         return true;
       } catch {
-        toast.error("Failed to post update. Please try again.");
+        toast.error(t("toastPostFailed"));
         return false;
       } finally {
         setPosting(false);
       }
     },
-    [projectId],
+    [projectId, t],
   );
 
   return { updates, loading, posting, postUpdate };

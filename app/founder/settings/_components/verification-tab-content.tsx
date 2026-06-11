@@ -7,6 +7,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/utils/icon-mapping";
 import { toast } from "sonner";
@@ -18,6 +19,7 @@ interface VerificationTabContentProps {
 export function VerificationTabContent({
   loading: externalLoading,
 }: VerificationTabContentProps) {
+  const t = useTranslations("founderSettings.verification");
   const [loading, setLoading] = useState(false);
   const [idNumber, setIdNumber] = useState("");
   const [idType, setIdType] = useState("passport");
@@ -33,16 +35,16 @@ export function VerificationTabContent({
   const handleVerifyID = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!idNumber) {
-      toast.error("Please enter your ID number");
+      toast.error(t("toasts.idNumberRequired"));
       return;
     }
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setVerificationStatus({ ...verificationStatus, id: "verified" });
-      toast.success("ID verification submitted successfully");
+      toast.success(t("toasts.idSubmitSuccess"));
     } catch (error) {
-      toast.error("Failed to submit ID verification");
+      toast.error(t("toasts.idSubmitError"));
     } finally {
       setLoading(false);
     }
@@ -51,16 +53,16 @@ export function VerificationTabContent({
   const handleVerifyPhone = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!phoneNumber) {
-      toast.error("Please enter your phone number");
+      toast.error(t("toasts.phoneRequired"));
       return;
     }
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       setVerificationStatus({ ...verificationStatus, phone: "verified" });
-      toast.success("Phone verification code sent");
+      toast.success(t("toasts.phoneCodeSent"));
     } catch (error) {
-      toast.error("Failed to send verification code");
+      toast.error(t("toasts.phoneCodeError"));
     } finally {
       setLoading(false);
     }
@@ -71,19 +73,19 @@ export function VerificationTabContent({
       case "verified":
         return (
           <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
-            Verified
+            {t("status.verified")}
           </span>
         );
       case "rejected":
         return (
           <span className="px-3 py-1 text-xs font-medium rounded-full border border-red-500/50 bg-red-500/10 text-red-600">
-            Rejected
+            {t("status.rejected")}
           </span>
         );
       default:
         return (
           <span className="px-3 py-1 text-xs font-medium rounded-full border border-border bg-background text-muted">
-            Pending
+            {t("status.pending")}
           </span>
         );
     }
@@ -100,11 +102,9 @@ export function VerificationTabContent({
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-xl font-bold text-foreground mb-1">
-              Identity Verification
+              {t("identity.title")}
             </h2>
-            <p className="text-sm text-muted">
-              Verify your identity with a government-issued ID
-            </p>
+            <p className="text-sm text-muted">{t("identity.description")}</p>
           </div>
           {getStatusBadge(verificationStatus.id)}
         </div>
@@ -112,25 +112,31 @@ export function VerificationTabContent({
         <form onSubmit={handleVerifyID} className="space-y-4">
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">
-              ID Type
+              {t("identity.idTypeLabel")}
             </label>
             <select
               value={idType}
               onChange={(e) => setIdType(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-border bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--accent)] focus:border-transparent"
             >
-              <option value="passport">Passport</option>
-              <option value="drivers-license">Driver's License</option>
-              <option value="national-id">National ID</option>
+              <option value="passport">
+                {t("identity.idTypeOptions.passport")}
+              </option>
+              <option value="drivers-license">
+                {t("identity.idTypeOptions.driversLicense")}
+              </option>
+              <option value="national-id">
+                {t("identity.idTypeOptions.nationalId")}
+              </option>
             </select>
           </div>
 
           <Input
-            label="ID Number"
+            label={t("identity.idNumberLabel")}
             type="text"
             value={idNumber}
             onChange={setIdNumber}
-            placeholder="Enter your ID number"
+            placeholder={t("identity.idNumberPlaceholder")}
             required
           />
 
@@ -142,12 +148,9 @@ export function VerificationTabContent({
             />
             <div className="text-sm text-muted">
               <p className="font-medium text-foreground mb-1">
-                Why we need this
+                {t("identity.infoTitle")}
               </p>
-              <p>
-                Identity verification is required for compliance and security
-                purposes. Your information is encrypted and securely stored.
-              </p>
+              <p>{t("identity.infoBody")}</p>
             </div>
           </div>
 
@@ -162,10 +165,10 @@ export function VerificationTabContent({
               className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading
-                ? "Submitting..."
+                ? t("identity.submitting")
                 : verificationStatus.id === "verified"
-                  ? "Verified"
-                  : "Submit Verification"}
+                  ? t("status.verified")
+                  : t("identity.submit")}
             </button>
           </div>
         </form>
@@ -176,22 +179,20 @@ export function VerificationTabContent({
         <div className="flex items-center justify-between mb-6">
           <div>
             <h2 className="text-xl font-bold text-foreground mb-1">
-              Phone Number Verification
+              {t("phone.title")}
             </h2>
-            <p className="text-sm text-muted">
-              Verify your phone number to receive important updates
-            </p>
+            <p className="text-sm text-muted">{t("phone.description")}</p>
           </div>
           {getStatusBadge(verificationStatus.phone)}
         </div>
 
         <form onSubmit={handleVerifyPhone} className="space-y-4">
           <Input
-            label="Phone Number"
+            label={t("phone.label")}
             type="tel"
             value={phoneNumber}
             onChange={setPhoneNumber}
-            placeholder="+1 (555) 123-4567"
+            placeholder={t("phone.placeholder")}
             required
           />
 
@@ -203,12 +204,9 @@ export function VerificationTabContent({
             />
             <div className="text-sm text-muted">
               <p className="font-medium text-foreground mb-1">
-                Verification Process
+                {t("phone.infoTitle")}
               </p>
-              <p>
-                We'll send a verification code to your phone number via SMS.
-                Enter the code to complete verification.
-              </p>
+              <p>{t("phone.infoBody")}</p>
             </div>
           </div>
 
@@ -223,10 +221,10 @@ export function VerificationTabContent({
               className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading
-                ? "Sending..."
+                ? t("phone.submitting")
                 : verificationStatus.phone === "verified"
-                  ? "Verified"
-                  : "Send Verification Code"}
+                  ? t("status.verified")
+                  : t("phone.submit")}
             </button>
           </div>
         </form>

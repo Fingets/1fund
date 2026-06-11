@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import type { CampaignUpdate } from "../../_types/project.types";
 
 interface UpdatesTimelineProps {
@@ -24,6 +25,7 @@ function formatUpdateDate(iso: string): string {
 }
 
 export function UpdatesTimeline({ updates, loading }: UpdatesTimelineProps) {
+  const t = useTranslations("founderProjectDetail.updates");
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -31,17 +33,12 @@ export function UpdatesTimeline({ updates, loading }: UpdatesTimelineProps) {
       transition={{ delay: 0.3 }}
       className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-foreground mb-4">
-        Campaign Updates
-      </h3>
+      <h3 className="text-lg font-bold text-foreground mb-4">{t("title")}</h3>
 
       {loading ? (
-        <p className="text-sm text-muted">Loading updates…</p>
+        <p className="text-sm text-muted">{t("loading")}</p>
       ) : updates.length === 0 ? (
-        <p className="text-sm text-muted">
-          No updates posted yet. Supporters expect at least one update per
-          month — use the Post Update button to share your progress.
-        </p>
+        <p className="text-sm text-muted">{t("empty")}</p>
       ) : (
         <ol className="relative border-l border-border ml-2 space-y-6">
           {updates.map((update) => (

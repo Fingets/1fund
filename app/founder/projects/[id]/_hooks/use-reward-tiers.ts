@@ -6,6 +6,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { getRewardTiers, saveRewardTiers } from "@/services/reward-tiers-service";
 import {
@@ -16,6 +17,9 @@ import {
 import type { RewardTier, RewardTierDraft } from "../../_types/project.types";
 
 export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
+  const t = useTranslations("founderProjectDetail.rewards");
+  // tierFromDraft returns message keys under this shared namespace
+  const tValidation = useTranslations("founderProjects.tierValidation");
   const [tiers, setTiers] = useState<RewardTier[]>(initialTiers);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -50,19 +54,19 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
         setTiers(saved);
         return true;
       } catch {
-        toast.error("Failed to save reward tiers. Please try again.");
+        toast.error(t("toast.saveFailed"));
         return false;
       } finally {
         setSaving(false);
       }
     },
-    [projectId],
+    [projectId, t],
   );
 
   const saveTier = useCallback(async () => {
     const result = tierFromDraft(draft);
     if (!result.ok) {
-      toast.error(result.error);
+      toast.error(tValidation(result.error));
       return;
     }
 
@@ -76,9 +80,7 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
           ? existing.quantityLimit - existing.slotsLeft
           : 0;
       if (result.tier.quantityLimit != null && result.tier.quantityLimit < claimed) {
-        toast.error(
-          `Quantity limit can't be lower than the ${claimed} slot${claimed !== 1 ? "s" : ""} supporters have already claimed`,
-        );
+        toast.error(t("toast.limitBelowClaimed", { count: claimed }));
         return;
       }
       const slotsLeft =
@@ -103,9 +105,9 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
     if (await persist(next)) {
       setDraft(emptyTierDraft);
       setEditingTierId(null);
-      toast.success(editingTierId ? "Reward tier updated" : "Reward tier added");
+      toast.success(editingTierId ? t("toast.updated") : t("toast.added"));
     }
-  }, [draft, editingTierId, tiers, projectId, persist]);
+  }, [draft, editingTierId, tiers, projectId, persist, t, tValidation]);
 
   const editTier = useCallback(
     (id: string) => {
@@ -130,10 +132,10 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
           setDraft(emptyTierDraft);
           setEditingTierId(null);
         }
-        toast.success("Reward tier removed");
+        toast.success(t("toast.removed"));
       }
     },
-    [tiers, editingTierId, persist],
+    [tiers, editingTierId, persist, t],
   );
 
   return {

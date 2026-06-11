@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 
 interface ChangePasswordFormProps {
@@ -29,28 +30,28 @@ export function ChangePasswordForm({
   onSubmit,
   loading,
 }: ChangePasswordFormProps) {
+  const t = useTranslations("founderSettings.changePassword");
+
   return (
     <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
-      <h2 className="text-xl font-bold text-foreground mb-6">
-        Change Password
-      </h2>
+      <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
       <form onSubmit={onSubmit} className="space-y-4">
         <Input
-          label="Current Password"
+          label={t("currentPasswordLabel")}
           type="password"
           value={currentPassword}
           onChange={onCurrentPasswordChange}
           required
         />
         <Input
-          label="New Password"
+          label={t("newPasswordLabel")}
           type="password"
           value={newPassword}
           onChange={onNewPasswordChange}
           required
         />
         <Input
-          label="Confirm New Password"
+          label={t("confirmPasswordLabel")}
           type="password"
           value={confirmPassword}
           onChange={onConfirmPasswordChange}
@@ -62,7 +63,7 @@ export function ChangePasswordForm({
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? "Changing..." : "Change Password"}
+            {loading ? t("submitting") : t("submit")}
           </button>
         </div>
       </form>

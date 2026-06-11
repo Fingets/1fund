@@ -7,6 +7,7 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Doughnut } from "react-chartjs-2";
 import {
   useDoughnutChartOptions,
@@ -23,6 +24,8 @@ export function RewardTierBreakdownChart({
   data,
   delay = 0.1,
 }: RewardTierBreakdownChartProps) {
+  const t = useTranslations("founderDashboard.analytics.rewardTierBreakdown");
+
   const chartData = useMemo(() => {
     return {
       labels: data.map((item) => item.tier),
@@ -45,9 +48,7 @@ export function RewardTierBreakdownChart({
       transition={{ duration: 0.5, delay }}
       className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm flex flex-col"
     >
-      <h3 className="text-lg font-bold text-foreground mb-3">
-        Reward Tier Breakdown
-      </h3>
+      <h3 className="text-lg font-bold text-foreground mb-3">{t("title")}</h3>
       <div className="flex items-center justify-center flex-1">
         <div className="h-56 w-56">
           <Doughnut data={chartData} options={chartOptions as any} />

@@ -5,6 +5,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { CREATE_PROJECT_STEPS } from "../../_constants/project.constants";
 
@@ -13,6 +14,8 @@ interface ProgressStepsProps {
 }
 
 export function ProgressSteps({ currentStep }: ProgressStepsProps) {
+  const t = useTranslations("founderProjects.create.steps");
+
   return (
     <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
       <div className="flex items-center justify-between">
@@ -34,7 +37,7 @@ export function ProgressSteps({ currentStep }: ProgressStepsProps) {
               </div>
               <div className="hidden md:block">
                 <div className="text-sm font-medium text-foreground">
-                  {step.title}
+                  {t(step.titleKey)}
                 </div>
               </div>
             </div>

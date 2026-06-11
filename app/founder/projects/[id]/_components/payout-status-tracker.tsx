@@ -12,30 +12,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
 import type { Project } from "../../_types/project.types";
 
 const PLATFORM_FEE_RATE = 0.05;
 
-const PAYOUT_STEPS = [
-  {
-    title: "Campaign ended",
-    description: "Your campaign reached its goal",
-  },
-  {
-    title: "Processing payout",
-    description: "Funds are being prepared (3–5 business days)",
-  },
-  {
-    title: "Payout sent",
-    description: "Bank transfer on its way to your account",
-  },
-  {
-    title: "Received",
-    description: "Funds available in your account",
-  },
-] as const;
+/** Translation keys under founderProjectDetail.payout.steps, in pipeline order */
+const PAYOUT_STEP_KEYS = ["ended", "processing", "sent", "received"] as const;
 
 function daysSince(dateIso: string): number {
   const ms = Date.now() - new Date(dateIso).getTime();
@@ -55,6 +40,7 @@ interface PayoutStatusTrackerProps {
 }
 
 export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
+  const t = useTranslations("founderProjectDetail.payout");
   const { campaignEndDate, fundsRaised, fundingGoal } = project;
 
   // Only for ended campaigns
@@ -77,14 +63,14 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
         className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
       >
         <h3 className="text-lg font-bold text-foreground mb-2">
-          Campaign Ended — Goal Not Reached
+          {t("failedTitle")}
         </h3>
         <p className="text-sm text-muted leading-relaxed">
-          Your campaign ended on {endDateLabel} at{" "}
-          {formatCurrency(fundsRaised)} of its {formatCurrency(fundingGoal)}{" "}
-          goal. Under the all-or-nothing model, every supporter receives a
-          full automatic refund and no fees are charged. You can refine your
-          idea and launch a new campaign anytime.
+          {t("failedBody", {
+            date: endDateLabel,
+            raised: formatCurrency(fundsRaised),
+            goal: formatCurrency(fundingGoal),
+          })}
         </p>
       </motion.div>
     );
@@ -104,11 +90,13 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
       <div className="flex items-start justify-between gap-4 flex-wrap mb-6">
         <div>
           <h3 className="text-lg font-bold text-foreground mb-1">
-            Payout Status
+            {t("title")}
           </h3>
           <p className="text-sm text-muted">
-            Campaign ended {endDateLabel} — funded at{" "}
-            {Math.round((fundsRaised / fundingGoal) * 100)}%
+            {t("subtitle", {
+              date: endDateLabel,
+              percent: Math.round((fundsRaised / fundingGoal) * 100),
+            })}
           </p>
         </div>
         <div className="text-right">
@@ -116,18 +104,20 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
             {formatCurrency(netAmount)}
           </div>
           <div className="text-xs text-muted">
-            {formatCurrency(grossAmount)} raised − 5% platform fee (
-            {formatCurrency(platformFee)})
+            {t("feeBreakdown", {
+              gross: formatCurrency(grossAmount),
+              fee: formatCurrency(platformFee),
+            })}
           </div>
         </div>
       </div>
 
       <ol className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        {PAYOUT_STEPS.map((step, index) => {
+        {PAYOUT_STEP_KEYS.map((stepKey, index) => {
           const isCompleted = index < activeStep;
           const isActive = index === activeStep;
           return (
-            <li key={step.title} className="flex md:flex-col gap-3 md:gap-2">
+            <li key={stepKey} className="flex md:flex-col gap-3 md:gap-2">
               <div className="flex md:flex-row items-center gap-2">
                 <span
                   className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold border ${
@@ -138,7 +128,7 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
                 >
                   {isCompleted ? <Icon name="check" size={16} /> : index + 1}
                 </span>
-                {index < PAYOUT_STEPS.length - 1 && (
+                {index < PAYOUT_STEP_KEYS.length - 1 && (
                   <span
                     aria-hidden="true"
                     className={`hidden md:block h-px flex-1 ${
@@ -153,14 +143,16 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
                     isCompleted || isActive ? "text-foreground" : "text-muted"
                   }`}
                 >
-                  {step.title}
+                  {t(`steps.${stepKey}.title`)}
                   {isActive && (
                     <span className="ml-2 px-2 py-0.5 text-xs font-medium rounded-full bg-[var(--foreground)] text-[var(--background)]">
-                      Current
+                      {t("currentBadge")}
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-muted mt-0.5">{step.description}</p>
+                <p className="text-xs text-muted mt-0.5">
+                  {t(`steps.${stepKey}.description`)}
+                </p>
               </div>
             </li>
           );

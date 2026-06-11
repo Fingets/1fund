@@ -4,6 +4,7 @@
  */
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type {
   PersonalInfo,
@@ -75,6 +76,7 @@ const initialStartupInfo: StartupInfo = {
 };
 
 export function useProfileForms() {
+  const t = useTranslations("founderMisc.profile.toasts");
   const [personalInfo, setPersonalInfo] =
     useState<PersonalInfo>(initialPersonalInfo);
   const [startupInfo, setStartupInfo] =
@@ -101,9 +103,9 @@ export function useProfileForms() {
       await new Promise((resolve) => setTimeout(resolve, 1000));
       setOriginalPersonalInfo({ ...personalInfo });
       setIsEditing(false);
-      toast.success("Profile updated successfully (Mock)");
+      toast.success(t("profileUpdated"));
     } catch (error) {
-      toast.error("Failed to update profile");
+      toast.error(t("profileUpdateFailed"));
     } finally {
       setLoading(false);
     }
@@ -114,9 +116,9 @@ export function useProfileForms() {
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success("Startup information updated successfully (Mock)");
+      toast.success(t("startupUpdated"));
     } catch (error) {
-      toast.error("Failed to update startup information");
+      toast.error(t("startupUpdateFailed"));
     } finally {
       setLoading(false);
     }

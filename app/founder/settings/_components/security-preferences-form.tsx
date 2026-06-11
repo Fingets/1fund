@@ -5,6 +5,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import { ToggleSwitch } from "./toggle-switch";
 import type { SecuritySettings } from "../_types/settings.types";
 
@@ -21,11 +22,11 @@ export function SecurityPreferencesForm({
   onSubmit,
   loading,
 }: SecurityPreferencesFormProps) {
+  const t = useTranslations("founderSettings.securityPreferences");
+
   return (
     <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
-      <h2 className="text-xl font-bold text-foreground mb-6">
-        Security Preferences
-      </h2>
+      <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
       <form onSubmit={onSubmit} className="space-y-4">
         <ToggleSwitch
           enabled={securitySettings.twoFactorEnabled}
@@ -35,8 +36,8 @@ export function SecurityPreferencesForm({
               twoFactorEnabled: enabled,
             })
           }
-          label="Two-Factor Authentication"
-          description="Add an extra layer of security to your account"
+          label={t("twoFactor.label")}
+          description={t("twoFactor.description")}
         />
         <ToggleSwitch
           enabled={securitySettings.loginAlerts}
@@ -46,8 +47,8 @@ export function SecurityPreferencesForm({
               loginAlerts: enabled,
             })
           }
-          label="Login Alerts"
-          description="Get notified when someone logs into your account"
+          label={t("loginAlerts.label")}
+          description={t("loginAlerts.description")}
         />
         <div className="flex justify-end">
           <button
@@ -55,7 +56,7 @@ export function SecurityPreferencesForm({
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {loading ? "Saving..." : "Save Settings"}
+            {loading ? t("submitting") : t("submit")}
           </button>
         </div>
       </form>

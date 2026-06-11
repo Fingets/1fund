@@ -5,6 +5,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import type { SettingsTab } from "../_types/settings.types";
 
 interface SettingsTabsProps {
@@ -13,11 +14,13 @@ interface SettingsTabsProps {
 }
 
 export function SettingsTabs({ activeTab, onTabChange }: SettingsTabsProps) {
+  const t = useTranslations("founderSettings.tabs");
+
   const tabs: { value: SettingsTab; label: string }[] = [
-    { value: "security", label: "Security" },
-    { value: "verification", label: "Verification" },
-    { value: "payment", label: "Payment" },
-    { value: "preferences", label: "Preferences" },
+    { value: "security", label: t("security") },
+    { value: "verification", label: t("verification") },
+    { value: "payment", label: t("payment") },
+    { value: "preferences", label: t("preferences") },
   ];
 
   return (

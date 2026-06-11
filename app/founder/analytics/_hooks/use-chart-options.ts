@@ -4,6 +4,7 @@
  */
 
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 import type { ChartOptions } from "chart.js";
 
 /**
@@ -100,6 +101,7 @@ export function useDoughnutChartOptions(): ChartOptions<"doughnut"> {
  */
 export function useBarChartOptions(): ChartOptions<"bar"> {
   const fg = useForegroundColor();
+  const t = useTranslations("founderDashboard.analytics.milestoneCompletion");
 
   return useMemo(
     () => ({
@@ -110,7 +112,7 @@ export function useBarChartOptions(): ChartOptions<"bar"> {
         tooltip: {
           callbacks: {
             label: function (context: any) {
-              return `${context.parsed.y}% complete`;
+              return t("tooltipComplete", { value: context.parsed.y });
             },
           },
         },
@@ -133,7 +135,7 @@ export function useBarChartOptions(): ChartOptions<"bar"> {
         },
       },
     }),
-    [fg],
+    [fg, t],
   );
 }
 

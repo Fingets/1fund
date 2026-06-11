@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { formatCurrency } from "@/utils/format";
 import type { ProjectPerformance } from "../_types/analytics.types";
 
@@ -18,6 +19,8 @@ export function ProjectPerformanceTable({
   data,
   delay = 0.4,
 }: ProjectPerformanceTableProps) {
+  const t = useTranslations("founderDashboard.analytics.performanceTable");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -25,27 +28,25 @@ export function ProjectPerformanceTable({
       transition={{ duration: 0.5, delay }}
       className="rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-foreground mb-4">
-        Project Performance Summary
-      </h3>
+      <h3 className="text-lg font-bold text-foreground mb-4">{t("title")}</h3>
       <div className="overflow-x-auto">
         <table className="w-full">
           <thead className="bg-background border-b border-border">
             <tr>
               <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Project
+                {t("headers.project")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Funding Progress
+                {t("headers.fundingProgress")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Supporters
+                {t("headers.supporters")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Avg. Pledge
+                {t("headers.avgPledge")}
               </th>
               <th className="px-4 py-3 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Engagement Score
+                {t("headers.engagementScore")}
               </th>
             </tr>
           </thead>

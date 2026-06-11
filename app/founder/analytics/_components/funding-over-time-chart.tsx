@@ -7,6 +7,7 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Line } from "react-chartjs-2";
 import { useLineChartOptions, CHART_COLORS } from "../_hooks/use-chart-options";
 import type { FundingDataPoint } from "../_types/analytics.types";
@@ -20,12 +21,14 @@ export function FundingOverTimeChart({
   data,
   delay = 0,
 }: FundingOverTimeChartProps) {
+  const t = useTranslations("founderDashboard.analytics.fundingOverTime");
+
   const chartData = useMemo(() => {
     return {
       labels: data.map((item) => item.month),
       datasets: [
         {
-          label: "Funds Raised",
+          label: t("datasetLabel"),
           data: data.map((item) => item.amount),
           borderColor: CHART_COLORS.funding.line,
           backgroundColor: CHART_COLORS.funding.fill,
@@ -38,7 +41,7 @@ export function FundingOverTimeChart({
         },
       ],
     };
-  }, [data]);
+  }, [data, t]);
 
   const chartOptions = useLineChartOptions();
 
@@ -51,11 +54,9 @@ export function FundingOverTimeChart({
     >
       <div className="mb-3">
         <h3 className="text-lg font-bold text-foreground mb-0.5">
-          Funding Over Time
+          {t("title")}
         </h3>
-        <p className="text-xs text-muted">
-          Track total funding raised across all projects
-        </p>
+        <p className="text-xs text-muted">{t("subtitle")}</p>
       </div>
       <div className="h-64">
         <Line data={chartData} options={chartOptions as any} />

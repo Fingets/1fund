@@ -1,5 +1,6 @@
 "use client";
 import { useState, useMemo, useRef, useEffect } from "react";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import notificationsData from "@/mock/notifications.json";
 import Link from "next/link";
@@ -12,6 +13,7 @@ export default function FounderHeader({
   collapsed?: boolean;
   onToggleSidebar?: () => void;
 }) {
+  const t = useTranslations("founderShell.header");
   const [query, setQuery] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const notificationsRef = useRef<HTMLDivElement>(null);
@@ -64,7 +66,7 @@ export default function FounderHeader({
         <button
           onClick={onToggleSidebar}
           className="h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
-          aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
         >
           <Icon name="menu" size={16} />
         </button>
@@ -72,7 +74,7 @@ export default function FounderHeader({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search campaigns, supporters..."
+            placeholder={t("searchPlaceholder")}
             className="h-10 w-[28rem] rounded-full border border-border bg-background pl-9 pr-3 text-sm outline-none"
           />
           <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground/60">
@@ -100,19 +102,21 @@ export default function FounderHeader({
           {notificationsOpen && (
             <div className="absolute right-0 mt-2 w-80 rounded-xl border border-border bg-[var(--surface)] shadow-lg z-50 max-h-96 overflow-hidden flex flex-col">
               <div className="p-4 border-b border-border flex items-center justify-between">
-                <h3 className="font-semibold text-foreground">Notifications</h3>
+                <h3 className="font-semibold text-foreground">
+                  {t("notifications.title")}
+                </h3>
                 <Link
                   href="/founder/notifications"
                   onClick={() => setNotificationsOpen(false)}
                   className="text-xs text-accent hover:underline"
                 >
-                  View all →
+                  {t("notifications.viewAll")}
                 </Link>
               </div>
               <div className="overflow-y-auto flex-1">
                 {notificationsCount === 0 ? (
                   <div className="p-8 text-center text-sm text-muted">
-                    No new notifications
+                    {t("notifications.empty")}
                   </div>
                 ) : (
                   notifications

@@ -9,10 +9,12 @@
 
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { Eye } from "lucide-react";
 import SupporterProjectView from "@/app/supporter/projects/[id]/page";
 
 export default function CampaignPreviewPage() {
+  const t = useTranslations("founderProjectDetail.preview");
   const params = useParams();
   const projectId = params?.id as string;
 
@@ -23,16 +25,13 @@ export default function CampaignPreviewPage() {
         <div className="max-w-[80rem] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-2 text-sm">
             <Eye size={16} aria-hidden="true" />
-            <span>
-              Preview — this is how supporters see your campaign. Pledges made
-              here are mock interactions.
-            </span>
+            <span>{t("banner")}</span>
           </div>
           <Link
             href={`/founder/projects/${projectId}`}
             className="text-sm underline underline-offset-2 hover:opacity-80 transition-opacity whitespace-nowrap"
           >
-            Back to dashboard
+            {t("backToDashboard")}
           </Link>
         </div>
       </div>

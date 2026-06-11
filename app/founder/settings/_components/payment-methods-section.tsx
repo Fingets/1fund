@@ -7,6 +7,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { toast } from "sonner";
 import ActionButton from "@/components/ui/action-button";
@@ -50,6 +51,7 @@ const mockPaymentMethods: PaymentMethod[] = [
 export function PaymentMethodsSection({
   loading: externalLoading,
 }: PaymentMethodsSectionProps) {
+  const t = useTranslations("founderSettings.paymentMethods");
   const [paymentMethods, setPaymentMethods] =
     useState<PaymentMethod[]>(mockPaymentMethods);
   const [showAddForm, setShowAddForm] = useState(false);
@@ -72,7 +74,7 @@ export function PaymentMethodsSection({
         !formData.accountNumber ||
         !formData.routingNumber
       ) {
-        toast.error("Please fill in all bank account fields");
+        toast.error(t("toasts.fillAllFields"));
         setLoading(false);
         return;
       }
@@ -90,7 +92,7 @@ export function PaymentMethodsSection({
       };
 
       setPaymentMethods([...paymentMethods, newMethod]);
-      toast.success("Bank account added successfully");
+      toast.success(t("toasts.addSuccess"));
       setShowAddForm(false);
       setFormData({
         bankName: "",
@@ -99,7 +101,7 @@ export function PaymentMethodsSection({
         accountType: "checking",
       });
     } catch (error) {
-      toast.error("Failed to add bank account");
+      toast.error(t("toasts.addError"));
     } finally {
       setLoading(false);
     }
@@ -115,16 +117,16 @@ export function PaymentMethodsSection({
           isDefault: method.id === id,
         })),
       );
-      toast.success("Default bank account updated");
+      toast.success(t("toasts.defaultUpdated"));
     } catch (error) {
-      toast.error("Failed to update default bank account");
+      toast.error(t("toasts.defaultUpdateError"));
     } finally {
       setLoading(false);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to remove this bank account?")) {
+    if (!confirm(t("toasts.removeConfirm"))) {
       return;
     }
 
@@ -132,9 +134,9 @@ export function PaymentMethodsSection({
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       setPaymentMethods(paymentMethods.filter((method) => method.id !== id));
-      toast.success("Bank account removed");
+      toast.success(t("toasts.removeSuccess"));
     } catch (error) {
-      toast.error("Failed to remove bank account");
+      toast.error(t("toasts.removeError"));
     } finally {
       setLoading(false);
     }
@@ -145,11 +147,9 @@ export function PaymentMethodsSection({
       <div className="flex items-center justify-between mb-6">
         <div>
           <h2 className="text-xl font-bold text-foreground mb-1">
-            Bank Accounts
+            {t("title")}
           </h2>
-          <p className="text-sm text-muted">
-            Manage your bank accounts for fund withdrawals
-          </p>
+          <p className="text-sm text-muted">{t("description")}</p>
         </div>
         {!showAddForm && (
           <button
@@ -157,7 +157,7 @@ export function PaymentMethodsSection({
             className="flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-[var(--accent)] bg-[var(--accent)]/10 text-accent hover:bg-[var(--accent)]/20 transition-colors"
           >
             <Icon name="plus" size={16} />
-            Add Bank Account
+            {t("addButton")}
           </button>
         )}
       </div>
@@ -172,7 +172,7 @@ export function PaymentMethodsSection({
         >
           <div className="flex items-center justify-between mb-4">
             <h3 className="text-lg font-semibold text-foreground">
-              Add Bank Account
+              {t("form.title")}
             </h3>
             <button
               onClick={() => {
@@ -192,38 +192,38 @@ export function PaymentMethodsSection({
 
           <form onSubmit={handleAddMethod} className="space-y-4">
             <Input
-              label="Bank Name"
+              label={t("form.bankNameLabel")}
               type="text"
               value={formData.bankName}
               onChange={(value) =>
                 setFormData({ ...formData, bankName: value })
               }
-              placeholder="Chase Bank"
+              placeholder={t("form.bankNamePlaceholder")}
               required
             />
             <Input
-              label="Account Number"
+              label={t("form.accountNumberLabel")}
               type="text"
               value={formData.accountNumber}
               onChange={(value) =>
                 setFormData({ ...formData, accountNumber: value })
               }
-              placeholder="1234567890"
+              placeholder={t("form.accountNumberPlaceholder")}
               required
             />
             <Input
-              label="Routing Number"
+              label={t("form.routingNumberLabel")}
               type="text"
               value={formData.routingNumber}
               onChange={(value) =>
                 setFormData({ ...formData, routingNumber: value })
               }
-              placeholder="123456789"
+              placeholder={t("form.routingNumberPlaceholder")}
               required
             />
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                Account Type
+                {t("form.accountTypeLabel")}
               </label>
               <select
                 value={formData.accountType}
@@ -232,8 +232,12 @@ export function PaymentMethodsSection({
                 }
                 className="w-full rounded-lg border border-border bg-background px-4 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
               >
-                <option value="checking">Checking</option>
-                <option value="savings">Savings</option>
+                <option value="checking">
+                  {t("form.accountTypeOptions.checking")}
+                </option>
+                <option value="savings">
+                  {t("form.accountTypeOptions.savings")}
+                </option>
               </select>
             </div>
 
@@ -251,10 +255,10 @@ export function PaymentMethodsSection({
                 }}
                 className="px-4 py-2 text-sm font-medium rounded-lg border border-border bg-background hover:bg-[var(--surface)] transition-colors"
               >
-                Cancel
+                {t("form.cancel")}
               </button>
               <ActionButton
-                label="Add Bank Account"
+                label={t("form.submit")}
                 variant="primary"
                 disabled={loading}
               />
@@ -282,13 +286,13 @@ export function PaymentMethodsSection({
                     </span>
                     {method.isDefault && (
                       <span className="px-2 py-0.5 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
-                        Default
+                        {t("list.defaultBadge")}
                       </span>
                     )}
                   </div>
                   <div className="text-sm text-muted space-y-1">
                     <div className="capitalize">
-                      {method.accountType} Account
+                      {t("list.accountType", { type: method.accountType })}
                     </div>
                   </div>
                 </div>
@@ -300,7 +304,7 @@ export function PaymentMethodsSection({
                     disabled={loading}
                     className="px-3 py-1.5 text-sm font-medium rounded-lg border border-border bg-[var(--surface)] hover:bg-background transition-colors disabled:opacity-50"
                   >
-                    Set as Default
+                    {t("list.setAsDefault")}
                   </button>
                 )}
                 <button
@@ -318,13 +322,13 @@ export function PaymentMethodsSection({
         {paymentMethods.length === 0 && !showAddForm && (
           <div className="text-center py-12">
             <Icon name="bank" size={48} className="text-muted mx-auto mb-4" />
-            <p className="text-muted mb-4">No bank accounts added yet</p>
+            <p className="text-muted mb-4">{t("list.empty")}</p>
             <button
               onClick={() => setShowAddForm(true)}
               className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-lg border border-[var(--accent)] bg-[var(--accent)]/10 text-accent hover:bg-[var(--accent)]/20 transition-colors"
             >
               <Icon name="plus" size={16} />
-              Add Bank Account
+              {t("addButton")}
             </button>
           </div>
         )}

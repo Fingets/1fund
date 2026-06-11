@@ -33,7 +33,10 @@ export type TierDraftResult =
 
 /**
  * Validates a tier draft and converts it to a RewardTier (without id /
- * slotsLeft, which the caller owns). Returns a user-facing error otherwise.
+ * slotsLeft, which the caller owns). On failure, `error` is a message KEY
+ * under the "founderProjects.tierValidation" namespace — translate it at the
+ * display site (e.g. `useTranslations("founderProjects.tierValidation")`),
+ * never show the raw key.
  */
 export function tierFromDraft(draft: RewardTierDraft): TierDraftResult {
   const name = draft.name.trim();
@@ -41,26 +44,23 @@ export function tierFromDraft(draft: RewardTierDraft): TierDraftResult {
   const amount = Number(draft.amountUZS);
 
   if (!name) {
-    return { ok: false, error: "Tier name is required" };
+    return { ok: false, error: "nameRequired" };
   }
   if (!draft.amountUZS || !Number.isInteger(amount) || amount <= 0) {
-    return {
-      ok: false,
-      error: "Pledge amount must be a whole number of UZS greater than 0",
-    };
+    return { ok: false, error: "amountInvalid" };
   }
   if (!description) {
-    return { ok: false, error: "Reward description is required" };
+    return { ok: false, error: "descriptionRequired" };
   }
   if (!draft.estimatedDelivery) {
-    return { ok: false, error: "Estimated delivery date is required" };
+    return { ok: false, error: "deliveryRequired" };
   }
 
   let quantityLimit: number | undefined;
   if (draft.quantityLimit.trim()) {
     const limit = Number(draft.quantityLimit);
     if (!Number.isInteger(limit) || limit <= 0) {
-      return { ok: false, error: "Quantity limit must be a positive whole number" };
+      return { ok: false, error: "quantityInvalid" };
     }
     quantityLimit = limit;
   }

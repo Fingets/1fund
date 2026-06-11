@@ -14,6 +14,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
@@ -30,7 +31,23 @@ import {
   PROJECT_CATEGORIES,
 } from "../_constants/project.constants";
 
+// Display-only translation keys for canonical data values. The underlying
+// values are data (stored on the project / used in filters) and stay as-is.
+const FUNDING_TYPE_KEYS: Record<string, string> = {
+  reward: "reward",
+};
+
+const CATEGORY_KEYS: Record<string, string> = {
+  Tech: "tech",
+  "Food & Drink": "foodDrink",
+  Fashion: "fashion",
+  Education: "education",
+  "Social Impact": "socialImpact",
+  Creative: "creative",
+};
+
 export default function CreateProjectPage() {
+  const t = useTranslations("founderProjects.create");
   const {
     currentStep,
     showSuccessModal,
@@ -83,23 +100,24 @@ export default function CreateProjectPage() {
         {currentStep === 1 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-semibold mb-2">Basic Information</h2>
-              <p className="text-sm text-muted">
-                Tell us about your startup project
-              </p>
+              <h2 className="text-2xl font-semibold mb-2">
+                {t("steps.basicInformation")}
+              </h2>
+              <p className="text-sm text-muted">{t("step1.subtitle")}</p>
             </div>
 
             <Input
-              label="Project Name"
+              label={t("step1.projectName.label")}
               value={formData.name}
               onChange={(value) => handleInputChange("name", value)}
               required
-              placeholder="e.g., EcoTech Solutions"
+              placeholder={t("step1.projectName.placeholder")}
             />
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                Funding Type <span className="text-red-500">*</span>
+                {t("step1.fundingType.label")}{" "}
+                <span className="text-red-500">*</span>
               </label>
               <select
                 value={formData.fundingType}
@@ -109,11 +127,15 @@ export default function CreateProjectPage() {
                 className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
                 required
               >
-                <option value="">Select funding type</option>
+                <option value="">{t("step1.fundingType.placeholder")}</option>
                 {PROJECT_FUNDING_TYPES.map((type) => (
                   <option key={type} value={type}>
-                    {type.charAt(0).toUpperCase() +
-                      type.slice(1).replace("-", " ")}
+                    {FUNDING_TYPE_KEYS[type]
+                      ? t(
+                          `step1.fundingType.options.${FUNDING_TYPE_KEYS[type]}`,
+                        )
+                      : type.charAt(0).toUpperCase() +
+                        type.slice(1).replace("-", " ")}
                   </option>
                 ))}
               </select>
@@ -121,7 +143,8 @@ export default function CreateProjectPage() {
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                Short Description <span className="text-red-500">*</span>
+                {t("step1.shortDescription.label")}{" "}
+                <span className="text-red-500">*</span>
               </label>
               <textarea
                 value={formData.shortDescription}
@@ -130,14 +153,14 @@ export default function CreateProjectPage() {
                 }
                 rows={3}
                 className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
-                placeholder="A brief one-liner about your project..."
+                placeholder={t("step1.shortDescription.placeholder")}
                 required
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                Full Description
+                {t("step1.fullDescription.label")}
               </label>
               <textarea
                 value={formData.fullDescription}
@@ -146,19 +169,19 @@ export default function CreateProjectPage() {
                 }
                 rows={6}
                 className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
-                placeholder="Detailed description of your startup, vision, and goals..."
+                placeholder={t("step1.fullDescription.placeholder")}
               />
             </div>
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                Tags
+                {t("step1.tags.label")}
               </label>
               <div className="space-y-3">
                 <div className="flex gap-2">
                   <input
                     type="text"
-                    placeholder="Add a tag (e.g., AI, Fintech, Green Energy)"
+                    placeholder={t("step1.tags.placeholder")}
                     className="flex-1 rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
@@ -183,7 +206,7 @@ export default function CreateProjectPage() {
                     }}
                     className="px-4 py-2.5 rounded-xl border border-border bg-background hover:bg-[var(--surface)] transition-colors text-sm font-medium"
                   >
-                    Add
+                    {t("step1.tags.addButton")}
                   </button>
                 </div>
                 {formData.tags.length > 0 && (
@@ -214,14 +237,14 @@ export default function CreateProjectPage() {
         {currentStep === 2 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-semibold mb-2">Media</h2>
-              <p className="text-sm text-muted">
-                Add visuals and videos to showcase your project
-              </p>
+              <h2 className="text-2xl font-semibold mb-2">
+                {t("steps.media")}
+              </h2>
+              <p className="text-sm text-muted">{t("step2.subtitle")}</p>
             </div>
 
             <Input
-              label="Video URL (YouTube/Vimeo)"
+              label={t("step2.videoUrl.label")}
               type="url"
               value={formData.videoURL}
               onChange={(value) => handleInputChange("videoURL", value)}
@@ -230,7 +253,7 @@ export default function CreateProjectPage() {
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                Project Images
+                {t("step2.images.label")}
               </label>
               <button
                 type="button"
@@ -243,10 +266,10 @@ export default function CreateProjectPage() {
                   className="mx-auto mb-2 text-muted"
                 />
                 <p className="text-sm text-muted">
-                  Click to upload images (Mock upload)
+                  {t("step2.images.uploadButton")}
                 </p>
                 <p className="text-xs text-muted mt-1">
-                  PNG, JPG up to 10MB each
+                  {t("step2.images.formatHint")}
                 </p>
               </button>
             </div>
@@ -257,34 +280,32 @@ export default function CreateProjectPage() {
         {currentStep === 3 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-semibold mb-2">Team</h2>
-              <p className="text-sm text-muted">
-                Add your team members and their roles
-              </p>
+              <h2 className="text-2xl font-semibold mb-2">{t("steps.team")}</h2>
+              <p className="text-sm text-muted">{t("step3.subtitle")}</p>
             </div>
 
             <div className="space-y-4">
               <div className="grid md:grid-cols-2 gap-4">
                 <Input
-                  label="Name"
+                  label={t("step3.name.label")}
                   value={newTeamMember.name}
                   onChange={(value) =>
                     setNewTeamMember({ ...newTeamMember, name: value })
                   }
-                  placeholder="John Doe"
+                  placeholder={t("step3.name.placeholder")}
                 />
                 <Input
-                  label="Role"
+                  label={t("step3.role.label")}
                   value={newTeamMember.role}
                   onChange={(value) =>
                     setNewTeamMember({ ...newTeamMember, role: value })
                   }
-                  placeholder="CEO & Co-founder"
+                  placeholder={t("step3.role.placeholder")}
                 />
               </div>
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Description
+                  {t("step3.description.label")}
                 </label>
                 <textarea
                   value={newTeamMember.description}
@@ -296,12 +317,12 @@ export default function CreateProjectPage() {
                   }
                   rows={2}
                   className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
-                  placeholder="Brief background and expertise..."
+                  placeholder={t("step3.description.placeholder")}
                 />
               </div>
               <div className="grid md:grid-cols-2 gap-4">
                 <Input
-                  label="Twitter (optional)"
+                  label={t("step3.twitterLabel")}
                   type="url"
                   value={newTeamMember.twitter || ""}
                   onChange={(value) =>
@@ -310,7 +331,7 @@ export default function CreateProjectPage() {
                   placeholder="https://twitter.com/username"
                 />
                 <Input
-                  label="LinkedIn (optional)"
+                  label={t("step3.linkedinLabel")}
                   type="url"
                   value={newTeamMember.linkedin || ""}
                   onChange={(value) =>
@@ -321,14 +342,14 @@ export default function CreateProjectPage() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Photo
+                  {t("step3.photo.label")}
                 </label>
                 <div className="flex items-center gap-4">
                   {newTeamMember.image && (
                     <div className="flex-shrink-0">
                       <img
                         src={newTeamMember.image}
-                        alt="Team member preview"
+                        alt={t("step3.photo.previewAlt")}
                         className="w-16 h-16 rounded-full object-cover border-2 border-border"
                       />
                     </div>
@@ -353,11 +374,11 @@ export default function CreateProjectPage() {
                     <div className="w-full rounded-xl border-2 border-dashed border-border bg-background px-4 py-3 text-center hover:border-[var(--accent)] transition-colors">
                       <p className="text-sm text-muted">
                         {newTeamMember.image
-                          ? "Change photo"
-                          : "Click to upload photo"}
+                          ? t("step3.photo.changePhoto")
+                          : t("step3.photo.uploadPhoto")}
                       </p>
                       <p className="text-xs text-muted mt-1">
-                        PNG, JPG up to 5MB
+                        {t("step3.photo.formatHint")}
                       </p>
                     </div>
                   </label>
@@ -368,7 +389,7 @@ export default function CreateProjectPage() {
                 onClick={addTeamMember}
                 className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors text-sm font-medium"
               >
-                Add Team Member
+                {t("step3.addButton")}
               </button>
             </div>
 
@@ -406,10 +427,14 @@ export default function CreateProjectPage() {
                       {(member.twitter || member.linkedin) && (
                         <div className="flex items-center gap-2 mt-2">
                           {member.twitter && (
-                            <span className="text-xs text-muted">Twitter</span>
+                            <span className="text-xs text-muted">
+                              {t("step3.list.twitter")}
+                            </span>
                           )}
                           {member.linkedin && (
-                            <span className="text-xs text-muted">LinkedIn</span>
+                            <span className="text-xs text-muted">
+                              {t("step3.list.linkedin")}
+                            </span>
                           )}
                         </div>
                       )}
@@ -432,25 +457,26 @@ export default function CreateProjectPage() {
         {currentStep === 4 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-semibold mb-2">Funding Setup</h2>
-              <p className="text-sm text-muted">
-                Set your funding goal, campaign deadline, and category
-              </p>
+              <h2 className="text-2xl font-semibold mb-2">
+                {t("steps.fundingSetup")}
+              </h2>
+              <p className="text-sm text-muted">{t("step4.subtitle")}</p>
             </div>
 
             <Input
-              label="Funding Goal (UZS)"
+              label={t("step4.fundingGoal.label")}
               type="number"
               value={formData.fundingGoal}
               onChange={(value) => handleInputChange("fundingGoal", value)}
-              placeholder="50000000"
+              placeholder={t("step4.fundingGoal.placeholder")}
               required
             />
 
             <div className="grid md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Campaign Deadline <span className="text-red-500">*</span>
+                  {t("step4.campaignDeadline.label")}{" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="date"
@@ -463,13 +489,13 @@ export default function CreateProjectPage() {
                   required
                 />
                 <p className="text-xs text-muted mt-1.5">
-                  If the goal isn&apos;t reached by this date, all supporters
-                  are refunded in full.
+                  {t("step4.campaignDeadline.helper")}
                 </p>
               </div>
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Category <span className="text-red-500">*</span>
+                  {t("step4.category.label")}{" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <select
                   value={formData.category}
@@ -479,10 +505,12 @@ export default function CreateProjectPage() {
                   className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
                   required
                 >
-                  <option value="">Select category</option>
+                  <option value="">{t("step4.category.placeholder")}</option>
                   {PROJECT_CATEGORIES.map((category) => (
                     <option key={category} value={category}>
-                      {category}
+                      {CATEGORY_KEYS[category]
+                        ? t(`step4.categories.${CATEGORY_KEYS[category]}`)
+                        : category}
                     </option>
                   ))}
                 </select>
@@ -495,24 +523,24 @@ export default function CreateProjectPage() {
         {currentStep === 5 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-semibold mb-2">Milestones</h2>
-              <p className="text-sm text-muted">
-                Define key milestones for your project (optional)
-              </p>
+              <h2 className="text-2xl font-semibold mb-2">
+                {t("steps.milestones")}
+              </h2>
+              <p className="text-sm text-muted">{t("step5.subtitle")}</p>
             </div>
 
             <div className="space-y-4">
               <div className="grid md:grid-cols-2 gap-4">
                 <Input
-                  label="Milestone Title"
+                  label={t("step5.milestoneTitle.label")}
                   value={newMilestone.title}
                   onChange={(value) =>
                     setNewMilestone({ ...newMilestone, title: value })
                   }
-                  placeholder="Product Launch"
+                  placeholder={t("step5.milestoneTitle.placeholder")}
                 />
                 <Input
-                  label="Deadline"
+                  label={t("step5.deadline.label")}
                   type="date"
                   value={newMilestone.deadline}
                   onChange={(value) =>
@@ -522,7 +550,7 @@ export default function CreateProjectPage() {
               </div>
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Description
+                  {t("step5.description.label")}
                 </label>
                 <textarea
                   value={newMilestone.description}
@@ -534,7 +562,7 @@ export default function CreateProjectPage() {
                   }
                   rows={2}
                   className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
-                  placeholder="Milestone description..."
+                  placeholder={t("step5.description.placeholder")}
                 />
               </div>
               <button
@@ -542,7 +570,7 @@ export default function CreateProjectPage() {
                 onClick={addMilestone}
                 className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors text-sm font-medium"
               >
-                Add Milestone
+                {t("step5.addButton")}
               </button>
             </div>
 
@@ -563,8 +591,11 @@ export default function CreateProjectPage() {
                         </div>
                       )}
                       <div className="text-xs text-muted mt-2">
-                        Deadline:{" "}
-                        {new Date(milestone.deadline).toLocaleDateString()}
+                        {t("step5.list.deadline", {
+                          date: new Date(
+                            milestone.deadline,
+                          ).toLocaleDateString(),
+                        })}
                       </div>
                     </div>
                     <button
@@ -585,37 +616,36 @@ export default function CreateProjectPage() {
         {currentStep === 6 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-2xl font-semibold mb-2">Reward Tiers</h2>
-              <p className="text-sm text-muted">
-                Define what supporters receive for their pledge. Add at least
-                one tier — each tier needs a pledge amount and a reward you can
-                deliver if your campaign succeeds.
-              </p>
+              <h2 className="text-2xl font-semibold mb-2">
+                {t("steps.rewardTiers")}
+              </h2>
+              <p className="text-sm text-muted">{t("step6.subtitle")}</p>
             </div>
 
             <div className="space-y-4">
               <div className="grid md:grid-cols-2 gap-4">
                 <Input
-                  label="Tier Name"
+                  label={t("step6.tierName.label")}
                   value={newTier.name}
                   onChange={(value) => setNewTier({ ...newTier, name: value })}
                   required
-                  placeholder="e.g., Early Bird"
+                  placeholder={t("step6.tierName.placeholder")}
                 />
                 <Input
-                  label="Pledge Amount (UZS)"
+                  label={t("step6.pledgeAmount.label")}
                   type="number"
                   value={newTier.amountUZS}
                   onChange={(value) =>
                     setNewTier({ ...newTier, amountUZS: value })
                   }
                   required
-                  placeholder="150000"
+                  placeholder={t("step6.pledgeAmount.placeholder")}
                 />
               </div>
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Reward Description <span className="text-red-500">*</span>
+                  {t("step6.rewardDescription.label")}{" "}
+                  <span className="text-red-500">*</span>
                 </label>
                 <textarea
                   value={newTier.description}
@@ -624,12 +654,12 @@ export default function CreateProjectPage() {
                   }
                   rows={2}
                   className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
-                  placeholder="What does a supporter get at this tier? e.g., One product unit + early access"
+                  placeholder={t("step6.rewardDescription.placeholder")}
                 />
               </div>
               <div className="grid md:grid-cols-2 gap-4">
                 <Input
-                  label="Estimated Delivery"
+                  label={t("step6.estimatedDelivery.label")}
                   type="date"
                   value={newTier.estimatedDelivery}
                   onChange={(value) =>
@@ -638,13 +668,13 @@ export default function CreateProjectPage() {
                   required
                 />
                 <Input
-                  label="Quantity Limit (optional)"
+                  label={t("step6.quantityLimit.label")}
                   type="number"
                   value={newTier.quantityLimit}
                   onChange={(value) =>
                     setNewTier({ ...newTier, quantityLimit: value })
                   }
-                  placeholder="Leave empty for unlimited"
+                  placeholder={t("step6.quantityLimit.placeholder")}
                 />
               </div>
               <div className="flex items-center gap-3">
@@ -653,7 +683,9 @@ export default function CreateProjectPage() {
                   onClick={saveTier}
                   className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors text-sm font-medium"
                 >
-                  {editingTierId ? "Update Tier" : "Add Reward Tier"}
+                  {editingTierId
+                    ? t("step6.updateTierButton")
+                    : t("step6.addTierButton")}
                 </button>
                 {editingTierId && (
                   <button
@@ -661,7 +693,7 @@ export default function CreateProjectPage() {
                     onClick={cancelTierEdit}
                     className="px-4 py-2 rounded-xl text-muted hover:text-foreground transition-colors text-sm font-medium"
                   >
-                    Cancel
+                    {t("step6.cancelButton")}
                   </button>
                 )}
               </div>
@@ -670,7 +702,9 @@ export default function CreateProjectPage() {
             {formData.rewardTiers.length > 0 ? (
               <div className="space-y-3 pt-4 border-t border-border">
                 <div className="text-sm font-medium text-foreground mb-2">
-                  Reward Tiers ({formData.rewardTiers.length})
+                  {t("step6.list.title", {
+                    count: formData.rewardTiers.length,
+                  })}
                 </div>
                 {formData.rewardTiers.map((tier) => (
                   <div
@@ -694,17 +728,20 @@ export default function CreateProjectPage() {
                         {tier.description}
                       </div>
                       <div className="text-xs text-muted mt-2">
-                        Estimated delivery:{" "}
-                        {new Date(
-                          `${tier.estimatedDelivery}T00:00:00`,
-                        ).toLocaleDateString("en-US", {
-                          month: "long",
-                          year: "numeric",
+                        {t("step6.list.estimatedDelivery", {
+                          date: new Date(
+                            `${tier.estimatedDelivery}T00:00:00`,
+                          ).toLocaleDateString("en-US", {
+                            month: "long",
+                            year: "numeric",
+                          }),
                         })}{" "}
                         ·{" "}
                         {tier.quantityLimit
-                          ? `Limited to ${tier.quantityLimit}`
-                          : "Unlimited"}
+                          ? t("step6.list.limitedTo", {
+                              count: tier.quantityLimit,
+                            })
+                          : t("step6.list.unlimited")}
                       </div>
                     </div>
                     <div className="flex items-center gap-1 flex-shrink-0">
@@ -712,7 +749,9 @@ export default function CreateProjectPage() {
                         type="button"
                         onClick={() => editTier(tier.id)}
                         className="p-2 rounded-lg hover:bg-[var(--surface)] transition-colors"
-                        aria-label={`Edit tier ${tier.name}`}
+                        aria-label={t("step6.list.editAria", {
+                          name: tier.name,
+                        })}
                       >
                         <Icon name="edit" size={18} />
                       </button>
@@ -720,7 +759,9 @@ export default function CreateProjectPage() {
                         type="button"
                         onClick={() => removeTier(tier.id)}
                         className="p-2 rounded-lg hover:bg-[var(--surface)] transition-colors"
-                        aria-label={`Remove tier ${tier.name}`}
+                        aria-label={t("step6.list.removeAria", {
+                          name: tier.name,
+                        })}
                       >
                         <Icon name="trash" size={18} />
                       </button>
@@ -731,8 +772,7 @@ export default function CreateProjectPage() {
             ) : (
               <div className="p-4 rounded-xl border border-border bg-background/50">
                 <p className="text-sm text-muted text-center">
-                  No reward tiers yet. Add at least one tier supporters can
-                  pledge for.
+                  {t("step6.empty")}
                 </p>
               </div>
             )}
@@ -753,33 +793,23 @@ export default function CreateProjectPage() {
         open={showSuccessModal}
         onCancel={handleSuccessClose}
         onConfirm={handleSuccessConfirm}
-        title="Project Submitted Successfully"
+        title={t("successModal.title")}
         description={
           <div className="space-y-3">
-            <p>
-              Your project has been submitted successfully! We have received
-              your campaign details and reward tiers.
-            </p>
+            <p>{t("successModal.intro")}</p>
             <div className="p-3 rounded-lg bg-background border border-border">
               <p className="text-sm font-medium text-foreground mb-1">
-                ⚠️ Important Notice
+                {t("successModal.noticeTitle")}
               </p>
               <p className="text-sm text-muted">
-                Your project is currently under review. Our team will check your
-                campaign details and reward tiers to make sure they meet our
-                guidelines. Once approved, your project will be available on the
-                website and dashboard for supporters to view.
+                {t("successModal.noticeBody")}
               </p>
             </div>
-            <p className="text-sm text-muted">
-              You can check the status of your project in the
-              &quot;Submitted&quot; section of your projects list. We&apos;ll
-              notify you once the review is complete.
-            </p>
+            <p className="text-sm text-muted">{t("successModal.statusHint")}</p>
           </div>
         }
-        confirmText="View Projects"
-        cancelText="Close"
+        confirmText={t("successModal.confirm")}
+        cancelText={t("successModal.cancel")}
         iconName="check"
       />
     </div>

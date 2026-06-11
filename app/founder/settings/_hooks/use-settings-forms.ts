@@ -4,6 +4,7 @@
  */
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type {
   PreferencesSettings,
@@ -23,6 +24,7 @@ const initialPreferencesSettings: PreferencesSettings = {
 };
 
 export function useSettingsForms() {
+  const t = useTranslations("founderSettings");
   const [activeTab, setActiveTab] = useState<SettingsTab>("security");
   const [securitySettings, setSecuritySettings] = useState<SecuritySettings>(
     initialSecuritySettings,
@@ -39,9 +41,9 @@ export function useSettingsForms() {
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success("Security settings updated successfully (Mock)");
+      toast.success(t("securityPreferences.toasts.success"));
     } catch (error) {
-      toast.error("Failed to update security settings");
+      toast.error(t("securityPreferences.toasts.error"));
     } finally {
       setLoading(false);
     }
@@ -51,29 +53,29 @@ export function useSettingsForms() {
     e.preventDefault();
 
     if (!currentPassword || !newPassword || !confirmPassword) {
-      toast.error("Please fill in all password fields");
+      toast.error(t("changePassword.toasts.fillAllFields"));
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      toast.error("New passwords do not match");
+      toast.error(t("changePassword.toasts.mismatch"));
       return;
     }
 
     if (newPassword.length < 8) {
-      toast.error("Password must be at least 8 characters long");
+      toast.error(t("changePassword.toasts.minLength"));
       return;
     }
 
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success("Password changed successfully (Mock)");
+      toast.success(t("changePassword.toasts.success"));
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
     } catch (error) {
-      toast.error("Failed to change password");
+      toast.error(t("changePassword.toasts.error"));
     } finally {
       setLoading(false);
     }
@@ -83,9 +85,9 @@ export function useSettingsForms() {
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success("Preferences updated successfully (Mock)");
+      toast.success(t("preferences.toasts.success"));
     } catch (error) {
-      toast.error("Failed to update preferences");
+      toast.error(t("preferences.toasts.error"));
     } finally {
       setLoading(false);
     }

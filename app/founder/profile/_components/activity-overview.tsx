@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import type { ActivityOverview } from "../_types/profile.types";
 
@@ -18,19 +19,20 @@ export function ActivityOverview({
   overview,
   delay = 0,
 }: ActivityOverviewProps) {
+  const t = useTranslations("founderMisc.profile.activityOverview");
   const stats = [
     {
-      label: "Total Projects",
+      label: t("totalProjects"),
       value: overview.totalProjects || 0,
       icon: "products",
     },
     {
-      label: "Total Supporters",
+      label: t("totalSupporters"),
       value: overview.totalSupporters || 0,
       icon: "users",
     },
     {
-      label: "Recent Activity",
+      label: t("recentActivity"),
       value: overview.recentActivity || 0,
       icon: "clock",
     },
@@ -43,9 +45,7 @@ export function ActivityOverview({
       transition={{ duration: 0.5, delay }}
       className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h2 className="text-xl font-bold text-foreground mb-6">
-        Activity Overview
-      </h2>
+      <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
       <div className="grid grid-cols-3 gap-4">
         {stats.map((stat, index) => (
           <div

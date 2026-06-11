@@ -1,1 +1,24 @@
-{}
+{
+  "sidebar": {
+    "groups": {
+      "mainMenu": "Main Menu"
+    },
+    "nav": {
+      "overview": "Overview",
+      "myProjects": "My Projects",
+      "messages": "Messages",
+      "settings": "Settings"
+    },
+    "logout": "Logout"
+  },
+  "header": {
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "searchPlaceholder": "Search campaigns, supporters...",
+    "notifications": {
+      "title": "Notifications",
+      "viewAll": "View all →",
+      "empty": "No new notifications"
+    }
+  }
+}

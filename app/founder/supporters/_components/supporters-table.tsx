@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import DataEmpty from "@/components/ui/data-empty";
 import { formatCurrency } from "@/utils/format";
@@ -19,19 +20,26 @@ interface SupportersTableProps {
   delay?: number;
 }
 
+/** Maps pledge status data values to translation keys (values stay untouched) */
+const STATUS_KEYS: Record<string, string> = {
+  Confirmed: "confirmed",
+};
+
 export function SupportersTable({
   supporters,
   selectedProject,
   delay = 0.1,
 }: SupportersTableProps) {
+  const t = useTranslations("founderDashboard.supporters.table");
+
   if (supporters.length === 0) {
     return (
       <DataEmpty
-        title="No supporters found"
+        title={t("empty.title")}
         description={
           selectedProject === "all"
-            ? "Supporters will appear here once they invest in your projects"
-            : `No supporters found for ${selectedProject}`
+            ? t("empty.descriptionAll")
+            : t("empty.descriptionProject", { projectName: selectedProject })
         }
         icon="users"
       />
@@ -50,25 +58,25 @@ export function SupportersTable({
           <thead className="bg-background border-b border-border">
             <tr>
               <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Supporter
+                {t("headers.supporter")}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Project
+                {t("headers.project")}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Pledge Amount
+                {t("headers.pledgeAmount")}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Reward Tier
+                {t("headers.rewardTier")}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Pledge Date
+                {t("headers.pledgeDate")}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Status
+                {t("headers.status")}
               </th>
               <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                Actions
+                {t("headers.actions")}
               </th>
             </tr>
           </thead>
@@ -119,7 +127,9 @@ export function SupportersTable({
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
-                    {supporter.status}
+                    {STATUS_KEYS[supporter.status]
+                      ? t(`status.${STATUS_KEYS[supporter.status]}`)
+                      : supporter.status}
                   </span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
@@ -127,7 +137,7 @@ export function SupportersTable({
                     <Link
                       href={`/founder/messages?supporter=${supporter.supporterId}`}
                       className="p-2 rounded-lg border border-border hover:bg-background transition-colors"
-                      title="Send Message"
+                      title={t("sendMessage")}
                     >
                       <Icon name="message" size={16} />
                     </Link>

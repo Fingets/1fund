@@ -7,13 +7,14 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 
 interface QuickAction {
   href: string;
   icon: string;
-  title: string;
-  description: string;
+  titleKey: string;
+  descriptionKey: string;
   variant?: "primary" | "default";
 }
 
@@ -25,27 +26,29 @@ const quickActions: QuickAction[] = [
   {
     href: "/founder/projects/create",
     icon: "products",
-    title: "Create New Project",
-    description: "Launch your next startup project and start raising funds",
+    titleKey: "createProject.title",
+    descriptionKey: "createProject.description",
     variant: "primary",
   },
   {
     href: "/founder/projects",
     icon: "products",
-    title: "Manage Projects",
-    description: "View and edit your existing projects",
+    titleKey: "manageProjects.title",
+    descriptionKey: "manageProjects.description",
     variant: "default",
   },
   {
     href: "/founder/analytics",
     icon: "activity",
-    title: "View Analytics",
-    description: "Detailed insights and performance metrics",
+    titleKey: "viewAnalytics.title",
+    descriptionKey: "viewAnalytics.description",
     variant: "default",
   },
 ];
 
 export function QuickActions({ delay = 0.2 }: QuickActionsProps) {
+  const t = useTranslations("founderDashboard.dashboard.quickActions");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -81,9 +84,11 @@ export function QuickActions({ delay = 0.2 }: QuickActionsProps) {
                   }
                 />
               </div>
-              <h3 className="font-bold text-foreground">{action.title}</h3>
+              <h3 className="font-bold text-foreground">
+                {t(action.titleKey)}
+              </h3>
             </div>
-            <p className="text-sm text-muted">{action.description}</p>
+            <p className="text-sm text-muted">{t(action.descriptionKey)}</p>
           </motion.div>
         </Link>
       ))}
