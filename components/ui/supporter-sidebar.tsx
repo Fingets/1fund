@@ -16,6 +16,7 @@ import { Icon } from "@/utils/icon-mapping";
 const iconName = (labelKey: string): string => {
   const iconMap: Record<string, string> = {
     overview: "dashboard",
+    referrals: "users",
     messages: "message",
     notifications: "bell",
     profile: "users",
