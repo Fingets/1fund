@@ -1,6 +1,7 @@
 "use client";
 
 import notificationsData from "@/mock/notifications.json";
+import { useTranslations } from "next-intl";
 import { Notification } from "@/types/notification";
 import { useNotifications } from "@/hooks/use-notifications";
 import {
@@ -10,6 +11,7 @@ import {
 } from "@/components/notifications";
 
 export default function NotificationsPage() {
+  const t = useTranslations("supporterMisc.notifications");
   const notifications = notificationsData.notifications as Notification[];
   const {
     filterRead,
@@ -23,7 +25,7 @@ export default function NotificationsPage() {
   return (
     <div className="space-y-8">
       <NotificationHeader
-        description="Stay updated on your pledges and messages"
+        description={t("description")}
         unreadCount={unreadCount}
         onMarkAllAsRead={handleMarkAllAsRead}
       />

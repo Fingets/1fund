@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { formatCurrency } from "@/utils/format";
 import type { SupportedCampaign } from "../_types/dashboard.types";
 
@@ -22,6 +23,8 @@ export function SupportedCampaigns({
   newUpdateProjectIds,
   delay = 0.4,
 }: SupportedCampaignsProps) {
+  const t = useTranslations("supporterDashboard.supportedCampaigns");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -31,11 +34,9 @@ export function SupportedCampaigns({
     >
       <div className="mb-4">
         <h3 className="text-lg font-bold text-foreground mb-1">
-          Campaigns I&apos;m Supporting
+          {t("title")}
         </h3>
-        <p className="text-xs text-muted">
-          Your latest pledges and their progress
-        </p>
+        <p className="text-xs text-muted">{t("subtitle")}</p>
       </div>
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
         {campaigns.slice(0, 4).map((campaign) => (
@@ -54,7 +55,7 @@ export function SupportedCampaigns({
                 </div>
                 {newUpdateProjectIds?.has(campaign.id) && (
                   <span className="flex-shrink-0 px-2 py-0.5 text-xs font-medium rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700">
-                    New update
+                    {t("newUpdate")}
                   </span>
                 )}
               </div>
@@ -63,7 +64,7 @@ export function SupportedCampaigns({
               </div>
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">
-                  <span className="text-muted">Progress</span>
+                  <span className="text-muted">{t("progress")}</span>
                   <span className="font-semibold text-foreground">
                     {campaign.progress}%
                   </span>

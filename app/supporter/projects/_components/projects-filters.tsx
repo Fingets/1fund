@@ -6,7 +6,25 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import type { ProjectFilterState } from "../_types/project.types";
+
+// Display-only translation keys for canonical data values. The underlying
+// values are data (used in filter comparisons) and stay as-is.
+const CATEGORY_KEYS: Record<string, string> = {
+  Tech: "tech",
+  "Food & Drink": "foodDrink",
+  Fashion: "fashion",
+  Education: "education",
+  "Social Impact": "socialImpact",
+  Creative: "creative",
+};
+
+const STATUS_KEYS: Record<string, string> = {
+  Active: "active",
+  "Ending Soon": "endingSoon",
+  "Fully Funded": "fullyFunded",
+};
 
 interface ProjectsFiltersProps {
   filters: ProjectFilterState;
@@ -27,6 +45,8 @@ export function ProjectsFilters({
   hasActiveFilters,
   onResetFilters,
 }: ProjectsFiltersProps) {
+  const t = useTranslations("supporterProjects.filters");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: -20 }}
@@ -38,7 +58,7 @@ export function ProjectsFilters({
         <div className="flex items-center gap-3">
           {hasActiveFilters && (
             <p className="text-sm text-muted">
-              {filteredCount} campaign{filteredCount !== 1 ? "s" : ""} found
+              {t("resultsCount", { count: filteredCount })}
             </p>
           )}
         </div>
@@ -47,7 +67,7 @@ export function ProjectsFilters({
             onClick={onResetFilters}
             className="text-sm text-accent hover:underline"
           >
-            Reset
+            {t("reset")}
           </button>
         )}
       </div>
@@ -56,7 +76,7 @@ export function ProjectsFilters({
         {/* Category Filter */}
         <div>
           <label className="block text-xs font-medium text-foreground mb-1.5">
-            Category
+            {t("categoryLabel")}
           </label>
           <select
             value={filters.category}
@@ -65,10 +85,12 @@ export function ProjectsFilters({
             }
             className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
           >
-            <option value="">All Categories</option>
+            <option value="">{t("allCategories")}</option>
             {categories.map((category) => (
               <option key={category} value={category}>
-                {category}
+                {CATEGORY_KEYS[category]
+                  ? t(`categories.${CATEGORY_KEYS[category]}`)
+                  : category}
               </option>
             ))}
           </select>
@@ -77,12 +99,12 @@ export function ProjectsFilters({
         {/* Funding Goal Range */}
         <div>
           <label className="block text-xs font-medium text-foreground mb-1.5">
-            Funding Goal Range (UZS)
+            {t("fundingGoalLabel")}
           </label>
           <div className="grid grid-cols-2 gap-2">
             <input
               type="number"
-              placeholder="Min"
+              placeholder={t("minPlaceholder")}
               value={filters.fundingGoalMin}
               onChange={(e) =>
                 onFiltersChange({
@@ -94,7 +116,7 @@ export function ProjectsFilters({
             />
             <input
               type="number"
-              placeholder="Max"
+              placeholder={t("maxPlaceholder")}
               value={filters.fundingGoalMax}
               onChange={(e) =>
                 onFiltersChange({
@@ -110,7 +132,7 @@ export function ProjectsFilters({
         {/* Status Filter */}
         <div>
           <label className="block text-xs font-medium text-foreground mb-1.5">
-            Status
+            {t("statusLabel")}
           </label>
           <select
             value={filters.status}
@@ -119,10 +141,12 @@ export function ProjectsFilters({
             }
             className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
           >
-            <option value="">All Statuses</option>
+            <option value="">{t("allStatuses")}</option>
             {statuses.map((status) => (
               <option key={status} value={status}>
-                {status}
+                {STATUS_KEYS[status]
+                  ? t(`statuses.${STATUS_KEYS[status]}`)
+                  : status}
               </option>
             ))}
           </select>

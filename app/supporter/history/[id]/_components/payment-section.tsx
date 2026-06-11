@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
@@ -16,6 +17,7 @@ interface PaymentSectionProps {
 }
 
 export function PaymentSection({ transaction }: PaymentSectionProps) {
+  const t = useTranslations("supporterRewards.detail.payment");
   const { payment } = transaction;
 
   return (
@@ -25,40 +27,40 @@ export function PaymentSection({ transaction }: PaymentSectionProps) {
       transition={{ duration: 0.5, delay: 0.1 }}
       className="space-y-4"
     >
-      <h2 className="text-2xl font-bold text-foreground">Payment Details</h2>
+      <h2 className="text-2xl font-bold text-foreground">{t("title")}</h2>
 
       <div className="p-6 rounded-xl border border-border bg-background/50 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <div className="text-sm text-muted">Payment Method</div>
+            <div className="text-sm text-muted">{t("method")}</div>
             <div className="text-lg font-semibold text-foreground mt-1">
               {payment.method}
             </div>
           </div>
 
           <div>
-            <div className="text-sm text-muted">Transaction Reference</div>
+            <div className="text-sm text-muted">{t("transactionRef")}</div>
             <div className="text-lg font-mono text-foreground mt-1">
               {payment.transactionRef || (
-                <span className="text-muted">Pending</span>
+                <span className="text-muted">{t("pending")}</span>
               )}
             </div>
           </div>
 
           <div>
-            <div className="text-sm text-muted">Amount</div>
+            <div className="text-sm text-muted">{t("amount")}</div>
             <div className="text-lg font-semibold text-foreground mt-1">
               {formatCurrency(transaction.amount)}
             </div>
           </div>
 
           <div>
-            <div className="text-sm text-muted">Payment Date</div>
+            <div className="text-sm text-muted">{t("paymentDate")}</div>
             <div className="text-lg font-semibold text-foreground mt-1">
               {payment.paidAt ? (
                 formatDate(payment.paidAt)
               ) : (
-                <span className="text-muted">Pending</span>
+                <span className="text-muted">{t("pending")}</span>
               )}
             </div>
           </div>
@@ -73,7 +75,7 @@ export function PaymentSection({ transaction }: PaymentSectionProps) {
               className="inline-flex items-center gap-2 text-accent hover:underline"
             >
               <Icon name="file" size={20} />
-              <span>View Receipt</span>
+              <span>{t("viewReceipt")}</span>
             </a>
           </div>
         )}

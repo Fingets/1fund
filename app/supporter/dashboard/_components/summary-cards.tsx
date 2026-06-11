@@ -5,6 +5,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import { formatCurrency } from "@/utils/format";
 import { SummaryCard } from "./summary-card";
 import type { DashboardSummary } from "../_types/dashboard.types";
@@ -14,12 +15,14 @@ interface SummaryCardsProps {
 }
 
 export function SummaryCards({ summary }: SummaryCardsProps) {
+  const t = useTranslations("supporterDashboard.summaryCards");
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
       <SummaryCard
         icon="billing"
         value={formatCurrency(summary.totalPledged)}
-        label="Total Pledged"
+        label={t("totalPledged")}
         change="12.5%"
         trend="up"
       />
@@ -27,21 +30,21 @@ export function SummaryCards({ summary }: SummaryCardsProps) {
       <SummaryCard
         icon="products"
         value={summary.campaignsSupported.toString()}
-        label="Campaigns Supported"
-        change="2 new"
+        label={t("campaignsSupported")}
+        change={t("campaignsSupportedChange", { count: 2 })}
         trend="up"
       />
 
       <SummaryCard
         icon="dashboard"
         value={summary.rewardsPending.toString()}
-        label="Rewards Pending"
+        label={t("rewardsPending")}
       />
 
       <SummaryCard
         icon="eye"
         value={summary.campaignsSaved.toString()}
-        label="Campaigns Saved"
+        label={t("campaignsSaved")}
       />
     </div>
   );

@@ -7,5 +7,14 @@
   },
   "languageToggle": {
     "label": "Language"
+  },
+  "timeAgo": {
+    "justNow": "just now",
+    "minutes": "{count, plural, other {#m ago}}",
+    "hours": "{count, plural, other {#h ago}}",
+    "days": "{count, plural, other {#d ago}}",
+    "weeks": "{count, plural, one {# week ago} other {# weeks ago}}",
+    "months": "{count, plural, one {# month ago} other {# months ago}}",
+    "years": "{count, plural, one {# year ago} other {# years ago}}"
   }
 }

@@ -2,10 +2,11 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
+import { useTimeAgo } from "@/hooks/use-time-ago";
 import { Notification } from "@/types/notification";
 import {
-  formatNotificationTime,
   getNotificationIcon,
   getNotificationColor,
 } from "@/utils/notifications";
@@ -23,6 +24,9 @@ export function NotificationItem({
   projectBasePath,
   onMarkAsRead,
 }: NotificationItemProps) {
+  const t = useTranslations("shared.notifications.item");
+  const timeAgo = useTimeAgo();
+
   return (
     <motion.div
       key={notification.id}
@@ -59,21 +63,21 @@ export function NotificationItem({
 
           <div className="flex items-center justify-between mt-4">
             <span className="text-xs text-muted">
-              {formatNotificationTime(notification.timestamp)}
+              {timeAgo(notification.timestamp)}
             </span>
             <div className="flex items-center gap-2">
               <Link
                 href={`${projectBasePath}/${notification.projectId}`}
                 className="text-xs text-accent hover:underline"
               >
-                View Project →
+                {t("viewProject")}
               </Link>
               {!notification.read && (
                 <button
                   onClick={() => onMarkAsRead(notification.id)}
                   className="text-xs text-muted hover:text-foreground transition-colors"
                 >
-                  Mark as read
+                  {t("markAsRead")}
                 </button>
               )}
             </div>

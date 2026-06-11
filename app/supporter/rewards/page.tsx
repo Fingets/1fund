@@ -13,10 +13,12 @@
 "use client";
 
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { RewardsHeader, RewardCard, RefundCard } from "./_components";
 import { useRewardsData } from "./_hooks/use-rewards-data";
 
 export default function MyRewardsPage() {
+  const t = useTranslations("supporterRewards.rewardsPage");
   const { rewards, refunds } = useRewardsData();
 
   return (
@@ -25,15 +27,12 @@ export default function MyRewardsPage() {
 
       {rewards.length === 0 ? (
         <div className="rounded-2xl border border-border bg-[var(--surface)] p-8 text-center">
-          <p className="text-sm text-muted mb-4">
-            You haven&apos;t backed any campaigns yet — your rewards will show
-            up here once you do.
-          </p>
+          <p className="text-sm text-muted mb-4">{t("empty.description")}</p>
           <Link
             href="/supporter/projects"
             className="inline-block border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
           >
-            Browse Campaigns
+            {t("empty.browseCampaigns")}
           </Link>
         </div>
       ) : (
@@ -48,11 +47,10 @@ export default function MyRewardsPage() {
       {refunds.length > 0 && (
         <section className="space-y-4 pt-2">
           <div>
-            <h2 className="text-xl font-bold text-foreground mb-1">Refunds</h2>
-            <p className="text-sm text-muted">
-              Campaigns that didn&apos;t reach their goal — every pledge is
-              refunded in full, automatically.
-            </p>
+            <h2 className="text-xl font-bold text-foreground mb-1">
+              {t("refunds.title")}
+            </h2>
+            <p className="text-sm text-muted">{t("refunds.subtitle")}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {refunds.map((refund, index) => (

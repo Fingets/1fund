@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { formatPercentage } from "@/utils/format";
 import type { Project } from "../../_types/project.types";
 
@@ -18,6 +19,8 @@ export function ProjectFundingProgress({
   project,
   delay = 0.3,
 }: ProjectFundingProgressProps) {
+  const t = useTranslations("supporterProjectDetail.fundingProgress");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -26,7 +29,7 @@ export function ProjectFundingProgress({
       className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
       <div className="flex justify-between text-sm mb-3">
-        <span className="text-muted">Funding Progress</span>
+        <span className="text-muted">{t("title")}</span>
         <span className="font-semibold text-foreground">
           {formatPercentage(project.progress)}
         </span>

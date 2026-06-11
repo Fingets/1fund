@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import type { Milestone } from "../_types/project-growth.types";
 
@@ -18,6 +19,8 @@ export function MilestonesSection({
   milestones,
   delay = 0.4,
 }: MilestonesSectionProps) {
+  const t = useTranslations("supporterProjectDetail.milestones");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -25,9 +28,7 @@ export function MilestonesSection({
       transition={{ duration: 0.4, delay }}
       className="rounded-xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
-      <h3 className="text-base font-bold text-foreground mb-4">
-        Milestones & Progress
-      </h3>
+      <h3 className="text-base font-bold text-foreground mb-4">{t("title")}</h3>
       <div className="space-y-3">
         {milestones.map((milestone, index) => (
           <div key={index} className="flex items-start gap-3">
@@ -65,7 +66,7 @@ export function MilestonesSection({
                 )}
                 {milestone.status === "in-progress" && (
                   <span className="text-xs px-1.5 py-0.5 rounded bg-yellow-500/20 text-yellow-600 flex-shrink-0">
-                    In Progress
+                    {t("inProgress")}
                   </span>
                 )}
               </div>

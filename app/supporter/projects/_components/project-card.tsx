@@ -8,9 +8,16 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { formatPercentage } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import type { Project } from "../_types/project.types";
+
+// Display-only translation keys for canonical data values. The underlying
+// value is data (stored on the project) and stays as-is.
+const FUNDING_TYPE_KEYS: Record<string, string> = {
+  reward: "reward",
+};
 
 interface ProjectCardProps {
   project: Project;
@@ -18,6 +25,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
+  const t = useTranslations("supporterProjects.card");
   // Captured once on mount so render stays pure (react-hooks/purity)
   const [now] = useState(() => Date.now());
   const daysLeft = project.campaignEndDate
@@ -46,7 +54,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         <div className="flex items-center gap-1.5">
           <span className="w-1 h-1 bg-[var(--foreground)] rounded-full"></span>
           <span className="text-xs text-muted capitalize">
-            {project.fundingType.replace("-", " ")}
+            {FUNDING_TYPE_KEYS[project.fundingType]
+              ? t(`fundingType.${FUNDING_TYPE_KEYS[project.fundingType]}`)
+              : project.fundingType.replace("-", " ")}
           </span>
         </div>
 
@@ -75,7 +85,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             ))}
             {project.tags.length > 2 && (
               <span className="px-2 py-0.5 text-xs font-medium rounded bg-background text-muted">
-                +{project.tags.length - 2}
+                {t("moreTags", { count: project.tags.length - 2 })}
               </span>
             )}
           </div>
@@ -84,7 +94,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Funding Progress */}
         <div className="space-y-1.5">
           <div className="flex justify-between text-xs">
-            <span className="text-muted">Progress</span>
+            <span className="text-muted">{t("progress")}</span>
             <span className="font-semibold text-foreground">
               {formatPercentage(project.progress)}
             </span>
@@ -100,20 +110,20 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         {/* Campaign Info */}
         <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border">
           <div>
-            <div className="text-xs text-muted mb-0.5">Supporters</div>
+            <div className="text-xs text-muted mb-0.5">{t("supporters")}</div>
             <div className="text-sm font-bold text-foreground">
               {project.backersCount || 0}
             </div>
           </div>
           <div>
-            <div className="text-xs text-muted mb-0.5">Days Left</div>
+            <div className="text-xs text-muted mb-0.5">{t("daysLeft")}</div>
             <div className="text-sm font-bold text-foreground">{daysLeft}</div>
           </div>
         </div>
 
         {/* Reward Preview (rewards can no longer be claimed once the campaign ends) */}
         {campaignEnded ? (
-          <p className="text-xs font-medium text-muted">Campaign ended</p>
+          <p className="text-xs font-medium text-muted">{t("campaignEnded")}</p>
         ) : (
           (project.rewardPreview || project.rewardSlotsLeft != null) && (
             <div className="space-y-0.5">
@@ -125,12 +135,11 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               {project.rewardSlotsLeft != null &&
                 (project.rewardSlotsLeft === 0 ? (
                   <p className="text-xs font-medium text-red-600">
-                    Limited rewards sold out
+                    {t("limitedRewardsSoldOut")}
                   </p>
                 ) : (
                   <p className="text-xs text-muted">
-                    {project.rewardSlotsLeft} limited reward slot
-                    {project.rewardSlotsLeft !== 1 ? "s" : ""} left
+                    {t("limitedSlotsLeft", { count: project.rewardSlotsLeft })}
                   </p>
                 ))}
             </div>
@@ -145,7 +154,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           className="block w-full"
         >
           <button className="w-full border border-[var(--foreground)] bg-transparent text-foreground px-4 py-2 text-xs font-normal hover:opacity-90 transition-opacity">
-            View Project
+            {t("viewProject")}
           </button>
         </Link>
       </div>

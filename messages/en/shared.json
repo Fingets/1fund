@@ -59,5 +59,27 @@
   },
   "loader": {
     "loading": "Loading"
+  },
+  "notifications": {
+    "header": {
+      "title": "Notifications",
+      "markAllAsRead": "Mark all as read"
+    },
+    "filters": {
+      "label": "Filter:",
+      "all": "All Notifications",
+      "unread": "Unread Only",
+      "read": "Read Only",
+      "count": "{count, plural, one {# notification} other {# notifications}}",
+      "unreadCount": "({count} unread)"
+    },
+    "list": {
+      "emptyTitle": "No notifications",
+      "emptyDescription": "You’re all caught up! No new notifications."
+    },
+    "item": {
+      "viewProject": "View Project →",
+      "markAsRead": "Mark as read"
+    }
   }
 }

@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatDate } from "@/utils/date";
 import type { Transaction } from "../../_types/history.types";
@@ -27,20 +28,16 @@ function getContractStatusColor(status: string): string {
   }
 }
 
-function getContractStatusLabel(status: string): string {
-  switch (status) {
-    case "signed":
-      return "Signed";
-    case "pending":
-      return "Pending Signature";
-    case "draft":
-      return "Draft";
-    default:
-      return status;
-  }
-}
+// Display-only translation keys for canonical data values. The underlying
+// values are data (also used as style lookup keys) and stay as-is.
+const CONTRACT_STATUS_KEYS: Record<string, string> = {
+  signed: "signed",
+  pending: "pending",
+  draft: "draft",
+};
 
 export function ContractSection({ transaction }: ContractSectionProps) {
+  const t = useTranslations("supporterRewards.detail.contract");
   const { contract } = transaction;
 
   return (
@@ -50,37 +47,39 @@ export function ContractSection({ transaction }: ContractSectionProps) {
       transition={{ duration: 0.5, delay: 0.3 }}
       className="space-y-4"
     >
-      <h2 className="text-2xl font-bold text-foreground">Contract</h2>
+      <h2 className="text-2xl font-bold text-foreground">{t("title")}</h2>
 
       <div className="p-6 rounded-xl border border-border bg-background/50 space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <div className="text-sm text-muted">Contract ID</div>
+            <div className="text-sm text-muted">{t("contractId")}</div>
             <div className="text-lg font-mono text-foreground mt-1">
               {contract.contractId}
             </div>
           </div>
 
           <div>
-            <div className="text-sm text-muted">Status</div>
+            <div className="text-sm text-muted">{t("statusLabel")}</div>
             <div className="mt-1">
               <span
                 className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border ${getContractStatusColor(
                   contract.status,
                 )}`}
               >
-                {getContractStatusLabel(contract.status)}
+                {CONTRACT_STATUS_KEYS[contract.status]
+                  ? t(`status.${CONTRACT_STATUS_KEYS[contract.status]}`)
+                  : contract.status}
               </span>
             </div>
           </div>
 
           <div>
-            <div className="text-sm text-muted">Signed Date</div>
+            <div className="text-sm text-muted">{t("signedDate")}</div>
             <div className="text-lg font-semibold text-foreground mt-1">
               {contract.signedAt ? (
                 formatDate(contract.signedAt)
               ) : (
-                <span className="text-muted">Not signed yet</span>
+                <span className="text-muted">{t("notSignedYet")}</span>
               )}
             </div>
           </div>
@@ -95,7 +94,7 @@ export function ContractSection({ transaction }: ContractSectionProps) {
               className="inline-flex items-center gap-2 text-accent hover:underline"
             >
               <Icon name="file" size={20} />
-              <span>View Contract</span>
+              <span>{t("viewContract")}</span>
             </a>
           </div>
         )}

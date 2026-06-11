@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
 import type { Transaction } from "../../_types/history.types";
@@ -18,11 +19,18 @@ function getFundingTypeBadgeColor(): string {
   return "bg-green-500/10 text-green-600 border-green-500/20";
 }
 
-function formatFundingType(): string {
-  return "Reward";
-}
+// Display-only translation keys for canonical data values. The underlying
+// values are data and stay as-is.
+const STATUS_KEYS: Record<string, string> = {
+  Confirmed: "confirmed",
+  Pending: "pending",
+  Failed: "failed",
+  Refunded: "refunded",
+};
 
 export function PledgeHeader({ transaction }: PledgeHeaderProps) {
+  const t = useTranslations("supporterRewards");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -42,10 +50,12 @@ export function PledgeHeader({ transaction }: PledgeHeaderProps) {
           <span
             className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border ${getFundingTypeBadgeColor()}`}
           >
-            {formatFundingType()}
+            {t("history.fundingType.reward")}
           </span>
           <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
-            {transaction.status}
+            {STATUS_KEYS[transaction.status]
+              ? t(`history.status.${STATUS_KEYS[transaction.status]}`)
+              : transaction.status}
           </span>
         </div>
       </div>
@@ -53,19 +63,23 @@ export function PledgeHeader({ transaction }: PledgeHeaderProps) {
       {/* Key Pledge Info */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl border border-border bg-background/50">
         <div>
-          <div className="text-sm text-muted">Pledge Amount</div>
+          <div className="text-sm text-muted">
+            {t("detail.header.pledgeAmount")}
+          </div>
           <div className="text-xl font-semibold text-foreground mt-1">
             {formatCurrency(transaction.amount)}
           </div>
         </div>
         <div>
-          <div className="text-sm text-muted">Date</div>
+          <div className="text-sm text-muted">{t("detail.header.date")}</div>
           <div className="text-xl font-semibold text-foreground mt-1">
             {formatDate(transaction.date)}
           </div>
         </div>
         <div>
-          <div className="text-sm text-muted">Reward Tier</div>
+          <div className="text-sm text-muted">
+            {t("detail.header.rewardTier")}
+          </div>
           <div className="text-xl font-semibold text-foreground mt-1">
             {transaction.rewardTier || "—"}
           </div>

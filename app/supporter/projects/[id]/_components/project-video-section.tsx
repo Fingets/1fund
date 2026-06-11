@@ -9,6 +9,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, X } from "lucide-react";
 import { createPortal } from "react-dom";
+import { useTranslations } from "next-intl";
 
 interface ProjectVideoSectionProps {
   videoURL?: string;
@@ -86,6 +87,7 @@ export function ProjectVideoSection({
   videoURL,
   delay = 0.3,
 }: ProjectVideoSectionProps) {
+  const t = useTranslations("supporterProjectDetail.video");
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   if (!videoURL) {
@@ -117,11 +119,9 @@ export function ProjectVideoSection({
           </div>
           <div className="flex-1 text-left">
             <h3 className="text-base font-semibold text-foreground">
-              Project Introduction Video
+              {t("title")}
             </h3>
-            <p className="text-sm text-muted mt-0.5">
-              Watch our project overview
-            </p>
+            <p className="text-sm text-muted mt-0.5">{t("subtitle")}</p>
           </div>
           <Play className="w-5 h-5 text-muted group-hover:text-accent transition-colors" />
         </div>
@@ -153,7 +153,7 @@ export function ProjectVideoSection({
                   <button
                     onClick={() => setIsModalOpen(false)}
                     className="absolute top-4 right-4 z-10 p-2 rounded-full bg-background/80 backdrop-blur-sm hover:bg-background transition-colors text-foreground/60 hover:text-foreground"
-                    aria-label="Close video"
+                    aria-label={t("closeAria")}
                   >
                     <X size={24} />
                   </button>
@@ -166,7 +166,7 @@ export function ProjectVideoSection({
                       className="w-full h-full object-contain"
                       src={embedURL}
                     >
-                      Your browser does not support the video tag.
+                      {t("unsupported")}
                     </video>
                   ) : (
                     <iframe
@@ -176,7 +176,7 @@ export function ProjectVideoSection({
                       className="w-full h-full"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
-                      title="Project Introduction Video"
+                      title={t("title")}
                     />
                   )}
                 </motion.div>

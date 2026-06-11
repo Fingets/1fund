@@ -4,10 +4,12 @@ import { Icon } from "@/utils/icon-mapping";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, useMemo, useRef } from "react";
+import { useTranslations } from "next-intl";
 import { SUPPORTER_TOP_NAV_ITEMS } from "@/constants/supporter-nav";
 import notificationsData from "@/mock/notifications.json";
 
 export default function InvestorTopNav() {
+  const t = useTranslations("supporterShell");
   const pathname = usePathname();
   const router = useRouter();
   const [user, setUser] = useState<{ name?: string; email?: string } | null>(
@@ -102,7 +104,7 @@ export default function InvestorTopNav() {
                     }`}
                   >
                     <span className="relative">
-                      {item.label}
+                      {t(`sidebar.nav.${item.labelKey}`)}
                       {/* Underline */}
                       <span
                         className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-[var(--accent)] transition-all duration-300 ease-in-out ${
@@ -139,20 +141,20 @@ export default function InvestorTopNav() {
                 <div className="absolute right-0 mt-2 w-80 rounded-xl border border-border bg-[var(--surface)] shadow-lg z-50 max-h-96 overflow-hidden flex flex-col">
                   <div className="p-4 border-b border-border flex items-center justify-between">
                     <h3 className="font-semibold text-foreground">
-                      Notifications
+                      {t("topNav.notifications.title")}
                     </h3>
                     <Link
                       href="/supporter/notifications"
                       onClick={() => setNotificationsOpen(false)}
                       className="text-xs text-accent hover:underline"
                     >
-                      View all →
+                      {t("topNav.notifications.viewAll")}
                     </Link>
                   </div>
                   <div className="overflow-y-auto flex-1">
                     {notificationsCount === 0 ? (
                       <div className="p-8 text-center text-sm text-muted">
-                        No new notifications
+                        {t("topNav.notifications.empty")}
                       </div>
                     ) : (
                       notifications
@@ -208,19 +210,19 @@ export default function InvestorTopNav() {
                     href="/supporter/profile"
                     className="block px-4 py-2 text-sm text-foreground/70 hover:bg-[var(--foreground)]/5"
                   >
-                    View Profile
+                    {t("topNav.profileMenu.viewProfile")}
                   </Link>
                   <Link
                     href="/supporter/settings"
                     className="block px-4 py-2 text-sm text-foreground/70 hover:bg-[var(--foreground)]/5"
                   >
-                    Settings
+                    {t("topNav.profileMenu.settings")}
                   </Link>
                   <button
                     onClick={logout}
                     className="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-[var(--foreground)]/5"
                   >
-                    Logout
+                    {t("topNav.profileMenu.logout")}
                   </button>
                 </div>
               </div>
@@ -230,7 +232,7 @@ export default function InvestorTopNav() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               className="md:hidden flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
-              aria-label="Toggle menu"
+              aria-label={t("topNav.toggleMenu")}
             >
               <Icon name={mobileMenuOpen ? "back" : "menu"} size={18} />
             </button>
@@ -252,7 +254,7 @@ export default function InvestorTopNav() {
                       : "text-foreground/70 hover:bg-[var(--foreground)]/5"
                   }`}
                 >
-                  <span>{item.label}</span>
+                  <span>{t(`sidebar.nav.${item.labelKey}`)}</span>
                 </Link>
               ))}
               <Link
@@ -268,7 +270,7 @@ export default function InvestorTopNav() {
                 }`}
               >
                 <Icon name="bell" size={20} />
-                <span>Notifications</span>
+                <span>{t("topNav.mobile.notifications")}</span>
                 {notificationsCount > 0 && (
                   <span className="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-medium text-[var(--accent-contrast)]">
                     {notificationsCount > 9 ? "9+" : notificationsCount}
@@ -285,7 +287,7 @@ export default function InvestorTopNav() {
                 }`}
               >
                 <Icon name="settings" size={20} />
-                <span>Settings</span>
+                <span>{t("topNav.mobile.settings")}</span>
               </Link>
             </div>
           </div>

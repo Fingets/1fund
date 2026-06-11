@@ -5,6 +5,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import Modal from "@/components/ui/modal";
 import Loader from "@/components/ui/loader";
 import { formatCurrency } from "@/utils/format";
@@ -33,6 +34,8 @@ export function PledgeModal({
   onConfirmPledge,
   onBackToAmountInput,
 }: PledgeModalProps) {
+  const t = useTranslations("supporterProjectDetail.pledgeModal");
+
   // Minimum pledge comes from the lowest reward tier
   const minimumPledge = project.minimumContribution || 0;
 
@@ -43,7 +46,7 @@ export function PledgeModal({
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title="Support Project"
+      title={t("title")}
       subtitle={project.name}
       size="lg"
     >
@@ -53,17 +56,17 @@ export function PledgeModal({
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-foreground mb-2">
-                  Pledge Amount (UZS)
+                  {t("amountLabel")}
                 </label>
                 <input
                   type="text"
                   value={pledgeAmount}
                   onChange={(e) => onPledgeAmountChange(e.target.value)}
-                  placeholder="Enter amount"
+                  placeholder={t("amountPlaceholder")}
                   className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
                 />
                 <p className="text-xs text-muted mt-2">
-                  Minimum pledge:{" "}
+                  {t("minimumPledge")}{" "}
                   <span className="font-semibold text-foreground">
                     {formatCurrency(minimumPledge)}
                   </span>
@@ -71,14 +74,13 @@ export function PledgeModal({
               </div>
 
               {pledgeAmount && parsedAmount === null && (
-                <p className="text-sm text-red-500">
-                  Please enter a valid pledge amount greater than 0.
-                </p>
+                <p className="text-sm text-red-500">{t("invalidAmount")}</p>
               )}
               {parsedAmount !== null && parsedAmount < minimumPledge && (
                 <p className="text-sm text-red-500">
-                  The minimum pledge for this campaign is{" "}
-                  {formatCurrency(minimumPledge)}.
+                  {t("belowMinimum", {
+                    amount: formatCurrency(minimumPledge),
+                  })}
                 </p>
               )}
 
@@ -91,13 +93,13 @@ export function PledgeModal({
                 disabled={!isValidAmount}
                 className="flex-1 border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed rounded-lg"
               >
-                Continue
+                {t("continue")}
               </button>
               <button
                 onClick={() => onOpenChange(false)}
                 className="flex-1 border border-border bg-[var(--surface)] text-foreground px-6 py-3 text-sm font-normal hover:bg-background transition-colors rounded-lg"
               >
-                Cancel
+                {t("cancel")}
               </button>
             </div>
           </>
@@ -108,23 +110,20 @@ export function PledgeModal({
             <div className="space-y-4">
               <div className="p-4 rounded-xl border border-border bg-background/50">
                 <div className="flex justify-between text-sm mb-2">
-                  <span className="text-muted">Pledge Amount</span>
+                  <span className="text-muted">{t("review.pledgeAmount")}</span>
                   <span className="font-semibold text-foreground">
                     {formatCurrency(parsedAmount ?? 0)}
                   </span>
                 </div>
                 <div className="flex justify-between text-sm pt-2 border-t border-border">
-                  <span className="text-muted">Project</span>
+                  <span className="text-muted">{t("review.project")}</span>
                   <span className="font-semibold text-foreground">
                     {project.name}
                   </span>
                 </div>
               </div>
 
-              <p className="text-sm text-muted">
-                This is a mock pledge simulation. In production, this would
-                process a real payment and update your portfolio.
-              </p>
+              <p className="text-sm text-muted">{t("review.mockNote")}</p>
             </div>
 
             <div className="flex gap-4 pt-4">
@@ -132,13 +131,13 @@ export function PledgeModal({
                 onClick={onConfirmPledge}
                 className="flex-1 border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
               >
-                Confirm Pledge
+                {t("review.confirm")}
               </button>
               <button
                 onClick={onBackToAmountInput}
                 className="flex-1 border border-border bg-[var(--surface)] text-foreground px-6 py-3 text-sm font-normal hover:bg-background transition-colors rounded-lg"
               >
-                Back
+                {t("review.back")}
               </button>
             </div>
           </>
@@ -150,11 +149,9 @@ export function PledgeModal({
               <Loader size={32} />
             </div>
             <h3 className="text-lg font-semibold text-foreground mb-2">
-              Processing Pledge...
+              {t("processing.title")}
             </h3>
-            <p className="text-sm text-muted">
-              Please wait while we process your pledge.
-            </p>
+            <p className="text-sm text-muted">{t("processing.body")}</p>
           </div>
         )}
       </div>

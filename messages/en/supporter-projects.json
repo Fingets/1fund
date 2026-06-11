@@ -1,1 +1,43 @@
-{}
+{
+  "filters": {
+    "resultsCount": "{count, plural, one {# campaign found} other {# campaigns found}}",
+    "reset": "Reset",
+    "categoryLabel": "Category",
+    "allCategories": "All Categories",
+    "fundingGoalLabel": "Funding Goal Range (UZS)",
+    "minPlaceholder": "Min",
+    "maxPlaceholder": "Max",
+    "statusLabel": "Status",
+    "allStatuses": "All Statuses",
+    "categories": {
+      "tech": "Tech",
+      "foodDrink": "Food & Drink",
+      "fashion": "Fashion",
+      "education": "Education",
+      "socialImpact": "Social Impact",
+      "creative": "Creative"
+    },
+    "statuses": {
+      "active": "Active",
+      "endingSoon": "Ending Soon",
+      "fullyFunded": "Fully Funded"
+    }
+  },
+  "grid": {
+    "emptyTitle": "No projects found",
+    "emptyDescription": "Try adjusting your filters to see more results."
+  },
+  "card": {
+    "fundingType": {
+      "reward": "reward"
+    },
+    "moreTags": "+{count}",
+    "progress": "Progress",
+    "supporters": "Supporters",
+    "daysLeft": "Days Left",
+    "campaignEnded": "Campaign ended",
+    "limitedRewardsSoldOut": "Limited rewards sold out",
+    "limitedSlotsLeft": "{count, plural, one {# limited reward slot left} other {# limited reward slots left}}",
+    "viewProject": "View Project"
+  }
+}

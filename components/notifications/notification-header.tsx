@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 interface NotificationHeaderProps {
   description: string;
@@ -13,11 +14,13 @@ export function NotificationHeader({
   unreadCount,
   onMarkAllAsRead,
 }: NotificationHeaderProps) {
+  const t = useTranslations("shared.notifications.header");
+
   return (
     <div className="flex items-center justify-between">
       <div>
         <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-          Notifications
+          {t("title")}
         </h1>
         <p className="text-muted">{description}</p>
       </div>
@@ -28,7 +31,7 @@ export function NotificationHeader({
           onClick={onMarkAllAsRead}
           className="border border-[var(--foreground)] bg-transparent text-foreground px-4 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
         >
-          Mark all as read
+          {t("markAllAsRead")}
         </motion.button>
       )}
     </div>

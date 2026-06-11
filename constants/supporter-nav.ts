@@ -1,26 +1,29 @@
+// Nav label keys resolve under the "supporterShell.sidebar" namespace
+// (messages/en/supporter-shell.json) and are translated at the render site.
+
 // Top navigation items for supporter dashboard
 export const SUPPORTER_TOP_NAV_ITEMS = [
-  { label: "Overview", href: "/supporter/dashboard", icon: "dashboard" },
-  { label: "Browse Campaigns", href: "/supporter/projects", icon: "search" },
-  { label: "My Rewards", href: "/supporter/rewards", icon: "products" },
-  { label: "Support History", href: "/supporter/history", icon: "activity" },
-  { label: "Messages", href: "/supporter/messages", icon: "message" },
+  { labelKey: "overview", href: "/supporter/dashboard", icon: "dashboard" },
+  { labelKey: "browseCampaigns", href: "/supporter/projects", icon: "search" },
+  { labelKey: "myRewards", href: "/supporter/rewards", icon: "products" },
+  { labelKey: "supportHistory", href: "/supporter/history", icon: "activity" },
+  { labelKey: "messages", href: "/supporter/messages", icon: "message" },
 ];
 
 // Sidebar navigation groups (if needed)
 export const SUPPORTER_NAV_GROUPS = [
   {
-    title: "MAIN MENU",
+    titleKey: "mainMenu",
     items: [
-      { label: "Overview", href: "/supporter/dashboard" },
-      { label: "Browse Campaigns", href: "/supporter/projects" },
-      { label: "My Rewards", href: "/supporter/rewards" },
-      { label: "Support History", href: "/supporter/history" },
-      { label: "Messages", href: "/supporter/messages" },
+      { labelKey: "overview", href: "/supporter/dashboard" },
+      { labelKey: "browseCampaigns", href: "/supporter/projects" },
+      { labelKey: "myRewards", href: "/supporter/rewards" },
+      { labelKey: "supportHistory", href: "/supporter/history" },
+      { labelKey: "messages", href: "/supporter/messages" },
     ],
   },
 ];
 
 export const SUPPORTER_NAV_SECONDARY = [
-  { label: "Settings", href: "/supporter/settings" },
+  { labelKey: "settings", href: "/supporter/settings" },
 ];

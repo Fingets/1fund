@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
 import type { Plan } from "../_types/project-growth.types";
@@ -19,6 +20,8 @@ export function StrategicRoadmapSection({
   plans,
   delay = 0.5,
 }: StrategicRoadmapSectionProps) {
+  const t = useTranslations("supporterProjectDetail.roadmap");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -26,9 +29,7 @@ export function StrategicRoadmapSection({
       transition={{ duration: 0.4, delay }}
       className="rounded-xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
-      <h3 className="text-base font-bold text-foreground mb-4">
-        Strategic Roadmap & Next Plans
-      </h3>
+      <h3 className="text-base font-bold text-foreground mb-4">{t("title")}</h3>
       <div className="space-y-3">
         {plans.map((plan, index) => (
           <div
@@ -58,7 +59,7 @@ export function StrategicRoadmapSection({
               ))}
               {plan.goals.length > 3 && (
                 <li className="text-xs text-muted pl-4">
-                  +{plan.goals.length - 3} more goals
+                  {t("moreGoals", { count: plan.goals.length - 3 })}
                 </li>
               )}
             </ul>

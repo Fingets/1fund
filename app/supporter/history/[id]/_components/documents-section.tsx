@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatDate } from "@/utils/date";
 import type { Transaction } from "../../_types/history.types";
@@ -29,22 +30,24 @@ function getDocumentIcon(type: string): string {
   }
 }
 
-function getDocumentTypeLabel(type: string): string {
+/** Returns the translation key for a document type's display label */
+function getDocumentTypeKey(type: string): string {
   switch (type) {
     case "contract":
-      return "Contract";
+      return "contract";
     case "terms":
-      return "Terms";
+      return "terms";
     case "reward":
-      return "Reward";
+      return "reward";
     case "report":
-      return "Report";
+      return "report";
     default:
-      return "Document";
+      return "document";
   }
 }
 
 export function DocumentsSection({ transaction }: DocumentsSectionProps) {
+  const t = useTranslations("supporterRewards.detail.documents");
   const { documents } = transaction;
 
   return (
@@ -54,11 +57,11 @@ export function DocumentsSection({ transaction }: DocumentsSectionProps) {
       transition={{ duration: 0.5, delay: 0.2 }}
       className="space-y-4"
     >
-      <h2 className="text-2xl font-bold text-foreground">Documents</h2>
+      <h2 className="text-2xl font-bold text-foreground">{t("title")}</h2>
 
       {documents.length === 0 ? (
         <div className="p-6 rounded-xl border border-border bg-background/50 text-center">
-          <p className="text-muted">No documents available yet.</p>
+          <p className="text-muted">{t("empty")}</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -79,8 +82,10 @@ export function DocumentsSection({ transaction }: DocumentsSectionProps) {
                       {doc.name}
                     </div>
                     <div className="text-sm text-muted mt-1">
-                      {getDocumentTypeLabel(doc.type)} • Uploaded{" "}
-                      {formatDate(doc.uploadedAt)}
+                      {t("uploadedLine", {
+                        type: t(`docType.${getDocumentTypeKey(doc.type)}`),
+                        date: formatDate(doc.uploadedAt),
+                      })}
                     </div>
                   </div>
                 </div>
@@ -91,7 +96,7 @@ export function DocumentsSection({ transaction }: DocumentsSectionProps) {
                   className="inline-flex items-center gap-2 text-accent hover:underline"
                 >
                   <Icon name="download" size={20} />
-                  <span className="text-sm">Download</span>
+                  <span className="text-sm">{t("download")}</span>
                 </a>
               </div>
             </div>

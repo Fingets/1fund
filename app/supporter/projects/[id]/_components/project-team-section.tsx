@@ -9,6 +9,7 @@
 
 import { motion } from "framer-motion";
 import { Twitter, Linkedin } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { InitialAvatar } from "@/components/ui/initial-avatar";
 import type { TeamMember } from "../_types/project-growth.types";
 
@@ -28,6 +29,8 @@ export function ProjectTeamSection({
   team,
   delay = 0.65,
 }: ProjectTeamSectionProps) {
+  const t = useTranslations("supporterProjectDetail.team");
+
   if (!team || team.length === 0) {
     return null;
   }
@@ -42,7 +45,7 @@ export function ProjectTeamSection({
       transition={{ duration: 0.4, delay }}
       className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-foreground mb-6">Team</h3>
+      <h3 className="text-lg font-bold text-foreground mb-6">{t("title")}</h3>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         {enhancedTeam.map((member, index) => (
           <motion.div
@@ -88,7 +91,7 @@ export function ProjectTeamSection({
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-muted hover:text-accent transition-colors"
-                          aria-label="Twitter"
+                          aria-label={t("twitterAria")}
                         >
                           <Twitter size={16} />
                         </a>
@@ -99,7 +102,7 @@ export function ProjectTeamSection({
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-muted hover:text-accent transition-colors"
-                          aria-label="LinkedIn"
+                          aria-label={t("linkedinAria")}
                         >
                           <Linkedin size={16} />
                         </a>
@@ -116,7 +119,7 @@ export function ProjectTeamSection({
               <div className="flex items-center gap-2 text-xs text-muted">
                 <span>{member.experience}</span>
                 <span>•</span>
-                <span>Joined {member.joined}</span>
+                <span>{t("joined", { date: member.joined })}</span>
               </div>
             </div>
           </motion.div>

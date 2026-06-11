@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import DataTable, { ColumnDef } from "@/components/ui/data-table";
 import DataEmpty from "@/components/ui/data-empty";
 import type { Transaction } from "../_types/history.types";
@@ -21,6 +22,8 @@ export function TransactionsTable({
   columns,
   delay = 0.1,
 }: TransactionsTableProps) {
+  const t = useTranslations("supporterRewards.history");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -29,8 +32,8 @@ export function TransactionsTable({
     >
       {transactions.length === 0 ? (
         <DataEmpty
-          title="No transactions found"
-          description="No pledges yet. Support a campaign to see it here."
+          title={t("empty.title")}
+          description={t("empty.description")}
           icon="empty"
         />
       ) : (
@@ -39,7 +42,7 @@ export function TransactionsTable({
           data={transactions}
           pageSize={10}
           searchable={true}
-          searchPlaceholder="Search transactions..."
+          searchPlaceholder={t("searchPlaceholder")}
         />
       )}
     </motion.div>

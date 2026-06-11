@@ -5,6 +5,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { useTranslations } from "next-intl";
 import supporterProfileData from "@/mock/supporterProfile.json";
 import type {
   PersonalInfo,
@@ -47,6 +48,7 @@ const mockActivityOverview: ActivityOverview = {
 };
 
 export function useProfileForms() {
+  const t = useTranslations("supporterMisc.profile.toasts");
   const [personalInfo, setPersonalInfo] = useState<PersonalInfo>({
     ...(supporterProfileData.personalInfo as PersonalInfo),
     username: "john-supporter",
@@ -82,9 +84,9 @@ export function useProfileForms() {
       await new Promise((resolve) => setTimeout(resolve, 1000));
       setOriginalPersonalInfo({ ...personalInfo });
       setIsEditing(false);
-      toast.success("Profile updated successfully");
+      toast.success(t("updated"));
     } catch (error) {
-      toast.error("Failed to update profile");
+      toast.error(t("updateFailed"));
     } finally {
       setLoading(false);
     }

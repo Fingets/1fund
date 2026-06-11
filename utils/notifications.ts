@@ -1,24 +1,6 @@
 import { NotificationType } from "@/types/notification";
 
 /**
- * Formats a timestamp string into a human-readable relative time
- */
-export function formatNotificationTime(dateString: string): string {
-  const date = new Date(dateString);
-  const now = new Date();
-  const diffInHours = (now.getTime() - date.getTime()) / (1000 * 60 * 60);
-
-  if (diffInHours < 1) {
-    return "Just now";
-  } else if (diffInHours < 24) {
-    return `${Math.floor(diffInHours)} hour${Math.floor(diffInHours) !== 1 ? "s" : ""} ago`;
-  } else {
-    const diffInDays = Math.floor(diffInHours / 24);
-    return `${diffInDays} day${diffInDays !== 1 ? "s" : ""} ago`;
-  }
-}
-
-/**
  * Returns the icon name for a notification type
  */
 export function getNotificationIcon(type: NotificationType | string): string {

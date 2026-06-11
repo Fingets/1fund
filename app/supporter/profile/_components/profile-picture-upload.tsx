@@ -5,6 +5,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 
 interface ProfilePictureUploadProps {
@@ -16,13 +17,15 @@ export function ProfilePictureUpload({
   profilePicture,
   onUploadClick,
 }: ProfilePictureUploadProps) {
+  const t = useTranslations("supporterMisc.profile.pictureUpload");
+
   return (
     <div className="flex items-center gap-6">
       <div className="h-24 w-24 rounded-full bg-[var(--accent)]/20 flex items-center justify-center border-2 border-border">
         {profilePicture ? (
           <img
             src={profilePicture}
-            alt="Profile"
+            alt={t("profileAlt")}
             className="h-full w-full rounded-full object-cover"
           />
         ) : (
@@ -35,11 +38,9 @@ export function ProfilePictureUpload({
           onClick={onUploadClick}
           className="border border-[var(--foreground)] bg-transparent text-foreground px-4 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
         >
-          Change Photo
+          {t("changePhoto")}
         </button>
-        <p className="text-xs text-muted mt-2">
-          JPG, PNG or GIF. Max size 2MB.
-        </p>
+        <p className="text-xs text-muted mt-2">{t("photoHint")}</p>
       </div>
     </div>
   );

@@ -10,7 +10,7 @@
  * - Chart logic: Reuses analytics/_hooks/use-chart-options.ts
  * - UI components: _components/
  * - Type definitions: _types/dashboard.types.ts
- * - Shared utilities: utils/format.ts, utils/time.ts (global)
+ * - Shared utilities: utils/format.ts, hooks/use-time-ago.ts (global)
  */
 
 "use client";

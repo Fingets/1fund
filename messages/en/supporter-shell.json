@@ -1,1 +1,43 @@
-{}
+{
+  "sidebar": {
+    "groups": {
+      "mainMenu": "Main Menu"
+    },
+    "nav": {
+      "overview": "Overview",
+      "browseCampaigns": "Browse Campaigns",
+      "myRewards": "My Rewards",
+      "supportHistory": "Support History",
+      "messages": "Messages",
+      "settings": "Settings"
+    },
+    "logout": "Logout"
+  },
+  "header": {
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "searchPlaceholder": "Search campaigns...",
+    "notifications": {
+      "title": "Notifications",
+      "viewAll": "View all →",
+      "empty": "No new notifications"
+    }
+  },
+  "topNav": {
+    "toggleMenu": "Toggle menu",
+    "notifications": {
+      "title": "Notifications",
+      "viewAll": "View all →",
+      "empty": "No new notifications"
+    },
+    "profileMenu": {
+      "viewProfile": "View Profile",
+      "settings": "Settings",
+      "logout": "Logout"
+    },
+    "mobile": {
+      "notifications": "Notifications",
+      "settings": "Settings"
+    }
+  }
+}

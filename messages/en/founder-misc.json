@@ -61,16 +61,7 @@
     },
     "recentActivity": {
       "title": "Recent Activity",
-      "empty": "No recent activity",
-      "timeAgo": {
-        "justNow": "just now",
-        "minutes": "{count}m ago",
-        "hours": "{count}h ago",
-        "days": "{count}d ago",
-        "weeks": "{count, plural, one {# week ago} other {# weeks ago}}",
-        "months": "{count, plural, one {# month ago} other {# months ago}}",
-        "years": "{count, plural, one {# year ago} other {# years ago}}"
-      }
+      "empty": "No recent activity"
     },
     "verification": {
       "title": "Verification Status",

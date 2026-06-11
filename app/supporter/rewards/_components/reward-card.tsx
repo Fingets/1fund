@@ -8,6 +8,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { formatCurrency, formatDelivery } from "@/utils/format";
 import type { PledgedReward, RewardStatus } from "../_types/rewards.types";
 
@@ -18,12 +19,32 @@ const STATUS_STYLES: Record<RewardStatus, string> = {
   Delivered: "border-emerald-200 bg-emerald-50 text-emerald-700",
 };
 
+// Display-only translation keys for canonical data values. The underlying
+// values are data (also used as STATUS_STYLES lookup keys) and stay as-is.
+const STATUS_KEYS: Record<string, string> = {
+  Pending: "pending",
+  "In Production": "inProduction",
+  Shipped: "shipped",
+  Delivered: "delivered",
+};
+
+const CATEGORY_KEYS: Record<string, string> = {
+  Tech: "tech",
+  "Food & Drink": "foodDrink",
+  Fashion: "fashion",
+  Education: "education",
+  "Social Impact": "socialImpact",
+  Creative: "creative",
+};
+
 interface RewardCardProps {
   reward: PledgedReward;
   index: number;
 }
 
 export function RewardCard({ reward, index }: RewardCardProps) {
+  const t = useTranslations("supporterRewards.rewardCard");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -45,12 +66,18 @@ export function RewardCard({ reward, index }: RewardCardProps) {
               {reward.projectName}
             </span>
           )}
-          <div className="text-xs text-muted mt-0.5">{reward.category}</div>
+          <div className="text-xs text-muted mt-0.5">
+            {CATEGORY_KEYS[reward.category]
+              ? t(`categories.${CATEGORY_KEYS[reward.category]}`)
+              : reward.category}
+          </div>
         </div>
         <span
           className={`flex-shrink-0 px-2.5 py-1 text-xs font-medium rounded-full border ${STATUS_STYLES[reward.rewardStatus]}`}
         >
-          {reward.rewardStatus}
+          {STATUS_KEYS[reward.rewardStatus]
+            ? t(`status.${STATUS_KEYS[reward.rewardStatus]}`)
+            : reward.rewardStatus}
         </span>
       </div>
 
@@ -59,14 +86,16 @@ export function RewardCard({ reward, index }: RewardCardProps) {
           {reward.rewardTier}
         </div>
         <div className="text-xs text-muted">
-          Pledged {formatCurrency(reward.pledgeAmount)} ·{" "}
-          {new Date(`${reward.pledgeDate}T00:00:00`).toLocaleDateString(
-            "en-US",
-            { month: "short", day: "numeric", year: "numeric" },
-          )}
+          {t("pledgedLine", {
+            amount: formatCurrency(reward.pledgeAmount),
+            date: new Date(`${reward.pledgeDate}T00:00:00`).toLocaleDateString(
+              "en-US",
+              { month: "short", day: "numeric", year: "numeric" },
+            ),
+          })}
         </div>
         <div className="text-xs text-muted">
-          Expected delivery:{" "}
+          {t("expectedDelivery")}{" "}
           <span className="font-medium text-foreground">
             {formatDelivery(reward.estimatedDelivery)}
           </span>
@@ -83,7 +112,7 @@ export function RewardCard({ reward, index }: RewardCardProps) {
           }
           className="text-xs font-medium border border-border rounded-lg px-3 py-1.5 hover:bg-background transition-colors"
         >
-          Contact Creator
+          {t("contactCreator")}
         </Link>
       </div>
     </motion.div>

@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { VerificationChecklistItem } from "./verification-checklist-item";
 import type { KYCStatus, KYCStatusType } from "../_types/profile.types";
 
@@ -29,6 +30,13 @@ function getKYCStatusColor(status: KYCStatusType): string {
   }
 }
 
+/** Maps raw KYC status data values to message keys (display only) */
+const KYC_STATUS_KEYS: Record<string, string> = {
+  verified: "verified",
+  pending: "pending",
+  rejected: "rejected",
+};
+
 /**
  * Formats verification date for display (handles null, uses long month format)
  */
@@ -42,6 +50,9 @@ function formatVerificationDate(dateString: string | null): string {
 }
 
 export function KYCStatusSection({ kycStatus }: KYCStatusSectionProps) {
+  const t = useTranslations("supporterMisc.profile.kyc");
+  const statusKey = KYC_STATUS_KEYS[kycStatus.status];
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -49,9 +60,7 @@ export function KYCStatusSection({ kycStatus }: KYCStatusSectionProps) {
       transition={{ duration: 0.5, delay: 0.1 }}
       className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h2 className="text-xl font-bold text-foreground mb-6">
-        KYC Verification Status
-      </h2>
+      <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
 
       <div className="space-y-6">
         {/* Status Badge */}
@@ -61,11 +70,13 @@ export function KYCStatusSection({ kycStatus }: KYCStatusSectionProps) {
               kycStatus.status,
             )}`}
           >
-            {kycStatus.status}
+            {statusKey ? t(`status.${statusKey}`) : kycStatus.status}
           </span>
           {kycStatus.verificationDate && (
             <span className="text-sm text-muted">
-              Verified on {formatVerificationDate(kycStatus.verificationDate)}
+              {t("verifiedOn", {
+                date: formatVerificationDate(kycStatus.verificationDate),
+              })}
             </span>
           )}
         </div>
@@ -73,9 +84,9 @@ export function KYCStatusSection({ kycStatus }: KYCStatusSectionProps) {
         {/* Verification Checklist */}
         <div className="space-y-4">
           <VerificationChecklistItem
-            label="Documents Submitted"
+            label={t("checklist.documentsSubmitted")}
             completed={kycStatus.documentsSubmitted}
-            actionLabel="Submit"
+            actionLabel={t("checklist.submit")}
             onActionClick={() => {
               // Handle document submission
             }}
@@ -83,33 +94,29 @@ export function KYCStatusSection({ kycStatus }: KYCStatusSectionProps) {
           />
 
           <VerificationChecklistItem
-            label="Identity Verified"
+            label={t("checklist.identityVerified")}
             completed={kycStatus.identityVerified}
           />
 
           <VerificationChecklistItem
-            label="Address Verified"
+            label={t("checklist.addressVerified")}
             completed={kycStatus.addressVerified}
           />
 
           <VerificationChecklistItem
-            label="Identity Verified (KYC)"
+            label={t("checklist.identityVerifiedKyc")}
             completed={kycStatus.accreditedSupporter}
           />
         </div>
 
         {kycStatus.status !== "verified" && (
           <div className="pt-4 border-t border-border">
-            <p className="text-sm text-muted mb-4">
-              Complete your KYC verification to start supporting campaigns. This
-              is a mock demo - in production, this would require real document
-              submission.
-            </p>
+            <p className="text-sm text-muted mb-4">{t("note")}</p>
             <button
               type="button"
               className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
             >
-              Start Verification
+              {t("startVerification")}
             </button>
           </div>
         )}

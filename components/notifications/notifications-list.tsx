@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import DataEmpty from "@/components/ui/data-empty";
 import { Notification } from "@/types/notification";
 import { NotificationItem } from "./notification-item";
@@ -16,11 +17,13 @@ export function NotificationsList({
   projectBasePath,
   onMarkAsRead,
 }: NotificationsListProps) {
+  const t = useTranslations("shared.notifications.list");
+
   if (notifications.length === 0) {
     return (
       <DataEmpty
-        title="No notifications"
-        description="You're all caught up! No new notifications."
+        title={t("emptyTitle")}
+        description={t("emptyDescription")}
         icon="bell"
       />
     );

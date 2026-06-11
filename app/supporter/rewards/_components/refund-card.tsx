@@ -9,14 +9,22 @@
 
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { formatCurrency } from "@/utils/format";
 import type { PledgedReward } from "../_types/rewards.types";
 
-const REFUND_STEPS = [
-  "Goal not reached",
-  "Refund initiated",
-  "Refund completed",
+const REFUND_STEP_KEYS = [
+  "goalNotReached",
+  "refundInitiated",
+  "refundCompleted",
 ] as const;
+
+// Display-only translation keys for canonical data values. The underlying
+// values are data (also compared against in this component) and stay as-is.
+const REFUND_STATUS_KEYS: Record<string, string> = {
+  "Refund Initiated": "refundInitiated",
+  "Refund Completed": "refundCompleted",
+};
 
 function formatDate(isoDate: string): string {
   const date = new Date(`${isoDate}T00:00:00`);
@@ -34,6 +42,7 @@ interface RefundCardProps {
 }
 
 export function RefundCard({ refund, index }: RefundCardProps) {
+  const t = useTranslations("supporterRewards.refundCard");
   const completed = refund.refundStatus === "Refund Completed";
   // Step index the refund has reached (steps up to and including it are done)
   const reachedStep = completed ? 2 : 1;
@@ -51,8 +60,10 @@ export function RefundCard({ refund, index }: RefundCardProps) {
             {refund.projectName}
           </span>
           <div className="text-xs text-muted mt-0.5">
-            {refund.rewardTier} · pledged{" "}
-            {formatCurrency(refund.pledgeAmount)}
+            {t("tierPledgedLine", {
+              tier: refund.rewardTier,
+              amount: formatCurrency(refund.pledgeAmount),
+            })}
           </div>
         </div>
         <span
@@ -62,17 +73,19 @@ export function RefundCard({ refund, index }: RefundCardProps) {
               : "border-amber-200 bg-amber-50 text-amber-700"
           }`}
         >
-          {refund.refundStatus}
+          {refund.refundStatus && REFUND_STATUS_KEYS[refund.refundStatus]
+            ? t(`status.${REFUND_STATUS_KEYS[refund.refundStatus]}`)
+            : refund.refundStatus}
         </span>
       </div>
 
       {/* Refund pipeline */}
       <ol className="space-y-2">
-        {REFUND_STEPS.map((step, stepIndex) => {
+        {REFUND_STEP_KEYS.map((stepKey, stepIndex) => {
           const isDone = stepIndex <= reachedStep;
           const isCurrent = stepIndex === reachedStep && !completed;
           return (
-            <li key={step} className="flex items-center gap-2.5">
+            <li key={stepKey} className="flex items-center gap-2.5">
               <span
                 className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center border text-xs ${
                   isDone
@@ -91,7 +104,7 @@ export function RefundCard({ refund, index }: RefundCardProps) {
                   isDone ? "text-foreground font-medium" : "text-muted"
                 }`}
               >
-                {step}
+                {t(`steps.${stepKey}`)}
               </span>
             </li>
           );
@@ -104,22 +117,22 @@ export function RefundCard({ refund, index }: RefundCardProps) {
             <span className="font-medium text-foreground">
               {formatCurrency(refund.pledgeAmount)}
             </span>{" "}
-            refunded in full to your original payment method on{" "}
-            {refund.refundCompletedDate
-              ? formatDate(refund.refundCompletedDate)
-              : "—"}
-            .
+            {t("completedNote", {
+              date: refund.refundCompletedDate
+                ? formatDate(refund.refundCompletedDate)
+                : "—",
+            })}
           </>
         ) : (
           <>
             <span className="font-medium text-foreground">
               {formatCurrency(refund.pledgeAmount)}
             </span>{" "}
-            will be refunded in full to your original payment method
             {refund.refundExpectedDate
-              ? ` by ${formatDate(refund.refundExpectedDate)}`
-              : ""}
-            . No fees are charged.
+              ? t("pendingNoteWithDate", {
+                  date: formatDate(refund.refundExpectedDate),
+                })
+              : t("pendingNote")}
           </>
         )}
       </p>

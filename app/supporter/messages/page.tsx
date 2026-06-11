@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from "react";
 import { AnimatePresence } from "framer-motion";
+import { useTranslations } from "next-intl";
 import messagesData from "@/mock/messages.json";
 import Link from "next/link";
 import { Icon } from "@/utils/icon-mapping";
@@ -27,6 +28,7 @@ type Conversation = {
 };
 
 export default function MessagesPage() {
+  const t = useTranslations("supporterMisc.messages");
   const conversations = messagesData.conversations as Conversation[];
   const [selectedConversationId, setSelectedConversationId] = useState<
     string | null
@@ -50,7 +52,7 @@ export default function MessagesPage() {
         minute: "2-digit",
       });
     } else if (diffInHours < 48) {
-      return "Yesterday";
+      return t("yesterday");
     } else {
       return date.toLocaleDateString("en-US", {
         month: "short",
@@ -86,17 +88,15 @@ export default function MessagesPage() {
       {/* Page Header */}
       <div className="mb-6">
         <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-          Messages
+          {t("title")}
         </h1>
-        <p className="text-muted">
-          Communicate with creators about your campaigns
-        </p>
+        <p className="text-muted">{t("description")}</p>
       </div>
 
       {conversations.length === 0 ? (
         <DataEmpty
-          title="No messages yet"
-          description="Support a campaign to begin conversations with creators."
+          title={t("empty.title")}
+          description={t("empty.description")}
           icon="empty"
         />
       ) : (
@@ -105,7 +105,7 @@ export default function MessagesPage() {
           <div className="rounded-2xl border border-border bg-[var(--surface)] shadow-sm overflow-hidden flex flex-col">
             <div className="p-4 border-b border-border">
               <h2 className="text-lg font-bold text-foreground">
-                Conversations
+                {t("conversations")}
               </h2>
             </div>
             <div className="flex-1 overflow-y-auto">
@@ -179,7 +179,7 @@ export default function MessagesPage() {
                       href={`/supporter/projects/${selectedConversation.projectId}`}
                       className="text-xs text-accent hover:underline flex items-center gap-1"
                     >
-                      View Campaign <Icon name="eye" size={14} />
+                      {t("viewCampaign")} <Icon name="eye" size={14} />
                     </Link>
                   </div>
                 </div>
@@ -264,13 +264,14 @@ export default function MessagesPage() {
                             handleSendMessage();
                           }
                         }}
-                        placeholder="Type a message..."
+                        placeholder={t("inputPlaceholder")}
                         className="w-full px-4 py-3 text-sm outline-none bg-transparent"
                       />
                     </div>
                     <button
                       onClick={handleSendMessage}
                       disabled={!newMessage.trim()}
+                      aria-label={t("send")}
                       className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Icon name="message" size={18} />
@@ -284,9 +285,7 @@ export default function MessagesPage() {
                   <div className="h-16 w-16 rounded-full bg-[var(--accent)]/10 flex items-center justify-center mx-auto mb-4">
                     <Icon name="message" size={32} className="text-accent" />
                   </div>
-                  <p className="text-muted">
-                    Select a conversation to start chatting
-                  </p>
+                  <p className="text-muted">{t("selectConversation")}</p>
                 </div>
               </div>
             )}

@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { formatCurrency } from "@/utils/format";
 import type { Project } from "../../_types/project.types";
 
@@ -14,25 +15,27 @@ interface ProjectStatsCardsProps {
 }
 
 export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
+  const t = useTranslations("supporterProjectDetail.stats");
+
   const getStats = () => {
     return [
       {
-        label: "Funding Goal",
+        label: t("fundingGoal"),
         value: formatCurrency(project.fundingGoal),
         delay: 0.1,
       },
       {
-        label: "Reward Tiers Available",
+        label: t("rewardTiersAvailable"),
         value: project.rewardsAvailable?.toLocaleString() || "0",
         delay: 0.15,
       },
       {
-        label: "Starting from",
+        label: t("startingFrom"),
         value: formatCurrency(project.minimumContribution || 0),
         delay: 0.2,
       },
       {
-        label: "Creator",
+        label: t("creator"),
         value: project.founder,
         delay: 0.25,
         isText: true,

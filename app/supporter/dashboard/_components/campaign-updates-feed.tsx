@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import type { CampaignUpdateFeedItem } from "../_types/dashboard.types";
 
 const MAX_ITEMS = 5;
@@ -30,6 +31,8 @@ export function CampaignUpdatesFeed({
   feed,
   delay = 0.5,
 }: CampaignUpdatesFeedProps) {
+  const t = useTranslations("supporterDashboard.updatesFeed");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -39,18 +42,13 @@ export function CampaignUpdatesFeed({
     >
       <div className="mb-4">
         <h3 className="text-lg font-bold text-foreground mb-1">
-          Updates From Your Campaigns
+          {t("title")}
         </h3>
-        <p className="text-xs text-muted">
-          Progress posted by the creators you back
-        </p>
+        <p className="text-xs text-muted">{t("subtitle")}</p>
       </div>
 
       {feed.length === 0 ? (
-        <p className="text-sm text-muted">
-          No updates yet — creators post progress at least monthly, so check
-          back soon.
-        </p>
+        <p className="text-sm text-muted">{t("empty")}</p>
       ) : (
         <div className="space-y-3">
           {feed.slice(0, MAX_ITEMS).map((item) => (
@@ -79,7 +77,7 @@ export function CampaignUpdatesFeed({
           ))}
           {feed.length > MAX_ITEMS && (
             <p className="text-xs text-muted text-center pt-1">
-              Showing the {MAX_ITEMS} most recent updates
+              {t("showingRecent", { count: MAX_ITEMS })}
             </p>
           )}
         </div>

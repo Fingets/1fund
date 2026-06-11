@@ -13,20 +13,25 @@
 
 import { Suspense } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { ConfirmationCard } from "./_components";
 import { useConfirmationData } from "./_hooks/use-confirmation-data";
 
 function ConfirmationContent() {
+  const t = useTranslations("supporterProjectDetail.confirmation.notFound");
   const { project, amount, txnId, matchedTier } = useConfirmationData();
 
   if (!project) {
     return (
       <div className="text-center py-12">
         <h2 className="text-2xl font-bold text-foreground mb-4">
-          Campaign Not Found
+          {t("title")}
         </h2>
-        <Link href="/supporter/projects" className="text-accent hover:underline">
-          ← Back to Browse
+        <Link
+          href="/supporter/projects"
+          className="text-accent hover:underline"
+        >
+          {t("backToBrowse")}
         </Link>
       </div>
     );

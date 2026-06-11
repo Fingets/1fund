@@ -5,6 +5,7 @@
 
 import { useMemo } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
 import type { ColumnDef } from "@/components/ui/data-table";
@@ -17,22 +18,26 @@ function getFundingTypeBadgeColor(): string {
   return "bg-green-500/10 text-green-600 border-green-500/20";
 }
 
-/**
- * Formats funding type display name
- */
-function formatFundingType(): string {
-  return "Reward";
-}
+// Display-only translation keys for canonical data values. The underlying
+// values are data and stay as-is.
+const STATUS_KEYS: Record<string, string> = {
+  Confirmed: "confirmed",
+  Pending: "pending",
+  Failed: "failed",
+  Refunded: "refunded",
+};
 
 /**
  * Hook to get transaction table column definitions
  */
 export function useTransactionColumns(): ColumnDef<Transaction>[] {
+  const t = useTranslations("supporterRewards.history");
+
   return useMemo(
     () => [
       {
         accessorKey: "transactionId",
-        header: "Transaction ID",
+        header: t("columns.transactionId"),
         cell: ({ row }) => (
           <div className="font-mono text-sm text-foreground">
             {row.original.transactionId}
@@ -41,7 +46,7 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
       },
       {
         accessorKey: "projectName",
-        header: "Campaign",
+        header: t("columns.campaign"),
         cell: ({ row }) => (
           <div className="font-semibold text-foreground">
             {row.original.projectName}
@@ -50,25 +55,25 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
       },
       {
         accessorKey: "fundingType",
-        header: "Type",
-        cell: ({ row }) => (
+        header: t("columns.type"),
+        cell: () => (
           <span
             className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border ${getFundingTypeBadgeColor()}`}
           >
-            {formatFundingType()}
+            {t("fundingType.reward")}
           </span>
         ),
       },
       {
         accessorKey: "date",
-        header: "Date",
+        header: t("columns.date"),
         cell: ({ row }) => (
           <div className="text-foreground">{formatDate(row.original.date)}</div>
         ),
       },
       {
         accessorKey: "amount",
-        header: "Amount",
+        header: t("columns.amount"),
         cell: ({ row }) => (
           <div className="font-semibold text-foreground">
             {formatCurrency(row.original.amount)}
@@ -77,7 +82,7 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
       },
       {
         id: "rewardTier",
-        header: "Reward Tier",
+        header: t("columns.rewardTier"),
         cell: ({ row }) => {
           const transaction = row.original;
           if (transaction.rewardTier) {
@@ -90,22 +95,24 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
       },
       {
         accessorKey: "status",
-        header: "Status",
+        header: t("columns.status"),
         cell: ({ row }) => (
           <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
-            {row.original.status}
+            {STATUS_KEYS[row.original.status]
+              ? t(`status.${STATUS_KEYS[row.original.status]}`)
+              : row.original.status}
           </span>
         ),
       },
       {
         id: "actions",
-        header: "Actions",
+        header: t("columns.actions"),
         cell: ({ row }) => {
           return (
             <div className="flex items-center gap-2">
               <Link href={`/supporter/history/${row.original.transactionId}`}>
                 <span className="text-sm text-accent hover:underline cursor-pointer">
-                  View Details
+                  {t("viewDetails")}
                 </span>
               </Link>
             </div>
@@ -113,6 +120,6 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         },
       },
     ],
-    [],
+    [t],
   );
 }

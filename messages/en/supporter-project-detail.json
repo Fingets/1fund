@@ -1,1 +1,93 @@
-{}
+{
+  "notFound": {
+    "title": "Project Not Found",
+    "backToProjects": "← Back to Projects"
+  },
+  "header": {
+    "messageCreator": "Message Creator",
+    "campaignEnded": "Campaign Ended",
+    "supportCampaign": "Support This Campaign"
+  },
+  "stats": {
+    "fundingGoal": "Funding Goal",
+    "rewardTiersAvailable": "Reward Tiers Available",
+    "startingFrom": "Starting from",
+    "creator": "Creator"
+  },
+  "fundingProgress": {
+    "title": "Funding Progress"
+  },
+  "video": {
+    "title": "Project Introduction Video",
+    "subtitle": "Watch our project overview",
+    "closeAria": "Close video",
+    "unsupported": "Your browser does not support the video tag."
+  },
+  "description": {
+    "about": "About This Project",
+    "problem": "The Problem",
+    "solution": "Our Solution",
+    "market": "Market Opportunity",
+    "traction": "Traction & Milestones",
+    "team": "Team & Expertise"
+  },
+  "marketPosition": {
+    "title": "Market Position",
+    "marketSize": "Market Size",
+    "marketGrowth": "Market Growth",
+    "competitivePosition": "Competitive Position",
+    "directCompetitors": "Direct Competitors",
+    "competitorsIdentified": "{count} identified"
+  },
+  "milestones": {
+    "title": "Milestones & Progress",
+    "inProgress": "In Progress"
+  },
+  "roadmap": {
+    "title": "Strategic Roadmap & Next Plans",
+    "moreGoals": "{count, plural, one {+# more goal} other {+# more goals}}"
+  },
+  "team": {
+    "title": "Team",
+    "twitterAria": "Twitter",
+    "linkedinAria": "LinkedIn",
+    "joined": "Joined {date}"
+  },
+  "pledgeModal": {
+    "title": "Support Project",
+    "amountLabel": "Pledge Amount (UZS)",
+    "amountPlaceholder": "Enter amount",
+    "minimumPledge": "Minimum pledge:",
+    "invalidAmount": "Please enter a valid pledge amount greater than 0.",
+    "belowMinimum": "The minimum pledge for this campaign is {amount}.",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "review": {
+      "pledgeAmount": "Pledge Amount",
+      "project": "Project",
+      "mockNote": "This is a mock pledge simulation. In production, this would process a real payment and update your portfolio.",
+      "confirm": "Confirm Pledge",
+      "back": "Back"
+    },
+    "processing": {
+      "title": "Processing Pledge...",
+      "body": "Please wait while we process your pledge."
+    }
+  },
+  "confirmation": {
+    "notFound": {
+      "title": "Campaign Not Found",
+      "backToBrowse": "← Back to Browse"
+    },
+    "thankYou": "Thank you for backing {name}!",
+    "pledgeReceived": "Your pledge of <highlight>{amount}</highlight> has been received.",
+    "yourReward": "Your reward",
+    "noTierFallback": "Your pledge isn’t matched to a specific reward tier yet — the creator will confirm reward details after the campaign reaches its goal.",
+    "estimatedDelivery": "Estimated delivery:",
+    "transactionId": "Transaction ID:",
+    "allOrNothingReminder": "Your money is held securely until the campaign ends. If {name} doesn’t reach its goal by the deadline, you get a 100% refund to your original payment method — automatically.",
+    "shareTitle": "I just backed {name} on 1Fund — join me!",
+    "backToCampaign": "Back to Campaign",
+    "browseMore": "Browse More Campaigns"
+  }
+}

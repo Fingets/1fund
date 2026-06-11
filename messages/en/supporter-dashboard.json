@@ -1,1 +1,41 @@
-{}
+{
+  "header": {
+    "title": "Welcome back!",
+    "description": "Here’s a comprehensive view of your pledges, rewards, and the campaigns you support."
+  },
+  "summaryCards": {
+    "totalPledged": "Total Pledged",
+    "campaignsSupported": "Campaigns Supported",
+    "campaignsSupportedChange": "{count, plural, one {# new} other {# new}}",
+    "rewardsPending": "Rewards Pending",
+    "campaignsSaved": "Campaigns Saved"
+  },
+  "supportActivity": {
+    "title": "My Support Activity",
+    "datasetLabel": "Campaigns Supported",
+    "tooltipValue": "{count, plural, one {# campaign} other {# campaigns}}"
+  },
+  "campaignsByCategory": {
+    "title": "Campaigns by Category",
+    "names": {
+      "tech": "Tech",
+      "foodDrink": "Food & Drink",
+      "fashion": "Fashion",
+      "education": "Education",
+      "socialImpact": "Social Impact",
+      "creative": "Creative"
+    }
+  },
+  "supportedCampaigns": {
+    "title": "Campaigns I’m Supporting",
+    "subtitle": "Your latest pledges and their progress",
+    "newUpdate": "New update",
+    "progress": "Progress"
+  },
+  "updatesFeed": {
+    "title": "Updates From Your Campaigns",
+    "subtitle": "Progress posted by the creators you back",
+    "empty": "No updates yet — creators post progress at least monthly, so check back soon.",
+    "showingRecent": "Showing the {count, plural, one {# most recent update} other {# most recent updates}}"
+  }
+}

@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { ProfilePictureUpload } from "./profile-picture-upload";
 import type { PersonalInfo } from "../_types/profile.types";
@@ -23,6 +24,8 @@ export function PersonalInfoForm({
   onSubmit,
   loading,
 }: PersonalInfoFormProps) {
+  const t = useTranslations("supporterMisc.profile.infoForm");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -30,16 +33,14 @@ export function PersonalInfoForm({
       transition={{ duration: 0.5 }}
       className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h2 className="text-xl font-bold text-foreground mb-6">
-        Personal Information
-      </h2>
+      <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
       <form onSubmit={onSubmit} className="space-y-6">
         {/* Profile Picture */}
         <ProfilePictureUpload profilePicture={personalInfo.profilePicture} />
 
         <div className="grid md:grid-cols-2 gap-6">
           <Input
-            label="Full Name"
+            label={t("fullNameLabel")}
             value={personalInfo.name}
             onChange={(value) =>
               onPersonalInfoChange({ ...personalInfo, name: value })
@@ -47,7 +48,7 @@ export function PersonalInfoForm({
             required
           />
           <Input
-            label="Email"
+            label={t("emailLabel")}
             type="email"
             value={personalInfo.email}
             onChange={(value) =>
@@ -56,26 +57,26 @@ export function PersonalInfoForm({
             required
           />
           <Input
-            label="Phone Number"
+            label={t("phoneLabel")}
             value={personalInfo.phone}
             onChange={(value) =>
               onPersonalInfoChange({ ...personalInfo, phone: value })
             }
-            placeholder="+1 (555) 123-4567"
+            placeholder={t("phonePlaceholder")}
           />
           <Input
-            label="Location"
+            label={t("locationLabel")}
             value={personalInfo.location}
             onChange={(value) =>
               onPersonalInfoChange({ ...personalInfo, location: value })
             }
-            placeholder="City, State"
+            placeholder={t("locationPlaceholder")}
           />
         </div>
 
         <div>
           <label className="block text-sm font-medium text-foreground mb-2">
-            Bio
+            {t("bioLabel")}
           </label>
           <textarea
             value={personalInfo.bio}
@@ -84,7 +85,7 @@ export function PersonalInfoForm({
             }
             rows={4}
             className="w-full rounded-lg border border-border bg-background px-4 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors resize-none"
-            placeholder="Tell us about yourself..."
+            placeholder={t("bioPlaceholder")}
           />
         </div>
 
@@ -94,7 +95,7 @@ export function PersonalInfoForm({
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
           >
-            {loading ? "Saving..." : "Save Changes"}
+            {loading ? t("saving") : t("saveChanges")}
           </button>
         </div>
       </form>

@@ -6,8 +6,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
-import { formatTimeAgo } from "@/utils/time";
+import { useTimeAgo } from "@/hooks/use-time-ago";
 import type { ActivityItem } from "../_types/profile.types";
 
 interface RecentActivityProps {
@@ -33,6 +34,9 @@ const getActivityIcon = (type: ActivityItem["type"]) => {
 };
 
 export function RecentActivity({ activities, delay = 0 }: RecentActivityProps) {
+  const t = useTranslations("supporterMisc.profile.recentActivity");
+  const timeAgo = useTimeAgo();
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -40,14 +44,10 @@ export function RecentActivity({ activities, delay = 0 }: RecentActivityProps) {
       transition={{ duration: 0.5, delay }}
       className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
     >
-      <h2 className="text-xl font-bold text-foreground mb-6">
-        Recent Activity
-      </h2>
+      <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
       <div className="space-y-4">
         {activities.length === 0 ? (
-          <p className="text-sm text-muted text-center py-8">
-            No recent activity
-          </p>
+          <p className="text-sm text-muted text-center py-8">{t("empty")}</p>
         ) : (
           activities.map((activity) => (
             <div
@@ -64,7 +64,7 @@ export function RecentActivity({ activities, delay = 0 }: RecentActivityProps) {
               <div className="flex-1 min-w-0">
                 <p className="text-sm text-foreground">{activity.title}</p>
                 <p className="text-xs text-muted mt-1">
-                  {formatTimeAgo(activity.timestamp)}
+                  {timeAgo(activity.timestamp)}
                 </p>
               </div>
             </div>

@@ -1,1 +1,227 @@
-{}
+{
+  "messages": {
+    "title": "Messages",
+    "description": "Communicate with creators about your campaigns",
+    "empty": {
+      "title": "No messages yet",
+      "description": "Support a campaign to begin conversations with creators."
+    },
+    "conversations": "Conversations",
+    "viewCampaign": "View Campaign",
+    "yesterday": "Yesterday",
+    "inputPlaceholder": "Type a message...",
+    "send": "Send message",
+    "selectConversation": "Select a conversation to start chatting"
+  },
+  "notifications": {
+    "description": "Stay updated on your pledges and messages"
+  },
+  "profile": {
+    "header": {
+      "title": "Profile",
+      "description": "Manage your personal information and verification status",
+      "editProfile": "Edit Profile",
+      "cancel": "Cancel"
+    },
+    "banner": {
+      "bannerAlt": "Banner",
+      "profileAlt": "Profile",
+      "nameFallback": "User Name",
+      "usernameFallback": "user",
+      "followers": "Followers: {count}",
+      "following": "Following: {count}",
+      "editProfile": "Edit Profile"
+    },
+    "infoForm": {
+      "title": "Personal Information",
+      "fullNameLabel": "Full Name",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "+1 (555) 123-4567",
+      "locationLabel": "Location",
+      "locationPlaceholder": "City, State",
+      "bioLabel": "Bio",
+      "bioPlaceholder": "Tell us about yourself...",
+      "saving": "Saving...",
+      "saveChanges": "Save Changes"
+    },
+    "infoView": {
+      "title": "Personal Information",
+      "emailLabel": "Email",
+      "phoneLabel": "Phone",
+      "websiteLabel": "Website",
+      "facebookLabel": "Facebook",
+      "twitterLabel": "X (Twitter)",
+      "linkedinLabel": "LinkedIn",
+      "notProvided": "Not provided",
+      "connectTwitter": "Connect with Twitter"
+    },
+    "pictureUpload": {
+      "profileAlt": "Profile",
+      "changePhoto": "Change Photo",
+      "photoHint": "JPG, PNG or GIF. Max size 2MB."
+    },
+    "activityOverview": {
+      "title": "Activity Overview",
+      "campaignsSupported": "Campaigns Supported",
+      "activeProjects": "Active Projects",
+      "recentActivity": "Recent Activity"
+    },
+    "recentActivity": {
+      "title": "Recent Activity",
+      "empty": "No recent activity"
+    },
+    "kyc": {
+      "title": "KYC Verification Status",
+      "verifiedOn": "Verified on {date}",
+      "status": {
+        "verified": "Verified",
+        "pending": "Pending",
+        "rejected": "Rejected"
+      },
+      "checklist": {
+        "documentsSubmitted": "Documents Submitted",
+        "identityVerified": "Identity Verified",
+        "addressVerified": "Address Verified",
+        "identityVerifiedKyc": "Identity Verified (KYC)",
+        "submit": "Submit"
+      },
+      "note": "Complete your KYC verification to start supporting campaigns. This is a mock demo - in production, this would require real document submission.",
+      "startVerification": "Start Verification"
+    },
+    "verificationChecklist": {
+      "complete": "Complete",
+      "pending": "Pending",
+      "accredited": "Accredited",
+      "notAccredited": "Not Accredited"
+    },
+    "toasts": {
+      "updated": "Profile updated successfully",
+      "updateFailed": "Failed to update profile"
+    }
+  },
+  "settings": {
+    "header": {
+      "title": "Settings",
+      "description": "Manage your account security and preferences"
+    },
+    "tabs": {
+      "security": "Security",
+      "verification": "Verification",
+      "payment": "Payment",
+      "preferences": "Preferences"
+    },
+    "security": {
+      "changePasswordTitle": "Change Password",
+      "currentPasswordLabel": "Current Password",
+      "newPasswordLabel": "New Password",
+      "newPasswordHelper": "Must be at least 8 characters long",
+      "confirmPasswordLabel": "Confirm New Password",
+      "changePasswordButton": "Change Password",
+      "toasts": {
+        "fillAllFields": "Please fill in all password fields",
+        "passwordsDoNotMatch": "New passwords do not match",
+        "passwordTooShort": "Password must be at least 8 characters long",
+        "changed": "Password changed successfully",
+        "changeFailed": "Failed to change password"
+      }
+    },
+    "verification": {
+      "title": "Identity Verification (KYC)",
+      "description": "For pledges above certain amounts, identity verification is required by law (AML compliance). Verifying your identity also unlocks higher pledge limits and faster refunds.",
+      "statusLabel": "Verification status",
+      "notVerified": "Not verified",
+      "startVerification": "Start verification"
+    },
+    "preferences": {
+      "title": "Preferences",
+      "description": "Customize your application preferences",
+      "languageLabel": "Preferred Language",
+      "languages": {
+        "en": "English",
+        "es": "Spanish",
+        "fr": "French",
+        "de": "German"
+      },
+      "languageHint": "Select your preferred language for the application interface.",
+      "emailNotificationsLabel": "Email Notifications",
+      "emailNotificationsDescription": "Receive notifications via email",
+      "save": "Save Preferences",
+      "toasts": {
+        "saved": "Preferences updated successfully",
+        "saveFailed": "Failed to update preferences"
+      }
+    },
+    "payment": {
+      "methods": {
+        "title": "Payment Methods",
+        "description": "Manage your payment methods for transactions",
+        "addMethod": "Add Payment Method",
+        "form": {
+          "title": "Add Payment Method",
+          "paymentTypeLabel": "Payment Type",
+          "cardOption": "Credit/Debit Card",
+          "bankOption": "Bank Account",
+          "cardNumberLabel": "Card Number",
+          "cardNumberPlaceholder": "1234 5678 9012 3456",
+          "cardholderNameLabel": "Cardholder Name",
+          "cardholderNamePlaceholder": "John Doe",
+          "expiryMonthLabel": "Expiry Month",
+          "monthPlaceholder": "Month",
+          "expiryYearLabel": "Expiry Year",
+          "yearPlaceholder": "Year",
+          "cvvLabel": "CVV",
+          "cvvPlaceholder": "123",
+          "bankNameLabel": "Bank Name",
+          "bankNamePlaceholder": "Chase Bank",
+          "accountNumberLabel": "Account Number",
+          "accountNumberPlaceholder": "1234567890",
+          "routingNumberLabel": "Routing Number",
+          "routingNumberPlaceholder": "123456789",
+          "accountTypeLabel": "Account Type",
+          "accountTypes": {
+            "checking": "Checking",
+            "savings": "Savings"
+          },
+          "cancel": "Cancel"
+        },
+        "defaultBadge": "Default",
+        "expires": "Expires {month}/{year}",
+        "accountTypeDisplay": "{type} Account",
+        "setAsDefault": "Set as Default",
+        "empty": "No payment methods added yet",
+        "confirmRemove": "Are you sure you want to remove this payment method?",
+        "toasts": {
+          "fillCardFields": "Please fill in all card fields",
+          "fillBankFields": "Please fill in all bank account fields",
+          "added": "Payment method added successfully",
+          "addFailed": "Failed to add payment method",
+          "defaultUpdated": "Default payment method updated",
+          "defaultUpdateFailed": "Failed to update default payment method",
+          "removed": "Payment method removed",
+          "removeFailed": "Failed to remove payment method"
+        }
+      },
+      "history": {
+        "title": "Payment History",
+        "description": "View all your payment transactions and receipts",
+        "filters": {
+          "all": "All",
+          "pledge": "Pledge",
+          "withdrawal": "Withdrawal",
+          "refund": "Refund"
+        },
+        "status": {
+          "completed": "Completed",
+          "pending": "Pending",
+          "failed": "Failed"
+        },
+        "receiptAvailable": "Receipt Available",
+        "receiptUploaded": "{fileName} • Uploaded {date}",
+        "viewReceipt": "View Receipt",
+        "receiptNotAvailable": "Receipt not available",
+        "emptyFilter": "No payment history found for this filter"
+      }
+    }
+  }
+}

@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import type { Project } from "../../_types/project.types";
 
@@ -23,6 +24,8 @@ export function ProjectHeader({
   campaignEnded,
   onSupportClick,
 }: ProjectHeaderProps) {
+  const t = useTranslations("supporterProjectDetail.header");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -41,18 +44,18 @@ export function ProjectHeader({
               href={`/supporter/messages?project=${project.id}`}
               className="inline-flex items-center gap-2 border border-border bg-[var(--surface)] text-foreground px-6 py-3 text-sm font-normal hover:bg-background transition-colors rounded-lg whitespace-nowrap"
             >
-              Message Creator
+              {t("messageCreator")}
             </Link>
             {campaignEnded ? (
               <span className="border border-border bg-background text-muted px-6 py-3 text-sm font-normal rounded-lg whitespace-nowrap cursor-not-allowed">
-                Campaign Ended
+                {t("campaignEnded")}
               </span>
             ) : (
               <button
                 onClick={onSupportClick}
                 className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg whitespace-nowrap"
               >
-                Support This Campaign
+                {t("supportCampaign")}
               </button>
             )}
           </div>

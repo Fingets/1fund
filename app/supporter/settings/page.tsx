@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import ActionButton from "@/components/ui/action-button";
 import { Icon } from "@/utils/icon-mapping";
@@ -10,6 +11,7 @@ import { toast } from "sonner";
 import { PaymentTabContent } from "./_components";
 
 export default function SupporterSettingsPage() {
+  const t = useTranslations("supporterMisc.settings");
   const [activeTab, setActiveTab] = useState<
     "security" | "verification" | "payment" | "preferences"
   >("security");
@@ -23,29 +25,29 @@ export default function SupporterSettingsPage() {
     e.preventDefault();
 
     if (!currentPassword || !newPassword || !confirmPassword) {
-      toast.error("Please fill in all password fields");
+      toast.error(t("security.toasts.fillAllFields"));
       return;
     }
 
     if (newPassword !== confirmPassword) {
-      toast.error("New passwords do not match");
+      toast.error(t("security.toasts.passwordsDoNotMatch"));
       return;
     }
 
     if (newPassword.length < 8) {
-      toast.error("Password must be at least 8 characters long");
+      toast.error(t("security.toasts.passwordTooShort"));
       return;
     }
 
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success("Password changed successfully");
+      toast.success(t("security.toasts.changed"));
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
     } catch (error) {
-      toast.error("Failed to change password");
+      toast.error(t("security.toasts.changeFailed"));
     } finally {
       setLoading(false);
     }
@@ -55,9 +57,9 @@ export default function SupporterSettingsPage() {
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success("Preferences updated successfully");
+      toast.success(t("preferences.toasts.saved"));
     } catch (error) {
-      toast.error("Failed to update preferences");
+      toast.error(t("preferences.toasts.saveFailed"));
     } finally {
       setLoading(false);
     }
@@ -100,11 +102,9 @@ export default function SupporterSettingsPage() {
       {/* Page Header */}
       <div>
         <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-          Settings
+          {t("header.title")}
         </h1>
-        <p className="text-muted">
-          Manage your account security and preferences
-        </p>
+        <p className="text-muted">{t("header.description")}</p>
       </div>
 
       {/* Tabs */}
@@ -117,7 +117,7 @@ export default function SupporterSettingsPage() {
               : "text-foreground/60 hover:text-foreground"
           }`}
         >
-          Security
+          {t("tabs.security")}
         </button>
         <button
           onClick={() => setActiveTab("verification")}
@@ -127,7 +127,7 @@ export default function SupporterSettingsPage() {
               : "text-foreground/60 hover:text-foreground"
           }`}
         >
-          Verification
+          {t("tabs.verification")}
         </button>
         <button
           onClick={() => setActiveTab("payment")}
@@ -137,7 +137,7 @@ export default function SupporterSettingsPage() {
               : "text-foreground/60 hover:text-foreground"
           }`}
         >
-          Payment
+          {t("tabs.payment")}
         </button>
         <button
           onClick={() => setActiveTab("preferences")}
@@ -147,7 +147,7 @@ export default function SupporterSettingsPage() {
               : "text-foreground/60 hover:text-foreground"
           }`}
         >
-          Preferences
+          {t("tabs.preferences")}
         </button>
       </div>
 
@@ -162,26 +162,26 @@ export default function SupporterSettingsPage() {
             className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm"
           >
             <h2 className="text-xl font-bold text-foreground mb-6">
-              Change Password
+              {t("security.changePasswordTitle")}
             </h2>
             <form onSubmit={handleChangePassword} className="space-y-4">
               <Input
-                label="Current Password"
+                label={t("security.currentPasswordLabel")}
                 type="password"
                 value={currentPassword}
                 onChange={setCurrentPassword}
                 required
               />
               <Input
-                label="New Password"
+                label={t("security.newPasswordLabel")}
                 type="password"
                 value={newPassword}
                 onChange={setNewPassword}
                 required
-                helperText="Must be at least 8 characters long"
+                helperText={t("security.newPasswordHelper")}
               />
               <Input
-                label="Confirm New Password"
+                label={t("security.confirmPasswordLabel")}
                 type="password"
                 value={confirmPassword}
                 onChange={setConfirmPassword}
@@ -189,7 +189,7 @@ export default function SupporterSettingsPage() {
               />
               <div className="flex items-center justify-end gap-4 pt-4 border-t border-border">
                 <ActionButton
-                  label="Change Password"
+                  label={t("security.changePasswordButton")}
                   variant="primary"
                   disabled={loading}
                 />
@@ -208,25 +208,25 @@ export default function SupporterSettingsPage() {
           className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm space-y-4"
         >
           <h2 className="text-xl font-bold text-foreground">
-            Identity Verification (KYC)
+            {t("verification.title")}
           </h2>
           <p className="text-sm text-muted leading-relaxed">
-            For pledges above certain amounts, identity verification is required
-            by law (AML compliance). Verifying your identity also unlocks higher
-            pledge limits and faster refunds.
+            {t("verification.description")}
           </p>
           <div className="flex items-center justify-between rounded-xl border border-border bg-background p-4">
             <div>
               <div className="font-semibold text-foreground">
-                Verification status
+                {t("verification.statusLabel")}
               </div>
-              <div className="text-sm text-amber-600">Not verified</div>
+              <div className="text-sm text-amber-600">
+                {t("verification.notVerified")}
+              </div>
             </div>
             <Link
               href="/supporter/profile"
               className="px-4 py-2 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-sm hover:opacity-90 transition-opacity"
             >
-              Start verification
+              {t("verification.startVerification")}
             </Link>
           </div>
         </motion.div>
@@ -246,37 +246,37 @@ export default function SupporterSettingsPage() {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-xl font-bold text-foreground mb-2">
-                Preferences
+                {t("preferences.title")}
               </h2>
               <p className="text-sm text-muted">
-                Customize your application preferences
+                {t("preferences.description")}
               </p>
             </div>
           </div>
           <div className="space-y-6">
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
-                Preferred Language
+                {t("preferences.languageLabel")}
               </label>
               <select
                 defaultValue="en"
                 className="w-full rounded-lg border border-border bg-background px-4 py-2 text-sm outline-none focus:border-[var(--foreground)] transition-colors"
               >
-                <option value="en">English</option>
-                <option value="es">Spanish</option>
-                <option value="fr">French</option>
-                <option value="de">German</option>
+                <option value="en">{t("preferences.languages.en")}</option>
+                <option value="es">{t("preferences.languages.es")}</option>
+                <option value="fr">{t("preferences.languages.fr")}</option>
+                <option value="de">{t("preferences.languages.de")}</option>
               </select>
               <p className="text-xs text-muted mt-1">
-                Select your preferred language for the application interface.
+                {t("preferences.languageHint")}
               </p>
             </div>
             <div className="pt-4 border-t border-border">
               <ToggleSwitch
                 enabled={emailNotifications}
                 onChange={setEmailNotifications}
-                label="Email Notifications"
-                description="Receive notifications via email"
+                label={t("preferences.emailNotificationsLabel")}
+                description={t("preferences.emailNotificationsDescription")}
               />
             </div>
             <div className="flex items-center justify-end gap-4 pt-4 border-t border-border">
@@ -286,7 +286,7 @@ export default function SupporterSettingsPage() {
                 disabled={loading}
                 className="flex items-center gap-2 border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-2 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 rounded-lg"
               >
-                Save Preferences
+                {t("preferences.save")}
               </button>
             </div>
           </div>

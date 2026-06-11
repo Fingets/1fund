@@ -5,6 +5,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import DataEmpty from "@/components/ui/data-empty";
 import { ProjectCard } from "./project-card";
 import type { Project } from "../_types/project.types";
@@ -14,11 +15,13 @@ interface ProjectsGridProps {
 }
 
 export function ProjectsGrid({ projects }: ProjectsGridProps) {
+  const t = useTranslations("supporterProjects.grid");
+
   if (projects.length === 0) {
     return (
       <DataEmpty
-        title="No projects found"
-        description="Try adjusting your filters to see more results."
+        title={t("emptyTitle")}
+        description={t("emptyDescription")}
         icon="empty"
       />
     );

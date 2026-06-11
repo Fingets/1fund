@@ -6,12 +6,15 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 
 interface RewardsHeaderProps {
   rewardCount: number;
 }
 
 export function RewardsHeader({ rewardCount }: RewardsHeaderProps) {
+  const t = useTranslations("supporterRewards.rewardsPage.header");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: -10 }}
@@ -19,11 +22,10 @@ export function RewardsHeader({ rewardCount }: RewardsHeaderProps) {
       transition={{ duration: 0.4 }}
     >
       <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-1">
-        My Rewards
+        {t("title")}
       </h1>
       <p className="text-sm text-muted">
-        {rewardCount} reward{rewardCount !== 1 ? "s" : ""} from campaigns you
-        backed — delivery dates are set by each creator.
+        {t("subtitle", { count: rewardCount })}
       </p>
     </motion.div>
   );

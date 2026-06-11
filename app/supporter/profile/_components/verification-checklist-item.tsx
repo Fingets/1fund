@@ -5,11 +5,14 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 
 interface VerificationChecklistItemProps {
   label: string;
   completed: boolean;
+  /** Renders "Accredited"/"Not Accredited" status text instead of "Complete"/"Pending" */
+  accredited?: boolean;
   actionLabel?: string;
   onActionClick?: () => void;
   showAction?: boolean;
@@ -18,10 +21,13 @@ interface VerificationChecklistItemProps {
 export function VerificationChecklistItem({
   label,
   completed,
+  accredited = false,
   actionLabel,
   onActionClick,
   showAction = false,
 }: VerificationChecklistItemProps) {
+  const t = useTranslations("supporterMisc.profile.verificationChecklist");
+
   return (
     <div className="flex items-center justify-between p-4 rounded-lg border border-border bg-background/50">
       <div className="flex items-center gap-3">
@@ -34,7 +40,7 @@ export function VerificationChecklistItem({
       </div>
       {completed ? (
         <span className="text-xs text-green-600">
-          {label.includes("Accredited") ? "Accredited" : "Complete"}
+          {accredited ? t("accredited") : t("complete")}
         </span>
       ) : showAction && actionLabel ? (
         <button
@@ -45,7 +51,7 @@ export function VerificationChecklistItem({
         </button>
       ) : (
         <span className="text-xs text-muted">
-          {label.includes("Accredited") ? "Not Accredited" : "Pending"}
+          {accredited ? t("notAccredited") : t("pending")}
         </span>
       )}
     </div>

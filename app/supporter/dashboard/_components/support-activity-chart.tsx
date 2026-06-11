@@ -7,6 +7,7 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Line } from "react-chartjs-2";
 import {
   useLineChartOptions,
@@ -23,12 +24,14 @@ export function SupportActivityChart({
   data,
   delay = 0,
 }: SupportActivityChartProps) {
+  const t = useTranslations("supporterDashboard.supportActivity");
+
   const chartData = useMemo(() => {
     return {
       labels: data.map((item) => item.month),
       datasets: [
         {
-          label: "Campaigns Supported",
+          label: t("datasetLabel"),
           data: data.map((item) => item.count),
           borderColor: CHART_COLORS.funding.line,
           backgroundColor: CHART_COLORS.funding.fill,
@@ -41,9 +44,11 @@ export function SupportActivityChart({
         },
       ],
     };
-  }, [data]);
+  }, [data, t]);
 
-  const chartOptions = useLineChartOptions((value) => `${value} campaigns`);
+  const chartOptions = useLineChartOptions((value) =>
+    t("tooltipValue", { count: value }),
+  );
 
   return (
     <motion.div
@@ -52,9 +57,7 @@ export function SupportActivityChart({
       transition={{ duration: 0.5, delay }}
       className="lg:col-span-2 lg:row-span-1 rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
-      <h3 className="text-lg font-bold text-foreground mb-3">
-        My Support Activity
-      </h3>
+      <h3 className="text-lg font-bold text-foreground mb-3">{t("title")}</h3>
       <div className="h-56">
         <Line data={chartData} options={chartOptions as any} />
       </div>

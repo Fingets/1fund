@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
-import { formatTimeAgo } from "@/utils/time";
+import { useTimeAgo } from "@/hooks/use-time-ago";
 import { getActivityIcon } from "../_hooks/use-activity-helpers";
 import type { RecentActivity } from "../_types/dashboard.types";
 
@@ -23,6 +23,7 @@ export function RecentActivitySection({
   delay = 0.1,
 }: RecentActivityProps) {
   const t = useTranslations("founderDashboard.dashboard.recentActivity");
+  const timeAgo = useTimeAgo();
 
   return (
     <motion.div
@@ -65,7 +66,7 @@ export function RecentActivitySection({
                   {activity.title}
                 </h4>
                 <span className="text-xs text-muted whitespace-nowrap">
-                  {formatTimeAgo(activity.timestamp)}
+                  {timeAgo(activity.timestamp)}
                 </span>
               </div>
               <p className="text-sm text-muted mb-2">{activity.description}</p>

@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import type { ProjectDetails } from "../../_types/project.types";
 
 interface ProjectDescriptionSectionProps {
@@ -17,6 +18,8 @@ export function ProjectDescriptionSection({
   extendedDescription,
   details,
 }: ProjectDescriptionSectionProps) {
+  const t = useTranslations("supporterProjectDetail.description");
+
   return (
     <>
       {/* Project Description */}
@@ -27,7 +30,7 @@ export function ProjectDescriptionSection({
         className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
       >
         <h2 className="text-lg font-semibold text-foreground mb-4">
-          About This Project
+          {t("about")}
         </h2>
         <p className="text-sm text-foreground leading-relaxed">
           {extendedDescription}
@@ -43,7 +46,7 @@ export function ProjectDescriptionSection({
           className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
         >
           <h2 className="text-lg font-semibold text-foreground mb-4">
-            The Problem
+            {t("problem")}
           </h2>
           <p className="text-sm text-foreground leading-relaxed">
             {details.problem}
@@ -57,7 +60,7 @@ export function ProjectDescriptionSection({
           className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
         >
           <h2 className="text-lg font-semibold text-foreground mb-4">
-            Our Solution
+            {t("solution")}
           </h2>
           <p className="text-sm text-foreground leading-relaxed">
             {details.solution}
@@ -73,7 +76,7 @@ export function ProjectDescriptionSection({
         className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
       >
         <h2 className="text-lg font-semibold text-foreground mb-4">
-          Market Opportunity
+          {t("market")}
         </h2>
         <p className="text-sm text-foreground leading-relaxed">
           {details.market}
@@ -88,7 +91,7 @@ export function ProjectDescriptionSection({
         className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
       >
         <h2 className="text-lg font-semibold text-foreground mb-4">
-          Traction & Milestones
+          {t("traction")}
         </h2>
         <p className="text-sm text-foreground leading-relaxed mb-4">
           {details.traction}
@@ -111,7 +114,7 @@ export function ProjectDescriptionSection({
         className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
       >
         <h2 className="text-lg font-semibold text-foreground mb-4">
-          Team & Expertise
+          {t("team")}
         </h2>
         <p className="text-sm text-foreground leading-relaxed">
           {details.team}

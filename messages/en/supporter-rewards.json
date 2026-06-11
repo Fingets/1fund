@@ -1,1 +1,145 @@
-{}
+{
+  "rewardsPage": {
+    "header": {
+      "title": "My Rewards",
+      "subtitle": "{count, plural, one {# reward} other {# rewards}} from campaigns you backed — delivery dates are set by each creator."
+    },
+    "empty": {
+      "description": "You haven’t backed any campaigns yet — your rewards will show up here once you do.",
+      "browseCampaigns": "Browse Campaigns"
+    },
+    "refunds": {
+      "title": "Refunds",
+      "subtitle": "Campaigns that didn’t reach their goal — every pledge is refunded in full, automatically."
+    }
+  },
+  "rewardCard": {
+    "status": {
+      "pending": "Pending",
+      "inProduction": "In Production",
+      "shipped": "Shipped",
+      "delivered": "Delivered"
+    },
+    "categories": {
+      "tech": "Tech",
+      "foodDrink": "Food & Drink",
+      "fashion": "Fashion",
+      "education": "Education",
+      "socialImpact": "Social Impact",
+      "creative": "Creative"
+    },
+    "pledgedLine": "Pledged {amount} · {date}",
+    "expectedDelivery": "Expected delivery:",
+    "contactCreator": "Contact Creator"
+  },
+  "refundCard": {
+    "status": {
+      "refundInitiated": "Refund Initiated",
+      "refundCompleted": "Refund Completed"
+    },
+    "tierPledgedLine": "{tier} · pledged {amount}",
+    "steps": {
+      "goalNotReached": "Goal not reached",
+      "refundInitiated": "Refund initiated",
+      "refundCompleted": "Refund completed"
+    },
+    "completedNote": "refunded in full to your original payment method on {date}.",
+    "pendingNote": "will be refunded in full to your original payment method. No fees are charged.",
+    "pendingNoteWithDate": "will be refunded in full to your original payment method by {date}. No fees are charged."
+  },
+  "history": {
+    "header": {
+      "title": "Support History",
+      "description": "View all your campaign pledges",
+      "exportCsv": "Export CSV"
+    },
+    "empty": {
+      "title": "No transactions found",
+      "description": "No pledges yet. Support a campaign to see it here."
+    },
+    "searchPlaceholder": "Search transactions...",
+    "columns": {
+      "transactionId": "Transaction ID",
+      "campaign": "Campaign",
+      "type": "Type",
+      "date": "Date",
+      "amount": "Amount",
+      "rewardTier": "Reward Tier",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "viewDetails": "View Details",
+    "fundingType": {
+      "reward": "Reward",
+      "crowdfunding": "Crowdfunding",
+      "rewardBased": "Reward-Based"
+    },
+    "status": {
+      "confirmed": "Confirmed",
+      "pending": "Pending",
+      "failed": "Failed",
+      "refunded": "Refunded"
+    },
+    "csv": {
+      "transactionId": "Transaction ID",
+      "projectName": "Project Name",
+      "fundingType": "Funding Type",
+      "date": "Date",
+      "amount": "Amount",
+      "rewardTier": "Reward Tier",
+      "status": "Status"
+    }
+  },
+  "detail": {
+    "header": {
+      "pledgeAmount": "Pledge Amount",
+      "date": "Date",
+      "rewardTier": "Reward Tier"
+    },
+    "payment": {
+      "title": "Payment Details",
+      "method": "Payment Method",
+      "transactionRef": "Transaction Reference",
+      "amount": "Amount",
+      "paymentDate": "Payment Date",
+      "pending": "Pending",
+      "viewReceipt": "View Receipt"
+    },
+    "documents": {
+      "title": "Documents",
+      "empty": "No documents available yet.",
+      "uploadedLine": "{type} • Uploaded {date}",
+      "download": "Download",
+      "docType": {
+        "contract": "Contract",
+        "terms": "Terms",
+        "reward": "Reward",
+        "report": "Report",
+        "document": "Document"
+      }
+    },
+    "contract": {
+      "title": "Contract",
+      "contractId": "Contract ID",
+      "statusLabel": "Status",
+      "signedDate": "Signed Date",
+      "notSignedYet": "Not signed yet",
+      "viewContract": "View Contract",
+      "status": {
+        "signed": "Signed",
+        "pending": "Pending Signature",
+        "draft": "Draft"
+      }
+    },
+    "rewards": {
+      "title": "Rewards",
+      "rewardTier": "Reward Tier",
+      "includedRewards": "Included Rewards"
+    },
+    "notFound": {
+      "title": "Pledge Not Found",
+      "description": "The pledge you’re looking for doesn’t exist or has been removed.",
+      "backToHistory": "Back to Pledge History"
+    }
+  }
+}

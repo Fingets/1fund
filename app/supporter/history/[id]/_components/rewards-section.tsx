@@ -6,6 +6,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import type { Transaction } from "../../_types/history.types";
 
@@ -14,6 +15,7 @@ interface RewardsSectionProps {
 }
 
 export function RewardsSection({ transaction }: RewardsSectionProps) {
+  const t = useTranslations("supporterRewards.detail.rewards");
   const { rewardTier, rewards } = transaction;
 
   return (
@@ -23,12 +25,12 @@ export function RewardsSection({ transaction }: RewardsSectionProps) {
       transition={{ duration: 0.5, delay: 0.4 }}
       className="space-y-4"
     >
-      <h2 className="text-2xl font-bold text-foreground">Rewards</h2>
+      <h2 className="text-2xl font-bold text-foreground">{t("title")}</h2>
 
       <div className="p-6 rounded-xl border border-border bg-background/50 space-y-4">
         {rewardTier && (
           <div>
-            <div className="text-sm text-muted">Reward Tier</div>
+            <div className="text-sm text-muted">{t("rewardTier")}</div>
             <div className="text-lg font-semibold text-foreground mt-1">
               {rewardTier}
             </div>
@@ -37,7 +39,9 @@ export function RewardsSection({ transaction }: RewardsSectionProps) {
 
         {rewards && rewards.length > 0 && (
           <div>
-            <div className="text-sm text-muted mb-3">Included Rewards</div>
+            <div className="text-sm text-muted mb-3">
+              {t("includedRewards")}
+            </div>
             <ul className="space-y-2">
               {rewards.map((reward, index) => (
                 <li
