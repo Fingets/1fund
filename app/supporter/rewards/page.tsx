@@ -13,11 +13,11 @@
 "use client";
 
 import Link from "next/link";
-import { RewardsHeader, RewardCard } from "./_components";
+import { RewardsHeader, RewardCard, RefundCard } from "./_components";
 import { useRewardsData } from "./_hooks/use-rewards-data";
 
 export default function MyRewardsPage() {
-  const { rewards } = useRewardsData();
+  const { rewards, refunds } = useRewardsData();
 
   return (
     <div className="space-y-6">
@@ -42,6 +42,24 @@ export default function MyRewardsPage() {
             <RewardCard key={reward.id} reward={reward} index={index} />
           ))}
         </div>
+      )}
+
+      {/* Refunds from failed campaigns */}
+      {refunds.length > 0 && (
+        <section className="space-y-4 pt-2">
+          <div>
+            <h2 className="text-xl font-bold text-foreground mb-1">Refunds</h2>
+            <p className="text-sm text-muted">
+              Campaigns that didn&apos;t reach their goal — every pledge is
+              refunded in full, automatically.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {refunds.map((refund, index) => (
+              <RefundCard key={refund.id} refund={refund} index={index} />
+            ))}
+          </div>
+        </section>
       )}
     </div>
   );

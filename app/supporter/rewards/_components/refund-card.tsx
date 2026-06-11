@@ -1,0 +1,128 @@
+/**
+ * Refund Card Component
+ * Refund tracker for a pledge to a failed (goal-not-reached) campaign:
+ * goal not reached → refund initiated → refund completed, with the
+ * full pledge amount and the expected/completed date.
+ */
+
+"use client";
+
+import { motion } from "framer-motion";
+import { Check } from "lucide-react";
+import { formatCurrency } from "@/utils/format";
+import type { PledgedReward } from "../_types/rewards.types";
+
+const REFUND_STEPS = [
+  "Goal not reached",
+  "Refund initiated",
+  "Refund completed",
+] as const;
+
+function formatDate(isoDate: string): string {
+  const date = new Date(`${isoDate}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return isoDate;
+  return date.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+interface RefundCardProps {
+  refund: PledgedReward;
+  index: number;
+}
+
+export function RefundCard({ refund, index }: RefundCardProps) {
+  const completed = refund.refundStatus === "Refund Completed";
+  // Step index the refund has reached (steps up to and including it are done)
+  const reachedStep = completed ? 2 : 1;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: index * 0.05 }}
+      className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm space-y-4"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <span className="font-semibold text-foreground line-clamp-1">
+            {refund.projectName}
+          </span>
+          <div className="text-xs text-muted mt-0.5">
+            {refund.rewardTier} · pledged{" "}
+            {formatCurrency(refund.pledgeAmount)}
+          </div>
+        </div>
+        <span
+          className={`flex-shrink-0 px-2.5 py-1 text-xs font-medium rounded-full border ${
+            completed
+              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+              : "border-amber-200 bg-amber-50 text-amber-700"
+          }`}
+        >
+          {refund.refundStatus}
+        </span>
+      </div>
+
+      {/* Refund pipeline */}
+      <ol className="space-y-2">
+        {REFUND_STEPS.map((step, stepIndex) => {
+          const isDone = stepIndex <= reachedStep;
+          const isCurrent = stepIndex === reachedStep && !completed;
+          return (
+            <li key={step} className="flex items-center gap-2.5">
+              <span
+                className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center border text-xs ${
+                  isDone
+                    ? "bg-[var(--foreground)] border-[var(--foreground)] text-[var(--background)]"
+                    : "bg-background border-border text-muted"
+                }`}
+              >
+                {isDone && !isCurrent ? (
+                  <Check size={12} strokeWidth={3} />
+                ) : (
+                  stepIndex + 1
+                )}
+              </span>
+              <span
+                className={`text-sm ${
+                  isDone ? "text-foreground font-medium" : "text-muted"
+                }`}
+              >
+                {step}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+
+      <p className="text-xs text-muted border-t border-border pt-3">
+        {completed ? (
+          <>
+            <span className="font-medium text-foreground">
+              {formatCurrency(refund.pledgeAmount)}
+            </span>{" "}
+            refunded in full to your original payment method on{" "}
+            {refund.refundCompletedDate
+              ? formatDate(refund.refundCompletedDate)
+              : "—"}
+            .
+          </>
+        ) : (
+          <>
+            <span className="font-medium text-foreground">
+              {formatCurrency(refund.pledgeAmount)}
+            </span>{" "}
+            will be refunded in full to your original payment method
+            {refund.refundExpectedDate
+              ? ` by ${formatDate(refund.refundExpectedDate)}`
+              : ""}
+            . No fees are charged.
+          </>
+        )}
+      </p>
+    </motion.div>
+  );
+}
