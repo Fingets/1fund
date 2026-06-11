@@ -1,20 +1,21 @@
 /**
  * Hook for pledge functionality
- * Manages pledge amount, calculations, and status
+ * Manages pledge amount, status, and the mock payment flow; on success the
+ * supporter is taken to the pledge confirmation page (4.5).
  */
 
 import { useState } from "react";
-import { formatCurrency } from "@/utils/format";
+import { useRouter } from "next/navigation";
 import type { Project, PledgeStatus } from "../../_types/project.types";
 
 /**
  * Hook to manage pledge state and logic
  */
 export function usePledge(project: Project) {
+  const router = useRouter();
   const [pledgeAmount, setPledgeAmount] = useState<string>("");
   const [showPledgeModal, setShowPledgeModal] = useState(false);
-  const [pledgeStatus, setPledgeStatus] =
-    useState<PledgeStatus>(null);
+  const [pledgeStatus, setPledgeStatus] = useState<PledgeStatus>(null);
 
   const handlePledge = () => {
     setShowPledgeModal(true);
@@ -31,22 +32,15 @@ export function usePledge(project: Project) {
       return;
     }
 
-    // Second step: process the pledge
+    // Second step: process the pledge (mock payment)
     setPledgeStatus("processing");
-    // Simulate payment processing
     setTimeout(() => {
-      setPledgeStatus("confirmed");
-      setTimeout(() => {
-        setShowPledgeModal(false);
-        setPledgeStatus(null);
-        setPledgeAmount("");
-        // In a real app, this would update the portfolio state
-        alert(
-          `Pledge of ${formatCurrency(
-            parseFloat(pledgeAmount)
-          )} confirmed! This is a mock demo.`
-        );
-      }, 2000);
+      const txnId = `TXN-${Date.now().toString(36).toUpperCase()}`;
+      router.push(
+        `/supporter/projects/${project.id}/confirmation?amount=${encodeURIComponent(
+          pledgeAmount,
+        )}&txn=${txnId}`,
+      );
     }, 1500);
   };
 
@@ -54,8 +48,7 @@ export function usePledge(project: Project) {
     setPledgeStatus(null);
   };
 
-  const isPledgeDisabled =
-    !pledgeAmount || parseFloat(pledgeAmount) <= 0;
+  const isPledgeDisabled = !pledgeAmount || parseFloat(pledgeAmount) <= 0;
 
   return {
     pledgeAmount,

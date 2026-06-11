@@ -6,7 +6,6 @@
 "use client";
 
 import Modal from "@/components/ui/modal";
-import { Icon } from "@/utils/icon-mapping";
 import Loader from "@/components/ui/loader";
 import { formatCurrency } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
@@ -147,20 +146,6 @@ export function PledgeModal({
             </h3>
             <p className="text-sm text-muted">
               Please wait while we process your pledge.
-            </p>
-          </div>
-        )}
-
-        {pledgeStatus === "confirmed" && (
-          <div className="text-center py-8">
-            <div className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-green-500/10 mb-4">
-              <Icon name="check" size={32} className="text-green-500" />
-            </div>
-            <h3 className="text-lg font-semibold text-foreground mb-2">
-              Pledge Confirmed!
-            </h3>
-            <p className="text-sm text-muted">
-              Your pledge has been successfully processed.
             </p>
           </div>
         )}

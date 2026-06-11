@@ -41,4 +41,4 @@ export interface ProjectDetails {
   milestones: string[];
 }
 
-export type PledgeStatus = "pending" | "processing" | "confirmed" | null;
+export type PledgeStatus = "pending" | "processing" | null;
