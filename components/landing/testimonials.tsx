@@ -83,6 +83,9 @@ export default function Testimonials() {
               <span className="text-base md:text-lg font-semibold text-foreground">
                 {t("label")}
               </span>
+              <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium text-muted">
+                {t("sample")}
+              </span>
             </motion.div>
 
             {/* Right: Large Heading */}

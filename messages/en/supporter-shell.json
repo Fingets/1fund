@@ -17,6 +17,8 @@
   "header": {
     "expandSidebar": "Expand sidebar",
     "collapseSidebar": "Collapse sidebar",
+    "openMenu": "Open menu",
+    "navMenu": "Navigation menu",
     "searchPlaceholder": "Search campaigns...",
     "notifications": {
       "title": "Notifications",

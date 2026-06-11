@@ -6,7 +6,7 @@
     "fundingGoal": 8000000,
     "fundsRaised": 5360000,
     "progress": 67,
-    "thumbnailURL": "/images/startups/ecotech.jpg",
+    "thumbnailURL": "",
     "fundingType": "reward",
     "tags": [
       "Clean Energy",
@@ -29,7 +29,7 @@
     "fundingGoal": 12000000,
     "fundsRaised": 5040000,
     "progress": 42,
-    "thumbnailURL": "/images/startups/healthai.jpg",
+    "thumbnailURL": "",
     "fundingType": "reward",
     "tags": [
       "Healthcare",
@@ -52,7 +52,7 @@
     "fundingGoal": 5000000,
     "fundsRaised": 4400000,
     "progress": 88,
-    "thumbnailURL": "/images/startups/foodwaste.jpg",
+    "thumbnailURL": "",
     "fundingType": "reward",
     "tags": [
       "Social Impact",
@@ -75,7 +75,7 @@
     "fundingGoal": 15000000,
     "fundsRaised": 5250000,
     "progress": 35,
-    "thumbnailURL": "/images/startups/quantum.jpg",
+    "thumbnailURL": "",
     "fundingType": "reward",
     "tags": [
       "Cybersecurity",
@@ -98,7 +98,7 @@
     "fundingGoal": 6000000,
     "fundsRaised": 7200000,
     "progress": 120,
-    "thumbnailURL": "/images/startups/ceramics.jpg",
+    "thumbnailURL": "",
     "fundingType": "reward",
     "tags": [
       "Handcraft",
@@ -121,7 +121,7 @@
     "fundingGoal": 10000000,
     "fundsRaised": 5500000,
     "progress": 55,
-    "thumbnailURL": "/images/startups/edulearn.jpg",
+    "thumbnailURL": "",
     "fundingType": "reward",
     "tags": [
       "EdTech",
@@ -143,7 +143,7 @@
     "fundingGoal": 9000000,
     "fundsRaised": 2520000,
     "progress": 28,
-    "thumbnailURL": "/images/startups/greenmobility.jpg",
+    "thumbnailURL": "",
     "fundingType": "reward",
     "tags": [
       "Transportation",

@@ -72,7 +72,7 @@ export function ProjectDetailHeader({
           <span>{t("preview")}</span>
         </a>
         <ShareMenu
-          path={`/supporter/projects/${project.id}`}
+          path={`/campaigns/${project.id}`}
           title={t("shareTitle", { name: project.name })}
         />
         <Link

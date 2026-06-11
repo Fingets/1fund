@@ -16,6 +16,8 @@ interface ProjectHeaderProps {
   tags: string[];
   campaignEnded: boolean;
   onSupportClick: () => void;
+  /** Public (shareable) view: hide the login-gated "Message Creator" link */
+  isPublic?: boolean;
 }
 
 export function ProjectHeader({
@@ -23,6 +25,7 @@ export function ProjectHeader({
   tags,
   campaignEnded,
   onSupportClick,
+  isPublic = false,
 }: ProjectHeaderProps) {
   const t = useTranslations("supporterProjectDetail.header");
 
@@ -40,12 +43,14 @@ export function ProjectHeader({
         </h1>
         <div className="flex flex-col items-end gap-2">
           <div className="flex items-center gap-3">
-            <Link
-              href={`/supporter/messages?project=${project.id}`}
-              className="inline-flex items-center gap-2 border border-border bg-[var(--surface)] text-foreground px-6 py-3 text-sm font-normal hover:bg-background transition-colors rounded-lg whitespace-nowrap"
-            >
-              {t("messageCreator")}
-            </Link>
+            {!isPublic && (
+              <Link
+                href={`/supporter/messages?project=${project.id}`}
+                className="inline-flex items-center gap-2 border border-border bg-[var(--surface)] text-foreground px-6 py-3 text-sm font-normal hover:bg-background transition-colors rounded-lg whitespace-nowrap"
+              >
+                {t("messageCreator")}
+              </Link>
+            )}
             {campaignEnded ? (
               <span className="border border-border bg-background text-muted px-6 py-3 text-sm font-normal rounded-lg whitespace-nowrap cursor-not-allowed">
                 {t("campaignEnded")}

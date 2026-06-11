@@ -21,6 +21,8 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [agreeTerms, setAgreeTerms] = useState(false);
+  const [confirmAge, setConfirmAge] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const router = useRouter();
@@ -72,6 +74,14 @@ export default function RegisterPage() {
       newErrors.confirmPassword = t("validation.confirmRequired");
     } else if (password !== confirmPassword) {
       newErrors.confirmPassword = t("validation.passwordsMismatch");
+    }
+
+    if (!agreeTerms) {
+      newErrors.agreeTerms = t("consent.agreeRequired");
+    }
+
+    if (!confirmAge) {
+      newErrors.confirmAge = t("consent.ageRequired");
     }
 
     setErrors(newErrors);
@@ -308,6 +318,94 @@ export default function RegisterPage() {
                   placeholder={t("confirmPassword.placeholder")}
                   error={errors.confirmPassword}
                 />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.45 }}
+                className="space-y-3"
+              >
+                <div>
+                  <label
+                    htmlFor="agreeTerms"
+                    className="flex items-start gap-2.5 cursor-pointer"
+                  >
+                    <input
+                      id="agreeTerms"
+                      type="checkbox"
+                      checked={agreeTerms}
+                      onChange={(e) => {
+                        setAgreeTerms(e.target.checked);
+                        if (errors.agreeTerms) {
+                          const newErrors = { ...errors };
+                          delete newErrors.agreeTerms;
+                          setErrors(newErrors);
+                        }
+                      }}
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-foreground focus:ring-[var(--foreground)] focus:ring-offset-0 cursor-pointer"
+                    />
+                    <span className="text-sm text-muted">
+                      {t.rich("consent.agreeTerms", {
+                        terms: (chunks) => (
+                          <Link
+                            href="/terms-conditions"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-foreground font-medium underline hover:opacity-80"
+                          >
+                            {chunks}
+                          </Link>
+                        ),
+                        privacy: (chunks) => (
+                          <Link
+                            href="/privacy-policy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-foreground font-medium underline hover:opacity-80"
+                          >
+                            {chunks}
+                          </Link>
+                        ),
+                      })}
+                    </span>
+                  </label>
+                  {errors.agreeTerms && (
+                    <p className="mt-1 text-xs text-red-600">
+                      {errors.agreeTerms}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="confirmAge"
+                    className="flex items-start gap-2.5 cursor-pointer"
+                  >
+                    <input
+                      id="confirmAge"
+                      type="checkbox"
+                      checked={confirmAge}
+                      onChange={(e) => {
+                        setConfirmAge(e.target.checked);
+                        if (errors.confirmAge) {
+                          const newErrors = { ...errors };
+                          delete newErrors.confirmAge;
+                          setErrors(newErrors);
+                        }
+                      }}
+                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-border text-foreground focus:ring-[var(--foreground)] focus:ring-offset-0 cursor-pointer"
+                    />
+                    <span className="text-sm text-muted">
+                      {t("consent.confirmAge")}
+                    </span>
+                  </label>
+                  {errors.confirmAge && (
+                    <p className="mt-1 text-xs text-red-600">
+                      {errors.confirmAge}
+                    </p>
+                  )}
+                </div>
               </motion.div>
 
               <motion.div

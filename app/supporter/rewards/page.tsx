@@ -15,6 +15,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { RewardsHeader, RewardCard, RefundCard } from "./_components";
+import { SupportContact } from "@/components/ui/support-contact";
 import { useRewardsData } from "./_hooks/use-rewards-data";
 
 export default function MyRewardsPage() {
@@ -57,6 +58,7 @@ export default function MyRewardsPage() {
               <RefundCard key={refund.id} refund={refund} index={index} />
             ))}
           </div>
+          <SupportContact />
         </section>
       )}
     </div>

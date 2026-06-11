@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { formatPercentage } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
+import { CampaignImage } from "@/components/ui/campaign-image";
 import type { Project } from "../_types/project.types";
 
 // Display-only translation keys for canonical data values. The underlying
@@ -48,6 +49,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       transition={{ duration: 0.5, delay: index * 0.05 }}
       className="group rounded-xl border border-border bg-[var(--surface)] overflow-hidden shadow-sm hover:border-[var(--accent)] transition-colors"
     >
+      {/* Campaign image (branded placeholder until a real photo exists) */}
+      <Link href={`/supporter/projects/${project.id}`} className="block">
+        <CampaignImage
+          name={project.name}
+          imageUrl={project.thumbnailURL}
+          seed={project.id}
+          className="aspect-[16/9] w-full"
+        />
+      </Link>
+
       {/* Project Content - Compact */}
       <div className="p-4 space-y-3">
         {/* Funding Type */}

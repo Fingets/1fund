@@ -93,5 +93,12 @@
       "viewProject": "View Project →",
       "markAsRead": "Mark as read"
     }
+  },
+  "support": {
+    "needHelp": "Need help?",
+    "subtitle": "If anything looks wrong, our team is here to help.",
+    "emailUs": "Email us",
+    "telegram": "Message us on Telegram",
+    "menuLabel": "Help & support"
   }
 }

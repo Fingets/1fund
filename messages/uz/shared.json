@@ -93,5 +93,12 @@
       "viewProject": "Loyihani koʻrish →",
       "markAsRead": "Oʻqilgan deb belgilash"
     }
+  },
+  "support": {
+    "needHelp": "Yordam kerakmi?",
+    "subtitle": "Agar biror narsa notoʻgʻri koʻrinsa, jamoamiz yordam berishga tayyor.",
+    "emailUs": "Bizga email yozing",
+    "telegram": "Telegram orqali yozing",
+    "menuLabel": "Yordam va qoʻllab-quvvatlash"
   }
 }

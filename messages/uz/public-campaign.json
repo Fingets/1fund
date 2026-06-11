@@ -1,0 +1,9 @@
+{
+  "login": "Kirish",
+  "getStarted": "Boshlash",
+  "notFound": {
+    "title": "Kampaniya topilmadi",
+    "description": "Bu kampaniya tugagan boʻlishi yoki havola notoʻgʻri boʻlishi mumkin.",
+    "browse": "Kampaniyalarni koʻrish"
+  }
+}

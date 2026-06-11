@@ -5,13 +5,16 @@ import { Icon } from "@/utils/icon-mapping";
 import notificationsData from "@/mock/notifications.json";
 import Link from "next/link";
 import { LanguageToggle } from "@/components/ui/language-toggle";
+import { SupportMenu } from "@/components/ui/support-contact";
 
 export default function FounderHeader({
   collapsed,
   onToggleSidebar,
+  onOpenMobileNav,
 }: {
   collapsed?: boolean;
   onToggleSidebar?: () => void;
+  onOpenMobileNav?: () => void;
 }) {
   const t = useTranslations("founderShell.header");
   const [query, setQuery] = useState("");
@@ -61,29 +64,41 @@ export default function FounderHeader({
   }, [notificationsOpen]);
 
   return (
-    <header className="flex h-16 items-center justify-between px-6">
+    <header className="flex h-16 items-center justify-between px-4 md:px-6">
       <div className="flex items-center gap-3">
+        {/* Mobile: open the navigation drawer */}
+        <button
+          onClick={onOpenMobileNav}
+          className="md:hidden h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
+          aria-label={t("openMenu")}
+        >
+          <Icon name="menu" size={16} />
+        </button>
+        {/* Desktop: collapse / expand the persistent sidebar */}
         <button
           onClick={onToggleSidebar}
-          className="h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
+          className="hidden md:flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
         >
           <Icon name="menu" size={16} />
         </button>
-        <div className="relative">
+        <div className="relative hidden md:block">
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="h-10 w-[28rem] rounded-full border border-border bg-background pl-9 pr-3 text-sm outline-none"
+            className="h-10 w-64 lg:w-[28rem] rounded-full border border-border bg-background pl-9 pr-3 text-sm outline-none"
           />
           <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground/60">
             <Icon name="search" size={16} />
           </div>
         </div>
       </div>
-      <div className="flex items-center gap-3">
-        <LanguageToggle />
+      <div className="flex items-center gap-2 sm:gap-3">
+        <div className="hidden md:flex items-center gap-3">
+          <LanguageToggle />
+        </div>
+        <SupportMenu />
         {/* Notifications Dropdown */}
         <div className="relative" ref={notificationsRef}>
           <button

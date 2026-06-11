@@ -1,23 +1,5 @@
 [
   {
-    "id": "u_wgtxhgvdlkb",
-    "name": "Test",
-    "email": "test@test.com",
-    "role": "user",
-    "status": "active",
-    "createdAt": "2025-11-24T14:50:30.845Z",
-    "password": "testtest"
-  },
-  {
-    "id": "u_autnf39wl7u",
-    "name": "Husniddin",
-    "email": "khusniddin.akhmadjanov@gmail.com",
-    "role": "user",
-    "status": "active",
-    "createdAt": "2025-11-18T18:22:16.927Z",
-    "password": "testtest"
-  },
-  {
     "id": "u_founder_001",
     "name": "Alex Thompson",
     "email": "founder@example.com",

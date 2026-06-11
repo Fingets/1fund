@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { LocaleProvider } from "@/components/layout/locale-provider";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, OG_IMAGE } from "@/constants/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,10 +15,39 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_TITLE = "1Fund — Uzbekistan's Reward-Based Crowdfunding Platform";
+
 export const metadata: Metadata = {
-  title: "1Fund — Uzbekistan's Reward-Based Crowdfunding Platform",
-  description:
-    "1Fund is Uzbekistan's crowdfunding marketplace. Support local projects and get exclusive rewards in return — or launch your own campaign.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s · 1Fund",
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "1Fund",
+    "crowdfunding",
+    "Uzbekistan",
+    "reward crowdfunding",
+    "all-or-nothing",
+    "Payme",
+    "Click",
+  ],
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    url: SITE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: OG_IMAGE }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
 };
 
 export default function RootLayout({

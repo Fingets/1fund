@@ -384,7 +384,7 @@ export default function TermsConditionsPage() {
               </p>
               <div className="bg-background p-6 rounded-xl space-y-2">
                 <p className="text-base text-foreground">
-                  <strong>Email:</strong> legal@1fund.com
+                  <strong>Email:</strong> legal@1fund.uz
                 </p>
                 <p className="text-base text-foreground">
                   <strong>Address:</strong> 1Fund Platform

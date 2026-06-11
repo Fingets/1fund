@@ -265,7 +265,7 @@ export default function PrivacyPolicyPage() {
               </p>
               <div className="bg-background p-6 rounded-xl space-y-2">
                 <p className="text-base text-foreground">
-                  <strong>Email:</strong> privacy@1fund.com
+                  <strong>Email:</strong> privacy@1fund.uz
                 </p>
                 <p className="text-base text-foreground">
                   <strong>Address:</strong> 1Fund Platform

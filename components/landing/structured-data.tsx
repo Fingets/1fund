@@ -1,74 +1,52 @@
-"use client";
+/**
+ * JSON-LD structured data for the landing page. Rendered as real <script> tags
+ * in the markup (not injected via useEffect) so it is present in the
+ * server-rendered HTML and visible to crawlers. URLs come from the canonical
+ * SITE_URL rather than window.location.
+ */
 
-import { useEffect } from "react";
 import projectsData from "@/mock/projects.json";
+import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/constants/site";
+
+type Campaign = {
+  id: string;
+  name: string;
+  shortDescription: string;
+  category: string;
+};
 
 export default function StructuredData() {
-  useEffect(() => {
-    // Create structured data for SEO
-    const structuredData = {
-      "@context": "https://schema.org",
-      "@type": "Organization",
-      name: "1Fund",
-      description:
-        "Uzbekistan's reward-based crowdfunding platform. Support local projects and get exclusive rewards in return.",
-      url: typeof window !== "undefined" ? window.location.origin : "",
-      logo:
-        typeof window !== "undefined"
-          ? `${window.location.origin}/logo.png`
-          : "",
-      sameAs: [
-        "https://t.me/1fund_uz",
-        "https://instagram.com/1fund.uz",
-        "https://linkedin.com/company/1fund",
-      ],
-    };
+  const organization = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    url: SITE_URL,
+    sameAs: ["https://t.me/1fund_uz"],
+  };
 
-    // Create structured data for startups
-    const startupsData = {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      itemListElement: projectsData.map((project: any, index: number) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        item: {
-          "@type": "Organization",
-          name: project.name,
-          description: project.shortDescription,
-          funding: {
-            "@type": "MonetaryAmount",
-            currency: "UZS",
-            value: project.fundingGoal,
-          },
-          category: project.category,
-        },
-      })),
-    };
+  const itemList = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "1Fund campaigns",
+    itemListElement: (projectsData as Campaign[]).map((project, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${SITE_URL}/campaigns/${project.id}`,
+      name: project.name,
+    })),
+  };
 
-    // Add structured data to page
-    const script1 = document.createElement("script");
-    script1.type = "application/ld+json";
-    script1.id = "organization-structured-data";
-    script1.text = JSON.stringify(structuredData);
-    document.head.appendChild(script1);
-
-    const script2 = document.createElement("script");
-    script2.type = "application/ld+json";
-    script2.id = "startups-structured-data";
-    script2.text = JSON.stringify(startupsData);
-    document.head.appendChild(script2);
-
-    // Cleanup
-    return () => {
-      const existing1 = document.getElementById("organization-structured-data");
-      const existing2 = document.getElementById("startups-structured-data");
-      if (existing1) existing1.remove();
-      if (existing2) existing2.remove();
-    };
-  }, []);
-
-  return null;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }}
+      />
+    </>
+  );
 }
-
-
-

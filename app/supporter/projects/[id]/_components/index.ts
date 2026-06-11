@@ -14,3 +14,4 @@ export { MilestonesSection } from "./milestones-section";
 export { StrategicRoadmapSection } from "./strategic-roadmap-section";
 export { ProjectVideoSection } from "./project-video-section";
 export { ProjectTeamSection } from "./project-team-section";
+export { ProjectDetailView } from "./project-detail-view";

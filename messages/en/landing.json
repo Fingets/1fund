@@ -79,7 +79,8 @@
     "ariaLabel": "Platform statistics",
     "campaignsFunded": "campaigns funded",
     "raisedForLocalIdeas": "raised for local ideas",
-    "supporters": "supporters"
+    "supporters": "supporters",
+    "illustrative": "Illustrative figures — real data shown at launch"
   },
   "whyChooseUs": {
     "label": "Why Choose Us",
@@ -109,6 +110,7 @@
   },
   "recentlyFunded": {
     "label": "Recently Funded",
+    "sample": "Sample",
     "ariaLabel": "Recently funded campaigns",
     "percentFunded": "{percent}% funded",
     "raisedFromBackers": "{raised} from {count, plural, one {# backer} other {# backers}}"
@@ -151,6 +153,7 @@
   },
   "testimonials": {
     "label": "Testimonials",
+    "sample": "Sample",
     "heading": "Hear from creators and supporters who found success on our platform.",
     "roles": {
       "supporter": "Supporter",
@@ -207,7 +210,7 @@
       },
       "fees": {
         "question": "What fees do you charge?",
-        "answer": "Supporters pay a small +2% payment processing fee on top of their pledge. Creators pay a 5% platform fee — and only if their campaign succeeds. If a campaign doesn’t reach its goal, nobody pays anything."
+        "answer": "Supporters pay a small 2% payment processing fee on top of their pledge. Creators pay a 5% platform fee — and only if their campaign succeeds. If a campaign doesn’t reach its goal, nobody pays anything."
       },
       "rewardDelivery": {
         "question": "When do I receive my reward?",

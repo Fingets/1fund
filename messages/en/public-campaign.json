@@ -1,0 +1,9 @@
+{
+  "login": "Log in",
+  "getStarted": "Get started",
+  "notFound": {
+    "title": "Campaign not found",
+    "description": "This campaign may have ended, or the link is incorrect.",
+    "browse": "Explore campaigns"
+  }
+}

@@ -245,7 +245,7 @@ export default function CodeOfConductPage() {
                   <strong>Report violations to:</strong>
                 </p>
                 <p className="text-base text-foreground">
-                  Email: conduct@1fund.com
+                  Email: conduct@1fund.uz
                 </p>
                 <p className="text-base text-foreground">
                   Include as much detail as possible, including screenshots,
@@ -296,7 +296,7 @@ export default function CodeOfConductPage() {
               </p>
               <div className="bg-background p-6 rounded-xl space-y-2">
                 <p className="text-base text-foreground">
-                  <strong>Email:</strong> support@1fund.com
+                  <strong>Email:</strong> support@1fund.uz
                 </p>
                 <p className="text-base text-foreground">
                   <strong>Address:</strong> 1Fund Platform
