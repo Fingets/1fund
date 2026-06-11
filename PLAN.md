@@ -101,8 +101,10 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 
 - [x] 6.1 UZS/USD display toggle for international supporters. (done 11 Jun 2026)
   *Done notes: `hooks/use-currency.ts` (`useCurrency()` → `{currency, setCurrency, format}`, `useSyncExternalStore` on localStorage key `currency`, mirrors the locale hook — no provider needed) + `constants/currency.ts` (mock fixed rate `UZS_PER_USD = 12600`; USD renders with a `≈` prefix to signal it's a converted estimate) + `components/ui/currency-toggle.tsx` (UZS/USD pill in the supporter header, left of the language toggle). Applied `format()` to the **informational/portfolio** supporter money surfaces: dashboard summary + supported campaigns, campaign-detail stats, rewards + refund cards, history table + detail (pledge header, payment section), settings payment history. **Left canonical UZS by design:** the live pledge modal + its confirmation receipt (real UZS checkout), the CSV export (download integrity), and founder-side amounts. i18n keys under `common.currencyToggle` (EN; uz/ru batched in 6.8).*
-- [ ] 6.2 Featured Campaign highlight on homepage.
-- [ ] 6.3 "Recently Funded" success ticker.
+- [x] 6.2 Featured Campaign highlight on homepage. (done 11 Jun 2026)
+  *Done notes: `components/landing/featured-campaign.tsx` — a hero-style spotlight that auto-selects the highest-progress **active** campaign (live + not yet 100%) from `mock/projects.json`, falling back to highest-progress overall; shows progress bar, raised/goal, backers, days-left, reward preview, all-or-nothing badge, "Back this campaign" → /register. Mounted before the FeaturedStartups grid. i18n: `landing.featuredCampaign` (EN; uz/ru in 6.8). Public landing stays UZS (currency toggle is supporter-only).*
+- [x] 6.3 "Recently Funded" success ticker. (done 11 Jun 2026)
+  *Done notes: `components/landing/recently-funded-ticker.tsx` — seamless framer-motion marquee (duplicated list, 0→-50% loop, edge mask) of funded campaigns; data in new `mock/recentlyFunded.json` (curated social-proof successes ≥100% funded — the swap point for a real "recently funded" query, since only Samarkand is ≥100% in the live browse data). Each chip: check badge, name, % funded, raised + backers. Mounted after the StatsBar. i18n: `landing.recentlyFunded` (EN; uz/ru in 6.8).*
 - [ ] 6.4 Campaign Performance Score (founder, after campaign ends).
 - [ ] 6.5 Supporter Engagement Score (founder).
 - [ ] 6.6 Loyalty badges — Community Supporter (3+), Champion Supporter (10+).

@@ -107,6 +107,22 @@
       }
     }
   },
+  "recentlyFunded": {
+    "label": "Recently Funded",
+    "ariaLabel": "Recently funded campaigns",
+    "percentFunded": "{percent}% funded",
+    "raisedFromBackers": "{raised} from {count, plural, one {# backer} other {# backers}}"
+  },
+  "featuredCampaign": {
+    "label": "Campaign Spotlight",
+    "almostThere": "Almost there",
+    "percentFunded": "{progress}% funded",
+    "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+    "raisedOfGoal": "{raised} raised of {goal}",
+    "supportersCount": "{count, plural, one {# supporter} other {# supporters}}",
+    "backThisCampaign": "Back this campaign",
+    "browseAll": "Browse all campaigns"
+  },
   "featured": {
     "label": "Featured Campaigns",
     "heading": "Local ideas, backed by people like you.",

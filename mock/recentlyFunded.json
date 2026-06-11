@@ -1,0 +1,68 @@
+{
+  "campaigns": [
+    {
+      "id": "rf-1",
+      "name": "Samarkand Ceramics Studio",
+      "category": "Creative",
+      "raisedUZS": 7200000,
+      "backers": 312,
+      "percentFunded": 120
+    },
+    {
+      "id": "rf-2",
+      "name": "Bukhara Silk Scarves",
+      "category": "Fashion",
+      "raisedUZS": 5400000,
+      "backers": 241,
+      "percentFunded": 108
+    },
+    {
+      "id": "rf-3",
+      "name": "Tashkent Coffee Roasters",
+      "category": "Food & Drink",
+      "raisedUZS": 3100000,
+      "backers": 156,
+      "percentFunded": 103
+    },
+    {
+      "id": "rf-4",
+      "name": "Nukus Art Book Press",
+      "category": "Creative",
+      "raisedUZS": 2800000,
+      "backers": 189,
+      "percentFunded": 134
+    },
+    {
+      "id": "rf-5",
+      "name": "Chust Knife Workshop",
+      "category": "Creative",
+      "raisedUZS": 1900000,
+      "backers": 97,
+      "percentFunded": 112
+    },
+    {
+      "id": "rf-6",
+      "name": "Khiva Ceramic Tiles",
+      "category": "Creative",
+      "raisedUZS": 4600000,
+      "backers": 203,
+      "percentFunded": 118
+    },
+    {
+      "id": "rf-7",
+      "name": "Fergana Honey Co-op",
+      "category": "Food & Drink",
+      "raisedUZS": 2200000,
+      "backers": 142,
+      "percentFunded": 127
+    },
+    {
+      "id": "rf-8",
+      "name": "EduLearn VR Pilot Schools",
+      "category": "Education",
+      "raisedUZS": 9800000,
+      "backers": 654,
+      "percentFunded": 109
+    }
+  ]
+}

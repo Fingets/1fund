@@ -5,7 +5,9 @@ import HeroSection from "@/components/landing/hero-section";
 import WhoWeAre from "@/components/landing/who-we-are";
 import HowItWorks from "@/components/landing/how-it-works";
 import StatsBar from "@/components/landing/stats-bar";
+import RecentlyFundedTicker from "@/components/landing/recently-funded-ticker";
 import WhyChooseUs from "@/components/landing/why-choose-us";
+import FeaturedCampaign from "@/components/landing/featured-campaign";
 import FeaturedStartups from "@/components/landing/featured-startups";
 import CategoriesGrid from "@/components/landing/categories-grid";
 import Testimonials from "@/components/landing/testimonials";
@@ -31,7 +33,9 @@ export default function Home() {
             <WhoWeAre />
             <HowItWorks />
             <StatsBar />
+            <RecentlyFundedTicker />
             <WhyChooseUs />
+            <FeaturedCampaign />
             <FeaturedStartups />
             <CategoriesGrid />
             <Testimonials />
