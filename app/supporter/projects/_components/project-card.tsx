@@ -7,7 +7,6 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { formatCurrency } from "@/utils/format";
 import { formatPercentage } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import type { Project } from "../_types/project.types";
@@ -108,10 +107,25 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
 
         {/* Reward Preview */}
-        {project.rewardPreview && (
-          <p className="text-xs font-medium text-emerald-700">
-            {project.rewardPreview}
-          </p>
+        {(project.rewardPreview || project.rewardSlotsLeft != null) && (
+          <div className="space-y-0.5">
+            {project.rewardPreview && (
+              <p className="text-xs font-medium text-emerald-700">
+                {project.rewardPreview}
+              </p>
+            )}
+            {project.rewardSlotsLeft != null &&
+              (project.rewardSlotsLeft === 0 ? (
+                <p className="text-xs font-medium text-red-600">
+                  Limited rewards sold out
+                </p>
+              ) : (
+                <p className="text-xs text-muted">
+                  {project.rewardSlotsLeft} reward slot
+                  {project.rewardSlotsLeft !== 1 ? "s" : ""} left
+                </p>
+              ))}
+          </div>
         )}
 
         <AllOrNothingBadge variant="panel" />

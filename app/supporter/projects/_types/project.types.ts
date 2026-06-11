@@ -20,6 +20,8 @@ export interface Project {
   minimumContribution?: number;
   rewardsAvailable?: number;
   rewardPreview?: string;
+  /** Slots remaining on the campaign's scarcest limited tier (undefined = unlimited) */
+  rewardSlotsLeft?: number;
   campaignEndDate?: string;
 }
 

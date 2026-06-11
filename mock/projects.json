@@ -19,6 +19,7 @@
     "rewardsAvailable": 5,
     "minimumContribution": 150000,
     "rewardPreview": "Support for 150,000 UZS → get early access",
+    "rewardSlotsLeft": 64,
     "campaignEndDate": "2026-06-22T00:00:00Z"
   },
   {
@@ -41,6 +42,7 @@
     "rewardsAvailable": 4,
     "minimumContribution": 200000,
     "rewardPreview": "Support for 200,000 UZS → priority screening access",
+    "rewardSlotsLeft": 187,
     "campaignEndDate": "2026-07-01T00:00:00Z"
   },
   {
@@ -63,6 +65,7 @@
     "rewardsAvailable": 3,
     "minimumContribution": 50000,
     "rewardPreview": "Support for 50,000 UZS → app premium for a year",
+    "rewardSlotsLeft": 212,
     "campaignEndDate": "2026-06-19T00:00:00Z"
   },
   {
@@ -85,6 +88,7 @@
     "rewardsAvailable": 5,
     "minimumContribution": 250000,
     "rewardPreview": "Support for 250,000 UZS → lifetime personal license",
+    "rewardSlotsLeft": 233,
     "campaignEndDate": "2026-07-10T00:00:00Z"
   },
   {
@@ -107,6 +111,7 @@
     "rewardsAvailable": 3,
     "minimumContribution": 80000,
     "rewardPreview": "Support for 80,000 UZS → hand-glazed tea bowl",
+    "rewardSlotsLeft": 0,
     "campaignEndDate": "2026-06-04T00:00:00Z"
   },
   {
