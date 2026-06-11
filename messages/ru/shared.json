@@ -1,1 +1,85 @@
-{}
+{
+  "allOrNothingBadge": {
+    "label": "Безопасный взнос: 100% возврат средств, если цель не достигнута"
+  },
+  "comingSoon": {
+    "title": "Скоро",
+    "description": "Эта страница в разработке. Загляните позже."
+  },
+  "notFound": {
+    "title": "Страница не найдена",
+    "description": "Страница, которую вы ищете, не существует."
+  },
+  "dataEmpty": {
+    "title": "Данные не найдены",
+    "description": "Мы не нашли записей для отображения."
+  },
+  "dataTable": {
+    "noData": "Нет данных",
+    "showingResults": "Показано {from}–{to} из {total}",
+    "pageOf": "Страница {page} из {pageCount}"
+  },
+  "confirmationModal": {
+    "title": "Подтверждение",
+    "confirm": "Подтвердить",
+    "cancel": "Отмена",
+    "working": "Выполняется…"
+  },
+  "modal": {
+    "close": "Закрыть модальное окно"
+  },
+  "shareMenu": {
+    "share": "Поделиться",
+    "copyLink": "Скопировать ссылку",
+    "linkCopied": "Ссылка скопирована в буфер обмена",
+    "linkCopiedInstagram": "Ссылка скопирована — вставьте её в историю или описание профиля Instagram",
+    "copyFailed": "Не удалось скопировать ссылку"
+  },
+  "passwordInput": {
+    "showPassword": "Показать пароль",
+    "hidePassword": "Скрыть пароль"
+  },
+  "passwordStrength": {
+    "levels": {
+      "weak": "Слабый",
+      "fair": "Средний",
+      "good": "Хороший",
+      "strong": "Надёжный"
+    },
+    "checks": {
+      "length": "8+ символов",
+      "lowercase": "Строчная буква",
+      "uppercase": "Заглавная буква",
+      "number": "Цифра",
+      "special": "Спецсимвол"
+    }
+  },
+  "dropdown": {
+    "openMenu": "Открыть меню"
+  },
+  "loader": {
+    "loading": "Загрузка"
+  },
+  "notifications": {
+    "header": {
+      "title": "Уведомления",
+      "markAllAsRead": "Отметить все как прочитанные"
+    },
+    "filters": {
+      "label": "Фильтр:",
+      "all": "Все уведомления",
+      "unread": "Только непрочитанные",
+      "read": "Только прочитанные",
+      "count": "{count, plural, one {# уведомление} few {# уведомления} many {# уведомлений} other {# уведомлений}}",
+      "unreadCount": "(не прочитано: {count})"
+    },
+    "list": {
+      "emptyTitle": "Нет уведомлений",
+      "emptyDescription": "Вы всё просмотрели! Новых уведомлений нет."
+    },
+    "item": {
+      "viewProject": "Перейти к проекту →",
+      "markAsRead": "Отметить как прочитанное"
+    }
+  }
+}

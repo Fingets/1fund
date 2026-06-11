@@ -1,1 +1,41 @@
-{}
+{
+  "header": {
+    "title": "Xush kelibsiz!",
+    "description": "Bu yerda hissalaringiz, mukofotlaringiz va siz qoʻllab-quvvatlayotgan kampaniyalar haqida toʻliq ma’lumot."
+  },
+  "summaryCards": {
+    "totalPledged": "Jami hissalar",
+    "campaignsSupported": "Qoʻllab-quvvatlangan kampaniyalar",
+    "campaignsSupportedChange": "{count, plural, one {# ta yangi} other {# ta yangi}}",
+    "rewardsPending": "Kutilayotgan mukofotlar",
+    "campaignsSaved": "Saqlangan kampaniyalar"
+  },
+  "supportActivity": {
+    "title": "Mening homiylik faolligim",
+    "datasetLabel": "Qoʻllab-quvvatlangan kampaniyalar",
+    "tooltipValue": "{count, plural, one {# ta kampaniya} other {# ta kampaniya}}"
+  },
+  "campaignsByCategory": {
+    "title": "Kategoriyalar boʻyicha kampaniyalar",
+    "names": {
+      "tech": "Texnologiya",
+      "foodDrink": "Oziq-ovqat va ichimliklar",
+      "fashion": "Moda",
+      "education": "Ta’lim",
+      "socialImpact": "Ijtimoiy ta’sir",
+      "creative": "Ijod"
+    }
+  },
+  "supportedCampaigns": {
+    "title": "Men qoʻllab-quvvatlayotgan kampaniyalar",
+    "subtitle": "Soʻnggi hissalaringiz va ularning jarayoni",
+    "newUpdate": "Yangilik bor",
+    "progress": "Jarayon"
+  },
+  "updatesFeed": {
+    "title": "Kampaniyalaringizdan yangiliklar",
+    "subtitle": "Siz qoʻllab-quvvatlayotgan mualliflar e’lon qilgan yangiliklar",
+    "empty": "Hozircha yangiliklar yoʻq — mualliflar kamida oyda bir marta yangilik e’lon qilishadi, tez orada qayta tekshirib koʻring.",
+    "showingRecent": "Eng soʻnggi {count, plural, one {# ta yangilik} other {# ta yangilik}} koʻrsatilmoqda"
+  }
+}

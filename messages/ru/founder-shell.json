@@ -1,1 +1,24 @@
-{}
+{
+  "sidebar": {
+    "groups": {
+      "mainMenu": "Главное меню"
+    },
+    "nav": {
+      "overview": "Обзор",
+      "myProjects": "Мои проекты",
+      "messages": "Сообщения",
+      "settings": "Настройки"
+    },
+    "logout": "Выйти"
+  },
+  "header": {
+    "expandSidebar": "Развернуть боковую панель",
+    "collapseSidebar": "Свернуть боковую панель",
+    "searchPlaceholder": "Поиск кампаний и спонсоров…",
+    "notifications": {
+      "title": "Уведомления",
+      "viewAll": "Показать все →",
+      "empty": "Новых уведомлений нет"
+    }
+  }
+}

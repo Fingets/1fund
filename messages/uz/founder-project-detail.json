@@ -1,1 +1,181 @@
-{}
+{
+  "notFound": {
+    "title": "Loyiha topilmadi",
+    "backToProjects": "← Loyihalarga qaytish"
+  },
+  "preview": {
+    "banner": "Oldindan koʻrish — homiylar kampaniyangizni shunday koʻradi. Bu yerda qoʻshilgan hissalar haqiqiy emas, faqat namoyish uchun.",
+    "backToDashboard": "Boshqaruv paneliga qaytish"
+  },
+  "header": {
+    "postUpdate": "Yangilik joylash",
+    "preview": "Oldindan koʻrish",
+    "edit": "Tahrirlash",
+    "shareTitle": "1Fund platformasida {name} kampaniyasini qoʻllab-quvvatlang",
+    "fundingType": {
+      "reward": "mukofot"
+    }
+  },
+  "stats": {
+    "fundingGoal": "Maqsadli summa",
+    "totalSupporters": "Jami homiylar",
+    "rewardTiersClaimed": "Band qilingan mukofot darajalari",
+    "daysLeft": "Qolgan kunlar",
+    "daysValue": "{count, plural, one {# kun} other {# kun}}"
+  },
+  "fundingProgress": {
+    "title": "Mablagʻ yigʻish jarayoni",
+    "raised": "{amount} yigʻildi",
+    "goal": "Maqsad: {amount}"
+  },
+  "payout": {
+    "failedTitle": "Kampaniya yakunlandi — maqsadga erishilmadi",
+    "failedBody": "Kampaniyangiz {date} kuni yakunlandi: {goal} maqsaddan {raised} yigʻildi. “Hammasi yoki hech narsa” tamoyiliga koʻra, har bir homiyga pul avtomatik tarzda toʻliq qaytariladi va hech qanday komissiya olinmaydi. Gʻoyangizni takomillashtirib, istalgan vaqtda yangi kampaniya boshlashingiz mumkin.",
+    "title": "Mablagʻ toʻlovi holati",
+    "subtitle": "Kampaniya {date} kuni yakunlandi — {percent}% yigʻildi",
+    "feeBreakdown": "{gross} yigʻildi − 5% platforma komissiyasi ({fee})",
+    "currentBadge": "Joriy",
+    "steps": {
+      "ended": {
+        "title": "Kampaniya yakunlandi",
+        "description": "Kampaniyangiz maqsadiga erishdi"
+      },
+      "processing": {
+        "title": "Mablagʻ toʻlovi tayyorlanmoqda",
+        "description": "Mablagʻlar joʻnatishga tayyorlanmoqda (3–5 ish kuni)"
+      },
+      "sent": {
+        "title": "Mablagʻ toʻlovi joʻnatildi",
+        "description": "Bank oʻtkazmasi hisobingizga yoʻlda"
+      },
+      "received": {
+        "title": "Qabul qilindi",
+        "description": "Mablagʻlar hisobingizda mavjud"
+      }
+    }
+  },
+  "tabs": {
+    "overview": "Umumiy",
+    "rewards": "Mukofotlar",
+    "analytics": "Analitika",
+    "supporters": "Homiylar",
+    "team": "Jamoa",
+    "milestones": "Bosqichlar"
+  },
+  "overview": {
+    "problem": "Muammo",
+    "solution": "Yechim",
+    "description": "Tavsif"
+  },
+  "description": {
+    "title": "Tavsif"
+  },
+  "updates": {
+    "title": "Kampaniya yangiliklari",
+    "loading": "Yangiliklar yuklanmoqda…",
+    "empty": "Hozircha yangiliklar e’lon qilinmagan. Homiylar oyiga kamida bitta yangilik kutadi — ishlar jarayonini ulashish uchun “Yangilik joylash” tugmasidan foydalaning.",
+    "toastPosted": "Yangilik homiylaringizga e’lon qilindi",
+    "toastPostFailed": "Yangilikni joylab boʻlmadi. Qaytadan urinib koʻring."
+  },
+  "postUpdateModal": {
+    "title": "Yangilik joylash",
+    "titleLabel": "Sarlavha",
+    "titlePlaceholder": "Masalan: Ishlab chiqarish boshlandi!",
+    "bodyLabel": "Yangilik",
+    "bodyPlaceholder": "Homiylaringiz bilan jarayonni ulashing — nima yuz berdi, keyingi qadamlar qanday va bu mukofotlarni yetkazib berishga qanday ta’sir qiladi.",
+    "helper": "E’lon qilingan yangiliklar barcha homiylaringizga koʻrinadi. Esda tuting: siz oyiga kamida bitta yangilik joylashga va’da bergansiz.",
+    "submit": "Yangilik joylash",
+    "submitting": "Joylanmoqda…",
+    "cancel": "Bekor qilish",
+    "validationError": "Iltimos, sarlavha va yangilik matnini toʻldiring."
+  },
+  "rewards": {
+    "title": "Mukofot darajalari",
+    "tierCount": "{count, plural, one {# ta daraja} other {# ta daraja}}",
+    "loading": "Mukofot darajalari yuklanmoqda…",
+    "empty": "Hozircha mukofot darajalari yoʻq — homiylar hissa qoʻshishi uchun kamida bitta daraja kerak. Birinchi darajani quyida qoʻshing.",
+    "slotsUnlimited": "Cheklanmagan",
+    "slotsLeft": "{limit} tadan {left} tasi qoldi",
+    "estimatedDelivery": "Taxminiy yetkazib berish sanasi: {date}",
+    "editTierAria": "{name} darajasini tahrirlash",
+    "removeTierAria": "{name} darajasini olib tashlash",
+    "form": {
+      "editTitle": "Darajani tahrirlash",
+      "addTitle": "Daraja qoʻshish",
+      "subtitle": "Oʻzgarishlar kampaniyangizda darhol saqlanadi.",
+      "nameLabel": "Daraja nomi",
+      "namePlaceholder": "Masalan: Ilk homiylar",
+      "amountLabel": "Hissa summasi (soʻm)",
+      "amountPlaceholder": "150000",
+      "descriptionLabel": "Mukofot tavsifi",
+      "descriptionPlaceholder": "Bu darajadagi homiy nima oladi?",
+      "deliveryLabel": "Taxminiy yetkazib berish sanasi",
+      "limitLabel": "Miqdor chegarasi",
+      "limitOptional": "(ixtiyoriy)",
+      "limitPlaceholder": "Cheklanmagan boʻlishi uchun boʻsh qoldiring",
+      "saving": "Saqlanmoqda…",
+      "updateTier": "Darajani yangilash",
+      "addTier": "Daraja qoʻshish",
+      "cancel": "Bekor qilish"
+    },
+    "deleteModal": {
+      "title": "Mukofot darajasi olib tashlansinmi?",
+      "confirm": "Darajani olib tashlash",
+      "claimedWarning": "Homiylar <strong>{name}</strong> darajasidan allaqachon <strong>{count}</strong> {count, plural, one {ta joy} other {ta joy}} band qilgan — uni olib tashlash bu yozuvni oʻchirib yuboradi.",
+      "onlyTierWarning": "Bu sizning yagona darajangiz; usiz homiylar hissa qoʻshadigan hech narsa qolmaydi.",
+      "cannotUndo": "Bu amalni ortga qaytarib boʻlmaydi."
+    },
+    "toast": {
+      "saveFailed": "Mukofot darajalarini saqlab boʻlmadi. Qaytadan urinib koʻring.",
+      "limitBelowClaimed": "Miqdor chegarasi homiylar allaqachon band qilgan {count, plural, one {# ta joydan} other {# ta joydan}} kam boʻla olmaydi",
+      "updated": "Mukofot darajasi yangilandi",
+      "added": "Mukofot darajasi qoʻshildi",
+      "removed": "Mukofot darajasi olib tashlandi"
+    }
+  },
+  "analytics": {
+    "fundingOverTime": {
+      "title": "Mablagʻ yigʻish dinamikasi",
+      "subtitle": "Ushbu kampaniya boʻyicha mablagʻ yigʻish jarayonini kuzating",
+      "datasetLabel": "Yigʻilgan mablagʻ"
+    },
+    "supportersOverTime": {
+      "title": "Homiylar soni dinamikasi",
+      "subtitle": "Homiylaringiz soni qanday oʻsmoqda",
+      "datasetLabel": "Homiylar"
+    },
+    "tierBreakdown": {
+      "title": "Mukofot darajalari taqsimoti",
+      "subtitle": "Qaysi mukofot darajalari eng mashhur"
+    }
+  },
+  "supporters": {
+    "emptyTitle": "Homiylar topilmadi",
+    "emptyDescription": "Hozircha {name} kampaniyasini hech kim qoʻllab-quvvatlamagan. Homiylar kampaniyangizga hissa qoʻshgach, shu yerda paydo boʻladi.",
+    "totalSupporters": "Jami homiylar",
+    "totalPledged": "Jami hissalar",
+    "rewardTiersClaimed": "Band qilingan mukofot darajalari",
+    "table": {
+      "supporter": "Homiy",
+      "pledgeAmount": "Hissa summasi",
+      "rewardTier": "Mukofot darajasi",
+      "pledgeDate": "Hissa sanasi",
+      "status": "Holat",
+      "actions": "Amallar"
+    },
+    "status": {
+      "confirmed": "Tasdiqlangan"
+    },
+    "sendMessage": "Xabar yuborish"
+  },
+  "team": {
+    "title": "Jamoa",
+    "twitterAria": "Twitter",
+    "linkedinAria": "LinkedIn"
+  },
+  "milestones": {
+    "title": "Bosqichlar",
+    "complete": "{percent}% bajarildi",
+    "deadline": "Muddat: {date}"
+  }
+}

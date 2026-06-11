@@ -1,1 +1,24 @@
-{}
+{
+  "sidebar": {
+    "groups": {
+      "mainMenu": "Asosiy menyu"
+    },
+    "nav": {
+      "overview": "Umumiy koʻrinish",
+      "myProjects": "Mening loyihalarim",
+      "messages": "Xabarlar",
+      "settings": "Sozlamalar"
+    },
+    "logout": "Chiqish"
+  },
+  "header": {
+    "expandSidebar": "Yon panelni kengaytirish",
+    "collapseSidebar": "Yon panelni yigʻish",
+    "searchPlaceholder": "Kampaniyalar, homiylarni qidirish…",
+    "notifications": {
+      "title": "Bildirishnomalar",
+      "viewAll": "Barchasini koʻrish →",
+      "empty": "Yangi bildirishnomalar yoʻq"
+    }
+  }
+}

@@ -1,1 +1,20 @@
-{}
+{
+  "brand": "1Fund",
+  "languages": {
+    "en": "English",
+    "uz": "Oʻzbekcha",
+    "ru": "Русский"
+  },
+  "languageToggle": {
+    "label": "Til"
+  },
+  "timeAgo": {
+    "justNow": "hozirgina",
+    "minutes": "{count, plural, other {# daq. oldin}}",
+    "hours": "{count, plural, other {# soat oldin}}",
+    "days": "{count, plural, other {# kun oldin}}",
+    "weeks": "{count, plural, one {# hafta oldin} other {# hafta oldin}}",
+    "months": "{count, plural, one {# oy oldin} other {# oy oldin}}",
+    "years": "{count, plural, one {# yil oldin} other {# yil oldin}}"
+  }
+}

@@ -1,1 +1,43 @@
-{}
+{
+  "filters": {
+    "resultsCount": "{count, plural, one {# ta kampaniya topildi} other {# ta kampaniya topildi}}",
+    "reset": "Tozalash",
+    "categoryLabel": "Kategoriya",
+    "allCategories": "Barcha kategoriyalar",
+    "fundingGoalLabel": "Maqsadli summa oraligʻi (soʻm)",
+    "minPlaceholder": "Min",
+    "maxPlaceholder": "Maks",
+    "statusLabel": "Holat",
+    "allStatuses": "Barcha holatlar",
+    "categories": {
+      "tech": "Texnologiya",
+      "foodDrink": "Oziq-ovqat va ichimliklar",
+      "fashion": "Moda",
+      "education": "Ta’lim",
+      "socialImpact": "Ijtimoiy ta’sir",
+      "creative": "Ijod"
+    },
+    "statuses": {
+      "active": "Faol",
+      "endingSoon": "Tez orada yakunlanadi",
+      "fullyFunded": "Toʻliq moliyalashtirilgan"
+    }
+  },
+  "grid": {
+    "emptyTitle": "Loyihalar topilmadi",
+    "emptyDescription": "Koʻproq natija koʻrish uchun filtrlarni oʻzgartirib koʻring."
+  },
+  "card": {
+    "fundingType": {
+      "reward": "mukofot"
+    },
+    "moreTags": "+{count}",
+    "progress": "Jarayon",
+    "supporters": "Homiylar",
+    "daysLeft": "Qolgan kunlar",
+    "campaignEnded": "Kampaniya yakunlandi",
+    "limitedRewardsSoldOut": "Cheklangan mukofotlar tugagan",
+    "limitedSlotsLeft": "{count, plural, one {# ta cheklangan mukofot joyi qoldi} other {# ta cheklangan mukofot joyi qoldi}}",
+    "viewProject": "Loyihani koʻrish"
+  }
+}

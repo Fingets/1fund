@@ -1,1 +1,145 @@
-{}
+{
+  "rewardsPage": {
+    "header": {
+      "title": "Mening mukofotlarim",
+      "subtitle": "Siz qoʻllab-quvvatlagan kampaniyalardan {count, plural, one {# ta mukofot} other {# ta mukofot}} — yetkazib berish sanalarini har bir muallif oʻzi belgilaydi."
+    },
+    "empty": {
+      "description": "Siz hali birorta kampaniyani qoʻllab-quvvatlamagansiz — birinchi hissangizdan soʻng mukofotlaringiz shu yerda koʻrinadi.",
+      "browseCampaigns": "Kampaniyalarni koʻrish"
+    },
+    "refunds": {
+      "title": "Pul qaytarish",
+      "subtitle": "Maqsadiga erishmagan kampaniyalar — har bir hissa avtomatik tarzda toʻliq qaytariladi."
+    }
+  },
+  "rewardCard": {
+    "status": {
+      "pending": "Kutilmoqda",
+      "inProduction": "Ishlab chiqarilmoqda",
+      "shipped": "Joʻnatildi",
+      "delivered": "Yetkazildi"
+    },
+    "categories": {
+      "tech": "Texnologiya",
+      "foodDrink": "Oziq-ovqat va ichimliklar",
+      "fashion": "Moda",
+      "education": "Ta’lim",
+      "socialImpact": "Ijtimoiy ta’sir",
+      "creative": "Ijod"
+    },
+    "pledgedLine": "Hissa: {amount} · {date}",
+    "expectedDelivery": "Taxminiy yetkazib berish sanasi:",
+    "contactCreator": "Muallif bilan bogʻlanish"
+  },
+  "refundCard": {
+    "status": {
+      "refundInitiated": "Qaytarish boshlandi",
+      "refundCompleted": "Qaytarish yakunlandi"
+    },
+    "tierPledgedLine": "{tier} · hissa: {amount}",
+    "steps": {
+      "goalNotReached": "Maqsadga erishilmadi",
+      "refundInitiated": "Qaytarish boshlandi",
+      "refundCompleted": "Qaytarish yakunlandi"
+    },
+    "completedNote": "dastlabki toʻlov usulingizga {date} kuni toʻliq qaytarildi.",
+    "pendingNote": "dastlabki toʻlov usulingizga toʻliq qaytariladi. Hech qanday komissiya olinmaydi.",
+    "pendingNoteWithDate": "dastlabki toʻlov usulingizga {date} kuniga qadar toʻliq qaytariladi. Hech qanday komissiya olinmaydi."
+  },
+  "history": {
+    "header": {
+      "title": "Homiylik tarixi",
+      "description": "Kampaniyalarga qoʻshgan barcha hissalaringizni koʻring",
+      "exportCsv": "CSV yuklab olish"
+    },
+    "empty": {
+      "title": "Tranzaksiyalar topilmadi",
+      "description": "Hozircha hissalar yoʻq. Kampaniyani qoʻllab-quvvatlasangiz, u shu yerda koʻrinadi."
+    },
+    "searchPlaceholder": "Tranzaksiyalarni qidirish…",
+    "columns": {
+      "transactionId": "Tranzaksiya raqami",
+      "campaign": "Kampaniya",
+      "type": "Turi",
+      "date": "Sana",
+      "amount": "Summa",
+      "rewardTier": "Mukofot darajasi",
+      "status": "Holati",
+      "actions": "Amallar"
+    },
+    "viewDetails": "Batafsil",
+    "fundingType": {
+      "reward": "Mukofot",
+      "crowdfunding": "Kraudfanding",
+      "rewardBased": "Mukofot asosida"
+    },
+    "status": {
+      "confirmed": "Tasdiqlangan",
+      "pending": "Kutilmoqda",
+      "failed": "Muvaffaqiyatsiz",
+      "refunded": "Qaytarilgan"
+    },
+    "csv": {
+      "transactionId": "Tranzaksiya raqami",
+      "projectName": "Loyiha nomi",
+      "fundingType": "Moliyalashtirish turi",
+      "date": "Sana",
+      "amount": "Summa",
+      "rewardTier": "Mukofot darajasi",
+      "status": "Holati"
+    }
+  },
+  "detail": {
+    "header": {
+      "pledgeAmount": "Hissa summasi",
+      "date": "Sana",
+      "rewardTier": "Mukofot darajasi"
+    },
+    "payment": {
+      "title": "Toʻlov tafsilotlari",
+      "method": "Toʻlov usuli",
+      "transactionRef": "Tranzaksiya raqami",
+      "amount": "Summa",
+      "paymentDate": "Toʻlov sanasi",
+      "pending": "Kutilmoqda",
+      "viewReceipt": "Chekni koʻrish"
+    },
+    "documents": {
+      "title": "Hujjatlar",
+      "empty": "Hozircha hujjatlar mavjud emas.",
+      "uploadedLine": "{type} • {date} kuni yuklangan",
+      "download": "Yuklab olish",
+      "docType": {
+        "contract": "Shartnoma",
+        "terms": "Shartlar",
+        "reward": "Mukofot",
+        "report": "Hisobot",
+        "document": "Hujjat"
+      }
+    },
+    "contract": {
+      "title": "Shartnoma",
+      "contractId": "Shartnoma raqami",
+      "statusLabel": "Holati",
+      "signedDate": "Imzolangan sana",
+      "notSignedYet": "Hali imzolanmagan",
+      "viewContract": "Shartnomani koʻrish",
+      "status": {
+        "signed": "Imzolangan",
+        "pending": "Imzo kutilmoqda",
+        "draft": "Qoralama"
+      }
+    },
+    "rewards": {
+      "title": "Mukofotlar",
+      "rewardTier": "Mukofot darajasi",
+      "includedRewards": "Tarkibidagi mukofotlar"
+    },
+    "notFound": {
+      "title": "Hissa topilmadi",
+      "description": "Siz izlayotgan hissa mavjud emas yoki oʻchirib yuborilgan.",
+      "backToHistory": "Hissalar tarixiga qaytish"
+    }
+  }
+}

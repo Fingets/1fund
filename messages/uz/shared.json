@@ -1,1 +1,85 @@
-{}
+{
+  "allOrNothingBadge": {
+    "label": "Xavfsiz hissa: maqsadga erishilmasa, pul 100% qaytariladi"
+  },
+  "comingSoon": {
+    "title": "Tez orada",
+    "description": "Bu sahifa ishlab chiqilmoqda. Keyinroq qaytib koʻring."
+  },
+  "notFound": {
+    "title": "Sahifa topilmadi",
+    "description": "Siz izlayotgan sahifa mavjud emas."
+  },
+  "dataEmpty": {
+    "title": "Ma’lumot topilmadi",
+    "description": "Koʻrsatish uchun hech qanday yozuv topilmadi."
+  },
+  "dataTable": {
+    "noData": "Ma’lumot mavjud emas",
+    "showingResults": "{total} ta natijadan {from}–{to} koʻrsatilmoqda",
+    "pageOf": "{pageCount} sahifadan {page}-sahifa"
+  },
+  "confirmationModal": {
+    "title": "Tasdiqlash",
+    "confirm": "Tasdiqlash",
+    "cancel": "Bekor qilish",
+    "working": "Bajarilmoqda…"
+  },
+  "modal": {
+    "close": "Oynani yopish"
+  },
+  "shareMenu": {
+    "share": "Ulashish",
+    "copyLink": "Havolani nusxalash",
+    "linkCopied": "Havola nusxalandi",
+    "linkCopiedInstagram": "Havola nusxalandi — uni Instagram hikoyangizga yoki bio qismiga joylashtiring",
+    "copyFailed": "Havolani nusxalab boʻlmadi"
+  },
+  "passwordInput": {
+    "showPassword": "Parolni koʻrsatish",
+    "hidePassword": "Parolni yashirish"
+  },
+  "passwordStrength": {
+    "levels": {
+      "weak": "Zaif",
+      "fair": "Oʻrtacha",
+      "good": "Yaxshi",
+      "strong": "Kuchli"
+    },
+    "checks": {
+      "length": "8+ belgi",
+      "lowercase": "Kichik harf",
+      "uppercase": "Katta harf",
+      "number": "Raqam",
+      "special": "Maxsus belgi"
+    }
+  },
+  "dropdown": {
+    "openMenu": "Menyuni ochish"
+  },
+  "loader": {
+    "loading": "Yuklanmoqda"
+  },
+  "notifications": {
+    "header": {
+      "title": "Bildirishnomalar",
+      "markAllAsRead": "Hammasini oʻqilgan deb belgilash"
+    },
+    "filters": {
+      "label": "Filtr:",
+      "all": "Barcha bildirishnomalar",
+      "unread": "Faqat oʻqilmaganlar",
+      "read": "Faqat oʻqilganlar",
+      "count": "{count, plural, one {# ta bildirishnoma} other {# ta bildirishnoma}}",
+      "unreadCount": "({count} ta oʻqilmagan)"
+    },
+    "list": {
+      "emptyTitle": "Bildirishnomalar yoʻq",
+      "emptyDescription": "Hammasi koʻrib chiqildi! Yangi bildirishnomalar yoʻq."
+    },
+    "item": {
+      "viewProject": "Loyihani koʻrish →",
+      "markAsRead": "Oʻqilgan deb belgilash"
+    }
+  }
+}

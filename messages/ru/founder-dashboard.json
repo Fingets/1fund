@@ -1,1 +1,140 @@
-{}
+{
+  "dashboard": {
+    "header": {
+      "title": "С возвращением!",
+      "description": "Здесь представлена полная картина ваших стартап-проектов, прогресса сбора и активности спонсоров."
+    },
+    "summaryCards": {
+      "totalProjects": "Всего проектов",
+      "totalFundsRaised": "Всего собрано средств",
+      "activeCampaigns": "Активные кампании",
+      "totalSupporters": "Всего спонсоров"
+    },
+    "analyticsSection": {
+      "title": "Аналитика проектов",
+      "subtitle": "Отслеживайте, как спонсоры находят ваши кампании и взаимодействуют с ними",
+      "metrics": {
+        "totalProjectViews": {
+          "label": "Всего просмотров проектов",
+          "description": "Общее число просмотров ваших проектов"
+        },
+        "supporterViews": {
+          "label": "Просмотры спонсорами",
+          "description": "Общее число просмотров спонсорами"
+        },
+        "uniqueSupporters": {
+          "label": "Уникальные спонсоры",
+          "description": "Уникальные спонсоры, просмотревшие ваши кампании"
+        },
+        "averageViewsPerProject": {
+          "label": "Среднее число просмотров на проект",
+          "description": "Среднее число просмотров по всем проектам"
+        },
+        "conversionRate": {
+          "label": "Конверсия",
+          "description": "Соотношение просмотревших и внёсших взнос спонсоров"
+        },
+        "engagementRate": {
+          "label": "Уровень вовлечённости",
+          "description": "Общая вовлечённость в ваши проекты"
+        }
+      }
+    },
+    "fundingProgressChart": {
+      "title": "Обзор прогресса сбора",
+      "subtitle": "Отслеживайте динамику общей суммы собранных средств по всем проектам",
+      "datasetLabel": "Собранные средства"
+    },
+    "recentActivity": {
+      "title": "Недавняя активность",
+      "subtitle": "Последние события в ваших проектах",
+      "viewAll": "Смотреть все →",
+      "viewProject": "Открыть {projectName} →"
+    },
+    "quickActions": {
+      "createProject": {
+        "title": "Создать новый проект",
+        "description": "Запустите свой следующий стартап-проект и начните сбор средств"
+      },
+      "manageProjects": {
+        "title": "Управление проектами",
+        "description": "Просматривайте и редактируйте существующие проекты"
+      },
+      "viewAnalytics": {
+        "title": "Смотреть аналитику",
+        "description": "Подробная аналитика и показатели эффективности"
+      }
+    }
+  },
+  "analytics": {
+    "header": {
+      "title": "Аналитика",
+      "description": "Полная картина эффективности ваших проектов, прогресса сбора и вовлечённости спонсоров."
+    },
+    "fundingOverTime": {
+      "title": "Динамика сбора средств",
+      "subtitle": "Отслеживайте общую сумму собранных средств по всем проектам",
+      "datasetLabel": "Собранные средства"
+    },
+    "rewardTierBreakdown": {
+      "title": "Распределение по уровням вознаграждения"
+    },
+    "supportersGrowth": {
+      "title": "Рост числа спонсоров",
+      "subtitle": "Отслеживайте рост базы ваших спонсоров",
+      "datasetLabel": "Спонсоры",
+      "tooltipValue": "{count, plural, one {# спонсор} few {# спонсора} many {# спонсоров} other {# спонсоров}}"
+    },
+    "milestoneCompletion": {
+      "title": "Выполнение этапов по проектам",
+      "subtitle": "Общий процент выполнения этапов",
+      "datasetLabel": "% выполнения",
+      "tooltipComplete": "Выполнено {value}%"
+    },
+    "performanceTable": {
+      "title": "Сводка по эффективности проектов",
+      "headers": {
+        "project": "Проект",
+        "fundingProgress": "Прогресс сбора",
+        "supporters": "Спонсоры",
+        "avgPledge": "Средний взнос",
+        "engagementScore": "Индекс вовлечённости"
+      }
+    }
+  },
+  "supporters": {
+    "header": {
+      "title": "Спонсоры",
+      "description": "Управляйте спонсорами и отслеживайте распределение долей по всем проектам."
+    },
+    "summaryCards": {
+      "totalSupporters": "Всего спонсоров",
+      "totalPledged": "Всего внесено",
+      "tiersClaimed": "Выбрано уровней вознаграждения"
+    },
+    "filter": {
+      "label": "Фильтр по проекту:",
+      "allProjects": "Все проекты"
+    },
+    "table": {
+      "empty": {
+        "title": "Спонсоры не найдены",
+        "descriptionAll": "Спонсоры появятся здесь, как только поддержат ваши проекты",
+        "descriptionProject": "Спонсоры для проекта {projectName} не найдены"
+      },
+      "headers": {
+        "supporter": "Спонсор",
+        "project": "Проект",
+        "pledgeAmount": "Сумма взноса",
+        "rewardTier": "Уровень вознаграждения",
+        "pledgeDate": "Дата взноса",
+        "status": "Статус",
+        "actions": "Действия"
+      },
+      "sendMessage": "Отправить сообщение",
+      "status": {
+        "confirmed": "Подтверждён"
+      }
+    }
+  }
+}

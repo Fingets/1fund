@@ -1,1 +1,43 @@
-{}
+{
+  "sidebar": {
+    "groups": {
+      "mainMenu": "Asosiy menyu"
+    },
+    "nav": {
+      "overview": "Umumiy koʻrinish",
+      "browseCampaigns": "Kampaniyalarni koʻrish",
+      "myRewards": "Mening mukofotlarim",
+      "supportHistory": "Homiylik tarixi",
+      "messages": "Xabarlar",
+      "settings": "Sozlamalar"
+    },
+    "logout": "Chiqish"
+  },
+  "header": {
+    "expandSidebar": "Yon panelni kengaytirish",
+    "collapseSidebar": "Yon panelni yigʻish",
+    "searchPlaceholder": "Kampaniyalarni qidirish…",
+    "notifications": {
+      "title": "Bildirishnomalar",
+      "viewAll": "Barchasini koʻrish →",
+      "empty": "Yangi bildirishnomalar yoʻq"
+    }
+  },
+  "topNav": {
+    "toggleMenu": "Menyuni ochish/yopish",
+    "notifications": {
+      "title": "Bildirishnomalar",
+      "viewAll": "Barchasini koʻrish →",
+      "empty": "Yangi bildirishnomalar yoʻq"
+    },
+    "profileMenu": {
+      "viewProfile": "Profilni koʻrish",
+      "settings": "Sozlamalar",
+      "logout": "Chiqish"
+    },
+    "mobile": {
+      "notifications": "Bildirishnomalar",
+      "settings": "Sozlamalar"
+    }
+  }
+}

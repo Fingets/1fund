@@ -1,1 +1,43 @@
-{}
+{
+  "filters": {
+    "resultsCount": "{count, plural, one {Найдена # кампания} few {Найдено # кампании} many {Найдено # кампаний} other {Найдено # кампании}}",
+    "reset": "Сбросить",
+    "categoryLabel": "Категория",
+    "allCategories": "Все категории",
+    "fundingGoalLabel": "Диапазон цели сбора (сум)",
+    "minPlaceholder": "Мин.",
+    "maxPlaceholder": "Макс.",
+    "statusLabel": "Статус",
+    "allStatuses": "Все статусы",
+    "categories": {
+      "tech": "Технологии",
+      "foodDrink": "Еда и напитки",
+      "fashion": "Мода",
+      "education": "Образование",
+      "socialImpact": "Социальные проекты",
+      "creative": "Творчество"
+    },
+    "statuses": {
+      "active": "Активные",
+      "endingSoon": "Скоро завершатся",
+      "fullyFunded": "Полностью профинансированные"
+    }
+  },
+  "grid": {
+    "emptyTitle": "Проекты не найдены",
+    "emptyDescription": "Попробуйте изменить фильтры, чтобы увидеть больше результатов."
+  },
+  "card": {
+    "fundingType": {
+      "reward": "вознаграждение"
+    },
+    "moreTags": "+{count}",
+    "progress": "Прогресс",
+    "supporters": "Спонсоры",
+    "daysLeft": "Осталось дней",
+    "campaignEnded": "Кампания завершена",
+    "limitedRewardsSoldOut": "Ограниченные вознаграждения распроданы",
+    "limitedSlotsLeft": "{count, plural, one {осталось # место с ограниченным вознаграждением} few {осталось # места с ограниченным вознаграждением} many {осталось # мест с ограниченным вознаграждением} other {осталось # места с ограниченным вознаграждением}}",
+    "viewProject": "Открыть проект"
+  }
+}

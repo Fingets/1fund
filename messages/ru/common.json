@@ -1,1 +1,20 @@
-{}
+{
+  "brand": "1Fund",
+  "languages": {
+    "en": "English",
+    "uz": "Oʻzbekcha",
+    "ru": "Русский"
+  },
+  "languageToggle": {
+    "label": "Язык"
+  },
+  "timeAgo": {
+    "justNow": "только что",
+    "minutes": "{count, plural, one {# мин назад} few {# мин назад} many {# мин назад} other {# мин назад}}",
+    "hours": "{count, plural, one {# ч назад} few {# ч назад} many {# ч назад} other {# ч назад}}",
+    "days": "{count, plural, one {# дн назад} few {# дн назад} many {# дн назад} other {# дн назад}}",
+    "weeks": "{count, plural, one {# неделю назад} few {# недели назад} many {# недель назад} other {# недели назад}}",
+    "months": "{count, plural, one {# месяц назад} few {# месяца назад} many {# месяцев назад} other {# месяца назад}}",
+    "years": "{count, plural, one {# год назад} few {# года назад} many {# лет назад} other {# года назад}}"
+  }
+}

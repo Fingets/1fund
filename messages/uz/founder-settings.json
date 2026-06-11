@@ -1,1 +1,161 @@
-{}
+{
+  "header": {
+    "title": "Sozlamalar",
+    "description": "Hisobingiz xavfsizligi va afzalliklarini boshqaring"
+  },
+  "tabs": {
+    "security": "Xavfsizlik",
+    "verification": "Identifikatsiya",
+    "payment": "Toʻlov",
+    "preferences": "Afzalliklar"
+  },
+  "changePassword": {
+    "title": "Parolni oʻzgartirish",
+    "currentPasswordLabel": "Joriy parol",
+    "newPasswordLabel": "Yangi parol",
+    "confirmPasswordLabel": "Yangi parolni tasdiqlang",
+    "submit": "Parolni oʻzgartirish",
+    "submitting": "Oʻzgartirilmoqda…",
+    "toasts": {
+      "fillAllFields": "Iltimos, barcha parol maydonlarini toʻldiring",
+      "mismatch": "Yangi parollar bir-biriga mos kelmaydi",
+      "minLength": "Parol kamida 8 ta belgidan iborat boʻlishi kerak",
+      "success": "Parol muvaffaqiyatli oʻzgartirildi (sinov)",
+      "error": "Parolni oʻzgartirib boʻlmadi"
+    }
+  },
+  "securityPreferences": {
+    "title": "Xavfsizlik sozlamalari",
+    "twoFactor": {
+      "label": "Ikki bosqichli autentifikatsiya",
+      "description": "Hisobingizga qoʻshimcha xavfsizlik qatlamini qoʻshing"
+    },
+    "loginAlerts": {
+      "label": "Kirish haqida ogohlantirishlar",
+      "description": "Kimdir hisobingizga kirganda xabardor boʻling"
+    },
+    "submit": "Sozlamalarni saqlash",
+    "submitting": "Saqlanmoqda…",
+    "toasts": {
+      "success": "Xavfsizlik sozlamalari muvaffaqiyatli yangilandi (sinov)",
+      "error": "Xavfsizlik sozlamalarini yangilab boʻlmadi"
+    }
+  },
+  "verification": {
+    "status": {
+      "pending": "Kutilmoqda",
+      "verified": "Tasdiqlangan",
+      "rejected": "Rad etilgan"
+    },
+    "identity": {
+      "title": "Shaxs identifikatsiyasi (KYC)",
+      "description": "Davlat tomonidan berilgan hujjat bilan shaxsingizni tasdiqlang",
+      "idTypeLabel": "Hujjat turi",
+      "idTypeOptions": {
+        "passport": "Pasport",
+        "driversLicense": "Haydovchilik guvohnomasi",
+        "nationalId": "ID-karta"
+      },
+      "idNumberLabel": "Hujjat raqami",
+      "idNumberPlaceholder": "Hujjat raqamini kiriting",
+      "infoTitle": "Bu nima uchun kerak",
+      "infoBody": "Identifikatsiya qonunchilik talablari va xavfsizlik maqsadida talab qilinadi. Ma’lumotlaringiz shifrlanadi va xavfsiz saqlanadi.",
+      "submit": "Tekshiruvga yuborish",
+      "submitting": "Yuborilmoqda…"
+    },
+    "phone": {
+      "title": "Telefon raqamini tasdiqlash",
+      "description": "Muhim xabarlarni olish uchun telefon raqamingizni tasdiqlang",
+      "label": "Telefon raqami",
+      "placeholder": "+998 90 123 45 67",
+      "infoTitle": "Tasdiqlash jarayoni",
+      "infoBody": "Telefon raqamingizga SMS orqali tasdiqlash kodini yuboramiz. Tasdiqlashni yakunlash uchun kodni kiriting.",
+      "submit": "Tasdiqlash kodini yuborish",
+      "submitting": "Yuborilmoqda…"
+    },
+    "toasts": {
+      "idNumberRequired": "Iltimos, hujjat raqamini kiriting",
+      "idSubmitSuccess": "Identifikatsiya soʻrovi muvaffaqiyatli yuborildi",
+      "idSubmitError": "Identifikatsiya soʻrovini yuborib boʻlmadi",
+      "phoneRequired": "Iltimos, telefon raqamingizni kiriting",
+      "phoneCodeSent": "Tasdiqlash kodi yuborildi",
+      "phoneCodeError": "Tasdiqlash kodini yuborib boʻlmadi"
+    }
+  },
+  "payment": {
+    "history": {
+      "title": "Toʻlovlar tarixi",
+      "description": "Bank hisobvaragʻingiz boʻyicha barcha yechib olingan mablagʻlarni cheklari bilan koʻring",
+      "receiptAvailable": "Chek mavjud",
+      "receiptUploaded": "{fileName} • {date} kuni yuklangan",
+      "viewReceipt": "Chekni koʻrish",
+      "receiptNotUploaded": "Chek hali yuklanmagan",
+      "empty": "Toʻlovlar tarixi hozircha boʻsh"
+    },
+    "status": {
+      "completed": "Bajarilgan",
+      "pending": "Kutilmoqda",
+      "failed": "Muvaffaqiyatsiz"
+    }
+  },
+  "paymentMethods": {
+    "title": "Bank hisobvaraqlari",
+    "description": "Mablagʻ yechib olish uchun bank hisobvaraqlaringizni boshqaring",
+    "addButton": "Bank hisobvaragʻi qoʻshish",
+    "form": {
+      "title": "Bank hisobvaragʻi qoʻshish",
+      "bankNameLabel": "Bank nomi",
+      "bankNamePlaceholder": "Kapitalbank",
+      "accountNumberLabel": "Hisobvaraq raqami",
+      "accountNumberPlaceholder": "1234567890",
+      "routingNumberLabel": "Bank kodi (MFO)",
+      "routingNumberPlaceholder": "123456789",
+      "accountTypeLabel": "Hisobvaraq turi",
+      "accountTypeOptions": {
+        "checking": "Joriy",
+        "savings": "Jamgʻarma"
+      },
+      "cancel": "Bekor qilish",
+      "submit": "Bank hisobvaragʻi qoʻshish"
+    },
+    "list": {
+      "defaultBadge": "Asosiy",
+      "accountType": "{type, select, checking {Joriy} savings {Jamgʻarma} other {{type}}} hisobvaraq",
+      "setAsDefault": "Asosiy qilib belgilash",
+      "empty": "Hali bank hisobvaragʻi qoʻshilmagan"
+    },
+    "toasts": {
+      "fillAllFields": "Iltimos, bank hisobvaragʻining barcha maydonlarini toʻldiring",
+      "addSuccess": "Bank hisobvaragʻi muvaffaqiyatli qoʻshildi",
+      "addError": "Bank hisobvaragʻini qoʻshib boʻlmadi",
+      "defaultUpdated": "Asosiy bank hisobvaragʻi yangilandi",
+      "defaultUpdateError": "Asosiy bank hisobvaragʻini yangilab boʻlmadi",
+      "removeConfirm": "Haqiqatan ham bu bank hisobvaragʻini olib tashlamoqchimisiz?",
+      "removeSuccess": "Bank hisobvaragʻi olib tashlandi",
+      "removeError": "Bank hisobvaragʻini olib tashlab boʻlmadi"
+    }
+  },
+  "preferences": {
+    "title": "Afzalliklar",
+    "description": "Ilova sozlamalarini oʻzingizga moslang",
+    "language": {
+      "label": "Ilova tili",
+      "helperText": "Ilova interfeysi uchun oʻzingizga qulay tilni tanlang"
+    },
+    "emailNotifications": {
+      "label": "E-pochta bildirishnomalari",
+      "description": "Bildirishnomalarni elektron pochta orqali oling"
+    },
+    "save": "Afzalliklarni saqlash",
+    "saving": "Saqlanmoqda…",
+    "toasts": {
+      "success": "Afzalliklar muvaffaqiyatli yangilandi (sinov)",
+      "error": "Afzalliklarni yangilab boʻlmadi"
+    }
+  },
+  "dangerZone": {
+    "title": "Xavfli hudud",
+    "description": "Hisobingizni oʻchirsangiz, uni qayta tiklab boʻlmaydi. Iltimos, qaroringizga ishonch hosil qiling.",
+    "deleteButton": "Hisobni oʻchirish"
+  }
+}

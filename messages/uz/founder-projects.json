@@ -1,1 +1,219 @@
-{}
+{
+  "header": {
+    "title": "Mening loyihalarim",
+    "description": "Startap loyihalaringizni boshqaring, mablagʻ yigʻish jarayonini kuzating va homiylar bilan bogʻlaning.",
+    "createButton": "Loyiha yaratish"
+  },
+  "statusFilter": {
+    "all": "Barchasi",
+    "active": "Faol",
+    "successful": "Muvaffaqiyatli",
+    "ended": "Yakunlangan",
+    "draft": "Qoralama"
+  },
+  "card": {
+    "fundingProgress": "Mablagʻ yigʻish jarayoni",
+    "raised": "{amount} yigʻildi",
+    "goal": "Maqsad: {amount}",
+    "supporters": "Homiylar",
+    "daysLeft": "Qolgan kunlar",
+    "viewDetails": "Batafsil"
+  },
+  "emptyState": {
+    "title": "Loyihalar topilmadi",
+    "createFirstHint": "Boshlash uchun birinchi loyihangizni yarating",
+    "noFilteredProjects": "{filter} loyihalar topilmadi",
+    "filters": {
+      "active": "Faol",
+      "successful": "Muvaffaqiyatli",
+      "ended": "Yakunlangan",
+      "draft": "Qoralama"
+    },
+    "createFirstButton": "Birinchi loyihangizni yarating"
+  },
+  "tierValidation": {
+    "nameRequired": "Daraja nomini kiritish shart",
+    "amountInvalid": "Hissa summasi soʻmda 0 dan katta butun son boʻlishi kerak",
+    "descriptionRequired": "Mukofot tavsifini kiritish shart",
+    "deliveryRequired": "Taxminiy yetkazib berish sanasini kiritish shart",
+    "quantityInvalid": "Miqdor chegarasi musbat butun son boʻlishi kerak"
+  },
+  "create": {
+    "header": {
+      "title": "Yangi loyiha yaratish",
+      "subtitle": "Gʻoyangizni ulashing va homiylardan mablagʻ yigʻishni boshlang."
+    },
+    "steps": {
+      "basicInformation": "Asosiy ma’lumotlar",
+      "media": "Media",
+      "team": "Jamoa",
+      "fundingSetup": "Mablagʻ sozlamalari",
+      "milestones": "Bosqichlar",
+      "rewardTiers": "Mukofot darajalari"
+    },
+    "navigation": {
+      "previous": "Oldingi",
+      "next": "Keyingi",
+      "submit": "Loyiha yaratish"
+    },
+    "step1": {
+      "subtitle": "Startap loyihangiz haqida ma’lumot bering",
+      "projectName": {
+        "label": "Loyiha nomi",
+        "placeholder": "masalan, EcoTech Solutions"
+      },
+      "fundingType": {
+        "label": "Moliyalashtirish turi",
+        "placeholder": "Moliyalashtirish turini tanlang",
+        "options": {
+          "reward": "Mukofotli"
+        }
+      },
+      "shortDescription": {
+        "label": "Qisqa tavsif",
+        "placeholder": "Loyihangiz haqida bir jumlalik qisqa tavsif…"
+      },
+      "fullDescription": {
+        "label": "Toʻliq tavsif",
+        "placeholder": "Startapingiz, uning istiqboli va maqsadlari haqida batafsil tavsif…"
+      },
+      "tags": {
+        "label": "Teglar",
+        "placeholder": "Teg qoʻshing (masalan, AI, Fintech, Yashil energiya)",
+        "addButton": "Qoʻshish"
+      }
+    },
+    "step2": {
+      "subtitle": "Loyihangizni namoyish etish uchun rasm va videolar qoʻshing",
+      "videoUrl": {
+        "label": "Video havolasi (YouTube/Vimeo)"
+      },
+      "images": {
+        "label": "Loyiha rasmlari",
+        "uploadButton": "Rasm yuklash uchun bosing (sinov yuklash)",
+        "formatHint": "PNG, JPG — har biri 10 MB gacha"
+      }
+    },
+    "step3": {
+      "subtitle": "Jamoa a’zolaringiz va ularning rollarini qoʻshing",
+      "name": {
+        "label": "Ism",
+        "placeholder": "Aziz Karimov"
+      },
+      "role": {
+        "label": "Lavozim",
+        "placeholder": "CEO va hammuassis"
+      },
+      "description": {
+        "label": "Tavsif",
+        "placeholder": "Qisqacha tajriba va malaka haqida…"
+      },
+      "twitterLabel": "Twitter (ixtiyoriy)",
+      "linkedinLabel": "LinkedIn (ixtiyoriy)",
+      "photo": {
+        "label": "Surat",
+        "previewAlt": "Jamoa a’zosi surati",
+        "changePhoto": "Suratni oʻzgartirish",
+        "uploadPhoto": "Surat yuklash uchun bosing",
+        "formatHint": "PNG, JPG 5 MB gacha"
+      },
+      "addButton": "Jamoa a’zosini qoʻshish",
+      "list": {
+        "twitter": "Twitter",
+        "linkedin": "LinkedIn"
+      }
+    },
+    "step4": {
+      "subtitle": "Maqsadli summa, kampaniya muddati va kategoriyani belgilang",
+      "fundingGoal": {
+        "label": "Maqsadli summa (soʻm)",
+        "placeholder": "50000000"
+      },
+      "campaignDeadline": {
+        "label": "Kampaniya muddati",
+        "helper": "Agar shu sanagacha maqsadli summa yigʻilmasa, barcha homiylarning hissalari toʻliq qaytariladi."
+      },
+      "category": {
+        "label": "Kategoriya",
+        "placeholder": "Kategoriyani tanlang"
+      },
+      "categories": {
+        "tech": "Texnologiya",
+        "foodDrink": "Oziq-ovqat va ichimliklar",
+        "fashion": "Moda",
+        "education": "Ta’lim",
+        "socialImpact": "Ijtimoiy ta’sir",
+        "creative": "Ijod"
+      }
+    },
+    "step5": {
+      "subtitle": "Loyihangiz uchun asosiy bosqichlarni belgilang (ixtiyoriy)",
+      "milestoneTitle": {
+        "label": "Bosqich nomi",
+        "placeholder": "Mahsulot taqdimoti"
+      },
+      "deadline": {
+        "label": "Muddat"
+      },
+      "description": {
+        "label": "Tavsif",
+        "placeholder": "Bosqich tavsifi…"
+      },
+      "addButton": "Bosqich qoʻshish",
+      "list": {
+        "deadline": "Muddat: {date}"
+      }
+    },
+    "step6": {
+      "subtitle": "Homiylar oʻz hissasi evaziga nima olishini belgilang. Kamida bitta daraja qoʻshing — har bir darajada hissa summasi va kampaniya muvaffaqiyatli yakunlanganda yetkazib bera oladigan mukofotingiz boʻlishi kerak.",
+      "tierName": {
+        "label": "Daraja nomi",
+        "placeholder": "masalan, Ilk homiylar"
+      },
+      "pledgeAmount": {
+        "label": "Hissa summasi (soʻm)",
+        "placeholder": "150000"
+      },
+      "rewardDescription": {
+        "label": "Mukofot tavsifi",
+        "placeholder": "Bu darajada homiy nima oladi? Masalan, bitta mahsulot + erta foydalanish imkoniyati"
+      },
+      "estimatedDelivery": {
+        "label": "Taxminiy yetkazib berish sanasi"
+      },
+      "quantityLimit": {
+        "label": "Miqdor chegarasi (ixtiyoriy)",
+        "placeholder": "Cheklanmagan boʻlsa, boʻsh qoldiring"
+      },
+      "updateTierButton": "Darajani yangilash",
+      "addTierButton": "Mukofot darajasini qoʻshish",
+      "cancelButton": "Bekor qilish",
+      "list": {
+        "title": "Mukofot darajalari ({count})",
+        "estimatedDelivery": "Taxminiy yetkazib berish sanasi: {date}",
+        "limitedTo": "{count} ta bilan cheklangan",
+        "unlimited": "Cheklanmagan",
+        "editAria": "{name} darajasini tahrirlash",
+        "removeAria": "{name} darajasini oʻchirish"
+      },
+      "empty": "Hozircha mukofot darajalari yoʻq. Homiylar hissa qoʻshishi mumkin boʻlgan kamida bitta daraja qoʻshing."
+    },
+    "successModal": {
+      "title": "Loyiha muvaffaqiyatli yuborildi",
+      "intro": "Loyihangiz muvaffaqiyatli yuborildi! Kampaniya ma’lumotlari va mukofot darajalaringizni qabul qilib oldik.",
+      "noticeTitle": "⚠️ Muhim eslatma",
+      "noticeBody": "Loyihangiz hozirda koʻrib chiqilmoqda. Jamoamiz kampaniya ma’lumotlari va mukofot darajalari qoidalarimizga mosligini tekshiradi. Tasdiqlangach, loyihangiz veb-saytda va boshqaruv panelida homiylar uchun ochiq boʻladi.",
+      "statusHint": "Loyihangiz holatini loyihalar roʻyxatidagi “Yuborilgan” boʻlimida kuzatishingiz mumkin. Tekshiruv yakunlangach, sizga xabar beramiz.",
+      "confirm": "Loyihalarni koʻrish",
+      "cancel": "Yopish"
+    },
+    "toasts": {
+      "teamImageUploaded": "Jamoa a’zosining surati yuklandi (sinov)",
+      "imageUploadSimulated": "Rasm yuklash simulyatsiya qilingan. Haqiqiy ilovada u bulutli xotiraga yuklanardi.",
+      "fillRequiredFields": "Iltimos, barcha majburiy maydonlarni toʻldiring",
+      "unsavedTier": "Saqlanmagan mukofot darajasi bor — avval “Mukofot darajasini qoʻshish” tugmasini bosing yoki formani tozalang",
+      "addTierBeforeSubmit": "Yuborishdan oldin kamida bitta mukofot darajasini qoʻshing",
+      "createFailed": "Loyihani yaratib boʻlmadi"
+    }
+  }
+}

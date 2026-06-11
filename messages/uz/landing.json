@@ -1,1 +1,226 @@
-{}
+{
+  "navbar": {
+    "links": {
+      "campaigns": "Kampaniyalar",
+      "howItWorks": "Qanday ishlaydi",
+      "about": "Biz haqimizda",
+      "faq": "Savol-javob"
+    },
+    "login": "Kirish",
+    "browseCampaigns": "Kampaniyalarni koʻrish",
+    "startCampaign": "Kampaniya boshlash",
+    "toggleMenu": "Menyuni ochish/yopish"
+  },
+  "hero": {
+    "titleLine1": "Mahalliy gʻoyalarni qoʻllab-quvvatlang.",
+    "titleLine2": "Mukofot oling.",
+    "subtitle": "1Fund — Oʻzbekistonning kraudfanding platformasi. Mahalliy loyihalarni qoʻllab-quvvatlang va evaziga eksklyuziv mukofotlar oling.",
+    "browseCampaigns": "Kampaniyalarni koʻrish",
+    "startCampaign": "Kampaniya boshlash"
+  },
+  "whoWeAre": {
+    "label": "Biz kimmiz",
+    "videoLine1": "odamlar",
+    "videoLine2": "biznes",
+    "videoTitle": "1Fund taqdimot videosi",
+    "heading": "Mualliflarni homiylar bilan bogʻlaymiz",
+    "paragraph1": "Biz ijodiy loyihalarni ularning roʻyobga chiqishini istagan insonlar bilan bogʻlaymiz. Mualliflar maqsadli summa va mukofotlar bilan kampaniyalar e’lon qiladi; homiylar oʻzlari ishongan gʻoyalarni qoʻllab-quvvatlaydi va kampaniya muvaffaqiyatga erishganda eksklyuziv mukofotlar oladi — Oʻzbekiston va MDH boʻylab.",
+    "paragraph2": "Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: maqsadga erishilsa, muallif mablagʻni oladi va mukofotlarni yetkazib beradi. Erishilmasa, har bir homiyga puli toʻliq qaytariladi. Ikkala tomon uchun ham oddiy, shaffof va xavfsiz.",
+    "aboutUs": "Biz haqimizda"
+  },
+  "howItWorks": {
+    "label": "Qanday ishlaydi",
+    "heading": "Gʻoyadan mablagʻgacha — yoki pulingiz qaytariladi.",
+    "supportersTitle": "Homiylar uchun",
+    "creatorsTitle": "Mualliflar uchun",
+    "supporters": {
+      "step1": {
+        "title": "Kampaniyalarni koʻring",
+        "description": "Mahalliy mualliflarning gʻoyalarini kashf eting — texnologiya, oziq-ovqat, moda, ta’lim va boshqalar."
+      },
+      "step2": {
+        "title": "Mukofot uchun hissa qoʻshing",
+        "description": "Oʻzingizga yoqqan mukofot darajasini tanlang va Payme yoki Click orqali hissa qoʻshing. Pulingiz kampaniya yakunlangunga qadar xavfsiz saqlanadi."
+      },
+      "step3": {
+        "title": "Kampaniya muvaffaqiyatga erishadi — siz mukofot olasiz",
+        "description": "Muddat tugagunga qadar maqsadga erishilsa, muallif mablagʻni oladi va mukofotingizni yetkazib beradi."
+      },
+      "step4": {
+        "title": "Maqsadga erishilmadi — pul toʻliq qaytariladi",
+        "description": "Kampaniya maqsadiga erishmasa, pulingiz dastlabki toʻlov usulingizga 100% qaytariladi. Avtomatik tarzda."
+      }
+    },
+    "creators": {
+      "step1": {
+        "title": "Shaxsingizni tasdiqlang",
+        "description": "Homiylar kampaniyangiz haqiqiy ekanini bilishi uchun tezkor identifikatsiyadan (KYC) oʻting."
+      },
+      "step2": {
+        "title": "Kampaniyangizni yarating",
+        "description": "Maqsadli summani belgilang, mukofot darajalarini tuzing va muddatni tanlang."
+      },
+      "step3": {
+        "title": "Muvaffaqiyatdan soʻng mablagʻ oling",
+        "description": "Maqsadga erishing va mablagʻni 5% platforma komissiyasi chegirilgan holda oling. Erisha olmasangiz, hech kim hech narsa toʻlamaydi."
+      },
+      "step4": {
+        "title": "Mukofotlarni yetkazib bering",
+        "description": "Mukofotlarni tayyorlab yetkazib bering va homiylaringiz uchun muntazam yangiliklar e’lon qiling."
+      }
+    },
+    "strip": {
+      "prefix": "Har bir kampaniya",
+      "highlight": "“hammasi yoki hech narsa”",
+      "suffix": ": muallif faqat maqsadga erishilgandagina mablagʻ oladi — aks holda har bir homiyga puli toʻliq qaytariladi."
+    }
+  },
+  "stats": {
+    "ariaLabel": "Platforma statistikasi",
+    "campaignsFunded": "moliyalashtirilgan kampaniyalar",
+    "raisedForLocalIdeas": "mahalliy gʻoyalar uchun yigʻildi",
+    "supporters": "homiylar"
+  },
+  "whyChooseUs": {
+    "label": "Nega aynan biz",
+    "heading": "Oʻzbekistondagi mualliflar va homiylar uchun yaratilgan",
+    "features": {
+      "secure": {
+        "title": "Xavfsiz va tasdiqlangan",
+        "description": "Mablagʻlaringiz eskrou hisobvaragʻida xavfsiz saqlanadi, kampaniyalar va mualliflar esa ishonsa boʻladigan tekshiruvdan oʻtgan."
+      },
+      "shariah": {
+        "title": "Shariatga muvofiq",
+        "description": "Islom moliyasi tamoyillari va axloqiy moliyalashtirish standartlariga toʻliq mos."
+      },
+      "payments": {
+        "title": "Mahalliy va MDH toʻlovlari",
+        "description": "Payme, Click, Uzcard, Humo, Kaspi va MIR orqali oson toʻlang."
+      },
+      "language": {
+        "title": "Koʻp tilli",
+        "description": "Kengroq qulaylik uchun oʻzbek, rus va ingliz tillarida mavjud."
+      },
+      "projects": {
+        "title": "Barcha loyihalar uchun",
+        "description": "Startaplar, kichik va oʻrta biznes hamda har qanday hajmdagi ijtimoiy loyihalar uchun ochiq."
+      }
+    }
+  },
+  "featured": {
+    "label": "Tanlangan kampaniyalar",
+    "heading": "Sizga oʻxshagan insonlar qoʻllab-quvvatlagan mahalliy gʻoyalar.",
+    "fundingType": {
+      "reward": "mukofot"
+    },
+    "percentFunded": "{progress}% yigʻildi",
+    "daysLeft": "{count, plural, one {# kun qoldi} other {# kun qoldi}}",
+    "goal": "Maqsad: {goal}",
+    "supportersCount": "{count, plural, one {# ta homiy} other {# ta homiy}}",
+    "seeAll": "Barcha kampaniyalarni koʻrish"
+  },
+  "categories": {
+    "label": "Kategoriyalar",
+    "heading": "Oʻzingizni qiziqtirgan kampaniyalarni toping.",
+    "names": {
+      "tech": "Texnologiya",
+      "foodDrink": "Oziq-ovqat va ichimliklar",
+      "fashion": "Moda",
+      "education": "Ta’lim",
+      "socialImpact": "Ijtimoiy ta’sir",
+      "creative": "Ijod"
+    },
+    "campaignCount": "{count, plural, one {# ta kampaniya} other {# ta kampaniya}}",
+    "explore": "Koʻrish"
+  },
+  "testimonials": {
+    "label": "Fikr-mulohazalar",
+    "heading": "Platformamizda muvaffaqiyatga erishgan mualliflar va homiylarning fikrlari bilan tanishing.",
+    "roles": {
+      "supporter": "Homiy",
+      "creator": "Muallif"
+    },
+    "items": {
+      "1": {
+        "name": "Jasur T.",
+        "feedback": "Mahalliy texnologik startapni 150 000 soʻmga qoʻllab-quvvatladim va mahsulotini sotuvga chiqishidan 2 oy oldin qoʻlga kiritdim. Pulni toʻliq qaytarish kafolati menga kraudfandingni ilk bor sinab koʻrishga ishonch berdi."
+      },
+      "2": {
+        "name": "Nodira K.",
+        "feedback": "FoodWaste Zero kampaniyasini qoʻllab-quvvatlash juda oson boʻldi — Payme orqali bir daqiqadan kamroq vaqtda toʻladim. Kampaniya maqsadiga erishgach, mukofotimni aynan va’da qilingan vaqtda oldim, muallif esa har hafta yangiliklar e’lon qilib bordi."
+      },
+      "3": {
+        "name": "Alisher M.",
+        "feedback": "Qariyb 900 ta homiydan 10 000 000 soʻm yigʻdik. Toʻlovlar va identifikatsiyani platforma oʻz zimmasiga oldi, biz esa mahsulot ustida ishlashga e’tibor qaratdik. Komissiyani faqat kampaniyamiz muvaffaqiyatga erishgandan soʻng toʻladik."
+      },
+      "4": {
+        "name": "Zarina U.",
+        "feedback": "Hissam evaziga farzandlarim uchun 6 oylik VR darslarini oldim. Kampaniyaning maqsadga erishishini kuzatish katta bir ishning qismi boʻlishdek tuyuldi — “hammasi yoki hech narsa” modeli esa hech qanday xavf yoʻqligini anglatadi."
+      },
+      "5": {
+        "name": "Bekzod R.",
+        "feedback": "1Fund bizga ishlab chiqarishni boshlashdan oldin talabni sinab koʻrish imkonini berdi. Homiylarimiz safar daqiqalarini oldindan buyurtma qilishdi, kampaniya sahifasi esa hammasini Telegram orqali ulashishni osonlashtirdi."
+      }
+    }
+  },
+  "cta": {
+    "label": "Mualliflar uchun",
+    "heading": "Mahsulot gʻoyangiz bormi? Uni 1Fund orqali moliyalashtiring.",
+    "body": "Maqsadli summani belgilang, mukofot darajalarini tuzing va muddatni tanlang. Jamiyatingiz sizni qoʻllab-quvvatlasa, mablagʻ olasiz — kreditsiz va ulush bermasdan. Maqsadga erishilmasa, hech kim hech narsa toʻlamaydi.",
+    "startCampaign": "Kampaniya boshlash"
+  },
+  "faq": {
+    "label": "Savol-javob",
+    "heading": "1Fund platformasida kampaniyani qoʻllab-quvvatlash haqida hamma narsa.",
+    "items": {
+      "howItWorks": {
+        "question": "Platforma qanday ishlaydi?",
+        "answer": "Mualliflar maqsadli summa, muddat va mukofot darajalari bilan kampaniyalar e’lon qiladi. Siz kampaniyalarni koʻrib chiqasiz, oʻzingizga yoqqan mukofot darajasini tanlaysiz va Payme yoki Click orqali hissa qoʻshasiz. Kampaniya maqsadiga erishsa, muallif mablagʻni oladi va mukofotingizni yetkazib beradi. Erishmasa, pulingiz toʻliq qaytariladi — avtomatik tarzda."
+      },
+      "pledgeSafety": {
+        "question": "Hissam xavfsizmi?",
+        "answer": "Ha. Pulingiz kampaniya yakunlangunga qadar xavfsiz saqlanadi. Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: mablagʻ muallifga faqat maqsadga erishilgandagina oʻtkaziladi. Bundan tashqari, kampaniya e’lon qilinishidan oldin har bir muallifning shaxsini tekshiramiz."
+      },
+      "missedGoal": {
+        "question": "Kampaniya maqsadiga erishmasa nima boʻladi?",
+        "answer": "Pulingiz 100% qaytariladi. “Hammasi yoki hech narsa” modelida kampaniya muddat tugagunga qadar maqsadiga toʻliq erishmasa, muallif hech narsa olmaydi — shu sababli va’dasini bajara olmaydigan, chala moliyalashtirilgan loyiha xavfi yoʻq. Pul dastlabki toʻlov usulingizga avtomatik tarzda qaytariladi."
+      },
+      "verification": {
+        "question": "Mualliflar qanday tekshiriladi?",
+        "answer": "Barcha mualliflar kampaniya e’lon qilinishidan oldin identifikatsiya (KYC) va kampaniya tekshiruvidan oʻtadi. Biz loyiha haqiqiyligini, mukofotlarni yetkazib berish mumkinligini va muallifning shaxsini tekshiramiz. 1Fund platformasida kampaniyani faqat tasdiqlangan mualliflar boshlashi mumkin."
+      },
+      "fees": {
+        "question": "Qanday komissiyalar olinadi?",
+        "answer": "Homiylar hissasi ustiga kichik +2% toʻlov komissiyasini toʻlaydi. Mualliflar 5% platforma komissiyasini toʻlaydi — faqat kampaniyasi muvaffaqiyatga erishgandagina. Kampaniya maqsadiga erishmasa, hech kim hech narsa toʻlamaydi."
+      },
+      "rewardDelivery": {
+        "question": "Mukofotimni qachon olaman?",
+        "answer": "Har bir mukofot darajasida muallif belgilagan taxminiy yetkazib berish sanasi koʻrsatiladi. Kampaniya muvaffaqiyatli yakunlangach, mualliflar ishlab chiqarish va yetkazib berish jarayoni haqida muntazam yangiliklar e’lon qiladi, siz esa ularga bevosita xabar yozishingiz mumkin. Mukofot sezilarli kechiksa, qoʻllab-quvvatlash xizmatimiz yordamga tayyor."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Oʻzbekistonning mukofotga asoslangan kraudfanding platformasi.",
+    "menuTitle": "Menyu",
+    "connectTitle": "Aloqa",
+    "links": {
+      "home": "Bosh sahifa",
+      "campaigns": "Kampaniyalar",
+      "about": "Biz haqimizda",
+      "faq": "Savol-javob"
+    },
+    "legal": {
+      "privacyPolicy": "Maxfiylik siyosati",
+      "termsConditions": "Foydalanish shartlari",
+      "codeOfConduct": "Xulq-atvor kodeksi"
+    },
+    "newsletter": {
+      "title": "Yangiliklardan xabardor boʻling",
+      "description": "Yangi kampaniyalar va mukofotlar haqida bildirishnomalar oling.",
+      "emailPlaceholder": "Elektron pochtangizni kiriting",
+      "subscribe": "Obuna boʻlish",
+      "success": "Obuna boʻlganingiz uchun rahmat!"
+    },
+    "copyright": "© 2024 1Fund. Barcha huquqlar himoyalangan."
+  }
+}

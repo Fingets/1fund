@@ -1,1 +1,95 @@
-{}
+{
+  "profile": {
+    "banner": {
+      "bannerAlt": "Banner",
+      "profileAlt": "Profil",
+      "nameFallback": "Foydalanuvchi ismi",
+      "usernameFallback": "foydalanuvchi",
+      "followers": "Obunachilar: {count}",
+      "following": "Obunalar: {count}",
+      "editProfile": "Profilni tahrirlash"
+    },
+    "header": {
+      "title": "Profil",
+      "description": "Shaxsiy ma’lumotlaringiz va startapingiz tafsilotlarini boshqaring",
+      "editProfile": "Profilni tahrirlash",
+      "cancel": "Bekor qilish"
+    },
+    "infoForm": {
+      "title": "Shaxsiy ma’lumotlar",
+      "profileAlt": "Profil",
+      "changePhoto": "Rasmni oʻzgartirish",
+      "photoHint": "JPG, PNG yoki GIF. Maksimal hajm — 2 MB. (sinov yuklash)",
+      "fullNameLabel": "Toʻliq ism",
+      "emailLabel": "Elektron pochta",
+      "phoneLabel": "Telefon raqami",
+      "phonePlaceholder": "+998 90 123 45 67",
+      "locationLabel": "Joylashuv",
+      "locationPlaceholder": "Shahar, mamlakat",
+      "bioLabel": "Bio",
+      "bioPlaceholder": "Oʻzingiz haqingizda yozing…",
+      "saving": "Saqlanmoqda…",
+      "saveChanges": "Oʻzgarishlarni saqlash"
+    },
+    "infoView": {
+      "title": "Shaxsiy ma’lumotlar",
+      "emailLabel": "Elektron pochta",
+      "phoneLabel": "Telefon",
+      "websiteLabel": "Veb-sayt",
+      "facebookLabel": "Facebook",
+      "twitterLabel": "X (Twitter)",
+      "linkedinLabel": "LinkedIn",
+      "notProvided": "Koʻrsatilmagan",
+      "connectTwitter": "Twitter hisobini ulash"
+    },
+    "startupForm": {
+      "title": "Startap ma’lumotlari",
+      "companyNameLabel": "Kompaniya nomi",
+      "websiteLabel": "Veb-sayt",
+      "industryLabel": "Soha",
+      "industryPlaceholder": "Masalan: toza energiya, sogʻliqni saqlash",
+      "descriptionLabel": "Kompaniya tavsifi",
+      "descriptionPlaceholder": "Startapingiz haqida yozing…",
+      "saving": "Saqlanmoqda…",
+      "saveChanges": "Oʻzgarishlarni saqlash"
+    },
+    "activityOverview": {
+      "title": "Umumiy faollik",
+      "totalProjects": "Jami loyihalar",
+      "totalSupporters": "Jami homiylar",
+      "recentActivity": "Soʻnggi faollik"
+    },
+    "recentActivity": {
+      "title": "Soʻnggi faollik",
+      "empty": "Soʻnggi faollik yoʻq"
+    },
+    "verification": {
+      "title": "Identifikatsiya (KYC) holati",
+      "accountVerification": "Hisob identifikatsiyasi",
+      "accountVerificationHint": "Shaxs va biznes identifikatsiyasi holati",
+      "notVerified": "Tasdiqlanmagan"
+    },
+    "toasts": {
+      "profileUpdated": "Profil muvaffaqiyatli yangilandi (sinov)",
+      "profileUpdateFailed": "Profilni yangilab boʻlmadi",
+      "startupUpdated": "Startap ma’lumotlari muvaffaqiyatli yangilandi (sinov)",
+      "startupUpdateFailed": "Startap ma’lumotlarini yangilab boʻlmadi"
+    }
+  },
+  "messages": {
+    "title": "Xabarlar",
+    "description": "Kampaniyalaringiz haqida homiylar bilan muloqot qiling",
+    "empty": {
+      "title": "Hozircha xabarlar yoʻq",
+      "description": "Homiylar kampaniyalaringizni qoʻllab-quvvatlagach, sizga xabar yoza oladi."
+    },
+    "conversations": "Suhbatlar",
+    "you": "Siz",
+    "yesterday": "Kecha",
+    "inputPlaceholder": "Xabar yozing…",
+    "selectConversation": "Yozishmani boshlash uchun suhbat tanlang"
+  },
+  "notifications": {
+    "description": "Loyihalaringiz, investitsiyalaringiz va xabarlaringizdan doim xabardor boʻling"
+  }
+}

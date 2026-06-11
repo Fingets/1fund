@@ -1,1 +1,95 @@
-{}
+{
+  "profile": {
+    "banner": {
+      "bannerAlt": "Баннер",
+      "profileAlt": "Профиль",
+      "nameFallback": "Имя пользователя",
+      "usernameFallback": "пользователь",
+      "followers": "Подписчики: {count}",
+      "following": "Подписки: {count}",
+      "editProfile": "Редактировать профиль"
+    },
+    "header": {
+      "title": "Профиль",
+      "description": "Управляйте личной информацией и данными о стартапе",
+      "editProfile": "Редактировать профиль",
+      "cancel": "Отмена"
+    },
+    "infoForm": {
+      "title": "Личная информация",
+      "profileAlt": "Профиль",
+      "changePhoto": "Сменить фото",
+      "photoHint": "JPG, PNG или GIF. Максимальный размер — 2 МБ. (Имитация загрузки)",
+      "fullNameLabel": "Полное имя",
+      "emailLabel": "Электронная почта",
+      "phoneLabel": "Номер телефона",
+      "phonePlaceholder": "+998 (90) 123-45-67",
+      "locationLabel": "Местоположение",
+      "locationPlaceholder": "Город, страна",
+      "bioLabel": "О себе",
+      "bioPlaceholder": "Расскажите о себе…",
+      "saving": "Сохранение…",
+      "saveChanges": "Сохранить изменения"
+    },
+    "infoView": {
+      "title": "Личная информация",
+      "emailLabel": "Электронная почта",
+      "phoneLabel": "Телефон",
+      "websiteLabel": "Веб-сайт",
+      "facebookLabel": "Facebook",
+      "twitterLabel": "X (Twitter)",
+      "linkedinLabel": "LinkedIn",
+      "notProvided": "Не указано",
+      "connectTwitter": "Подключить Twitter"
+    },
+    "startupForm": {
+      "title": "Информация о стартапе",
+      "companyNameLabel": "Название компании",
+      "websiteLabel": "Веб-сайт",
+      "industryLabel": "Отрасль",
+      "industryPlaceholder": "Например: чистая энергетика, здравоохранение",
+      "descriptionLabel": "Описание компании",
+      "descriptionPlaceholder": "Опишите свой стартап…",
+      "saving": "Сохранение…",
+      "saveChanges": "Сохранить изменения"
+    },
+    "activityOverview": {
+      "title": "Обзор активности",
+      "totalProjects": "Всего проектов",
+      "totalSupporters": "Всего спонсоров",
+      "recentActivity": "Недавняя активность"
+    },
+    "recentActivity": {
+      "title": "Недавняя активность",
+      "empty": "Нет недавней активности"
+    },
+    "verification": {
+      "title": "Статус идентификации (KYC)",
+      "accountVerification": "Идентификация аккаунта",
+      "accountVerificationHint": "Статус идентификации личности и бизнеса",
+      "notVerified": "Не пройдена"
+    },
+    "toasts": {
+      "profileUpdated": "Профиль успешно обновлён (имитация)",
+      "profileUpdateFailed": "Не удалось обновить профиль",
+      "startupUpdated": "Информация о стартапе успешно обновлена (имитация)",
+      "startupUpdateFailed": "Не удалось обновить информацию о стартапе"
+    }
+  },
+  "messages": {
+    "title": "Сообщения",
+    "description": "Общайтесь со спонсорами по поводу ваших кампаний",
+    "empty": {
+      "title": "Сообщений пока нет",
+      "description": "Спонсоры смогут писать вам, как только поддержат ваши кампании."
+    },
+    "conversations": "Диалоги",
+    "you": "Вы",
+    "yesterday": "Вчера",
+    "inputPlaceholder": "Введите сообщение…",
+    "selectConversation": "Выберите диалог, чтобы начать общение"
+  },
+  "notifications": {
+    "description": "Будьте в курсе своих проектов, инвестиций и сообщений"
+  }
+}

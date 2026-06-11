@@ -1,1 +1,140 @@
-{}
+{
+  "dashboard": {
+    "header": {
+      "title": "Xush kelibsiz!",
+      "description": "Bu yerda startap loyihalaringiz, mablagʻ yigʻish jarayoni va homiylar faolligi haqidagi toʻliq ma’lumotlar jamlangan."
+    },
+    "summaryCards": {
+      "totalProjects": "Jami loyihalar",
+      "totalFundsRaised": "Jami yigʻilgan mablagʻ",
+      "activeCampaigns": "Faol kampaniyalar",
+      "totalSupporters": "Jami homiylar"
+    },
+    "analyticsSection": {
+      "title": "Loyiha analitikasi",
+      "subtitle": "Homiylar kampaniyalaringizni qanday topayotgani va ular bilan qanday aloqada boʻlayotganini kuzating",
+      "metrics": {
+        "totalProjectViews": {
+          "label": "Jami loyiha koʻrishlari",
+          "description": "Loyihalaringiz jami necha marta koʻrilgani"
+        },
+        "supporterViews": {
+          "label": "Homiylar koʻrishlari",
+          "description": "Homiylar tomonidan jami koʻrishlar"
+        },
+        "uniqueSupporters": {
+          "label": "Unikal homiylar",
+          "description": "Kampaniyalaringizni koʻrgan unikal homiylar"
+        },
+        "averageViewsPerProject": {
+          "label": "Har loyihaga oʻrtacha koʻrishlar",
+          "description": "Barcha loyihalar boʻyicha oʻrtacha koʻrishlar"
+        },
+        "conversionRate": {
+          "label": "Konversiya darajasi",
+          "description": "Koʻrgan homiylarning hissa qoʻshganlarga nisbati"
+        },
+        "engagementRate": {
+          "label": "Faollik darajasi",
+          "description": "Loyihalaringiz bilan umumiy faollik"
+        }
+      }
+    },
+    "fundingProgressChart": {
+      "title": "Mablagʻ yigʻish jarayonining umumiy koʻrinishi",
+      "subtitle": "Barcha loyihalaringiz boʻyicha jami yigʻilgan mablagʻni vaqt davomida kuzating",
+      "datasetLabel": "Yigʻilgan mablagʻ"
+    },
+    "recentActivity": {
+      "title": "Soʻnggi faollik",
+      "subtitle": "Loyihalaringizdagi soʻnggi yangiliklar",
+      "viewAll": "Barchasini koʻrish →",
+      "viewProject": "{projectName} loyihasini koʻrish →"
+    },
+    "quickActions": {
+      "createProject": {
+        "title": "Yangi loyiha yaratish",
+        "description": "Navbatdagi startap loyihangizni ishga tushiring va mablagʻ yigʻishni boshlang"
+      },
+      "manageProjects": {
+        "title": "Loyihalarni boshqarish",
+        "description": "Mavjud loyihalaringizni koʻring va tahrirlang"
+      },
+      "viewAnalytics": {
+        "title": "Analitikani koʻrish",
+        "description": "Batafsil tahlillar va samaradorlik koʻrsatkichlari"
+      }
+    }
+  },
+  "analytics": {
+    "header": {
+      "title": "Analitika",
+      "description": "Loyihalaringiz samaradorligi, mablagʻ yigʻish jarayoni va homiylar faolligi haqida toʻliq tahlillar."
+    },
+    "fundingOverTime": {
+      "title": "Mablagʻ yigʻish dinamikasi",
+      "subtitle": "Barcha loyihalar boʻyicha jami yigʻilgan mablagʻni kuzating",
+      "datasetLabel": "Yigʻilgan mablagʻ"
+    },
+    "rewardTierBreakdown": {
+      "title": "Mukofot darajalari taqsimoti"
+    },
+    "supportersGrowth": {
+      "title": "Homiylar soni oʻsishi",
+      "subtitle": "Homiylar bazangiz oʻsishini kuzating",
+      "datasetLabel": "Homiylar",
+      "tooltipValue": "{count, plural, one {# ta homiy} other {# ta homiy}}"
+    },
+    "milestoneCompletion": {
+      "title": "Loyihalar boʻyicha bosqichlar bajarilishi",
+      "subtitle": "Bosqichlar bajarilishining umumiy foizi",
+      "datasetLabel": "Bajarilish %",
+      "tooltipComplete": "{value}% bajarildi"
+    },
+    "performanceTable": {
+      "title": "Loyihalar samaradorligi xulosasi",
+      "headers": {
+        "project": "Loyiha",
+        "fundingProgress": "Mablagʻ yigʻish jarayoni",
+        "supporters": "Homiylar",
+        "avgPledge": "Oʻrtacha hissa",
+        "engagementScore": "Faollik balli"
+      }
+    }
+  },
+  "supporters": {
+    "header": {
+      "title": "Homiylar",
+      "description": "Homiylaringizni boshqaring va barcha loyihalar boʻyicha ulushlar taqsimotini kuzating."
+    },
+    "summaryCards": {
+      "totalSupporters": "Jami homiylar",
+      "totalPledged": "Jami hissalar",
+      "tiersClaimed": "Tanlangan mukofot darajalari"
+    },
+    "filter": {
+      "label": "Loyiha boʻyicha filtrlash:",
+      "allProjects": "Barcha loyihalar"
+    },
+    "table": {
+      "empty": {
+        "title": "Homiylar topilmadi",
+        "descriptionAll": "Homiylar loyihalaringizga hissa qoʻshgach, bu yerda paydo boʻladi",
+        "descriptionProject": "{projectName} uchun homiylar topilmadi"
+      },
+      "headers": {
+        "supporter": "Homiy",
+        "project": "Loyiha",
+        "pledgeAmount": "Hissa summasi",
+        "rewardTier": "Mukofot darajasi",
+        "pledgeDate": "Hissa sanasi",
+        "status": "Holat",
+        "actions": "Amallar"
+      },
+      "sendMessage": "Xabar yuborish",
+      "status": {
+        "confirmed": "Tasdiqlangan"
+      }
+    }
+  }
+}

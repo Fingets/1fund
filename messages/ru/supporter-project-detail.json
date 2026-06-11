@@ -1,1 +1,93 @@
-{}
+{
+  "notFound": {
+    "title": "Проект не найден",
+    "backToProjects": "← Назад к проектам"
+  },
+  "header": {
+    "messageCreator": "Написать автору",
+    "campaignEnded": "Кампания завершена",
+    "supportCampaign": "Поддержать эту кампанию"
+  },
+  "stats": {
+    "fundingGoal": "Цель сбора",
+    "rewardTiersAvailable": "Доступные уровни вознаграждения",
+    "startingFrom": "От",
+    "creator": "Автор"
+  },
+  "fundingProgress": {
+    "title": "Прогресс сбора"
+  },
+  "video": {
+    "title": "Видеопрезентация проекта",
+    "subtitle": "Посмотрите обзор нашего проекта",
+    "closeAria": "Закрыть видео",
+    "unsupported": "Ваш браузер не поддерживает воспроизведение видео."
+  },
+  "description": {
+    "about": "О проекте",
+    "problem": "Проблема",
+    "solution": "Наше решение",
+    "market": "Рыночные возможности",
+    "traction": "Достижения и этапы",
+    "team": "Команда и экспертиза"
+  },
+  "marketPosition": {
+    "title": "Положение на рынке",
+    "marketSize": "Размер рынка",
+    "marketGrowth": "Рост рынка",
+    "competitivePosition": "Конкурентное положение",
+    "directCompetitors": "Прямые конкуренты",
+    "competitorsIdentified": "{count} выявлено"
+  },
+  "milestones": {
+    "title": "Этапы и прогресс",
+    "inProgress": "В процессе"
+  },
+  "roadmap": {
+    "title": "Стратегический план и дальнейшие шаги",
+    "moreGoals": "{count, plural, one {+# цель} few {+# цели} many {+# целей} other {+# цели}}"
+  },
+  "team": {
+    "title": "Команда",
+    "twitterAria": "Twitter",
+    "linkedinAria": "LinkedIn",
+    "joined": "Присоединился(ась) {date}"
+  },
+  "pledgeModal": {
+    "title": "Поддержать проект",
+    "amountLabel": "Сумма взноса (сум)",
+    "amountPlaceholder": "Введите сумму",
+    "minimumPledge": "Минимальный взнос:",
+    "invalidAmount": "Введите корректную сумму взноса больше 0.",
+    "belowMinimum": "Минимальный взнос для этой кампании — {amount}.",
+    "continue": "Продолжить",
+    "cancel": "Отмена",
+    "review": {
+      "pledgeAmount": "Сумма взноса",
+      "project": "Проект",
+      "mockNote": "Это демонстрационная симуляция взноса. В рабочей версии будет проведён реальный платёж и обновлён ваш портфель.",
+      "confirm": "Подтвердить взнос",
+      "back": "Назад"
+    },
+    "processing": {
+      "title": "Обработка взноса…",
+      "body": "Пожалуйста, подождите, пока мы обрабатываем ваш взнос."
+    }
+  },
+  "confirmation": {
+    "notFound": {
+      "title": "Кампания не найдена",
+      "backToBrowse": "← Назад к кампаниям"
+    },
+    "thankYou": "Спасибо за поддержку кампании «{name}»!",
+    "pledgeReceived": "Ваш взнос на сумму <highlight>{amount}</highlight> получен.",
+    "yourReward": "Ваше вознаграждение",
+    "noTierFallback": "Ваш взнос пока не привязан к конкретному уровню вознаграждения — автор подтвердит детали вознаграждения после того, как кампания достигнет своей цели.",
+    "estimatedDelivery": "Ориентировочная дата доставки:",
+    "transactionId": "ID транзакции:",
+    "allOrNothingReminder": "Ваши деньги надёжно хранятся до завершения кампании. Если «{name}» не достигнет своей цели к сроку завершения, вы получите возврат 100% средств на первоначальный способ оплаты — автоматически.",
+    "shareTitle": "Я поддержал(а) кампанию «{name}» на 1Fund — присоединяйтесь!",
+    "backToCampaign": "Назад к кампании",
+    "browseMore": "Смотреть другие кампании"
+  }
+}

@@ -1,1 +1,93 @@
-{}
+{
+  "notFound": {
+    "title": "Loyiha topilmadi",
+    "backToProjects": "← Loyihalarga qaytish"
+  },
+  "header": {
+    "messageCreator": "Muallifga yozish",
+    "campaignEnded": "Kampaniya yakunlandi",
+    "supportCampaign": "Kampaniyani qoʻllab-quvvatlash"
+  },
+  "stats": {
+    "fundingGoal": "Maqsadli summa",
+    "rewardTiersAvailable": "Mavjud mukofot darajalari",
+    "startingFrom": "Boshlangʻich summa",
+    "creator": "Muallif"
+  },
+  "fundingProgress": {
+    "title": "Mablagʻ yigʻish jarayoni"
+  },
+  "video": {
+    "title": "Loyiha tanishtiruv videosi",
+    "subtitle": "Loyihamiz haqidagi videoni tomosha qiling",
+    "closeAria": "Videoni yopish",
+    "unsupported": "Brauzeringiz video tegini qoʻllab-quvvatlamaydi."
+  },
+  "description": {
+    "about": "Loyiha haqida",
+    "problem": "Muammo",
+    "solution": "Bizning yechimimiz",
+    "market": "Bozor imkoniyati",
+    "traction": "Natijalar va bosqichlar",
+    "team": "Jamoa va tajriba"
+  },
+  "marketPosition": {
+    "title": "Bozordagi oʻrni",
+    "marketSize": "Bozor hajmi",
+    "marketGrowth": "Bozor oʻsishi",
+    "competitivePosition": "Raqobatdagi oʻrni",
+    "directCompetitors": "Bevosita raqobatchilar",
+    "competitorsIdentified": "{count} ta aniqlangan"
+  },
+  "milestones": {
+    "title": "Bosqichlar va jarayon",
+    "inProgress": "Jarayonda"
+  },
+  "roadmap": {
+    "title": "Strategik yoʻl xaritasi va keyingi rejalar",
+    "moreGoals": "{count, plural, one {+# ta maqsad} other {+# ta maqsad}}"
+  },
+  "team": {
+    "title": "Jamoa",
+    "twitterAria": "Twitter",
+    "linkedinAria": "LinkedIn",
+    "joined": "Qoʻshilgan sana: {date}"
+  },
+  "pledgeModal": {
+    "title": "Loyihani qoʻllab-quvvatlash",
+    "amountLabel": "Hissa summasi (soʻm)",
+    "amountPlaceholder": "Summani kiriting",
+    "minimumPledge": "Eng kam hissa:",
+    "invalidAmount": "Iltimos, 0 dan katta hissa summasini kiriting.",
+    "belowMinimum": "Bu kampaniya uchun eng kam hissa — {amount}.",
+    "continue": "Davom etish",
+    "cancel": "Bekor qilish",
+    "review": {
+      "pledgeAmount": "Hissa summasi",
+      "project": "Loyiha",
+      "mockNote": "Bu — hissa qoʻshishning sinov simulyatsiyasi. Haqiqiy versiyada toʻlov amalga oshirilib, portfelingiz yangilanadi.",
+      "confirm": "Hissani tasdiqlash",
+      "back": "Orqaga"
+    },
+    "processing": {
+      "title": "Hissa qayta ishlanmoqda…",
+      "body": "Hissangiz qayta ishlanmoqda, iltimos, kuting."
+    }
+  },
+  "confirmation": {
+    "notFound": {
+      "title": "Kampaniya topilmadi",
+      "backToBrowse": "← Kampaniyalarga qaytish"
+    },
+    "thankYou": "{name} kampaniyasini qoʻllab-quvvatlaganingiz uchun rahmat!",
+    "pledgeReceived": "<highlight>{amount}</highlight> miqdoridagi hissangiz qabul qilindi.",
+    "yourReward": "Sizning mukofotingiz",
+    "noTierFallback": "Hissangiz hali aniq bir mukofot darajasiga biriktirilmagan — kampaniya maqsadiga erishgach, muallif mukofot tafsilotlarini tasdiqlaydi.",
+    "estimatedDelivery": "Taxminiy yetkazib berish sanasi:",
+    "transactionId": "Tranzaksiya raqami:",
+    "allOrNothingReminder": "Pulingiz kampaniya yakunlangunga qadar ishonchli saqlanadi. Agar {name} belgilangan muddatgacha maqsadiga erishmasa, pulingiz 100% hajmda dastlabki toʻlov usulingizga avtomatik tarzda qaytariladi.",
+    "shareTitle": "Men 1Fund platformasida {name} kampaniyasini qoʻllab-quvvatladim — siz ham qoʻshiling!",
+    "backToCampaign": "Kampaniyaga qaytish",
+    "browseMore": "Boshqa kampaniyalarni koʻrish"
+  }
+}

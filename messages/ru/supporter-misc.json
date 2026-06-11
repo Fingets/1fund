@@ -1,1 +1,227 @@
-{}
+{
+  "messages": {
+    "title": "Сообщения",
+    "description": "Общайтесь с авторами по вашим кампаниям",
+    "empty": {
+      "title": "Сообщений пока нет",
+      "description": "Поддержите кампанию, чтобы начать переписку с авторами."
+    },
+    "conversations": "Переписки",
+    "viewCampaign": "Открыть кампанию",
+    "yesterday": "Вчера",
+    "inputPlaceholder": "Введите сообщение…",
+    "send": "Отправить сообщение",
+    "selectConversation": "Выберите переписку, чтобы начать общение"
+  },
+  "notifications": {
+    "description": "Следите за обновлениями по вашим взносам и сообщениям"
+  },
+  "profile": {
+    "header": {
+      "title": "Профиль",
+      "description": "Управляйте личной информацией и статусом идентификации",
+      "editProfile": "Редактировать профиль",
+      "cancel": "Отмена"
+    },
+    "banner": {
+      "bannerAlt": "Баннер",
+      "profileAlt": "Профиль",
+      "nameFallback": "Имя пользователя",
+      "usernameFallback": "пользователь",
+      "followers": "Подписчики: {count}",
+      "following": "Подписки: {count}",
+      "editProfile": "Редактировать профиль"
+    },
+    "infoForm": {
+      "title": "Личная информация",
+      "fullNameLabel": "Полное имя",
+      "emailLabel": "Электронная почта",
+      "phoneLabel": "Номер телефона",
+      "phonePlaceholder": "+998 90 123-45-67",
+      "locationLabel": "Местоположение",
+      "locationPlaceholder": "Город, область",
+      "bioLabel": "О себе",
+      "bioPlaceholder": "Расскажите о себе…",
+      "saving": "Сохранение…",
+      "saveChanges": "Сохранить изменения"
+    },
+    "infoView": {
+      "title": "Личная информация",
+      "emailLabel": "Электронная почта",
+      "phoneLabel": "Телефон",
+      "websiteLabel": "Веб-сайт",
+      "facebookLabel": "Facebook",
+      "twitterLabel": "X (Twitter)",
+      "linkedinLabel": "LinkedIn",
+      "notProvided": "Не указано",
+      "connectTwitter": "Подключить Twitter"
+    },
+    "pictureUpload": {
+      "profileAlt": "Профиль",
+      "changePhoto": "Изменить фото",
+      "photoHint": "JPG, PNG или GIF. Максимальный размер 2 МБ."
+    },
+    "activityOverview": {
+      "title": "Обзор активности",
+      "campaignsSupported": "Поддержанные кампании",
+      "activeProjects": "Активные проекты",
+      "recentActivity": "Недавняя активность"
+    },
+    "recentActivity": {
+      "title": "Недавняя активность",
+      "empty": "Нет недавней активности"
+    },
+    "kyc": {
+      "title": "Статус идентификации (KYC)",
+      "verifiedOn": "Подтверждено {date}",
+      "status": {
+        "verified": "Подтверждено",
+        "pending": "На проверке",
+        "rejected": "Отклонено"
+      },
+      "checklist": {
+        "documentsSubmitted": "Документы поданы",
+        "identityVerified": "Личность подтверждена",
+        "addressVerified": "Адрес подтверждён",
+        "identityVerifiedKyc": "Личность подтверждена (KYC)",
+        "submit": "Отправить"
+      },
+      "note": "Пройдите идентификацию (KYC), чтобы начать поддерживать кампании. Это демонстрационная версия — в реальной системе потребуется подача настоящих документов.",
+      "startVerification": "Пройти идентификацию"
+    },
+    "verificationChecklist": {
+      "complete": "Завершено",
+      "pending": "На проверке",
+      "accredited": "Аккредитован",
+      "notAccredited": "Не аккредитован"
+    },
+    "toasts": {
+      "updated": "Профиль успешно обновлён",
+      "updateFailed": "Не удалось обновить профиль"
+    }
+  },
+  "settings": {
+    "header": {
+      "title": "Настройки",
+      "description": "Управляйте безопасностью и настройками аккаунта"
+    },
+    "tabs": {
+      "security": "Безопасность",
+      "verification": "Идентификация",
+      "payment": "Платежи",
+      "preferences": "Предпочтения"
+    },
+    "security": {
+      "changePasswordTitle": "Смена пароля",
+      "currentPasswordLabel": "Текущий пароль",
+      "newPasswordLabel": "Новый пароль",
+      "newPasswordHelper": "Не менее 8 символов",
+      "confirmPasswordLabel": "Подтвердите новый пароль",
+      "changePasswordButton": "Сменить пароль",
+      "toasts": {
+        "fillAllFields": "Пожалуйста, заполните все поля пароля",
+        "passwordsDoNotMatch": "Новые пароли не совпадают",
+        "passwordTooShort": "Пароль должен содержать не менее 8 символов",
+        "changed": "Пароль успешно изменён",
+        "changeFailed": "Не удалось изменить пароль"
+      }
+    },
+    "verification": {
+      "title": "Идентификация личности (KYC)",
+      "description": "Для взносов свыше определённых сумм идентификация личности требуется по закону (в рамках борьбы с отмыванием средств). Подтверждение личности также открывает более высокие лимиты взносов и ускоряет возврат средств.",
+      "statusLabel": "Статус идентификации",
+      "notVerified": "Не подтверждена",
+      "startVerification": "Пройти идентификацию"
+    },
+    "preferences": {
+      "title": "Предпочтения",
+      "description": "Настройте параметры приложения под себя",
+      "languageLabel": "Предпочитаемый язык",
+      "languages": {
+        "en": "Английский",
+        "es": "Испанский",
+        "fr": "Французский",
+        "de": "Немецкий"
+      },
+      "languageHint": "Выберите предпочитаемый язык интерфейса приложения.",
+      "emailNotificationsLabel": "Уведомления по эл. почте",
+      "emailNotificationsDescription": "Получать уведомления по электронной почте",
+      "save": "Сохранить настройки",
+      "toasts": {
+        "saved": "Настройки успешно обновлены",
+        "saveFailed": "Не удалось обновить настройки"
+      }
+    },
+    "payment": {
+      "methods": {
+        "title": "Способы оплаты",
+        "description": "Управляйте способами оплаты для транзакций",
+        "addMethod": "Добавить способ оплаты",
+        "form": {
+          "title": "Добавить способ оплаты",
+          "paymentTypeLabel": "Тип оплаты",
+          "cardOption": "Кредитная/дебетовая карта",
+          "bankOption": "Банковский счёт",
+          "cardNumberLabel": "Номер карты",
+          "cardNumberPlaceholder": "1234 5678 9012 3456",
+          "cardholderNameLabel": "Имя держателя карты",
+          "cardholderNamePlaceholder": "Ivan Ivanov",
+          "expiryMonthLabel": "Месяц окончания",
+          "monthPlaceholder": "Месяц",
+          "expiryYearLabel": "Год окончания",
+          "yearPlaceholder": "Год",
+          "cvvLabel": "CVV",
+          "cvvPlaceholder": "123",
+          "bankNameLabel": "Название банка",
+          "bankNamePlaceholder": "Название банка",
+          "accountNumberLabel": "Номер счёта",
+          "accountNumberPlaceholder": "1234567890",
+          "routingNumberLabel": "Банковский код",
+          "routingNumberPlaceholder": "123456789",
+          "accountTypeLabel": "Тип счёта",
+          "accountTypes": {
+            "checking": "Текущий",
+            "savings": "Сберегательный"
+          },
+          "cancel": "Отмена"
+        },
+        "defaultBadge": "По умолчанию",
+        "expires": "Действует до {month}/{year}",
+        "accountTypeDisplay": "Счёт: {type}",
+        "setAsDefault": "Сделать основным",
+        "empty": "Способы оплаты ещё не добавлены",
+        "confirmRemove": "Вы уверены, что хотите удалить этот способ оплаты?",
+        "toasts": {
+          "fillCardFields": "Пожалуйста, заполните все поля карты",
+          "fillBankFields": "Пожалуйста, заполните все поля банковского счёта",
+          "added": "Способ оплаты успешно добавлен",
+          "addFailed": "Не удалось добавить способ оплаты",
+          "defaultUpdated": "Основной способ оплаты обновлён",
+          "defaultUpdateFailed": "Не удалось обновить основной способ оплаты",
+          "removed": "Способ оплаты удалён",
+          "removeFailed": "Не удалось удалить способ оплаты"
+        }
+      },
+      "history": {
+        "title": "История платежей",
+        "description": "Просматривайте все ваши платёжные транзакции и квитанции",
+        "filters": {
+          "all": "Все",
+          "pledge": "Взнос",
+          "withdrawal": "Вывод средств",
+          "refund": "Возврат"
+        },
+        "status": {
+          "completed": "Завершено",
+          "pending": "В обработке",
+          "failed": "Не удалось"
+        },
+        "receiptAvailable": "Квитанция доступна",
+        "receiptUploaded": "{fileName} • Загружено {date}",
+        "viewReceipt": "Посмотреть квитанцию",
+        "receiptNotAvailable": "Квитанция недоступна",
+        "emptyFilter": "По этому фильтру история платежей не найдена"
+      }
+    }
+  }
+}

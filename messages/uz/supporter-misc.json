@@ -1,1 +1,227 @@
-{}
+{
+  "messages": {
+    "title": "Xabarlar",
+    "description": "Siz qoʻllab-quvvatlagan kampaniyalar boʻyicha mualliflar bilan muloqot qiling",
+    "empty": {
+      "title": "Hozircha xabarlar yoʻq",
+      "description": "Mualliflar bilan suhbat boshlash uchun kampaniyani qoʻllab-quvvatlang."
+    },
+    "conversations": "Suhbatlar",
+    "viewCampaign": "Kampaniyani koʻrish",
+    "yesterday": "Kecha",
+    "inputPlaceholder": "Xabar yozing…",
+    "send": "Xabar yuborish",
+    "selectConversation": "Yozishmani boshlash uchun suhbat tanlang"
+  },
+  "notifications": {
+    "description": "Hissalaringiz va xabarlaringizdan doim xabardor boʻling"
+  },
+  "profile": {
+    "header": {
+      "title": "Profil",
+      "description": "Shaxsiy ma’lumotlaringiz va identifikatsiya holatini boshqaring",
+      "editProfile": "Profilni tahrirlash",
+      "cancel": "Bekor qilish"
+    },
+    "banner": {
+      "bannerAlt": "Banner",
+      "profileAlt": "Profil",
+      "nameFallback": "Foydalanuvchi ismi",
+      "usernameFallback": "foydalanuvchi",
+      "followers": "Obunachilar: {count}",
+      "following": "Obunalar: {count}",
+      "editProfile": "Profilni tahrirlash"
+    },
+    "infoForm": {
+      "title": "Shaxsiy ma’lumotlar",
+      "fullNameLabel": "Toʻliq ism",
+      "emailLabel": "Elektron pochta",
+      "phoneLabel": "Telefon raqami",
+      "phonePlaceholder": "+998 90 123 45 67",
+      "locationLabel": "Joylashuv",
+      "locationPlaceholder": "Shahar, viloyat",
+      "bioLabel": "Bio",
+      "bioPlaceholder": "Oʻzingiz haqingizda yozing…",
+      "saving": "Saqlanmoqda…",
+      "saveChanges": "Oʻzgarishlarni saqlash"
+    },
+    "infoView": {
+      "title": "Shaxsiy ma’lumotlar",
+      "emailLabel": "Elektron pochta",
+      "phoneLabel": "Telefon",
+      "websiteLabel": "Veb-sayt",
+      "facebookLabel": "Facebook",
+      "twitterLabel": "X (Twitter)",
+      "linkedinLabel": "LinkedIn",
+      "notProvided": "Koʻrsatilmagan",
+      "connectTwitter": "Twitter hisobini ulash"
+    },
+    "pictureUpload": {
+      "profileAlt": "Profil",
+      "changePhoto": "Suratni oʻzgartirish",
+      "photoHint": "JPG, PNG yoki GIF. Maksimal hajm — 2 MB."
+    },
+    "activityOverview": {
+      "title": "Umumiy faollik",
+      "campaignsSupported": "Qoʻllab-quvvatlangan kampaniyalar",
+      "activeProjects": "Faol loyihalar",
+      "recentActivity": "Soʻnggi faollik"
+    },
+    "recentActivity": {
+      "title": "Soʻnggi faollik",
+      "empty": "Soʻnggi faollik yoʻq"
+    },
+    "kyc": {
+      "title": "Identifikatsiya (KYC) holati",
+      "verifiedOn": "{date} kuni tasdiqlangan",
+      "status": {
+        "verified": "Tasdiqlangan",
+        "pending": "Kutilmoqda",
+        "rejected": "Rad etilgan"
+      },
+      "checklist": {
+        "documentsSubmitted": "Hujjatlar topshirilgan",
+        "identityVerified": "Shaxs tasdiqlangan",
+        "addressVerified": "Manzil tasdiqlangan",
+        "identityVerifiedKyc": "Shaxs tasdiqlangan (KYC)",
+        "submit": "Yuborish"
+      },
+      "note": "Kampaniyalarni qoʻllab-quvvatlashni boshlash uchun identifikatsiyadan (KYC) oʻting. Bu sinov demosi — haqiqiy tizimda buning uchun haqiqiy hujjatlarni topshirish talab etiladi.",
+      "startVerification": "Identifikatsiyani boshlash"
+    },
+    "verificationChecklist": {
+      "complete": "Bajarildi",
+      "pending": "Kutilmoqda",
+      "accredited": "Akkreditatsiyadan oʻtgan",
+      "notAccredited": "Akkreditatsiyadan oʻtmagan"
+    },
+    "toasts": {
+      "updated": "Profil muvaffaqiyatli yangilandi",
+      "updateFailed": "Profilni yangilab boʻlmadi"
+    }
+  },
+  "settings": {
+    "header": {
+      "title": "Sozlamalar",
+      "description": "Hisob xavfsizligi va afzalliklaringizni boshqaring"
+    },
+    "tabs": {
+      "security": "Xavfsizlik",
+      "verification": "Identifikatsiya",
+      "payment": "Toʻlov",
+      "preferences": "Afzalliklar"
+    },
+    "security": {
+      "changePasswordTitle": "Parolni oʻzgartirish",
+      "currentPasswordLabel": "Joriy parol",
+      "newPasswordLabel": "Yangi parol",
+      "newPasswordHelper": "Kamida 8 ta belgidan iborat boʻlishi kerak",
+      "confirmPasswordLabel": "Yangi parolni tasdiqlang",
+      "changePasswordButton": "Parolni oʻzgartirish",
+      "toasts": {
+        "fillAllFields": "Iltimos, barcha parol maydonlarini toʻldiring",
+        "passwordsDoNotMatch": "Yangi parollar mos kelmaydi",
+        "passwordTooShort": "Parol kamida 8 ta belgidan iborat boʻlishi kerak",
+        "changed": "Parol muvaffaqiyatli oʻzgartirildi",
+        "changeFailed": "Parolni oʻzgartirib boʻlmadi"
+      }
+    },
+    "verification": {
+      "title": "Identifikatsiya (KYC)",
+      "description": "Muayyan summadan yuqori hissalar uchun qonun boʻyicha identifikatsiyadan oʻtish talab etiladi (AML talablari). Identifikatsiyadan oʻtish, shuningdek, yuqoriroq hissa limitlari va pulni tezroq qaytarish imkonini beradi.",
+      "statusLabel": "Identifikatsiya holati",
+      "notVerified": "Tasdiqlanmagan",
+      "startVerification": "Identifikatsiyani boshlash"
+    },
+    "preferences": {
+      "title": "Afzalliklar",
+      "description": "Ilova sozlamalarini oʻzingizga moslang",
+      "languageLabel": "Afzal koʻrilgan til",
+      "languages": {
+        "en": "Ingliz tili",
+        "es": "Ispan tili",
+        "fr": "Fransuz tili",
+        "de": "Nemis tili"
+      },
+      "languageHint": "Ilova interfeysi uchun afzal koʻrgan tilingizni tanlang.",
+      "emailNotificationsLabel": "Elektron pochta bildirishnomalari",
+      "emailNotificationsDescription": "Bildirishnomalarni elektron pochta orqali oling",
+      "save": "Afzalliklarni saqlash",
+      "toasts": {
+        "saved": "Afzalliklar muvaffaqiyatli yangilandi",
+        "saveFailed": "Afzalliklarni yangilab boʻlmadi"
+      }
+    },
+    "payment": {
+      "methods": {
+        "title": "Toʻlov usullari",
+        "description": "Tranzaksiyalar uchun toʻlov usullaringizni boshqaring",
+        "addMethod": "Toʻlov usulini qoʻshish",
+        "form": {
+          "title": "Toʻlov usulini qoʻshish",
+          "paymentTypeLabel": "Toʻlov turi",
+          "cardOption": "Kredit/debet karta",
+          "bankOption": "Bank hisobvaragʻi",
+          "cardNumberLabel": "Karta raqami",
+          "cardNumberPlaceholder": "1234 5678 9012 3456",
+          "cardholderNameLabel": "Karta egasining ismi",
+          "cardholderNamePlaceholder": "Aziz Karimov",
+          "expiryMonthLabel": "Amal qilish oyi",
+          "monthPlaceholder": "Oy",
+          "expiryYearLabel": "Amal qilish yili",
+          "yearPlaceholder": "Yil",
+          "cvvLabel": "CVV",
+          "cvvPlaceholder": "123",
+          "bankNameLabel": "Bank nomi",
+          "bankNamePlaceholder": "Kapitalbank",
+          "accountNumberLabel": "Hisob raqami",
+          "accountNumberPlaceholder": "1234567890",
+          "routingNumberLabel": "Bank kodi (MFO)",
+          "routingNumberPlaceholder": "123456789",
+          "accountTypeLabel": "Hisob turi",
+          "accountTypes": {
+            "checking": "Joriy",
+            "savings": "Jamgʻarma"
+          },
+          "cancel": "Bekor qilish"
+        },
+        "defaultBadge": "Asosiy",
+        "expires": "Amal qilish muddati: {month}/{year}",
+        "accountTypeDisplay": "{type} hisobvaragʻi",
+        "setAsDefault": "Asosiy qilib belgilash",
+        "empty": "Hozircha toʻlov usullari qoʻshilmagan",
+        "confirmRemove": "Haqiqatan ham bu toʻlov usulini olib tashlamoqchimisiz?",
+        "toasts": {
+          "fillCardFields": "Iltimos, barcha karta maydonlarini toʻldiring",
+          "fillBankFields": "Iltimos, barcha bank hisobvaragʻi maydonlarini toʻldiring",
+          "added": "Toʻlov usuli muvaffaqiyatli qoʻshildi",
+          "addFailed": "Toʻlov usulini qoʻshib boʻlmadi",
+          "defaultUpdated": "Asosiy toʻlov usuli yangilandi",
+          "defaultUpdateFailed": "Asosiy toʻlov usulini yangilab boʻlmadi",
+          "removed": "Toʻlov usuli olib tashlandi",
+          "removeFailed": "Toʻlov usulini olib tashlab boʻlmadi"
+        }
+      },
+      "history": {
+        "title": "Toʻlovlar tarixi",
+        "description": "Barcha toʻlov tranzaksiyalari va cheklaringizni koʻring",
+        "filters": {
+          "all": "Barchasi",
+          "pledge": "Hissa",
+          "withdrawal": "Yechib olish",
+          "refund": "Pul qaytarish"
+        },
+        "status": {
+          "completed": "Bajarildi",
+          "pending": "Kutilmoqda",
+          "failed": "Muvaffaqiyatsiz"
+        },
+        "receiptAvailable": "Chek mavjud",
+        "receiptUploaded": "{fileName} • {date} kuni yuklangan",
+        "viewReceipt": "Chekni koʻrish",
+        "receiptNotAvailable": "Chek mavjud emas",
+        "emptyFilter": "Ushbu filtr boʻyicha toʻlovlar tarixi topilmadi"
+      }
+    }
+  }
+}

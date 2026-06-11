@@ -1,1 +1,43 @@
-{}
+{
+  "sidebar": {
+    "groups": {
+      "mainMenu": "Главное меню"
+    },
+    "nav": {
+      "overview": "Обзор",
+      "browseCampaigns": "Смотреть кампании",
+      "myRewards": "Мои вознаграждения",
+      "supportHistory": "История поддержки",
+      "messages": "Сообщения",
+      "settings": "Настройки"
+    },
+    "logout": "Выйти"
+  },
+  "header": {
+    "expandSidebar": "Развернуть боковую панель",
+    "collapseSidebar": "Свернуть боковую панель",
+    "searchPlaceholder": "Поиск кампаний…",
+    "notifications": {
+      "title": "Уведомления",
+      "viewAll": "Показать все →",
+      "empty": "Нет новых уведомлений"
+    }
+  },
+  "topNav": {
+    "toggleMenu": "Открыть/закрыть меню",
+    "notifications": {
+      "title": "Уведомления",
+      "viewAll": "Показать все →",
+      "empty": "Нет новых уведомлений"
+    },
+    "profileMenu": {
+      "viewProfile": "Посмотреть профиль",
+      "settings": "Настройки",
+      "logout": "Выйти"
+    },
+    "mobile": {
+      "notifications": "Уведомления",
+      "settings": "Настройки"
+    }
+  }
+}

@@ -1,1 +1,145 @@
-{}
+{
+  "rewardsPage": {
+    "header": {
+      "title": "Мои вознаграждения",
+      "subtitle": "{count, plural, one {# вознаграждение} few {# вознаграждения} many {# вознаграждений} other {# вознаграждения}} от кампаний, которые вы поддержали, — даты доставки устанавливает каждый автор."
+    },
+    "empty": {
+      "description": "Вы ещё не поддержали ни одной кампании — ваши вознаграждения появятся здесь, как только вы это сделаете.",
+      "browseCampaigns": "Смотреть кампании"
+    },
+    "refunds": {
+      "title": "Возвраты",
+      "subtitle": "Кампании, не достигшие цели, — каждый взнос возвращается в полном объёме автоматически."
+    }
+  },
+  "rewardCard": {
+    "status": {
+      "pending": "В ожидании",
+      "inProduction": "В производстве",
+      "shipped": "Отправлено",
+      "delivered": "Доставлено"
+    },
+    "categories": {
+      "tech": "Технологии",
+      "foodDrink": "Еда и напитки",
+      "fashion": "Мода",
+      "education": "Образование",
+      "socialImpact": "Социальные проекты",
+      "creative": "Творчество"
+    },
+    "pledgedLine": "Взнос {amount} · {date}",
+    "expectedDelivery": "Ориентировочная дата доставки:",
+    "contactCreator": "Связаться с автором"
+  },
+  "refundCard": {
+    "status": {
+      "refundInitiated": "Возврат инициирован",
+      "refundCompleted": "Возврат завершён"
+    },
+    "tierPledgedLine": "{tier} · взнос {amount}",
+    "steps": {
+      "goalNotReached": "Цель не достигнута",
+      "refundInitiated": "Возврат инициирован",
+      "refundCompleted": "Возврат завершён"
+    },
+    "completedNote": "возвращён в полном объёме на ваш первоначальный способ оплаты {date}.",
+    "pendingNote": "будет возвращён в полном объёме на ваш первоначальный способ оплаты. Комиссия не взимается.",
+    "pendingNoteWithDate": "будет возвращён в полном объёме на ваш первоначальный способ оплаты до {date}. Комиссия не взимается."
+  },
+  "history": {
+    "header": {
+      "title": "История поддержки",
+      "description": "Просмотр всех ваших взносов в кампании",
+      "exportCsv": "Экспорт в CSV"
+    },
+    "empty": {
+      "title": "Транзакции не найдены",
+      "description": "Взносов пока нет. Поддержите кампанию, чтобы она появилась здесь."
+    },
+    "searchPlaceholder": "Поиск транзакций…",
+    "columns": {
+      "transactionId": "ID транзакции",
+      "campaign": "Кампания",
+      "type": "Тип",
+      "date": "Дата",
+      "amount": "Сумма",
+      "rewardTier": "Уровень вознаграждения",
+      "status": "Статус",
+      "actions": "Действия"
+    },
+    "viewDetails": "Подробнее",
+    "fundingType": {
+      "reward": "Вознаграждение",
+      "crowdfunding": "Краудфандинг",
+      "rewardBased": "С вознаграждением"
+    },
+    "status": {
+      "confirmed": "Подтверждён",
+      "pending": "В ожидании",
+      "failed": "Не удалось",
+      "refunded": "Возвращён"
+    },
+    "csv": {
+      "transactionId": "ID транзакции",
+      "projectName": "Название проекта",
+      "fundingType": "Тип финансирования",
+      "date": "Дата",
+      "amount": "Сумма",
+      "rewardTier": "Уровень вознаграждения",
+      "status": "Статус"
+    }
+  },
+  "detail": {
+    "header": {
+      "pledgeAmount": "Сумма взноса",
+      "date": "Дата",
+      "rewardTier": "Уровень вознаграждения"
+    },
+    "payment": {
+      "title": "Детали платежа",
+      "method": "Способ оплаты",
+      "transactionRef": "Идентификатор транзакции",
+      "amount": "Сумма",
+      "paymentDate": "Дата платежа",
+      "pending": "В ожидании",
+      "viewReceipt": "Посмотреть чек"
+    },
+    "documents": {
+      "title": "Документы",
+      "empty": "Документов пока нет.",
+      "uploadedLine": "{type} • Загружено {date}",
+      "download": "Скачать",
+      "docType": {
+        "contract": "Договор",
+        "terms": "Условия",
+        "reward": "Вознаграждение",
+        "report": "Отчёт",
+        "document": "Документ"
+      }
+    },
+    "contract": {
+      "title": "Договор",
+      "contractId": "ID договора",
+      "statusLabel": "Статус",
+      "signedDate": "Дата подписания",
+      "notSignedYet": "Ещё не подписан",
+      "viewContract": "Посмотреть договор",
+      "status": {
+        "signed": "Подписан",
+        "pending": "Ожидает подписания",
+        "draft": "Черновик"
+      }
+    },
+    "rewards": {
+      "title": "Вознаграждения",
+      "rewardTier": "Уровень вознаграждения",
+      "includedRewards": "Что входит"
+    },
+    "notFound": {
+      "title": "Взнос не найден",
+      "description": "Взнос, который вы ищете, не существует или был удалён.",
+      "backToHistory": "Назад к истории взносов"
+    }
+  }
+}
