@@ -2,63 +2,87 @@
   "pledges": [
     {
       "id": "1",
+      "projectId": "1",
       "projectName": "EcoTech Solutions",
-      "pledgeAmount": 250000,
-      "rewardTier": "Early Bird",
+      "pledgeAmount": 400000,
+      "rewardTier": "Mini Panel Kit",
       "projectStatus": "In Progress",
       "progress": 67,
       "category": "Tech",
-      "pledgeDate": "2026-01-15"
+      "pledgeDate": "2026-01-15",
+      "estimatedDelivery": "2026-10-01",
+      "rewardStatus": "In Production",
+      "txnId": "TXN-9F3KQ1"
     },
     {
       "id": "2",
+      "projectId": "2",
       "projectName": "HealthAI Diagnostics",
-      "pledgeAmount": 200000,
-      "rewardTier": "Standard",
+      "pledgeAmount": 500000,
+      "rewardTier": "Beta Access",
       "projectStatus": "In Progress",
       "progress": 42,
       "category": "Tech",
-      "pledgeDate": "2026-02-10"
+      "pledgeDate": "2026-02-10",
+      "estimatedDelivery": "2026-10-15",
+      "rewardStatus": "Pending",
+      "txnId": "TXN-A77M2H"
     },
     {
       "id": "3",
+      "projectId": "3",
       "projectName": "FoodWaste Zero",
-      "pledgeAmount": 150000,
-      "rewardTier": "VIP Package",
+      "pledgeAmount": 180000,
+      "rewardTier": "Zero-Waste Kit",
       "projectStatus": "In Progress",
       "progress": 88,
       "category": "Social Impact",
-      "pledgeDate": "2026-03-05"
+      "pledgeDate": "2026-03-05",
+      "estimatedDelivery": "2026-09-15",
+      "rewardStatus": "Pending",
+      "txnId": "TXN-B19XC4"
     },
     {
       "id": "4",
+      "projectId": "4",
       "projectName": "QuantumSecure",
-      "pledgeAmount": 300000,
-      "rewardTier": "Early Bird",
+      "pledgeAmount": 600000,
+      "rewardTier": "Password Vault",
       "projectStatus": "In Progress",
       "progress": 35,
       "category": "Tech",
-      "pledgeDate": "2026-03-20"
+      "pledgeDate": "2026-03-20",
+      "estimatedDelivery": "2026-10-15",
+      "rewardStatus": "Pending",
+      "txnId": "TXN-C42PD8"
     },
     {
       "id": "5",
+      "projectId": "7",
       "projectName": "EduLearn VR",
       "pledgeAmount": 100000,
-      "rewardTier": "Standard",
+      "rewardTier": "VR Classes Pass",
       "projectStatus": "Completed",
       "progress": 100,
       "category": "Education",
-      "pledgeDate": "2026-04-02"
+      "pledgeDate": "2026-04-02",
+      "estimatedDelivery": "2026-08-01",
+      "rewardStatus": "Shipped",
+      "txnId": "TXN-D83RT5"
     },
     {
       "id": "6",
+      "projectId": "8",
       "projectName": "GreenMobility",
       "pledgeAmount": 75000,
-      "rewardTier": "Standard",
+      "rewardTier": "Ride Pack",
       "projectStatus": "In Progress",
       "progress": 28,
       "category": "Transportation",
-      "pledgeDate": "2026-04-18"
+      "pledgeDate": "2026-04-18",
+      "estimatedDelivery": "2026-09-01",
+      "rewardStatus": "Pending",
+      "txnId": "TXN-E51WK9"
     },
     {
       "id": "7",
@@ -68,17 +92,23 @@
       "projectStatus": "Completed",
       "progress": 105,
       "category": "Creative",
-      "pledgeDate": "2026-05-01"
+      "pledgeDate": "2026-05-01",
+      "estimatedDelivery": "2026-07-15",
+      "rewardStatus": "Delivered",
+      "txnId": "TXN-F66NB2"
     },
     {
       "id": "8",
       "projectName": "TashkentEats",
       "pledgeAmount": 55000,
-      "rewardTier": "Standard",
+      "rewardTier": "Taster Box",
       "projectStatus": "In Progress",
       "progress": 54,
       "category": "Food & Drink",
-      "pledgeDate": "2026-05-22"
+      "pledgeDate": "2026-05-22",
+      "estimatedDelivery": "2026-09-30",
+      "rewardStatus": "Pending",
+      "txnId": "TXN-G09ZD7"
     }
   ]
 }

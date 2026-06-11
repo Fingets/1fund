@@ -1,7 +1,8 @@
 // Top navigation items for supporter dashboard
 export const SUPPORTER_TOP_NAV_ITEMS = [
   { label: "Overview", href: "/supporter/dashboard", icon: "dashboard" },
-  { label: "Browse Campaigns", href: "/supporter/projects", icon: "products" },
+  { label: "Browse Campaigns", href: "/supporter/projects", icon: "search" },
+  { label: "My Rewards", href: "/supporter/rewards", icon: "products" },
   { label: "Support History", href: "/supporter/history", icon: "activity" },
   { label: "Messages", href: "/supporter/messages", icon: "message" },
 ];
@@ -13,6 +14,7 @@ export const SUPPORTER_NAV_GROUPS = [
     items: [
       { label: "Overview", href: "/supporter/dashboard" },
       { label: "Browse Campaigns", href: "/supporter/projects" },
+      { label: "My Rewards", href: "/supporter/rewards" },
       { label: "Support History", href: "/supporter/history" },
       { label: "Messages", href: "/supporter/messages" },
     ],

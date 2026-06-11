@@ -14,6 +14,7 @@ export default function SupporterLayout({
   const protectedRoutes = [
     "/supporter/dashboard",
     "/supporter/projects",
+    "/supporter/rewards",
     "/supporter/history",
     "/supporter/messages",
     "/supporter/notifications",

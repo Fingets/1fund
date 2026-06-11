@@ -89,6 +89,28 @@
   },
   {
     "id": "5",
+    "name": "Samarkand Ceramics Studio",
+    "shortDescription": "Handcrafted ceramic tableware reviving traditional Samarkand glazing techniques with a modern minimalist twist. Five master potters fund a larger kiln, a small showroom, and the first production run of signature plates, bowls, and tea sets — every piece hand-thrown and hand-glazed with locally sourced clay.",
+    "fundingGoal": 6000000,
+    "fundsRaised": 7200000,
+    "progress": 120,
+    "thumbnailURL": "/images/startups/ceramics.jpg",
+    "fundingType": "reward",
+    "tags": [
+      "Handcraft",
+      "Ceramics",
+      "Local Heritage"
+    ],
+    "category": "Creative",
+    "founder": "Dilnoza Rakhimova",
+    "backersCount": 312,
+    "rewardsAvailable": 3,
+    "minimumContribution": 80000,
+    "rewardPreview": "Support for 80,000 UZS → hand-glazed tea bowl",
+    "campaignEndDate": "2026-06-04T00:00:00Z"
+  },
+  {
+    "id": "7",
     "name": "EduLearn VR",
     "shortDescription": "Virtual reality platform for immersive educational experiences that transforms how students learn complex subjects. Our VR classrooms allow students to explore historical events, conduct virtual science experiments, and interact with 3D models, making education more engaging and effective than traditional methods.",
     "fundingGoal": 10000000,
@@ -110,7 +132,7 @@
     "campaignEndDate": "2026-06-28T00:00:00Z"
   },
   {
-    "id": "6",
+    "id": "8",
     "name": "GreenMobility",
     "shortDescription": "Electric scooter sharing network for urban commuters providing sustainable last-mile transportation solutions. Our fleet management system uses IoT sensors and predictive analytics to optimize scooter placement, reduce maintenance costs, and improve user experience while contributing to cleaner cities.",
     "fundingGoal": 9000000,

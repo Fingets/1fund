@@ -73,7 +73,8 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 
 ## Milestone 4 — Supporter dashboard features (≈3–4 days)
 
-- [ ] **4.1 My Rewards page** — `app/supporter/rewards/`: campaign, tier, expected delivery, status (Pending/In Production/Shipped/Delivered), Contact Creator; add to supporter nav; data: extend `mock/supporterPledges.json`.
+- [x] **4.1 My Rewards page** — `app/supporter/rewards/`: campaign, tier, expected delivery, status (Pending/In Production/Shipped/Delivered), Contact Creator; add to supporter nav; data: extend `mock/supporterPledges.json`. (done 11 Jun 2026)
+  *Done notes: new feature folder (page + RewardsHeader/RewardCard + use-rewards-data + types); status pills (Pending gray / In Production amber / Shipped sky / Delivered emerald); Contact Creator → messages?project=id; TXN id on each card; nav added to top-nav + sidebar + supporter layout protectedRoutes (Browse icon switched to "search" so My Rewards gets "products"). **Mock-data alignment pass folded in:** supporter `projects.json` ids now match founder data (Samarkand Ceramics added as id 5 — fixes the 3.5 preview divergence; EduLearn VR → id 7, GreenMobility → id 8); `supporterPledges.json` extended with projectId/estimatedDelivery/rewardStatus/txnId and tier names/amounts aligned to canonical founder tiers; `supporterDashboard.json` totals/tiers synced (totalPledged 2.03M, rewardsPending 7).*
 - [ ] **4.2 Refund status tracker** — for failed campaigns: goal not reached → refund initiated → completed, with expected date/amount (on My Rewards or Support History).
 - [ ] **4.3 Campaign updates feed** — dashboard section listing updates from pledged/saved campaigns (reads `updates[]` from 3.1); "New update" badge on cards.
 - [ ] **4.4 Reward tier preview on browse cards** — "From 150,000 UZS → early access" + slots remaining (data already in mocks; render in `projects/_components/project-card.tsx`).
