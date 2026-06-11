@@ -30,6 +30,7 @@ import {
   ProjectSupportersTab,
   PostUpdateModal,
   PayoutStatusTracker,
+  PerformanceScoreCard,
   type ProjectTab,
 } from "./_components";
 import { useProjectData } from "../_hooks/use-projects-data";
@@ -89,6 +90,9 @@ export default function ProjectDetailPage() {
 
       {/* Payout Status (ended campaigns only) */}
       <PayoutStatusTracker project={project} />
+
+      {/* Performance Score (ended campaigns only) */}
+      <PerformanceScoreCard project={project} updatesCount={updates.length} />
 
       {/* Tabs */}
       <ProjectTabs activeTab={activeTab} onTabChange={setActiveTab} />

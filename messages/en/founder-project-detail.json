@@ -54,6 +54,22 @@
       }
     }
   },
+  "performance": {
+    "title": "Campaign Performance Score",
+    "subtitle": "How this campaign performed across funding, backers, communication, and rewards.",
+    "grades": {
+      "excellent": "Excellent",
+      "good": "Good",
+      "fair": "Fair",
+      "needsWork": "Needs work"
+    },
+    "factors": {
+      "funding": "Funding result",
+      "backers": "Backer turnout",
+      "updates": "Backer communication",
+      "rewards": "Reward sell-through"
+    }
+  },
   "tabs": {
     "overview": "Overview",
     "rewards": "Rewards",

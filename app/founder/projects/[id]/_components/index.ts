@@ -14,6 +14,7 @@ export { PostUpdateModal } from "./post-update-modal";
 export { UpdatesTimeline } from "./updates-timeline";
 export { ProjectRewardsTab } from "./project-rewards-tab";
 export { PayoutStatusTracker } from "./payout-status-tracker";
+export { PerformanceScoreCard } from "./performance-score-card";
 export { ProjectAnalyticsTab } from "./project-analytics-tab";
 export { ProjectSupportersTab } from "./project-supporters-tab";
 export type { ProjectTab } from "./project-tabs";
