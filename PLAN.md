@@ -114,6 +114,11 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 - [x] 6.7 Referral links with 1% pledge credit. (done 11 Jun 2026)
   *Done notes: new `app/supporter/referrals/` feature (page + `_components/{referral-link-card,referral-stats,how-it-works,referrals-list}` + `_hooks/use-referral-data` + `_types`), data in `mock/supporterReferrals.json` (referral code, 4 referrals, 1%-of-pledge credit; amounts internally consistent). Referral link uses the public site base `https://1fund.uz/register?ref=CODE` (deterministic — displayed and shared URLs match) with copy + Telegram + WhatsApp; stats (friends referred / credit earned / pending) and the referrals list respect the 6.1 currency toggle; 3-step "how it works" explainer of the 1% credit. Added to supporter sidebar + top nav (icon "users") + layout protectedRoutes. i18n: `supporterShell.sidebar.nav.referrals` + `supporterMisc.referrals` (EN; uz/ru in 6.8).*
 
+- [x] **6.8 Translate new M6 keys to UZ/RU** (done 11 Jun 2026)
+  *Done notes: glossary-consistent workflow translated the 63 new M6 EN keys into uz/ru, merged into the existing fragments. `npm run check:messages` passes (1186 en keys; uz/ru full parity, valid ICU). Drafts pending native review.*
+
+  *M6 review fixes (11 Jun 2026): adversarial review across 6 lenses (score math, currency coherence, landing, referrals/loyalty, i18n usage, data consistency) → 5 findings, 3 confirmed, 2 refuted (decorative mock-data realism nits — the verifiers caught that the "USD toggle" claim was moot since the public landing stays UZS). Fixed: (1) strategic-roadmap budgets now use `useCurrency().format` so the whole supporter campaign-detail page is currency-consistent; (2) the recently-funded marquee now uses per-item right margin instead of flex `gap`, so one copy is exactly 50% of the doubled width and the loop is truly seamless (was an ~8px jump per wrap); (3) the profile `ActivityOverview` card (which carried the 6.6 loyalty badge but was never mounted — dead since before M6) is now exported + rendered on the supporter profile, so the profile-side badge actually displays. tsc + check:messages + build all green.*
+
 ---
 
 ## Engineering notes

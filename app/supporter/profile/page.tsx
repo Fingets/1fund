@@ -17,6 +17,7 @@
 import {
   ProfileHeader,
   PersonalInfoForm,
+  ActivityOverview,
   KYCStatusSection,
 } from "./_components";
 import { useProfileForms } from "./_hooks/use-profile-forms";
@@ -35,6 +36,7 @@ export default function SupporterProfilePage() {
     setPersonalInfo,
     kycStatus,
     loading,
+    activityOverview,
     handleSaveProfile,
   } = useProfileForms();
 
@@ -42,6 +44,9 @@ export default function SupporterProfilePage() {
     <div className="space-y-8">
       {/* Page Header */}
       <ProfileHeader />
+
+      {/* Activity overview + earned loyalty badge */}
+      <ActivityOverview overview={activityOverview} />
 
       {/* Personal Information Form */}
       <PersonalInfoForm

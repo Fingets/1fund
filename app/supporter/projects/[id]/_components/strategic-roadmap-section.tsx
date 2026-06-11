@@ -8,7 +8,7 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
-import { formatCurrency } from "@/utils/format";
+import { useCurrency } from "@/hooks/use-currency";
 import type { Plan } from "../_types/project-growth.types";
 
 interface StrategicRoadmapSectionProps {
@@ -21,6 +21,7 @@ export function StrategicRoadmapSection({
   delay = 0.5,
 }: StrategicRoadmapSectionProps) {
   const t = useTranslations("supporterProjectDetail.roadmap");
+  const { format } = useCurrency();
 
   return (
     <motion.div
@@ -40,9 +41,7 @@ export function StrategicRoadmapSection({
               <div className="text-sm font-bold text-foreground">
                 {plan.quarter}
               </div>
-              <div className="text-xs text-muted">
-                {formatCurrency(plan.budget)}
-              </div>
+              <div className="text-xs text-muted">{format(plan.budget)}</div>
             </div>
             <ul className="space-y-1">
               {plan.goals.slice(0, 3).map((goal, goalIndex) => (

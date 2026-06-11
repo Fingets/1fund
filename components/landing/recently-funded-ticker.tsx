@@ -48,14 +48,17 @@ export default function RecentlyFundedTicker() {
         }}
       >
         <motion.ul
-          className="flex w-max gap-4"
+          className="flex w-max"
           animate={{ x: ["0%", "-50%"] }}
           transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
         >
           {loop.map((campaign, index) => (
+            // Per-item right margin (not flex gap) gives every item — including
+            // the last of each copy — equal trailing space, so one copy is
+            // exactly 50% of the doubled width and the loop is seamless.
             <li
               key={`${campaign.id}-${index}`}
-              className="flex items-center gap-3 rounded-2xl border border-border bg-white px-5 py-3 shadow-sm whitespace-nowrap"
+              className="mr-4 flex items-center gap-3 rounded-2xl border border-border bg-white px-5 py-3 shadow-sm whitespace-nowrap"
             >
               <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600">
                 <Check size={14} strokeWidth={3} />
