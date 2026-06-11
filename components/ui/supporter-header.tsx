@@ -3,6 +3,7 @@ import { useState, useMemo, useRef, useEffect } from "react";
 import { Icon } from "@/utils/icon-mapping";
 import notificationsData from "@/mock/notifications.json";
 import Link from "next/link";
+import { LanguageToggle } from "@/components/ui/language-toggle";
 
 export default function InvestorHeader({
   collapsed,
@@ -14,27 +15,28 @@ export default function InvestorHeader({
   const [query, setQuery] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const notificationsRef = useRef<HTMLDivElement>(null);
-  const [user, setUser] = useState<{ name?: string; email?: string } | null>(
-    null,
-  );
+  // The shell renders this header only after mount, so reading auth lazily
+  // here is hydration-safe
+  const [user] = useState<{ name?: string; email?: string } | null>(() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const auth = localStorage.getItem("auth");
+      return auth ? (JSON.parse(auth)?.user ?? null) : null;
+    } catch {
+      return null;
+    }
+  });
 
-  const notifications = notificationsData.notifications as any[];
+  const notifications = notificationsData.notifications as {
+    id: string;
+    title: string;
+    message: string;
+    read?: boolean;
+  }[];
   const notificationsCount = useMemo(
     () => notifications.filter((n) => !n.read).length,
     [notifications],
   );
-
-  useEffect(() => {
-    try {
-      const auth = localStorage.getItem("auth");
-      if (auth) {
-        const authData = JSON.parse(auth);
-        setUser(authData?.user || null);
-      }
-    } catch (e) {
-      // Ignore
-    }
-  }, []);
 
   // Close notifications dropdown when clicking outside
   useEffect(() => {
@@ -79,6 +81,7 @@ export default function InvestorHeader({
         </div>
       </div>
       <div className="flex items-center gap-3">
+        <LanguageToggle />
         {/* Notifications Dropdown */}
         <div className="relative" ref={notificationsRef}>
           <button

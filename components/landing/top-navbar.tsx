@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Icon } from "@/utils/icon-mapping";
+import { LanguageToggle } from "@/components/ui/language-toggle";
 
 export default function TopNavbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -86,6 +87,7 @@ export default function TopNavbar() {
 
           {/* Auth Buttons - Desktop */}
           <div className="hidden md:flex items-center space-x-6">
+            <LanguageToggle />
             <div>
               <Link
                 href="/login"
@@ -159,6 +161,9 @@ export default function TopNavbar() {
                 ))}
 
                 <div className="flex flex-col space-y-2 pt-2 border-t border-border">
+                  <div className="px-2 py-2">
+                    <LanguageToggle />
+                  </div>
                   <div>
                     <Link
                       href="/login"
