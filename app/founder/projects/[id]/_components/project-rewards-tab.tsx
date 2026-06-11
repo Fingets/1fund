@@ -10,20 +10,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Icon } from "@/utils/icon-mapping";
-import { formatCurrency } from "@/utils/format";
+import { formatCurrency, formatDelivery } from "@/utils/format";
 import ConfirmationModal from "@/components/ui/confirmation-modal";
 import { useRewardTiers } from "../_hooks/use-reward-tiers";
 import type { Project, RewardTier } from "../../_types/project.types";
 
 interface ProjectRewardsTabProps {
   project: Project;
-}
-
-function formatDelivery(isoDate: string): string {
-  // T00:00:00 suffix keeps the date in local time (no UTC month shift)
-  const date = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return isoDate;
-  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }
 
 function slotsLabel(tier: RewardTier): string {

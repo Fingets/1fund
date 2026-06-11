@@ -15,8 +15,9 @@ function getExtendedDescription(project: Project): string {
     "2": "HealthAI Diagnostics leverages cutting-edge artificial intelligence to transform early disease detection and medical diagnostics. Our platform analyzes medical imaging, lab results, and patient data with unprecedented accuracy, helping healthcare providers identify conditions at their earliest stages when treatment is most effective. By combining machine learning algorithms with clinical expertise, we're making advanced diagnostic capabilities available to healthcare facilities of all sizes. Our technology has already shown promising results in pilot programs, demonstrating significant improvements in detection rates and patient outcomes.",
     "3": "FoodWaste Zero addresses the critical issue of food waste by creating a seamless connection between restaurants, grocery stores, and food banks. Our mobile platform enables businesses to quickly donate surplus food while helping food banks efficiently distribute resources to those in need. With real-time inventory tracking and automated matching algorithms, we're reducing food waste while fighting hunger in communities across the country. Our impact-driven approach has already diverted thousands of pounds of food from landfills, creating both environmental and social value.",
     "4": "QuantumSecure is developing next-generation cybersecurity solutions using quantum encryption technology. Our platform provides enterprise-grade security that's virtually unbreakable, protecting sensitive data from even the most sophisticated cyber threats. With growing concerns about data breaches and cyber attacks, our technology addresses a critical need in the digital economy. We're working with leading technology companies to implement our solutions and establish ourselves as the gold standard in quantum cybersecurity.",
-    "5": "EduLearn VR transforms online education through an interactive virtual reality platform that makes complex subjects accessible and engaging. Our adaptive learning technology personalizes content delivery based on each student's learning style and pace, resulting in improved comprehension and retention rates. With comprehensive course libraries spanning STEM, business, and creative fields, we're democratizing access to quality education. Our platform serves students, professionals, and lifelong learners, providing flexible learning paths that fit modern lifestyles.",
-    "6": "GreenMobility is revolutionizing urban transportation with an electric scooter sharing network designed for modern commuters. Our platform optimizes scooter placement, battery management, and user experience to make sustainable transportation convenient and affordable. By connecting riders with available scooters through our mobile app, we're reducing carbon emissions while providing a fun and efficient way to navigate cities. Our technology has already gained traction in several metropolitan areas, demonstrating strong user adoption and positive environmental impact.",
+    "5": "Samarkand Ceramics Studio revives the centuries-old glazing traditions of Samarkand with a modern minimalist twist. Five master potters hand-throw and hand-glaze every plate, bowl, and tea set using locally sourced clay and mineral glazes mixed from historical recipes. This campaign funds a larger kiln, a small showroom near Registan, and the first full production run of our signature tableware collection. Each piece carries the maker's stamp, and every production batch is fired in small series so no two pieces are ever identical.",
+    "7": "EduLearn VR transforms online education through an interactive virtual reality platform that makes complex subjects accessible and engaging. Our adaptive learning technology personalizes content delivery based on each student's learning style and pace, resulting in improved comprehension and retention rates. With comprehensive course libraries spanning STEM, business, and creative fields, we're democratizing access to quality education. Our platform serves students, professionals, and lifelong learners, providing flexible learning paths that fit modern lifestyles.",
+    "8": "GreenMobility is revolutionizing urban transportation with an electric scooter sharing network designed for modern commuters. Our platform optimizes scooter placement, battery management, and user experience to make sustainable transportation convenient and affordable. By connecting riders with available scooters through our mobile app, we're reducing carbon emissions while providing a fun and efficient way to navigate cities. Our technology has already gained traction in several metropolitan areas, demonstrating strong user adoption and positive environmental impact.",
   };
   return (
     descriptions[project.id] ||
@@ -34,8 +35,9 @@ function getProjectTags(project: Project): string[] {
     "2": ["Healthcare", "AI", "Medical"],
     "3": ["Social Impact", "Food", "Sustainability"],
     "4": ["Cybersecurity", "Technology", "Enterprise"],
-    "5": ["Education", "Technology", "E-Learning"],
-    "6": ["Transportation", "Sustainability", "Technology"],
+    "5": ["Handcraft", "Ceramics", "Local Heritage"],
+    "7": ["Education", "Technology", "E-Learning"],
+    "8": ["Transportation", "Sustainability", "Technology"],
   };
   return tagsMap[project.id] || [project.tags?.[0] || ""];
 }
@@ -115,6 +117,23 @@ function getProjectDetails(project: Project): ProjectDetails {
     },
     "5": {
       problem:
+        "Traditional Samarkand glazing techniques are disappearing as master potters age out without successors, and authentic handcrafted tableware is being displaced by mass-produced imports. Local artisans lack the kiln capacity and retail presence to turn their craft into a sustainable business.",
+      solution:
+        "A working studio that pairs five master potters with apprentices, funded by a larger kiln and a small showroom near Registan. Our signature collection applies historical glaze recipes to modern minimalist forms, produced in small numbered batches with full provenance for every piece.",
+      market:
+        "Uzbekistan's craft and heritage goods market is growing alongside tourism, and demand for authentic, locally made tableware from restaurants, hotels, and collectors consistently exceeds what small workshops can supply. Export interest from design retailers in Europe and Asia adds a second channel.",
+      traction:
+        "312 backers funded the campaign to 120% of its 6,000,000 UZS goal before the June 2026 deadline. All three reward tiers sold out, two Tashkent restaurants have placed standing orders, and the studio's open-workshop days are booked through summer.",
+      team: "Led by Dilnoza Rakhimova, a third-generation ceramicist trained in the Samarkand school. The studio unites five master potters with over 80 years of combined experience, plus two apprentices learning the full cycle from clay preparation to final glaze firing.",
+      milestones: [
+        "Q3 2026: Install the new kiln and complete the first production run",
+        "Q3 2026: Ship all sold-out reward tiers to backers",
+        "Q4 2026: Open the showroom near Registan",
+        "Q1 2027: Launch the export collection with design retailers",
+      ],
+    },
+    "7": {
+      problem:
         "Online education suffers from low engagement and retention rates. Traditional e-learning platforms fail to make complex subjects accessible, leading to poor learning outcomes and high dropout rates.",
       solution:
         "Our VR platform creates immersive educational experiences that increase engagement by 300% and improve retention by 250%. Students can explore historical events, conduct virtual experiments, and interact with 3D models in ways impossible with traditional methods.",
@@ -130,7 +149,7 @@ function getProjectDetails(project: Project): ProjectDetails {
         "Q4 2024: 50,000+ active learners",
       ],
     },
-    "6": {
+    "8": {
       problem:
         "Urban transportation is congested, polluting, and expensive. Last-mile connectivity gaps prevent people from using public transit effectively. Current micromobility solutions are unreliable and poorly managed.",
       solution:

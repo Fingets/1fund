@@ -20,33 +20,15 @@
     },
     {
       "month": "Apr",
-      "count": 5
-    },
-    {
-      "month": "May",
       "count": 7
     },
     {
+      "month": "May",
+      "count": 10
+    },
+    {
       "month": "Jun",
-      "count": 8
-    }
-  ],
-  "campaignsByCategory": [
-    {
-      "category": "Tech",
-      "count": 3
-    },
-    {
-      "category": "Social Impact",
-      "count": 2
-    },
-    {
-      "category": "Education",
-      "count": 2
-    },
-    {
-      "category": "Food & Drink",
-      "count": 1
+      "count": 10
     }
   ],
   "supportedCampaigns": [

@@ -20,7 +20,11 @@ export interface Project {
   minimumContribution?: number;
   rewardsAvailable?: number;
   rewardPreview?: string;
-  /** Slots remaining on the campaign's scarcest limited tier (undefined = unlimited) */
+  /**
+   * Total slots remaining across the campaign's limited reward tiers
+   * (sum of founder tier slotsLeft; 0 = all limited tiers sold out;
+   * undefined = the campaign has no limited tiers)
+   */
   rewardSlotsLeft?: number;
   campaignEndDate?: string;
 }

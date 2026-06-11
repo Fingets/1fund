@@ -1,404 +1,342 @@
 {
   "transactions": [
     {
-      "transactionId": "TXN-2026-001",
+      "transactionId": "TXN-9F3KQ1",
       "projectName": "EcoTech Solutions",
       "date": "2026-01-15",
-      "amount": 250000,
+      "amount": 400000,
       "fundingType": "reward",
+      "rewardTier": "Mini Panel Kit",
+      "rewards": [
+        "Mini solar panel kit",
+        "Backer updates",
+        "Name on supporter wall"
+      ],
       "status": "Confirmed",
       "payment": {
-        "method": "Bank Transfer",
-        "transactionRef": "BT-2024-001-ABC123",
-        "paidAt": "2024-01-15T10:30:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-001.pdf"
+        "method": "Payme",
+        "transactionRef": "PM-2026-9F3KQ1",
+        "paidAt": "2026-01-15T10:30:00Z",
+        "receiptUrl": "/documents/receipts/TXN-9F3KQ1.pdf"
       },
       "documents": [
         {
           "name": "Pledge Agreement",
           "type": "contract",
-          "url": "/documents/contracts/TXN-2024-001-agreement.pdf",
-          "uploadedAt": "2024-01-15T11:00:00Z"
-        },
-        {
-          "name": "Term Sheet",
-          "type": "terms",
-          "url": "/documents/terms/TXN-2024-001-terms.pdf",
-          "uploadedAt": "2024-01-15T11:05:00Z"
-        }
-      ],
-      "contract": {
-        "contractId": "CNT-2024-001",
-        "signedAt": "2024-01-15T12:00:00Z",
-        "status": "signed",
-        "url": "/documents/contracts/TXN-2024-001-contract.pdf"
-      },
-      "rewardTier": "Early Bird"
-    },
-    {
-      "transactionId": "TXN-2026-002",
-      "projectName": "HealthAI Diagnostics",
-      "date": "2026-02-10",
-      "amount": 200000,
-      "fundingType": "reward",
-      "status": "Confirmed",
-      "payment": {
-        "method": "Credit Card",
-        "transactionRef": "CC-2024-002-XYZ789",
-        "paidAt": "2024-02-10T14:20:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-002.pdf"
-      },
-      "documents": [
-        {
-          "name": "Pledge Agreement",
-          "type": "contract",
-          "url": "/documents/contracts/TXN-2024-002-agreement.pdf",
-          "uploadedAt": "2024-02-10T14:30:00Z"
-        }
-      ],
-      "contract": {
-        "contractId": "CNT-2024-002",
-        "signedAt": "2024-02-10T15:00:00Z",
-        "status": "signed",
-        "url": "/documents/contracts/TXN-2024-002-contract.pdf"
-      },
-      "rewardTier": "Standard"
-    },
-    {
-      "transactionId": "TXN-2026-003",
-      "projectName": "FoodWaste Zero",
-      "date": "2026-03-05",
-      "amount": 150000,
-      "fundingType": "reward",
-      "rewardTier": "Premium Backer",
-      "status": "Confirmed",
-      "payment": {
-        "method": "PayPal",
-        "transactionRef": "PP-2024-003-DEF456",
-        "paidAt": "2024-03-05T09:15:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-003.pdf"
-      },
-      "documents": [
-        {
-          "name": "Crowdfunding Agreement",
-          "type": "contract",
-          "url": "/documents/contracts/TXN-2024-003-agreement.pdf",
-          "uploadedAt": "2024-03-05T09:30:00Z"
+          "url": "/documents/contracts/TXN-9F3KQ1-agreement.pdf",
+          "uploadedAt": "2026-01-15T11:00:00Z"
         },
         {
           "name": "Reward Details",
           "type": "reward",
-          "url": "/documents/rewards/TXN-2024-003-rewards.pdf",
-          "uploadedAt": "2024-03-05T09:35:00Z"
+          "url": "/documents/rewards/TXN-9F3KQ1-rewards.pdf",
+          "uploadedAt": "2026-01-15T11:05:00Z"
         }
       ],
       "contract": {
-        "contractId": "CNT-2024-003",
-        "signedAt": "2024-03-05T10:00:00Z",
+        "contractId": "CNT-2026-001",
+        "signedAt": "2026-01-15T12:00:00Z",
         "status": "signed",
-        "url": "/documents/contracts/TXN-2024-003-contract.pdf"
+        "url": "/documents/contracts/TXN-9F3KQ1-contract.pdf"
       }
     },
     {
-      "transactionId": "TXN-2026-004",
-      "projectName": "QuantumSecure",
-      "date": "2026-04-20",
-      "amount": 300000,
+      "transactionId": "TXN-A77M2H",
+      "projectName": "HealthAI Diagnostics",
+      "date": "2026-02-10",
+      "amount": 500000,
       "fundingType": "reward",
+      "rewardTier": "Beta Access",
+      "rewards": [
+        "Early beta access",
+        "Priority screening slot"
+      ],
       "status": "Confirmed",
       "payment": {
-        "method": "Bank Transfer",
-        "transactionRef": "BT-2024-004-GHI789",
-        "paidAt": "2024-04-20T16:45:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-004.pdf"
+        "method": "Click",
+        "transactionRef": "CL-2026-A77M2H",
+        "paidAt": "2026-02-10T14:20:00Z",
+        "receiptUrl": "/documents/receipts/TXN-A77M2H.pdf"
       },
       "documents": [
         {
           "name": "Pledge Agreement",
           "type": "contract",
-          "url": "/documents/contracts/TXN-2024-004-agreement.pdf",
-          "uploadedAt": "2024-04-20T17:00:00Z"
-        },
-        {
-          "name": "Due Diligence Report",
-          "type": "report",
-          "url": "/documents/reports/TXN-2024-004-dd.pdf",
-          "uploadedAt": "2024-04-20T17:10:00Z"
+          "url": "/documents/contracts/TXN-A77M2H-agreement.pdf",
+          "uploadedAt": "2026-02-10T14:30:00Z"
         }
       ],
       "contract": {
-        "contractId": "CNT-2024-004",
-        "signedAt": "2024-04-20T17:30:00Z",
+        "contractId": "CNT-2026-002",
+        "signedAt": "2026-02-10T15:00:00Z",
         "status": "signed",
-        "url": "/documents/contracts/TXN-2024-004-contract.pdf"
-      },
-      "rewardTier": "Early Bird"
-    },
-    {
-      "transactionId": "TXN-2026-005",
-      "projectName": "GreenMobility",
-      "date": "2026-05-08",
-      "amount": 50000,
-      "fundingType": "reward",
-      "rewardTier": "Early Adopter",
-      "rewards": [
-        "Exclusive product access",
-        "Founder's badge",
-        "Early updates"
-      ],
-      "status": "Confirmed",
-      "payment": {
-        "method": "Credit Card",
-        "transactionRef": "CC-2024-005-JKL012",
-        "paidAt": "2024-05-08T11:20:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-005.pdf"
-      },
-      "documents": [
-        {
-          "name": "Reward-Based Agreement",
-          "type": "contract",
-          "url": "/documents/contracts/TXN-2024-005-agreement.pdf",
-          "uploadedAt": "2024-05-08T11:30:00Z"
-        },
-        {
-          "name": "Reward Certificate",
-          "type": "reward",
-          "url": "/documents/rewards/TXN-2024-005-certificate.pdf",
-          "uploadedAt": "2024-05-08T11:35:00Z"
-        }
-      ],
-      "contract": {
-        "contractId": "CNT-2024-005",
-        "signedAt": "2024-05-08T12:00:00Z",
-        "status": "signed",
-        "url": "/documents/contracts/TXN-2024-005-contract.pdf"
+        "url": "/documents/contracts/TXN-A77M2H-contract.pdf"
       }
     },
     {
-      "transactionId": "TXN-2026-006",
-      "projectName": "EduLearn VR",
-      "date": "2026-06-12",
-      "amount": 75000,
+      "transactionId": "TXN-B19XC4",
+      "projectName": "FoodWaste Zero",
+      "date": "2026-03-05",
+      "amount": 180000,
       "fundingType": "reward",
-      "rewardTier": "VIP Supporter",
+      "rewardTier": "Zero-Waste Kit",
+      "rewards": [
+        "Zero-waste starter kit",
+        "App premium for a year"
+      ],
       "status": "Confirmed",
       "payment": {
-        "method": "Bank Transfer",
-        "transactionRef": "BT-2024-006-MNO345",
-        "paidAt": "2024-06-12T13:10:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-006.pdf"
+        "method": "Payme",
+        "transactionRef": "PM-2026-B19XC4",
+        "paidAt": "2026-03-05T09:15:00Z",
+        "receiptUrl": "/documents/receipts/TXN-B19XC4.pdf"
       },
       "documents": [
         {
           "name": "Crowdfunding Agreement",
           "type": "contract",
-          "url": "/documents/contracts/TXN-2024-006-agreement.pdf",
-          "uploadedAt": "2024-06-12T13:20:00Z"
+          "url": "/documents/contracts/TXN-B19XC4-agreement.pdf",
+          "uploadedAt": "2026-03-05T09:30:00Z"
+        },
+        {
+          "name": "Reward Details",
+          "type": "reward",
+          "url": "/documents/rewards/TXN-B19XC4-rewards.pdf",
+          "uploadedAt": "2026-03-05T09:35:00Z"
         }
       ],
       "contract": {
-        "contractId": "CNT-2024-006",
-        "signedAt": "2024-06-12T13:45:00Z",
+        "contractId": "CNT-2026-003",
+        "signedAt": "2026-03-05T10:00:00Z",
         "status": "signed",
-        "url": "/documents/contracts/TXN-2024-006-contract.pdf"
+        "url": "/documents/contracts/TXN-B19XC4-contract.pdf"
       }
     },
     {
-      "transactionId": "TXN-2026-007",
-      "projectName": "EcoTech Solutions",
-      "date": "2026-07-03",
-      "amount": 125000,
+      "transactionId": "TXN-C42PD8",
+      "projectName": "QuantumSecure",
+      "date": "2026-03-20",
+      "amount": 600000,
       "fundingType": "reward",
+      "rewardTier": "Password Vault",
+      "rewards": [
+        "Lifetime password vault license",
+        "Backer-only security webinar"
+      ],
       "status": "Confirmed",
       "payment": {
         "method": "Bank Transfer",
-        "transactionRef": "BT-2024-007-PQR678",
-        "paidAt": "2024-07-03T10:00:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-007.pdf"
+        "transactionRef": "BT-2026-C42PD8",
+        "paidAt": "2026-03-20T16:45:00Z",
+        "receiptUrl": "/documents/receipts/TXN-C42PD8.pdf"
       },
       "documents": [
         {
           "name": "Pledge Agreement",
           "type": "contract",
-          "url": "/documents/contracts/TXN-2024-007-agreement.pdf",
-          "uploadedAt": "2024-07-03T10:15:00Z"
+          "url": "/documents/contracts/TXN-C42PD8-agreement.pdf",
+          "uploadedAt": "2026-03-20T17:00:00Z"
         }
       ],
       "contract": {
-        "contractId": "CNT-2024-007",
-        "signedAt": "2024-07-03T10:30:00Z",
+        "contractId": "CNT-2026-004",
+        "signedAt": "2026-03-20T17:30:00Z",
         "status": "signed",
-        "url": "/documents/contracts/TXN-2024-007-contract.pdf"
-      },
-      "rewardTier": "Early Bird"
+        "url": "/documents/contracts/TXN-C42PD8-contract.pdf"
+      }
     },
     {
-      "transactionId": "TXN-2026-008",
-      "projectName": "HealthAI Diagnostics",
-      "date": "2026-08-18",
+      "transactionId": "TXN-D83RT5",
+      "projectName": "EduLearn VR",
+      "date": "2026-04-02",
       "amount": 100000,
       "fundingType": "reward",
-      "status": "Confirmed",
-      "payment": {
-        "method": "Credit Card",
-        "transactionRef": "CC-2024-008-STU901",
-        "paidAt": "2024-08-18T15:30:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-008.pdf"
-      },
-      "documents": [
-        {
-          "name": "Pledge Agreement",
-          "type": "contract",
-          "url": "/documents/contracts/TXN-2024-008-agreement.pdf",
-          "uploadedAt": "2024-08-18T15:45:00Z"
-        }
-      ],
-      "contract": {
-        "contractId": "CNT-2024-008",
-        "signedAt": "2024-08-18T16:00:00Z",
-        "status": "signed",
-        "url": "/documents/contracts/TXN-2024-008-contract.pdf"
-      },
-      "rewardTier": "Standard"
-    },
-    {
-      "transactionId": "TXN-2026-009",
-      "projectName": "FoodWaste Zero",
-      "date": "2026-09-05",
-      "amount": 30000,
-      "fundingType": "reward",
-      "rewardTier": "Supporter",
+      "rewardTier": "VR Classes Pass",
       "rewards": [
-        "Product discount voucher",
-        "Thank you certificate"
+        "6 months of VR classes"
       ],
       "status": "Confirmed",
       "payment": {
-        "method": "PayPal",
-        "transactionRef": "PP-2024-009-VWX234",
-        "paidAt": "2024-09-05T09:00:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-009.pdf"
-      },
-      "documents": [
-        {
-          "name": "Reward-Based Agreement",
-          "type": "contract",
-          "url": "/documents/contracts/TXN-2024-009-agreement.pdf",
-          "uploadedAt": "2024-09-05T09:15:00Z"
-        }
-      ],
-      "contract": {
-        "contractId": "CNT-2024-009",
-        "signedAt": "2024-09-05T09:30:00Z",
-        "status": "signed",
-        "url": "/documents/contracts/TXN-2024-009-contract.pdf"
-      }
-    },
-    {
-      "transactionId": "TXN-2026-010",
-      "projectName": "QuantumSecure",
-      "date": "2026-10-15",
-      "amount": 220000,
-      "fundingType": "reward",
-      "status": "Confirmed",
-      "payment": {
-        "method": "Bank Transfer",
-        "transactionRef": "BT-2024-010-YZA567",
-        "paidAt": "2024-10-15T11:00:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-010.pdf"
-      },
-      "documents": [
-        {
-          "name": "Pledge Agreement",
-          "type": "contract",
-          "url": "/documents/contracts/TXN-2024-010-agreement.pdf",
-          "uploadedAt": "2024-10-15T11:15:00Z"
-        }
-      ],
-      "contract": {
-        "contractId": "CNT-2024-010",
-        "signedAt": "2024-10-15T11:30:00Z",
-        "status": "signed",
-        "url": "/documents/contracts/TXN-2024-010-contract.pdf"
-      },
-      "rewardTier": "Early Bird"
-    },
-    {
-      "transactionId": "TXN-2026-011",
-      "projectName": "EduLearn VR",
-      "date": "2026-11-02",
-      "amount": 60000,
-      "fundingType": "reward",
-      "rewardTier": "Champion",
-      "status": "Confirmed",
-      "payment": {
-        "method": "Credit Card",
-        "transactionRef": "CC-2024-011-BCD890",
-        "paidAt": "2024-11-02T14:20:00Z",
-        "receiptUrl": "/documents/receipts/TXN-2024-011.pdf"
+        "method": "Click",
+        "transactionRef": "CL-2026-D83RT5",
+        "paidAt": "2026-04-02T13:10:00Z",
+        "receiptUrl": "/documents/receipts/TXN-D83RT5.pdf"
       },
       "documents": [
         {
           "name": "Crowdfunding Agreement",
           "type": "contract",
-          "url": "/documents/contracts/TXN-2024-011-agreement.pdf",
-          "uploadedAt": "2024-11-02T14:30:00Z"
+          "url": "/documents/contracts/TXN-D83RT5-agreement.pdf",
+          "uploadedAt": "2026-04-02T13:20:00Z"
         }
       ],
       "contract": {
-        "contractId": "CNT-2024-011",
-        "signedAt": "2024-11-02T14:45:00Z",
+        "contractId": "CNT-2026-005",
+        "signedAt": "2026-04-02T13:45:00Z",
         "status": "signed",
-        "url": "/documents/contracts/TXN-2024-011-contract.pdf"
+        "url": "/documents/contracts/TXN-D83RT5-contract.pdf"
       }
     },
     {
-      "transactionId": "TXN-2026-012",
+      "transactionId": "TXN-E51WK9",
       "projectName": "GreenMobility",
-      "date": "2026-12-01",
-      "amount": 40000,
+      "date": "2026-04-18",
+      "amount": 75000,
+      "fundingType": "reward",
+      "rewardTier": "Ride Pack",
+      "rewards": [
+        "100 free ride minutes"
+      ],
+      "status": "Confirmed",
+      "payment": {
+        "method": "Payme",
+        "transactionRef": "PM-2026-E51WK9",
+        "paidAt": "2026-04-18T11:20:00Z",
+        "receiptUrl": "/documents/receipts/TXN-E51WK9.pdf"
+      },
+      "documents": [
+        {
+          "name": "Reward-Based Agreement",
+          "type": "contract",
+          "url": "/documents/contracts/TXN-E51WK9-agreement.pdf",
+          "uploadedAt": "2026-04-18T11:30:00Z"
+        }
+      ],
+      "contract": {
+        "contractId": "CNT-2026-006",
+        "signedAt": "2026-04-18T12:00:00Z",
+        "status": "signed",
+        "url": "/documents/contracts/TXN-E51WK9-contract.pdf"
+      }
+    },
+    {
+      "transactionId": "TXN-F66NB2",
+      "projectName": "CraftUz Marketplace",
+      "date": "2026-05-01",
+      "amount": 120000,
       "fundingType": "reward",
       "rewardTier": "Early Bird",
       "rewards": [
-        "Early access to product",
-        "Limited edition badge"
+        "Early marketplace access",
+        "Artisan goods voucher"
       ],
-      "status": "Pending",
+      "status": "Confirmed",
       "payment": {
-        "method": "Credit Card",
-        "transactionRef": "CC-2024-012-EFG123",
-        "paidAt": null,
-        "receiptUrl": null
+        "method": "Click",
+        "transactionRef": "CL-2026-F66NB2",
+        "paidAt": "2026-05-01T09:40:00Z",
+        "receiptUrl": "/documents/receipts/TXN-F66NB2.pdf"
       },
-      "documents": [],
+      "documents": [
+        {
+          "name": "Crowdfunding Agreement",
+          "type": "contract",
+          "url": "/documents/contracts/TXN-F66NB2-agreement.pdf",
+          "uploadedAt": "2026-05-01T09:50:00Z"
+        }
+      ],
       "contract": {
-        "contractId": "CNT-2024-012",
-        "signedAt": null,
-        "status": "pending",
-        "url": null
+        "contractId": "CNT-2026-007",
+        "signedAt": "2026-05-01T10:15:00Z",
+        "status": "signed",
+        "url": "/documents/contracts/TXN-F66NB2-contract.pdf"
       }
     },
     {
-      "transactionId": "TXN-2026-013",
-      "projectName": "QuantumSecure",
-      "date": "2026-12-10",
-      "amount": 350000,
+      "transactionId": "TXN-G09ZD7",
+      "projectName": "TashkentEats",
+      "date": "2026-05-22",
+      "amount": 55000,
       "fundingType": "reward",
-      "status": "Pending",
+      "rewardTier": "Taster Box",
+      "rewards": [
+        "Curated taster box"
+      ],
+      "status": "Confirmed",
       "payment": {
-        "method": "Bank Transfer",
-        "transactionRef": null,
-        "paidAt": null,
-        "receiptUrl": null
+        "method": "Payme",
+        "transactionRef": "PM-2026-G09ZD7",
+        "paidAt": "2026-05-22T15:30:00Z",
+        "receiptUrl": "/documents/receipts/TXN-G09ZD7.pdf"
       },
-      "documents": [],
+      "documents": [
+        {
+          "name": "Reward-Based Agreement",
+          "type": "contract",
+          "url": "/documents/contracts/TXN-G09ZD7-agreement.pdf",
+          "uploadedAt": "2026-05-22T15:45:00Z"
+        }
+      ],
       "contract": {
-        "contractId": "CNT-2024-013",
-        "signedAt": null,
-        "status": "pending",
-        "url": null
+        "contractId": "CNT-2026-008",
+        "signedAt": "2026-05-22T16:00:00Z",
+        "status": "signed",
+        "url": "/documents/contracts/TXN-G09ZD7-contract.pdf"
+      }
+    },
+    {
+      "transactionId": "TXN-H73JM4",
+      "projectName": "UrbanFarm Boxes",
+      "date": "2026-05-12",
+      "amount": 90000,
+      "fundingType": "reward",
+      "rewardTier": "Starter Box",
+      "rewards": [
+        "Monthly produce starter box"
+      ],
+      "status": "Refunded",
+      "payment": {
+        "method": "Click",
+        "transactionRef": "CL-2026-H73JM4",
+        "paidAt": "2026-05-12T10:05:00Z",
+        "receiptUrl": "/documents/receipts/TXN-H73JM4.pdf"
       },
-      "rewardTier": "Early Bird"
+      "documents": [
+        {
+          "name": "Crowdfunding Agreement",
+          "type": "contract",
+          "url": "/documents/contracts/TXN-H73JM4-agreement.pdf",
+          "uploadedAt": "2026-05-12T10:15:00Z"
+        }
+      ],
+      "contract": {
+        "contractId": "CNT-2026-009",
+        "signedAt": "2026-05-12T10:30:00Z",
+        "status": "signed",
+        "url": "/documents/contracts/TXN-H73JM4-contract.pdf"
+      }
+    },
+    {
+      "transactionId": "TXN-J28QV6",
+      "projectName": "StreetArt Festival",
+      "date": "2026-04-20",
+      "amount": 60000,
+      "fundingType": "reward",
+      "rewardTier": "Festival Pass",
+      "rewards": [
+        "Two-day festival pass"
+      ],
+      "status": "Refunded",
+      "payment": {
+        "method": "Payme",
+        "transactionRef": "PM-2026-J28QV6",
+        "paidAt": "2026-04-20T12:25:00Z",
+        "receiptUrl": "/documents/receipts/TXN-J28QV6.pdf"
+      },
+      "documents": [
+        {
+          "name": "Crowdfunding Agreement",
+          "type": "contract",
+          "url": "/documents/contracts/TXN-J28QV6-agreement.pdf",
+          "uploadedAt": "2026-04-20T12:35:00Z"
+        }
+      ],
+      "contract": {
+        "contractId": "CNT-2026-010",
+        "signedAt": "2026-04-20T13:00:00Z",
+        "status": "signed",
+        "url": "/documents/contracts/TXN-J28QV6-contract.pdf"
+      }
     }
   ]
 }

@@ -35,3 +35,14 @@ export function formatNumber(value: number): string {
 export function formatPercentage(value: number, decimals: number = 0): string {
   return `${value.toFixed(decimals)}%`;
 }
+
+/**
+ * Formats an ISO date as a reward delivery month
+ * @param isoDate - ISO date string (e.g., "2026-10-01")
+ * @returns Month + year (e.g., "October 2026"); the raw string if unparseable
+ */
+export function formatDelivery(isoDate: string): string {
+  const date = new Date(`${isoDate}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return isoDate;
+  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+}

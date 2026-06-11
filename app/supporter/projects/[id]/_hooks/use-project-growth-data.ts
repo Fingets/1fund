@@ -18,9 +18,9 @@ function getProjectGrowthData(projectId: string): StartupGrowthData {
   const defaultData = STARTUP_GROWTH_DATA["ecotech-solutions"];
 
   // Find project to get its name/ID
-  const projects = projectsData as any[];
+  const projects = projectsData as { id: string; name: string }[];
   const project = projects.find(
-    (p: any) =>
+    (p) =>
       p.id === projectId ||
       p.name.toLowerCase().replace(/\s+/g, "-") === projectId,
   );

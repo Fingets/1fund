@@ -13,12 +13,14 @@ import type { Project } from "../../_types/project.types";
 interface ProjectHeaderProps {
   project: Project;
   tags: string[];
+  campaignEnded: boolean;
   onSupportClick: () => void;
 }
 
 export function ProjectHeader({
   project,
   tags,
+  campaignEnded,
   onSupportClick,
 }: ProjectHeaderProps) {
   return (
@@ -41,12 +43,18 @@ export function ProjectHeader({
             >
               Message Creator
             </Link>
-            <button
-              onClick={onSupportClick}
-              className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg whitespace-nowrap"
-            >
-              Support This Campaign
-            </button>
+            {campaignEnded ? (
+              <span className="border border-border bg-background text-muted px-6 py-3 text-sm font-normal rounded-lg whitespace-nowrap cursor-not-allowed">
+                Campaign Ended
+              </span>
+            ) : (
+              <button
+                onClick={onSupportClick}
+                className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg whitespace-nowrap"
+              >
+                Support This Campaign
+              </button>
+            )}
           </div>
           <AllOrNothingBadge />
         </div>

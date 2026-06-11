@@ -681,34 +681,133 @@ export const STARTUP_GROWTH_DATA: Record<string, StartupGrowthData> = {
     },
     videoURL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
   },
+  "samarkand-ceramics": {
+    monthlyGrowth: [
+      { month: "Jan", users: 180, revenue: 5200, customers: 24 },
+      { month: "Feb", users: 260, revenue: 6800, customers: 31 },
+      { month: "Mar", users: 340, revenue: 8100, customers: 42 },
+      { month: "Apr", users: 470, revenue: 9600, customers: 55 },
+      { month: "May", users: 640, revenue: 11900, customers: 73 },
+      { month: "Jun", users: 820, revenue: 14400, customers: 96 },
+    ],
+    financials: {
+      currentRevenue: 14400,
+      monthlyGrowthRate: 21.0,
+      burnRate: 6000,
+      runway: 24,
+      arr: 172800,
+      cac: 18,
+      ltv: 240,
+      churnRate: 1.2,
+    },
+    metrics: {
+      activeUsers: 820,
+      newUsersThisMonth: 180,
+      retentionRate: 91.0,
+      engagementRate: 74.5,
+      nps: 81,
+    },
+    milestones: [
+      { date: "2026-04-15", title: "Campaign Launched", status: "completed" },
+      { date: "2026-05-20", title: "All Reward Tiers Sold Out", status: "completed" },
+      { date: "2026-06-04", title: "Funded at 120% of Goal", status: "completed" },
+      { date: "2026-08-15", title: "New Kiln Installed", status: "pending" },
+      { date: "2026-09-30", title: "Backer Rewards Shipped", status: "pending" },
+      { date: "2026-11-30", title: "Showroom Opening", status: "pending" },
+    ],
+    team: [
+      {
+        name: "Dilnoza Rakhimova",
+        role: "Founder & Master Potter",
+        joined: "2024-02",
+        experience: "22 years",
+      },
+      {
+        name: "Bekzod Yusupov",
+        role: "Master Potter, Glazes",
+        joined: "2024-02",
+        experience: "18 years",
+      },
+      {
+        name: "Madina Tashkentova",
+        role: "Studio & Production Lead",
+        joined: "2024-09",
+        experience: "9 years",
+      },
+      {
+        name: "Aziz Karimov",
+        role: "Sales & Partnerships",
+        joined: "2025-03",
+        experience: "7 years",
+      },
+    ],
+    plans: [
+      {
+        quarter: "Q3 2026",
+        goals: [
+          "Install the new high-capacity kiln",
+          "Complete the first signature collection production run",
+          "Ship all sold-out reward tiers to 312 backers",
+          "Hire two additional apprentices",
+        ],
+        budget: 28000,
+      },
+      {
+        quarter: "Q4 2026",
+        goals: [
+          "Open the showroom near Registan",
+          "Sign standing orders with 5 restaurants and hotels",
+          "Launch the online catalog with batch provenance",
+        ],
+        budget: 22000,
+      },
+      {
+        quarter: "Q1 2027",
+        goals: [
+          "Launch the export collection with design retailers",
+          "Host monthly open-workshop days",
+          "Reach break-even on studio operations",
+        ],
+        budget: 18000,
+      },
+    ],
+    risks: [
+      {
+        type: "Operational",
+        level: "Medium",
+        description: "Hand production limits batch sizes; kiln scheduling is the bottleneck",
+      },
+      {
+        type: "Market",
+        level: "Low",
+        description: "Demand from tourism and hospitality consistently exceeds supply",
+      },
+      {
+        type: "Financial",
+        level: "Low",
+        description: "Campaign fully funded; low fixed costs and 24-month runway",
+      },
+    ],
+    market: {
+      size: "$1.2B",
+      growth: "12% CAGR",
+      position: "Leading heritage ceramics studio in the region",
+      competitors: 6,
+    },
+    videoURL: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  },
 };
 
 /**
- * Map numeric project IDs to slugs
+ * Map numeric project IDs to slugs (ids match mock/projects.json — EduLearn VR
+ * is id 7 and GreenMobility id 8 since the 4.1 renumbering)
  */
 export const PROJECT_ID_TO_SLUG_MAP: Record<string, string> = {
   "1": "ecotech-solutions",
   "2": "healthai-diagnostics",
   "3": "foodwaste-zero",
   "4": "quantumsecure",
-  "5": "edulearn-vr",
-  "6": "greenmobility",
+  "5": "samarkand-ceramics",
+  "7": "edulearn-vr",
+  "8": "greenmobility",
 };
-
-/**
- * Gets project tags for a project
- */
-export function getProjectTags(project: {
-  id: string;
-  category: string;
-}): string[] {
-  const tagsMap: Record<string, string[]> = {
-    "1": ["Clean Energy", "Technology", "Sustainability"],
-    "2": ["Healthcare", "AI", "Medical"],
-    "3": ["Social Impact", "Food", "Sustainability"],
-    "4": ["Cybersecurity", "Technology", "Enterprise"],
-    "5": ["Education", "Technology", "E-Learning"],
-    "6": ["Transportation", "Sustainability", "Technology"],
-  };
-  return tagsMap[project.id] || [project.category];
-}

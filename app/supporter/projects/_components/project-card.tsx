@@ -5,6 +5,7 @@
 
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { formatPercentage } from "@/utils/format";
@@ -17,6 +18,21 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, index }: ProjectCardProps) {
+  // Captured once on mount so render stays pure (react-hooks/purity)
+  const [now] = useState(() => Date.now());
+  const daysLeft = project.campaignEndDate
+    ? Math.max(
+        0,
+        Math.ceil(
+          (new Date(project.campaignEndDate).getTime() - now) /
+            (1000 * 60 * 60 * 24),
+        ),
+      )
+    : 0;
+  const campaignEnded = project.campaignEndDate
+    ? new Date(project.campaignEndDate).getTime() < now
+    : false;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -91,41 +107,34 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
           <div>
             <div className="text-xs text-muted mb-0.5">Days Left</div>
-            <div className="text-sm font-bold text-foreground">
-              {project.campaignEndDate
-                ? Math.max(
-                    0,
-                    Math.ceil(
-                      (new Date(project.campaignEndDate).getTime() -
-                        new Date().getTime()) /
-                        (1000 * 60 * 60 * 24),
-                    ),
-                  )
-                : 0}
-            </div>
+            <div className="text-sm font-bold text-foreground">{daysLeft}</div>
           </div>
         </div>
 
-        {/* Reward Preview */}
-        {(project.rewardPreview || project.rewardSlotsLeft != null) && (
-          <div className="space-y-0.5">
-            {project.rewardPreview && (
-              <p className="text-xs font-medium text-emerald-700">
-                {project.rewardPreview}
-              </p>
-            )}
-            {project.rewardSlotsLeft != null &&
-              (project.rewardSlotsLeft === 0 ? (
-                <p className="text-xs font-medium text-red-600">
-                  Limited rewards sold out
+        {/* Reward Preview (rewards can no longer be claimed once the campaign ends) */}
+        {campaignEnded ? (
+          <p className="text-xs font-medium text-muted">Campaign ended</p>
+        ) : (
+          (project.rewardPreview || project.rewardSlotsLeft != null) && (
+            <div className="space-y-0.5">
+              {project.rewardPreview && (
+                <p className="text-xs font-medium text-emerald-700">
+                  {project.rewardPreview}
                 </p>
-              ) : (
-                <p className="text-xs text-muted">
-                  {project.rewardSlotsLeft} reward slot
-                  {project.rewardSlotsLeft !== 1 ? "s" : ""} left
-                </p>
-              ))}
-          </div>
+              )}
+              {project.rewardSlotsLeft != null &&
+                (project.rewardSlotsLeft === 0 ? (
+                  <p className="text-xs font-medium text-red-600">
+                    Limited rewards sold out
+                  </p>
+                ) : (
+                  <p className="text-xs text-muted">
+                    {project.rewardSlotsLeft} limited reward slot
+                    {project.rewardSlotsLeft !== 1 ? "s" : ""} left
+                  </p>
+                ))}
+            </div>
+          )
         )}
 
         <AllOrNothingBadge variant="panel" />

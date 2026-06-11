@@ -33,15 +33,14 @@ import { useProjectData } from "../_hooks/use-projects-data";
 import { useProjectDetails } from "./_hooks/use-project-details";
 import { usePledge } from "./_hooks/use-pledge";
 import { useProjectGrowthData } from "./_hooks/use-project-growth-data";
+import type { Project } from "../_types/project.types";
 
 /**
  * Project Detail Page Component
  *
- * Minimal orchestration layer that:
- * 1. Fetches project data via custom hook
- * 2. Gets project details via custom hook
- * 3. Manages pledge state via custom hook
- * 4. Composes UI components
+ * Minimal orchestration layer that resolves the project from the route and
+ * renders the detail view (hooks live below the not-found guard so they run
+ * unconditionally — react-hooks/rules-of-hooks).
  */
 export default function ProjectDetail() {
   const params = useParams();
@@ -50,28 +49,37 @@ export default function ProjectDetail() {
   // Data layer
   const project = useProjectData(projectId);
 
-  // Early return if project not found
   if (!project) {
     return <ProjectNotFound />;
   }
 
+  return <ProjectDetailView project={project} />;
+}
+
+/**
+ * Project detail view — composes all detail sections for a resolved project:
+ * 1. Gets project details via custom hook
+ * 2. Manages pledge state via custom hook
+ * 3. Composes UI components
+ */
+function ProjectDetailView({ project }: { project: Project }) {
   // Project details (extended description, tags, etc.)
   const { extendedDescription, tags, details } = useProjectDetails(project);
 
   // Growth data (milestones, team, risks, plans, market)
-  const growthData = useProjectGrowthData(projectId);
+  const growthData = useProjectGrowthData(project.id);
 
   // Pledge state and logic
   const {
     pledgeAmount,
     setPledgeAmount,
     showPledgeModal,
-    setShowPledgeModal,
     pledgeStatus,
+    campaignEnded,
     handlePledge,
+    handleModalOpenChange,
     handleConfirmPledge,
     handleBackToAmountInput,
-    isPledgeDisabled,
   } = usePledge(project);
 
   return (
@@ -81,6 +89,7 @@ export default function ProjectDetail() {
         <ProjectHeader
           project={project}
           tags={tags}
+          campaignEnded={campaignEnded}
           onSupportClick={handlePledge}
         />
 
@@ -115,7 +124,7 @@ export default function ProjectDetail() {
       {/* Pledge Modal */}
       <PledgeModal
         open={showPledgeModal}
-        onOpenChange={setShowPledgeModal}
+        onOpenChange={handleModalOpenChange}
         project={project}
         pledgeAmount={pledgeAmount}
         onPledgeAmountChange={setPledgeAmount}

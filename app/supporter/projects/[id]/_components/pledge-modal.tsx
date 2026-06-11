@@ -9,6 +9,7 @@ import Modal from "@/components/ui/modal";
 import Loader from "@/components/ui/loader";
 import { formatCurrency } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
+import { parsePledgeAmount } from "../_utils/parse-pledge-amount";
 import type { Project, PledgeStatus } from "../../_types/project.types";
 
 interface PledgeModalProps {
@@ -32,10 +33,11 @@ export function PledgeModal({
   onConfirmPledge,
   onBackToAmountInput,
 }: PledgeModalProps) {
-  const isValidAmount = pledgeAmount && parseFloat(pledgeAmount) > 0;
-
   // Minimum pledge comes from the lowest reward tier
   const minimumPledge = project.minimumContribution || 0;
+
+  const parsedAmount = parsePledgeAmount(pledgeAmount);
+  const isValidAmount = parsedAmount !== null && parsedAmount >= minimumPledge;
 
   return (
     <Modal
@@ -68,9 +70,15 @@ export function PledgeModal({
                 </p>
               </div>
 
-              {pledgeAmount && !isValidAmount && (
+              {pledgeAmount && parsedAmount === null && (
                 <p className="text-sm text-red-500">
                   Please enter a valid pledge amount greater than 0.
+                </p>
+              )}
+              {parsedAmount !== null && parsedAmount < minimumPledge && (
+                <p className="text-sm text-red-500">
+                  The minimum pledge for this campaign is{" "}
+                  {formatCurrency(minimumPledge)}.
                 </p>
               )}
 
@@ -102,7 +110,7 @@ export function PledgeModal({
                 <div className="flex justify-between text-sm mb-2">
                   <span className="text-muted">Pledge Amount</span>
                   <span className="font-semibold text-foreground">
-                    {formatCurrency(parseFloat(pledgeAmount))}
+                    {formatCurrency(parsedAmount ?? 0)}
                   </span>
                 </div>
                 <div className="flex justify-between text-sm pt-2 border-t border-border">

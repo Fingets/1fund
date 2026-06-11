@@ -8,7 +8,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { formatCurrency } from "@/utils/format";
+import { formatCurrency, formatDelivery } from "@/utils/format";
 import type { PledgedReward, RewardStatus } from "../_types/rewards.types";
 
 const STATUS_STYLES: Record<RewardStatus, string> = {
@@ -17,12 +17,6 @@ const STATUS_STYLES: Record<RewardStatus, string> = {
   Shipped: "border-sky-200 bg-sky-50 text-sky-700",
   Delivered: "border-emerald-200 bg-emerald-50 text-emerald-700",
 };
-
-function formatDelivery(isoDate: string): string {
-  const date = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return isoDate;
-  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
-}
 
 interface RewardCardProps {
   reward: PledgedReward;

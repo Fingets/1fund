@@ -4,7 +4,7 @@
  */
 
 export type FundingType = "reward";
-export type TransactionStatus = "Confirmed" | "Pending" | "Failed";
+export type TransactionStatus = "Confirmed" | "Pending" | "Failed" | "Refunded";
 export type ContractStatus = "signed" | "pending" | "draft";
 export type DocumentType = "contract" | "terms" | "reward" | "report";
 

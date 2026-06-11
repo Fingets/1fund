@@ -15,11 +15,6 @@ export interface SupportActivityDataPoint {
   count: number;
 }
 
-export interface CategoryBreakdownItem {
-  category: string;
-  count: number;
-}
-
 export interface SupportedCampaign {
   id: string;
   projectName: string;
@@ -31,7 +26,6 @@ export interface SupportedCampaign {
 export interface SupporterDashboardData {
   summary: DashboardSummary;
   supportActivity: SupportActivityDataPoint[];
-  campaignsByCategory: CategoryBreakdownItem[];
   supportedCampaigns: SupportedCampaign[];
 }
 
