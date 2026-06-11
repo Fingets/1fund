@@ -88,7 +88,8 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 
 ## Milestone 5 — Full i18n UZ / RU / EN (≈4–6 days, after copy settles)
 
-- [ ] 5.1 Install `next-intl`, dictionary structure `messages/{uz,ru,en}.json`, locale provider in root layout, persisted choice.
+- [x] 5.1 Install `next-intl`, dictionary structure `messages/{uz,ru,en}.json`, locale provider in root layout, persisted choice. (done 11 Jun 2026)
+  *Done notes: next-intl 4.13 without i18n routing (no `[locale]` URL segment — fixed routes keep the client-side-auth architecture; pages stay static). Dictionary is per-feature fragments `messages/{en,uz,ru}/<area>.json` (13 areas, pre-registered in `messages/index.ts` → top-level namespaces like `useTranslations("landing.hero")`) rather than one file per locale — parallel extraction/translation and incremental native review work per-file. UZ/RU deep-merge over EN so untranslated keys fall back to English instead of throwing. `LocaleProvider` (root layout) reads the choice from localStorage key `locale` via `useSyncExternalStore` (default EN until UZ copy passes native review; no hydration mismatch; cross-tab sync; `<html lang>` kept in sync) and feeds `NextIntlClientProvider` (timeZone Asia/Tashkent); `useLocaleSelection()` exposes the setter for the 5.2 toggle.*
 - [ ] 5.2 Language toggle in landing navbar + both dashboard shells (UZ / RU / EN next to Login, per doc).
 - [ ] 5.3 Extract strings: landing → founder dashboard → supporter dashboard (this order).
 - [ ] 5.4 UZ + RU translations (native review before launch).

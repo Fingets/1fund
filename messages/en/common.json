@@ -1,0 +1,11 @@
+{
+  "brand": "1Fund",
+  "languages": {
+    "en": "English",
+    "uz": "O'zbekcha",
+    "ru": "Русский"
+  },
+  "languageToggle": {
+    "label": "Language"
+  }
+}
