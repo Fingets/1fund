@@ -194,11 +194,16 @@ into E1 if we want a cleaner launch surface.*
 
 ---
 
-## Phase E2 — Backend foundation 🔒 GATE: stack + hosting decision
+## Phase E2 — Backend foundation 🔒 GATE: Supabase project provisioned
 
-The big lift. Nothing here works on the current `fs`-to-disk mock. Decide the
-stack/host first (the mock layer is deliberately concentrated in `use-*-data.ts`
-hooks + `services/*` as the swap point).
+**Stack decided (11 Jun 2026): Supabase (Postgres + Auth + Storage) on Vercel.**
+The schema is designed (`supabase/migrations/0001_initial_schema.sql` — 17 tables,
+enums, triggers, RLS, a `campaign_stats` view) and the migration is sequenced into
+vertical slices in **`E2-PLAN.md`**. Remaining gate: provision the Supabase project
++ drop the keys into `.env.local`, then E2.0 (client + apply migration + seed) → E2.2
+(auth) → E2.1 (campaign reads) → E2.3 (campaign writes) → money/engagement/derived.
+The big lift. Nothing here works on the current `fs`-to-disk mock; the mock layer is
+deliberately concentrated in `use-*-data.ts` hooks + `services/*` as the swap point.
 
 - [ ] **E2.1 Real database + server/API.** Replace all 15 `mock/*.json` with a live
       DB behind a real API. Foundation for everything below.

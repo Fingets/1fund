@@ -1,0 +1,94 @@
+# E2 — Backend Foundation (Supabase) — Plan
+
+**Stack (decided 11 Jun 2026):** the app stays **Next.js**; data moves to
+**Supabase** — Postgres + Auth + Storage — hosted on **Vercel**. This phase
+replaces the `mock/*.json` layer, the fake `localStorage` auth, and the
+`fs`-writing `app/api/mock/**` routes with a real database.
+
+The full schema is in **`supabase/migrations/0001_initial_schema.sql`** (17
+tables + enums + triggers + RLS + a `campaign_stats` view). This doc is the
+*execution* roadmap: what to provision, how the swap is sequenced, and the
+reconciliation gotchas. It was derived from a mapping pass over every mock file
+and its consumers.
+
+---
+
+## The golden rule: the `use-*-data.ts` hooks are the swap point
+
+The codebase already concentrates data access in `_hooks/use-*-data.ts` (direct
+JSON imports) and `services/*` (mock API). E2 swaps each of those to a Supabase
+query **without touching the components that consume them**. We migrate one
+*vertical slice* at a time, seeding the DB from the same mock JSON so each slice
+is verifiable against known data.
+
+## Stored vs derived (do **not** create tables for derived values)
+
+Computed in views/queries over `campaigns` + `pledges`, never stored as truth:
+- `funds_raised`, `backers_count`, `progress` → the `campaign_stats` view.
+- `minimum_contribution` = MIN(tier amount); `reward_slots_left` = `quantity_limit − slots_taken`.
+- `days_left` = `deadline − now()`; campaign `active/successful/ended` display state (only `draft/submitted/cancelled` are stored lifecycle).
+- All dashboards + analytics (`founderDashboard`, `supporterDashboard`, `founderAnalytics`) → views/RPCs.
+- `recentlyFunded` ticker + `landing-stats` bar → live `COUNT`/`SUM` queries (drop the "illustrative" label from E1.6 once real).
+- Founder "Supporters" summary cards, referral totals → aggregates, not columns.
+
+**Oversell safety:** tiers store `slots_taken` (count-**up**) with a
+`CHECK (slots_taken <= quantity_limit)`; the pledge insert does an atomic guarded
+`UPDATE … slots_taken = slots_taken + 1` in the same transaction. (The mock's
+count-down `slotsLeft`, rewritten wholesale with no concurrency safety, is gone.)
+
+---
+
+## Migration sequence (lowest-risk first)
+
+- [ ] **E2.0 Foundation** — provision Supabase (below); `npm i @supabase/supabase-js @supabase/ssr`; create browser + server clients (`utils/supabase/{client,server}.ts`) + Next middleware for session refresh; apply `0001_initial_schema.sql`; write a **seed script** that loads the mock JSON into the tables (handling the reconciliations below).
+- [ ] **E2.2 Auth** *(do early — per-user data depends on it)* — replace `services/auth-service.ts` + the `/api/mock/auth/*` routes with `supabase.auth.signUp/signInWithPassword`; the `handle_new_user` trigger seeds `profiles` (role from signup metadata). Replace the `localStorage('auth')` gate in `{founder,supporter}-shell.tsx` with the Supabase session (+ server-side enforcement via middleware). Login/register read `role` from `profiles` to route. Persist consent (E1.1) as signup metadata.
+- [ ] **E2.1 Campaign reads** — swap `use-projects-data` (founder + supporter), the detail hooks (`use-project-details` — collapse its hardcoded per-id maps into `campaigns` columns), the public `/campaigns/[id]` data path, and the confirmation tier-match to Supabase. Founder/supporter now read the **same** `campaigns` tree (the build-time staleness caveat disappears).
+- [ ] **E2.3 Campaign writes** — the create wizard `handleSubmit` (today a no-op `setTimeout`) → `insert` into `campaigns` + bulk-insert `reward_tiers`/`milestones`/`team_members`; **build the missing edit page**; point `project-updates-service` + `reward-tiers-service` at real `insert`/`upsert` (the tiers PUT-replace becomes an upsert/diff so pledge FKs aren't orphaned). Move team/cover images from base64 data-URLs to **Supabase Storage** (`campaign-media` bucket).
+- [ ] **E2.x Money reads** — swap `rewards`/`history`/`supporters`/`confirmation` hooks to read seeded `pledges` + `transactions` + `refunds` + `payouts`. *(The real pledge **write** + the all-or-nothing settlement engine is **E3** — the schema already supports it via per-pledge status + the payouts/refunds tables.)*
+- [ ] **E2.x Engagement** — `referrals`, `notifications` (+ the first real writes: mark-as-read), `messages` (+ send-message write). These are direct-import reads today with no service layer.
+- [ ] **E2.x Derived surfaces** — dashboard/analytics views; live recently-funded + platform-stats queries.
+
+After each slice: `tsc` + `lint` + a live click-through, then tick the box. Keep
+the mock JSON around as the seed source until every slice is migrated.
+
+---
+
+## Reconciliations the seed script must handle
+
+1. **Two datasets, one campaign tree.** `projects.json` (supporter) and
+   `founderProjects.json` (founder) describe the *same* campaigns with divergent
+   fields (`shortDescription` vs `description`, `thumbnailURL` vs `images[]`,
+   `founder` string vs `team[]`). Merge into one `campaigns` row per id. IDs
+   differ: supporter has `1,2,3,4,5,7,8`; founder has only `1–5` → campaigns 7 &
+   8 get empty child tables. Also collapse the **hardcoded per-id maps** in
+   `use-project-details.ts` (full description, tags, problem/solution/market/
+   traction) into `campaigns` columns.
+2. **Founder identity.** The founder is only a display string today → map name →
+   a real `profiles` row and set `campaigns.owner_id`.
+3. **Tier slots.** `slotsLeft` → `slots_taken = quantity_limit − slotsLeft`.
+4. **Three pledge shapes → one row.** `supporterPledges` (portfolio),
+   `pledgeHistory` (transactions), `projectSupporters` (founder view) are
+   projections of one pledge fact; dedupe into `pledges` (+ `transactions` +
+   `refunds`). Assign `backer_id` (mock has none on the supporter side); pledges
+   7–10 have no `projectId` → map or drop.
+5. **Global notifications.** `notifications.json` has no owner → assign `user_id`
+   per row on seed.
+6. **USD-era money.** `users.json` `fundingGoal` / `min/maxInvestment` are
+   `$`-era seed values, not canonical UZS → clean, don't migrate verbatim.
+7. **Receipts/docs/contracts.** Static `/documents/*.pdf` paths with no real
+   files → Storage object paths or out of scope.
+
+---
+
+## What you need to provision (gate for E2.0)
+
+1. Supabase project under `khusniddin.akhmadjanov@gmail.com` (EU/Frankfurt region).
+2. `.env.local` with `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
+   `SUPABASE_SERVICE_ROLE_KEY` (service_role **only** in `.env.local`, never in chat).
+3. *(Optional)* Vercel CLI + the Supabase Marketplace integration to auto-sync env vars.
+
+Once that's in place: I apply the migration, write + run the seed, then start the
+**Auth** slice (E2.2) as the first working vertical.
+
+*Schema rationale + the full stored-vs-derived + swap-point map: see the
+`0001_initial_schema.sql` comments and the design notes that produced them.*
