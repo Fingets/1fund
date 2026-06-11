@@ -2,8 +2,10 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useTranslations } from "next-intl";
 
 export default function WhoWeAre() {
+  const t = useTranslations("landing.whoWeAre");
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -43,7 +45,7 @@ export default function WhoWeAre() {
               <div className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
                 <span className="text-base md:text-lg font-semibold text-foreground">
-                  Who we are
+                  {t("label")}
                 </span>
               </div>
 
@@ -53,8 +55,12 @@ export default function WhoWeAre() {
                   {/* Video placeholder - always visible */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-white text-center">
-                      <div className="text-3xl md:text-4xl mb-2">people</div>
-                      <div className="text-3xl md:text-4xl">business</div>
+                      <div className="text-3xl md:text-4xl mb-2">
+                        {t("videoLine1")}
+                      </div>
+                      <div className="text-3xl md:text-4xl">
+                        {t("videoLine2")}
+                      </div>
                     </div>
                   </div>
 
@@ -78,7 +84,7 @@ export default function WhoWeAre() {
                 {/* Video Title */}
                 <div className="mt-4 flex items-center justify-between">
                   <span className="text-base font-normal text-foreground">
-                    1Fund Showreel
+                    {t("videoTitle")}
                   </span>
                 </div>
               </div>
@@ -94,23 +100,16 @@ export default function WhoWeAre() {
             >
               {/* Heading */}
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
-                Connecting creators with supporters
+                {t("heading")}
               </h2>
 
               {/* Paragraphs */}
               <div className="space-y-4">
                 <p className="text-base md:text-lg text-foreground leading-relaxed">
-                  We bring together creative projects and the people who want to
-                  see them happen. Creators post campaigns with a funding goal
-                  and rewards; supporters back the ideas they believe in and
-                  receive exclusive rewards when campaigns succeed — across
-                  Uzbekistan and the CIS.
+                  {t("paragraph1")}
                 </p>
                 <p className="text-base md:text-lg text-foreground leading-relaxed">
-                  Every campaign is all-or-nothing: if it reaches its goal, the
-                  creator gets funded and delivers the rewards. If it doesn't,
-                  every supporter receives a full refund. Simple, transparent,
-                  and safe for both sides.
+                  {t("paragraph2")}
                 </p>
               </div>
 
@@ -120,7 +119,7 @@ export default function WhoWeAre() {
                 whileTap={{ scale: 0.98 }}
                 className="relative flex items-center gap-3 border border-[var(--foreground)] bg-transparent text-foreground px-8 py-4 text-sm font-normal hover:opacity-90 transition-opacity w-fit"
               >
-                <span className="relative z-10">About us</span>
+                <span className="relative z-10">{t("aboutUs")}</span>
                 <svg
                   width="16"
                   height="16"

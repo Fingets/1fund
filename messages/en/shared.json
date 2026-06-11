@@ -1,1 +1,63 @@
-{}
+{
+  "allOrNothingBadge": {
+    "label": "Safe pledge: 100% refund if goal not reached"
+  },
+  "comingSoon": {
+    "title": "Coming Soon",
+    "description": "This page is under construction. Check back later."
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you’re looking for doesn’t exist."
+  },
+  "dataEmpty": {
+    "title": "No data found",
+    "description": "We couldn’t find any records to display."
+  },
+  "dataTable": {
+    "noData": "No data available",
+    "showingResults": "Showing {from} to {to} of {total} results",
+    "pageOf": "Page {page} of {pageCount}"
+  },
+  "confirmationModal": {
+    "title": "Confirm",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "working": "Working..."
+  },
+  "modal": {
+    "close": "Close modal"
+  },
+  "shareMenu": {
+    "share": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied to clipboard",
+    "linkCopiedInstagram": "Link copied — paste it into your Instagram story or bio",
+    "copyFailed": "Could not copy the link"
+  },
+  "passwordInput": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
+  },
+  "passwordStrength": {
+    "levels": {
+      "weak": "Weak",
+      "fair": "Fair",
+      "good": "Good",
+      "strong": "Strong"
+    },
+    "checks": {
+      "length": "8+ characters",
+      "lowercase": "Lowercase",
+      "uppercase": "Uppercase",
+      "number": "Number",
+      "special": "Special character"
+    }
+  },
+  "dropdown": {
+    "openMenu": "Open menu"
+  },
+  "loader": {
+    "loading": "Loading"
+  }
+}

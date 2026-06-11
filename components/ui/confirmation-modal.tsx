@@ -1,6 +1,7 @@
 "use client";
 import { ReactNode, useEffect, useRef, useState, useId } from "react";
 import { createPortal } from "react-dom";
+import { useTranslations } from "next-intl";
 import { cn } from "@/utils/class-names";
 import ActionButton from "@/components/ui/action-button";
 import { Icon } from "@/utils/icon-mapping";
@@ -25,10 +26,10 @@ type ConfirmationModalProps = {
 
 export default function ConfirmationModal({
   open,
-  title = "Confirm",
+  title,
   description,
-  confirmText = "Confirm",
-  cancelText = "Cancel",
+  confirmText,
+  cancelText,
   onConfirm,
   onCancel,
   loading,
@@ -40,6 +41,8 @@ export default function ConfirmationModal({
   iconName,
   onOpenChange,
 }: ConfirmationModalProps) {
+  const t = useTranslations("shared.confirmationModal");
+  const resolvedTitle = title ?? t("title");
   const [mounted, setMounted] = useState(open);
   const [show, setShow] = useState(open);
   const closeTimer = useRef<number | null>(null);
@@ -127,20 +130,20 @@ export default function ConfirmationModal({
         }}
         role="dialog"
         aria-modal="true"
-        aria-labelledby={title ? titleId : undefined}
+        aria-labelledby={resolvedTitle ? titleId : undefined}
         tabIndex={-1}
         ref={panelRef}
       >
         <div className="flex items-center gap-3 border-b border-[var(--foreground)]/10 p-6 text-base font-medium">
           {iconName && <Icon name={iconName} size={18} />}
-          <div id={titleId}>{title}</div>
+          <div id={titleId}>{resolvedTitle}</div>
         </div>
         <div className="p-6 text-sm text-foreground/80">{description}</div>
         <div className="border-t border-[var(--foreground)]/10 p-6">
           {footer ?? (
             <div className="grid grid-cols-2 gap-3 w-full">
               <ActionButton
-                label={cancelText}
+                label={cancelText ?? t("cancel")}
                 variant="outline"
                 className="w-full justify-center"
                 onClick={() => {
@@ -150,7 +153,7 @@ export default function ConfirmationModal({
                 disabled={!!loading}
               />
               <ActionButton
-                label={loading ? "Working..." : confirmText}
+                label={loading ? t("working") : (confirmText ?? t("confirm"))}
                 className={cn("w-full justify-center", confirmClasses)}
                 onClick={onConfirm}
                 disabled={!!loading}

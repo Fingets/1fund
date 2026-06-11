@@ -2,67 +2,22 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { useTranslations } from "next-intl";
 
-type Step = {
-  title: string;
-  description: string;
-};
-
-const supporterSteps: Step[] = [
-  {
-    title: "Browse campaigns",
-    description:
-      "Discover ideas from local creators — tech, food, fashion, education, and more.",
-  },
-  {
-    title: "Pledge for a reward",
-    description:
-      "Pick a reward tier you like and pledge via Payme or Click. Your money is held securely until the campaign ends.",
-  },
-  {
-    title: "Campaign succeeds — you get your reward",
-    description:
-      "If the goal is reached by the deadline, the creator gets funded and delivers your reward.",
-  },
-  {
-    title: "Goal not reached — full refund",
-    description:
-      "If the campaign misses its goal, you get a 100% refund to your original payment method. Automatically.",
-  },
-];
-
-const creatorSteps: Step[] = [
-  {
-    title: "Verify your identity",
-    description:
-      "Pass a quick KYC check so supporters know your campaign is real.",
-  },
-  {
-    title: "Create your campaign",
-    description:
-      "Set a funding goal, build your reward tiers, and pick a deadline.",
-  },
-  {
-    title: "Get funded on success",
-    description:
-      "Reach your goal and receive the funds, minus a 5% platform fee. Miss it, and nobody pays anything.",
-  },
-  {
-    title: "Deliver your rewards",
-    description:
-      "Produce and ship the rewards, posting regular progress updates for your supporters.",
-  },
-];
+// Translation keys under landing.howItWorks.<journeyKey>.<stepKey>
+const STEP_KEYS = ["step1", "step2", "step3", "step4"] as const;
 
 function StepsColumn({
   label,
-  steps,
+  journeyKey,
   delay,
 }: {
   label: string;
-  steps: Step[];
+  journeyKey: "supporters" | "creators";
   delay: number;
 }) {
+  const t = useTranslations("landing.howItWorks");
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -73,9 +28,9 @@ function StepsColumn({
     >
       <h3 className="text-xl md:text-2xl font-bold text-foreground">{label}</h3>
       <ol className="space-y-6">
-        {steps.map((step, index) => (
+        {STEP_KEYS.map((stepKey, index) => (
           <motion.li
-            key={step.title}
+            key={stepKey}
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-50px" }}
@@ -87,10 +42,10 @@ function StepsColumn({
             </span>
             <div className="space-y-1">
               <h4 className="text-base md:text-lg font-semibold text-foreground">
-                {step.title}
+                {t(`${journeyKey}.${stepKey}.title`)}
               </h4>
               <p className="text-sm md:text-base text-muted leading-relaxed">
-                {step.description}
+                {t(`${journeyKey}.${stepKey}.description`)}
               </p>
             </div>
           </motion.li>
@@ -101,6 +56,7 @@ function StepsColumn({
 }
 
 export default function HowItWorks() {
+  const t = useTranslations("landing.howItWorks");
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -132,7 +88,7 @@ export default function HowItWorks() {
           >
             <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
             <span className="text-base md:text-lg font-semibold text-foreground">
-              How it works
+              {t("label")}
             </span>
           </motion.div>
 
@@ -143,7 +99,7 @@ export default function HowItWorks() {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-              From idea to funded — or your money back.
+              {t("heading")}
             </h2>
           </motion.div>
         </div>
@@ -155,13 +111,13 @@ export default function HowItWorks() {
         >
           <div className="grid md:grid-cols-2 gap-12 md:gap-16">
             <StepsColumn
-              label="For Supporters"
-              steps={supporterSteps}
+              label={t("supportersTitle")}
+              journeyKey="supporters"
               delay={0.1}
             />
             <StepsColumn
-              label="For Creators"
-              steps={creatorSteps}
+              label={t("creatorsTitle")}
+              journeyKey="creators"
               delay={0.2}
             />
           </div>
@@ -174,12 +130,11 @@ export default function HowItWorks() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-12 pt-8 border-t border-border text-center text-sm md:text-base text-muted"
           >
-            Every campaign is{" "}
+            {t("strip.prefix")}{" "}
             <span className="font-semibold text-foreground">
-              all-or-nothing
+              {t("strip.highlight")}
             </span>
-            : creators are only funded if the goal is reached — otherwise every
-            supporter is refunded in full.
+            {t("strip.suffix")}
           </motion.p>
         </motion.div>
       </div>

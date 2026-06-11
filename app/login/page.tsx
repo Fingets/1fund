@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
 import { login } from "@/services/auth-service";
@@ -11,6 +12,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function LoginPage() {
+  const t = useTranslations("auth.login");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
@@ -32,7 +34,7 @@ export default function LoginPage() {
         } else if (role === "supporter") {
           router.replace("/supporter/dashboard");
         }
-      } catch (e) {
+      } catch {
         localStorage.removeItem("auth");
       }
     }
@@ -42,15 +44,15 @@ export default function LoginPage() {
     const newErrors: { email?: string; password?: string } = {};
 
     if (!email) {
-      newErrors.email = "Email is required";
+      newErrors.email = t("validation.emailRequired");
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = "Please enter a valid email address";
+      newErrors.email = t("validation.emailInvalid");
     }
 
     if (!password) {
-      newErrors.password = "Password is required";
+      newErrors.password = t("validation.passwordRequired");
     } else if (password.length < 6) {
-      newErrors.password = "Password must be at least 6 characters";
+      newErrors.password = t("validation.passwordMinLength");
     }
 
     setErrors(newErrors);
@@ -75,7 +77,7 @@ export default function LoginPage() {
         localStorage.removeItem("rememberEmail");
       }
 
-      toast.success("Welcome back!");
+      toast.success(t("successToast"));
 
       const role = res.user?.role?.toLowerCase();
       if (role === "founder") {
@@ -85,9 +87,9 @@ export default function LoginPage() {
       } else {
         router.push("/");
       }
-    } catch (e: any) {
+    } catch (e) {
       const errorMessage =
-        e?.message || "Login failed. Please check your credentials.";
+        (e instanceof Error && e.message) || t("errorFallback");
       toast.error(errorMessage);
 
       if (
@@ -127,7 +129,7 @@ export default function LoginPage() {
           >
             <Image
               src="/images/hero.png"
-              alt="Login"
+              alt={t("imageAlt")}
               fill
               className="object-contain"
               priority
@@ -165,9 +167,9 @@ export default function LoginPage() {
           >
             <div className="mb-8">
               <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-                Welcome back
+                {t("title")}
               </h1>
-              <p className="text-muted">Sign in to your account to continue</p>
+              <p className="text-muted">{t("subtitle")}</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-5">
@@ -177,7 +179,7 @@ export default function LoginPage() {
                 transition={{ delay: 0.1 }}
               >
                 <Input
-                  label="Email"
+                  label={t("email.label")}
                   required
                   type="email"
                   value={email}
@@ -187,7 +189,7 @@ export default function LoginPage() {
                       setErrors({ ...errors, email: undefined });
                     }
                   }}
-                  placeholder="you@example.com"
+                  placeholder={t("email.placeholder")}
                   error={errors.email}
                 />
               </motion.div>
@@ -198,7 +200,7 @@ export default function LoginPage() {
                 transition={{ delay: 0.2 }}
               >
                 <PasswordInput
-                  label="Password"
+                  label={t("password.label")}
                   required
                   value={password}
                   onChange={(value) => {
@@ -207,7 +209,7 @@ export default function LoginPage() {
                       setErrors({ ...errors, password: undefined });
                     }
                   }}
-                  placeholder="Enter your password"
+                  placeholder={t("password.placeholder")}
                   error={errors.password}
                 />
               </motion.div>
@@ -226,17 +228,15 @@ export default function LoginPage() {
                     className="w-4 h-4 rounded border-border text-foreground focus:ring-[var(--foreground)] focus:ring-offset-0 cursor-pointer"
                   />
                   <span className="text-sm text-muted group-hover:text-foreground transition-colors">
-                    Remember me
+                    {t("rememberMe")}
                   </span>
                 </label>
                 <button
                   type="button"
-                  onClick={() =>
-                    toast.info("Password reset feature coming soon!")
-                  }
+                  onClick={() => toast.info(t("forgotPasswordToast"))}
                   className="text-sm text-foreground hover:underline"
                 >
-                  Forgot password?
+                  {t("forgotPassword")}
                 </button>
               </motion.div>
 
@@ -253,7 +253,7 @@ export default function LoginPage() {
                   className="relative w-full border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="relative z-10">
-                    {loading ? "Signing in..." : "Sign in"}
+                    {loading ? t("submitting") : t("submit")}
                   </span>
                   {/* Double outline effect */}
                   <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
@@ -267,12 +267,12 @@ export default function LoginPage() {
                 className="text-center pt-4"
               >
                 <p className="text-sm text-muted">
-                  Don't have an account?{" "}
+                  {t("noAccount")}{" "}
                   <Link
                     href="/register"
                     className="text-foreground font-medium hover:underline"
                   >
-                    Create account
+                    {t("createAccountLink")}
                   </Link>
                 </p>
               </motion.div>

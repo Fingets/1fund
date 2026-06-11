@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { Input } from "./form-controls";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -27,6 +28,7 @@ export function PasswordInput({
   className,
   disabled,
 }: PasswordInputProps) {
+  const t = useTranslations("shared.passwordInput");
   const [showPassword, setShowPassword] = useState(false);
 
   return (
@@ -47,7 +49,7 @@ export function PasswordInput({
               type="button"
               onClick={() => setShowPassword(!showPassword)}
               className="flex items-center justify-center p-1 hover:opacity-70 transition-opacity"
-              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-label={showPassword ? t("hidePassword") : t("showPassword")}
             >
               {showPassword ? (
                 <EyeOff size={20} className="text-muted" />

@@ -1,11 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { PLATFORM_STATS } from "@/constants/landing-stats";
 
 export default function StatsBar() {
+  const t = useTranslations("landing.stats");
+
   return (
-    <section className="bg-background" aria-label="Platform statistics">
+    <section className="bg-background" aria-label={t("ariaLabel")}>
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -17,7 +20,7 @@ export default function StatsBar() {
           <dl className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
             {PLATFORM_STATS.map((stat, index) => (
               <motion.div
-                key={stat.label}
+                key={stat.labelKey}
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -27,7 +30,7 @@ export default function StatsBar() {
                 {/* flex-col-reverse keeps the value visually on top while the
                     dt precedes its dd in the DOM, as the dl content model requires */}
                 <dt className="text-sm md:text-base text-[var(--background)]/70">
-                  {stat.label}
+                  {t(stat.labelKey)}
                 </dt>
                 <dd className="text-3xl md:text-2xl lg:text-4xl font-bold text-[var(--background)] mb-2">
                   {stat.value}

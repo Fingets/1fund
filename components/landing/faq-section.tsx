@@ -7,47 +7,21 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
+import { useTranslations } from "next-intl";
 import AnimatedText from "@/components/ui/animated-text";
 
-type FAQItem = {
-  question: string;
-  answer: string;
-};
-
-const faqs: FAQItem[] = [
-  {
-    question: "How does the platform work?",
-    answer:
-      "Creators post campaigns with a funding goal, a deadline, and reward tiers. You browse campaigns, choose a reward tier you like, and pledge via Payme or Click. If the campaign reaches its goal, the creator gets funded and delivers your reward. If it doesn't, you receive a full refund — automatically.",
-  },
-  {
-    question: "Is my pledge safe?",
-    answer:
-      "Yes. Your money is held securely until the campaign ends. Every campaign is all-or-nothing: funds are only released to the creator if the goal is reached. We also verify the identity of every creator before their campaign goes live.",
-  },
-  {
-    question: "What if a campaign doesn't reach its goal?",
-    answer:
-      "You get a 100% refund. With our all-or-nothing model, the creator receives nothing unless the campaign reaches its full goal by the deadline — so there is no risk of a half-funded project that can't deliver. Refunds are processed automatically to your original payment method.",
-  },
-  {
-    question: "How are creators verified?",
-    answer:
-      "All creators go through identity verification (KYC) and campaign review before going live. We check that the project is real, the rewards are deliverable, and the creator is who they say they are. Only verified creators can launch campaigns on 1Fund.",
-  },
-  {
-    question: "What fees do you charge?",
-    answer:
-      "Supporters pay a small +2% payment processing fee on top of their pledge. Creators pay a 5% platform fee — and only if their campaign succeeds. If a campaign doesn't reach its goal, nobody pays anything.",
-  },
-  {
-    question: "When do I receive my reward?",
-    answer:
-      "Each reward tier shows an estimated delivery date set by the creator. After a successful campaign, creators post regular updates on production and delivery progress, and you can message them directly. If a reward is significantly delayed, our support team is there to help.",
-  },
-];
+// Question/answer copy lives under landing.faq.items.<key>
+const FAQ_KEYS = [
+  "howItWorks",
+  "pledgeSafety",
+  "missedGoal",
+  "verification",
+  "fees",
+  "rewardDelivery",
+] as const;
 
 export default function FAQSection() {
+  const t = useTranslations("landing.faq");
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [animationKeys, setAnimationKeys] = useState<Record<number, number>>(
     {},
@@ -93,7 +67,7 @@ export default function FAQSection() {
             <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
             <span className="text-base md:text-lg font-semibold text-foreground">
               <AnimatedText
-                text="FAQ"
+                text={t("label")}
                 splitBy="characters"
                 delay={0}
                 stagger={0.1}
@@ -105,7 +79,7 @@ export default function FAQSection() {
           <div>
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
               <AnimatedText
-                text="Everything about backing a campaign on 1Fund."
+                text={t("heading")}
                 splitBy="words"
                 delay={0.2}
                 stagger={0.05}
@@ -116,9 +90,9 @@ export default function FAQSection() {
 
         {/* FAQ Items */}
         <div className="space-y-2">
-          {faqs.map((faq, index) => (
+          {FAQ_KEYS.map((faqKey, index) => (
             <motion.div
-              key={index}
+              key={faqKey}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
@@ -134,7 +108,7 @@ export default function FAQSection() {
               >
                 <h3 className="text-base md:text-lg font-normal text-foreground flex-1">
                   <AnimatedText
-                    text={faq.question}
+                    text={t(`items.${faqKey}.question`)}
                     splitBy="words"
                     delay={index * 0.05}
                     stagger={0.02}
@@ -177,7 +151,7 @@ export default function FAQSection() {
                     <div className="px-6 md:px-8 pb-6 md:pb-8 pt-0">
                       <p className="text-base text-foreground leading-relaxed">
                         <AnimatedText
-                          text={faq.answer}
+                          text={t(`items.${faqKey}.answer`)}
                           splitBy="words"
                           delay={0.1}
                           stagger={0.03}

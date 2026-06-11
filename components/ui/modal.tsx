@@ -1,6 +1,7 @@
 "use client";
 import { ReactNode, useEffect, useRef, useState, useId } from "react";
 import { createPortal } from "react-dom";
+import { useTranslations } from "next-intl";
 import { cn } from "@/utils/class-names";
 import { X } from "lucide-react";
 
@@ -29,6 +30,7 @@ export default function Modal({
   overlay = true,
   showCloseButton = true,
 }: ModalProps) {
+  const t = useTranslations("shared.modal");
   const [mounted, setMounted] = useState(open);
   const [show, setShow] = useState(open);
   const closeTimer = useRef<number | null>(null);
@@ -137,7 +139,7 @@ export default function Modal({
               <button
                 onClick={handleClose}
                 className="flex-shrink-0 p-2 hover:bg-background rounded-lg transition-colors text-foreground/60 hover:text-foreground"
-                aria-label="Close modal"
+                aria-label={t("close")}
               >
                 <X size={20} />
               </button>

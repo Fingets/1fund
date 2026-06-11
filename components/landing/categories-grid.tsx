@@ -11,11 +11,23 @@ import {
   Palette,
   type LucideIcon,
 } from "lucide-react";
+import { useTranslations } from "next-intl";
 import projectsData from "@/mock/projects.json";
 import {
   PROJECT_CATEGORIES,
   type ProjectCategory,
 } from "@/constants/categories";
+
+// Display-only translation keys for the canonical category values; the
+// underlying values stay untouched (they're used in links and filters).
+const CATEGORY_KEYS: Record<ProjectCategory, string> = {
+  Tech: "tech",
+  "Food & Drink": "foodDrink",
+  Fashion: "fashion",
+  Education: "education",
+  "Social Impact": "socialImpact",
+  Creative: "creative",
+};
 
 // Presentational metadata for each canonical category
 const categoryMeta: Record<
@@ -59,6 +71,8 @@ const itemVariants = {
 };
 
 export default function CategoriesGrid() {
+  const t = useTranslations("landing.categories");
+
   // Live campaign counts from the same mock data the browse page uses
   const campaignCounts = (projectsData as { category?: string }[]).reduce(
     (counts, project) => {
@@ -84,7 +98,7 @@ export default function CategoriesGrid() {
           >
             <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
             <span className="text-base md:text-lg font-semibold text-foreground">
-              Categories
+              {t("label")}
             </span>
           </motion.div>
 
@@ -95,7 +109,7 @@ export default function CategoriesGrid() {
             transition={{ duration: 0.6, delay: 0.1 }}
           >
             <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-              Find campaigns you care about.
+              {t("heading")}
             </h2>
           </motion.div>
         </div>
@@ -132,12 +146,12 @@ export default function CategoriesGrid() {
                         <CategoryIcon size={24} className="text-foreground" />
                       </div>
                       <h3 className="font-semibold text-sm md:text-base text-foreground">
-                        {category}
+                        {t(`names.${CATEGORY_KEYS[category]}`)}
                       </h3>
                       <p className="text-xs text-muted">
                         {count > 0
-                          ? `${count} campaign${count !== 1 ? "s" : ""}`
-                          : "Explore"}
+                          ? t("campaignCount", { count })
+                          : t("explore")}
                       </p>
                     </div>
                   </motion.div>

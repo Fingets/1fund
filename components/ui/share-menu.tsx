@@ -8,14 +8,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import {
-  Share2,
-  Link2,
-  Send,
-  MessageCircle,
-  Instagram,
-} from "lucide-react";
+import { Share2, Link2, Send, MessageCircle, Instagram } from "lucide-react";
 import { cn } from "@/utils/class-names";
 
 interface ShareMenuProps {
@@ -27,6 +22,7 @@ interface ShareMenuProps {
 }
 
 export function ShareMenu({ path, title, className }: ShareMenuProps) {
+  const t = useTranslations("shared.shareMenu");
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
@@ -34,7 +30,11 @@ export function ShareMenu({ path, title, className }: ShareMenuProps) {
     if (!open) return;
     const onDoc = (e: MouseEvent) => {
       const target = e.target as Node | null;
-      if (containerRef.current && target && !containerRef.current.contains(target)) {
+      if (
+        containerRef.current &&
+        target &&
+        !containerRef.current.contains(target)
+      ) {
         setOpen(false);
       }
     };
@@ -54,13 +54,9 @@ export function ShareMenu({ path, title, className }: ShareMenuProps) {
   const copyLink = async (instagramHint = false) => {
     try {
       await navigator.clipboard.writeText(getFullUrl());
-      toast.success(
-        instagramHint
-          ? "Link copied — paste it into your Instagram story or bio"
-          : "Link copied to clipboard",
-      );
+      toast.success(instagramHint ? t("linkCopiedInstagram") : t("linkCopied"));
     } catch {
-      toast.error("Could not copy the link");
+      toast.error(t("copyFailed"));
     }
   };
 
@@ -70,7 +66,7 @@ export function ShareMenu({ path, title, className }: ShareMenuProps) {
 
   const items = [
     {
-      label: "Copy link",
+      label: t("copyLink"),
       icon: Link2,
       onSelect: () => copyLink(),
     },
@@ -107,7 +103,7 @@ export function ShareMenu({ path, title, className }: ShareMenuProps) {
         className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors flex items-center gap-2"
       >
         <Share2 size={18} />
-        <span>Share</span>
+        <span>{t("share")}</span>
       </button>
 
       {open && (

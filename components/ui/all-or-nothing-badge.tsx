@@ -8,7 +8,10 @@
  * a flat full-width box with a top-aligned icon instead of a tall pill.
  */
 
+"use client";
+
 import { Check } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { cn } from "@/utils/class-names";
 
 interface AllOrNothingBadgeProps {
@@ -20,6 +23,7 @@ export function AllOrNothingBadge({
   className,
   variant = "pill",
 }: AllOrNothingBadgeProps) {
+  const t = useTranslations("shared.allOrNothingBadge");
   return (
     <span
       className={cn(
@@ -37,7 +41,7 @@ export function AllOrNothingBadge({
         aria-hidden="true"
         className={cn("flex-shrink-0", variant === "panel" && "mt-0.5")}
       />
-      Safe pledge: 100% refund if goal not reached
+      {t("label")}
     </span>
   );
 }

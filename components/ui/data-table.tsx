@@ -12,6 +12,7 @@ import {
   SortingState,
   ColumnFiltersState,
 } from "@tanstack/react-table";
+import { useTranslations } from "next-intl";
 import Dropdown from "@/components/ui/dropdown";
 import { Icon } from "@/utils/icon-mapping";
 import { cn } from "@/utils/class-names";
@@ -40,6 +41,7 @@ export default function DataTable<TData>({
   selectable = false,
   rowMenu,
 }: DataTableProps<TData>) {
+  const t = useTranslations("shared.dataTable");
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [globalFilter, setGlobalFilter] = useState("");
@@ -175,7 +177,7 @@ export default function DataTable<TData>({
                   colSpan={composedColumns.length}
                   className="px-4 py-8 text-center text-foreground/50"
                 >
-                  No data available
+                  {t("noData")}
                 </td>
               </tr>
             ) : (
@@ -225,12 +227,14 @@ export default function DataTable<TData>({
       {showPagination && (
         <div className="flex items-center justify-between">
           <div className="text-sm text-foreground/70">
-            Showing {table.getState().pagination.pageIndex * pageSize + 1} to{" "}
-            {Math.min(
-              (table.getState().pagination.pageIndex + 1) * pageSize,
-              table.getFilteredRowModel().rows.length,
-            )}{" "}
-            of {table.getFilteredRowModel().rows.length} results
+            {t("showingResults", {
+              from: table.getState().pagination.pageIndex * pageSize + 1,
+              to: Math.min(
+                (table.getState().pagination.pageIndex + 1) * pageSize,
+                table.getFilteredRowModel().rows.length,
+              ),
+              total: table.getFilteredRowModel().rows.length,
+            })}
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -248,8 +252,10 @@ export default function DataTable<TData>({
               {"<"}
             </button>
             <span className="text-sm">
-              Page {table.getState().pagination.pageIndex + 1} of{" "}
-              {table.getPageCount()}
+              {t("pageOf", {
+                page: table.getState().pagination.pageIndex + 1,
+                pageCount: table.getPageCount(),
+              })}
             </span>
             <button
               onClick={() => table.nextPage()}

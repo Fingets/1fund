@@ -4,6 +4,7 @@ import projectsData from "@/mock/projects.json";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useRef } from "react";
+import { useTranslations } from "next-intl";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 
 type Project = {
@@ -212,6 +213,12 @@ const getProjectTags = (project: Project): string[] => {
   return project.tags || [];
 };
 
+// Display-only translation keys for fundingType data values (the underlying
+// value stays untouched); unknown values fall back to the raw transform.
+const FUNDING_TYPE_KEYS: Record<string, string> = {
+  reward: "fundingType.reward",
+};
+
 // Extended descriptions for projects
 const getExtendedDescription = (project: Project): string => {
   const descriptions: Record<string, string> = {
@@ -230,6 +237,7 @@ const getExtendedDescription = (project: Project): string => {
 };
 
 export default function FeaturedStartups() {
+  const t = useTranslations("landing.featured");
   const router = useRouter();
   const projects = projectsData as Project[];
   const sectionRef = useRef<HTMLElement>(null);
@@ -279,7 +287,7 @@ export default function FeaturedStartups() {
             >
               <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
               <span className="text-base md:text-lg font-semibold text-foreground">
-                Featured Campaigns
+                {t("label")}
               </span>
             </motion.div>
 
@@ -291,7 +299,7 @@ export default function FeaturedStartups() {
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-                Local ideas, backed by people like you.
+                {t("heading")}
               </h2>
             </motion.div>
           </div>
@@ -350,7 +358,9 @@ export default function FeaturedStartups() {
                         <div className="flex items-center gap-2">
                           <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
                           <span className="text-sm font-normal text-foreground capitalize">
-                            {project.fundingType.replace("-", " ")}
+                            {FUNDING_TYPE_KEYS[project.fundingType]
+                              ? t(FUNDING_TYPE_KEYS[project.fundingType])
+                              : project.fundingType.replace("-", " ")}
                           </span>
                         </div>
 
@@ -370,9 +380,15 @@ export default function FeaturedStartups() {
                         {/* Funding Progress */}
                         <div className="space-y-3">
                           <div className="flex items-center justify-between text-sm font-medium text-foreground">
-                            <span>{project.progress}% funded</span>
                             <span>
-                              {getDaysLeft(project.campaignEndDate)} days left
+                              {t("percentFunded", {
+                                progress: project.progress,
+                              })}
+                            </span>
+                            <span>
+                              {t("daysLeft", {
+                                count: getDaysLeft(project.campaignEndDate),
+                              })}
                             </span>
                           </div>
                           <div className="h-2.5 w-full rounded-full bg-background border border-border overflow-hidden">
@@ -385,10 +401,16 @@ export default function FeaturedStartups() {
                           </div>
                           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted">
                             <span>
-                              Goal: {formatCurrency(project.fundingGoal)}
+                              {t("goal", {
+                                goal: formatCurrency(project.fundingGoal),
+                              })}
                             </span>
                             {typeof project.backersCount === "number" && (
-                              <span>{project.backersCount} supporters</span>
+                              <span>
+                                {t("supportersCount", {
+                                  count: project.backersCount,
+                                })}
+                              </span>
                             )}
                           </div>
                           {project.rewardPreview && (
@@ -430,7 +452,7 @@ export default function FeaturedStartups() {
                 whileTap={{ scale: 0.98 }}
                 className="relative border border-[var(--foreground)] bg-transparent text-foreground px-8 py-3 text-sm font-normal hover:opacity-90 transition-opacity"
               >
-                <span className="relative z-10">See all campaigns</span>
+                <span className="relative z-10">{t("seeAll")}</span>
                 {/* Double outline effect */}
                 <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
               </motion.button>

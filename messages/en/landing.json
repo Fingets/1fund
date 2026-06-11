@@ -1,1 +1,226 @@
-{}
+{
+  "navbar": {
+    "links": {
+      "campaigns": "Campaigns",
+      "howItWorks": "How It Works",
+      "about": "About",
+      "faq": "FAQ"
+    },
+    "login": "Login",
+    "browseCampaigns": "Browse Campaigns",
+    "startCampaign": "Start a Campaign",
+    "toggleMenu": "Toggle menu"
+  },
+  "hero": {
+    "titleLine1": "Back local ideas.",
+    "titleLine2": "Get rewarded.",
+    "subtitle": "1Fund is Uzbekistan’s crowdfunding marketplace. Support local projects and get exclusive rewards in return.",
+    "browseCampaigns": "Browse Campaigns",
+    "startCampaign": "Start a Campaign"
+  },
+  "whoWeAre": {
+    "label": "Who we are",
+    "videoLine1": "people",
+    "videoLine2": "business",
+    "videoTitle": "1Fund Showreel",
+    "heading": "Connecting creators with supporters",
+    "paragraph1": "We bring together creative projects and the people who want to see them happen. Creators post campaigns with a funding goal and rewards; supporters back the ideas they believe in and receive exclusive rewards when campaigns succeed — across Uzbekistan and the CIS.",
+    "paragraph2": "Every campaign is all-or-nothing: if it reaches its goal, the creator gets funded and delivers the rewards. If it doesn’t, every supporter receives a full refund. Simple, transparent, and safe for both sides.",
+    "aboutUs": "About us"
+  },
+  "howItWorks": {
+    "label": "How it works",
+    "heading": "From idea to funded — or your money back.",
+    "supportersTitle": "For Supporters",
+    "creatorsTitle": "For Creators",
+    "supporters": {
+      "step1": {
+        "title": "Browse campaigns",
+        "description": "Discover ideas from local creators — tech, food, fashion, education, and more."
+      },
+      "step2": {
+        "title": "Pledge for a reward",
+        "description": "Pick a reward tier you like and pledge via Payme or Click. Your money is held securely until the campaign ends."
+      },
+      "step3": {
+        "title": "Campaign succeeds — you get your reward",
+        "description": "If the goal is reached by the deadline, the creator gets funded and delivers your reward."
+      },
+      "step4": {
+        "title": "Goal not reached — full refund",
+        "description": "If the campaign misses its goal, you get a 100% refund to your original payment method. Automatically."
+      }
+    },
+    "creators": {
+      "step1": {
+        "title": "Verify your identity",
+        "description": "Pass a quick KYC check so supporters know your campaign is real."
+      },
+      "step2": {
+        "title": "Create your campaign",
+        "description": "Set a funding goal, build your reward tiers, and pick a deadline."
+      },
+      "step3": {
+        "title": "Get funded on success",
+        "description": "Reach your goal and receive the funds, minus a 5% platform fee. Miss it, and nobody pays anything."
+      },
+      "step4": {
+        "title": "Deliver your rewards",
+        "description": "Produce and ship the rewards, posting regular progress updates for your supporters."
+      }
+    },
+    "strip": {
+      "prefix": "Every campaign is",
+      "highlight": "all-or-nothing",
+      "suffix": ": creators are only funded if the goal is reached — otherwise every supporter is refunded in full."
+    }
+  },
+  "stats": {
+    "ariaLabel": "Platform statistics",
+    "campaignsFunded": "campaigns funded",
+    "raisedForLocalIdeas": "raised for local ideas",
+    "supporters": "supporters"
+  },
+  "whyChooseUs": {
+    "label": "Why Choose Us",
+    "heading": "Built for Creators and Supporters in Uzbekistan",
+    "features": {
+      "secure": {
+        "title": "Secure & Verified",
+        "description": "Your funds are safely held in escrow, with verified campaigns and creators you can trust."
+      },
+      "shariah": {
+        "title": "Shariah-Compliant",
+        "description": "Fully aligned with Islamic finance principles and ethical funding standards."
+      },
+      "payments": {
+        "title": "Local & CIS Payments",
+        "description": "Pay easily via Payme, Click, Uzcard, Humo, Kaspi, and MIR."
+      },
+      "language": {
+        "title": "Multi-language",
+        "description": "Available in Uzbek, Russian, and English for wider accessibility."
+      },
+      "projects": {
+        "title": "For All Projects",
+        "description": "Open to startups, SMEs, and social impact projects of all sizes."
+      }
+    }
+  },
+  "featured": {
+    "label": "Featured Campaigns",
+    "heading": "Local ideas, backed by people like you.",
+    "fundingType": {
+      "reward": "reward"
+    },
+    "percentFunded": "{progress}% funded",
+    "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+    "goal": "Goal: {goal}",
+    "supportersCount": "{count, plural, one {# supporter} other {# supporters}}",
+    "seeAll": "See all campaigns"
+  },
+  "categories": {
+    "label": "Categories",
+    "heading": "Find campaigns you care about.",
+    "names": {
+      "tech": "Tech",
+      "foodDrink": "Food & Drink",
+      "fashion": "Fashion",
+      "education": "Education",
+      "socialImpact": "Social Impact",
+      "creative": "Creative"
+    },
+    "campaignCount": "{count, plural, one {# campaign} other {# campaigns}}",
+    "explore": "Explore"
+  },
+  "testimonials": {
+    "label": "Testimonials",
+    "heading": "Hear from creators and supporters who found success on our platform.",
+    "roles": {
+      "supporter": "Supporter",
+      "creator": "Creator"
+    },
+    "items": {
+      "1": {
+        "name": "Jasur T.",
+        "feedback": "I supported a local tech startup for 150,000 UZS and received their product 2 months before it hit stores. The full refund guarantee gave me the confidence to try crowdfunding for the first time."
+      },
+      "2": {
+        "name": "Nodira K.",
+        "feedback": "Backing FoodWaste Zero was so easy — I paid with Payme in under a minute. When the campaign reached its goal, I got my reward exactly when promised, and the creator posted updates every week."
+      },
+      "3": {
+        "name": "Алишер М.",
+        "feedback": "We raised 10,000,000 UZS from nearly 900 supporters. The platform handled payments and verification so we could focus on building. We only paid the fee after our campaign succeeded."
+      },
+      "4": {
+        "name": "Зарина У.",
+        "feedback": "My pledge came with 6 months of VR classes for my kids. Watching the campaign hit its goal felt like being part of something — and the all-or-nothing model means there is zero risk."
+      },
+      "5": {
+        "name": "Bekzod R.",
+        "feedback": "1Fund let us test demand before committing to production. Our supporters pre-ordered ride minutes, and the campaign page made it simple to share everything on Telegram."
+      }
+    }
+  },
+  "cta": {
+    "label": "For creators",
+    "heading": "Have a product idea? Fund it with 1Fund.",
+    "body": "Set a funding goal, build reward tiers, and pick a deadline. If your community backs you, you get funded — no loans, no equity given away. If the goal isn’t reached, nobody pays anything.",
+    "startCampaign": "Start a Campaign"
+  },
+  "faq": {
+    "label": "FAQ",
+    "heading": "Everything about backing a campaign on 1Fund.",
+    "items": {
+      "howItWorks": {
+        "question": "How does the platform work?",
+        "answer": "Creators post campaigns with a funding goal, a deadline, and reward tiers. You browse campaigns, choose a reward tier you like, and pledge via Payme or Click. If the campaign reaches its goal, the creator gets funded and delivers your reward. If it doesn’t, you receive a full refund — automatically."
+      },
+      "pledgeSafety": {
+        "question": "Is my pledge safe?",
+        "answer": "Yes. Your money is held securely until the campaign ends. Every campaign is all-or-nothing: funds are only released to the creator if the goal is reached. We also verify the identity of every creator before their campaign goes live."
+      },
+      "missedGoal": {
+        "question": "What if a campaign doesn’t reach its goal?",
+        "answer": "You get a 100% refund. With our all-or-nothing model, the creator receives nothing unless the campaign reaches its full goal by the deadline — so there is no risk of a half-funded project that can’t deliver. Refunds are processed automatically to your original payment method."
+      },
+      "verification": {
+        "question": "How are creators verified?",
+        "answer": "All creators go through identity verification (KYC) and campaign review before going live. We check that the project is real, the rewards are deliverable, and the creator is who they say they are. Only verified creators can launch campaigns on 1Fund."
+      },
+      "fees": {
+        "question": "What fees do you charge?",
+        "answer": "Supporters pay a small +2% payment processing fee on top of their pledge. Creators pay a 5% platform fee — and only if their campaign succeeds. If a campaign doesn’t reach its goal, nobody pays anything."
+      },
+      "rewardDelivery": {
+        "question": "When do I receive my reward?",
+        "answer": "Each reward tier shows an estimated delivery date set by the creator. After a successful campaign, creators post regular updates on production and delivery progress, and you can message them directly. If a reward is significantly delayed, our support team is there to help."
+      }
+    }
+  },
+  "footer": {
+    "tagline": "Uzbekistan’s reward-based crowdfunding platform.",
+    "menuTitle": "Menu",
+    "connectTitle": "Connect",
+    "links": {
+      "home": "Home",
+      "campaigns": "Campaigns",
+      "about": "About",
+      "faq": "FAQ"
+    },
+    "legal": {
+      "privacyPolicy": "Privacy Policy",
+      "termsConditions": "Terms & Conditions",
+      "codeOfConduct": "Code of Conduct"
+    },
+    "newsletter": {
+      "title": "Stay updated",
+      "description": "Get notified about new campaigns and rewards.",
+      "emailPlaceholder": "Enter your email",
+      "subscribe": "Subscribe",
+      "success": "Thank you for subscribing!"
+    },
+    "copyright": "© 2024 1Fund. All rights reserved."
+  }
+}

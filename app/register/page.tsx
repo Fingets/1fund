@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PasswordStrength } from "@/components/ui/password-strength";
@@ -14,6 +15,7 @@ import Image from "next/image";
 type Role = "founder" | "supporter";
 
 export default function RegisterPage() {
+  const t = useTranslations("auth.register");
   const [role, setRole] = useState<Role>("founder");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -35,7 +37,7 @@ export default function RegisterPage() {
         } else if (userRole === "supporter") {
           router.replace("/supporter/dashboard");
         }
-      } catch (e) {
+      } catch {
         localStorage.removeItem("auth");
       }
     }
@@ -45,32 +47,31 @@ export default function RegisterPage() {
     const newErrors: Record<string, string> = {};
 
     if (!name.trim()) {
-      newErrors.name = "Name is required";
+      newErrors.name = t("validation.nameRequired");
     } else if (name.trim().length < 2) {
-      newErrors.name = "Name must be at least 2 characters";
+      newErrors.name = t("validation.nameMinLength");
     }
 
     if (!email) {
-      newErrors.email = "Email is required";
+      newErrors.email = t("validation.emailRequired");
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      newErrors.email = "Please enter a valid email address";
+      newErrors.email = t("validation.emailInvalid");
     }
 
     if (!password) {
-      newErrors.password = "Password is required";
+      newErrors.password = t("validation.passwordRequired");
     } else if (password.length < 8) {
-      newErrors.password = "Password must be at least 8 characters";
+      newErrors.password = t("validation.passwordMinLength");
     } else if (!/(?=.*[a-z])(?=.*[A-Z])/.test(password)) {
-      newErrors.password =
-        "Password must contain both uppercase and lowercase letters";
+      newErrors.password = t("validation.passwordCase");
     } else if (!/\d/.test(password)) {
-      newErrors.password = "Password must contain at least one number";
+      newErrors.password = t("validation.passwordNumber");
     }
 
     if (!confirmPassword) {
-      newErrors.confirmPassword = "Please confirm your password";
+      newErrors.confirmPassword = t("validation.confirmRequired");
     } else if (password !== confirmPassword) {
-      newErrors.confirmPassword = "Passwords do not match";
+      newErrors.confirmPassword = t("validation.passwordsMismatch");
     }
 
     setErrors(newErrors);
@@ -81,14 +82,14 @@ export default function RegisterPage() {
     e?.preventDefault();
 
     if (!validateForm()) {
-      toast.error("Please fix the errors in the form");
+      toast.error(t("fixErrorsToast"));
       return;
     }
 
     setLoading(true);
     try {
       const res = await register(name.trim(), email.trim(), password, role);
-      toast.success(`Successfully registered as ${role}!`);
+      toast.success(t("successToast", { role }));
       localStorage.setItem(
         "auth",
         JSON.stringify({ user: res.user, token: "mock" }),
@@ -99,9 +100,9 @@ export default function RegisterPage() {
       } else {
         router.push("/supporter/dashboard");
       }
-    } catch (e: any) {
+    } catch (e) {
       const errorMessage =
-        e?.message || "Registration failed. Please try again.";
+        (e instanceof Error && e.message) || t("errorFallback");
       toast.error(errorMessage);
 
       if (errorMessage.includes("email") || errorMessage.includes("exists")) {
@@ -125,7 +126,7 @@ export default function RegisterPage() {
           >
             <Image
               src="/images/hero-1.png"
-              alt="Register"
+              alt={t("imageAlt")}
               fill
               className="object-contain"
               priority
@@ -189,7 +190,7 @@ export default function RegisterPage() {
                       role === "founder" ? "var(--foreground)" : "var(--muted)",
                   }}
                 >
-                  Creator
+                  {t("roleTabs.creator")}
                 </button>
                 <button
                   type="button"
@@ -202,19 +203,16 @@ export default function RegisterPage() {
                         : "var(--muted)",
                   }}
                 >
-                  Supporter
+                  {t("roleTabs.supporter")}
                 </button>
               </div>
             </div>
 
             <div className="mb-8">
               <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-                Create account
+                {t("title")}
               </h1>
-              <p className="text-muted">
-                Sign up as a {role === "founder" ? "creator" : "supporter"} to
-                get started
-              </p>
+              <p className="text-muted">{t("subtitle", { role })}</p>
             </div>
 
             <form onSubmit={submit} className="space-y-5">
@@ -224,7 +222,7 @@ export default function RegisterPage() {
                 transition={{ delay: 0.1 }}
               >
                 <Input
-                  label="Full Name"
+                  label={t("fullName.label")}
                   required
                   value={name}
                   onChange={(value) => {
@@ -235,7 +233,7 @@ export default function RegisterPage() {
                       setErrors(newErrors);
                     }
                   }}
-                  placeholder="John Doe"
+                  placeholder={t("fullName.placeholder")}
                   error={errors.name}
                 />
               </motion.div>
@@ -246,7 +244,7 @@ export default function RegisterPage() {
                 transition={{ delay: 0.2 }}
               >
                 <Input
-                  label="Email"
+                  label={t("email.label")}
                   required
                   type="email"
                   value={email}
@@ -258,7 +256,7 @@ export default function RegisterPage() {
                       setErrors(newErrors);
                     }
                   }}
-                  placeholder="you@example.com"
+                  placeholder={t("email.placeholder")}
                   error={errors.email}
                 />
               </motion.div>
@@ -269,7 +267,7 @@ export default function RegisterPage() {
                 transition={{ delay: 0.3 }}
               >
                 <PasswordInput
-                  label="Password"
+                  label={t("password.label")}
                   required
                   value={password}
                   onChange={(value) => {
@@ -280,7 +278,7 @@ export default function RegisterPage() {
                       setErrors(newErrors);
                     }
                   }}
-                  placeholder="Create a strong password"
+                  placeholder={t("password.placeholder")}
                   error={errors.password}
                 />
                 {password && (
@@ -296,7 +294,7 @@ export default function RegisterPage() {
                 transition={{ delay: 0.4 }}
               >
                 <PasswordInput
-                  label="Confirm Password"
+                  label={t("confirmPassword.label")}
                   required
                   value={confirmPassword}
                   onChange={(value) => {
@@ -307,7 +305,7 @@ export default function RegisterPage() {
                       setErrors(newErrors);
                     }
                   }}
-                  placeholder="Confirm your password"
+                  placeholder={t("confirmPassword.placeholder")}
                   error={errors.confirmPassword}
                 />
               </motion.div>
@@ -325,7 +323,7 @@ export default function RegisterPage() {
                   className="relative w-full border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="relative z-10">
-                    {loading ? "Creating Account..." : "Create Account"}
+                    {loading ? t("submitting") : t("submit")}
                   </span>
                   {/* Double outline effect */}
                   <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
@@ -339,12 +337,12 @@ export default function RegisterPage() {
                 className="text-center pt-4"
               >
                 <p className="text-sm text-muted">
-                  Already have an account?{" "}
+                  {t("haveAccount")}{" "}
                   <Link
                     href="/login"
                     className="text-foreground font-medium hover:underline"
                   >
-                    Sign in
+                    {t("signInLink")}
                   </Link>
                 </p>
               </motion.div>

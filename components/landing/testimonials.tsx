@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useTranslations } from "next-intl";
 import testimonialsData from "@/mock/testimonials.json";
 import { useRouter } from "next/navigation";
 
@@ -18,7 +19,14 @@ type Testimonial = {
   fundsRaised?: number;
 };
 
+// Display-only translation keys for the role data values
+const ROLE_KEYS: Record<Testimonial["role"], string> = {
+  Supporter: "roles.supporter",
+  Creator: "roles.creator",
+};
+
 export default function Testimonials() {
+  const t = useTranslations("landing.testimonials");
   const router = useRouter();
   const testimonials = testimonialsData as Testimonial[];
   const sectionRef = useRef<HTMLElement>(null);
@@ -43,6 +51,14 @@ export default function Testimonials() {
     ...testimonials,
   ];
 
+  // Testimonial copy is translated per id; unknown ids fall back to the
+  // mock value so new entries still render.
+  const localized = (
+    id: string,
+    field: "name" | "feedback",
+    fallback: string,
+  ) => (t.has(`items.${id}.${field}`) ? t(`items.${id}.${field}`) : fallback);
+
   return (
     <>
       <section
@@ -65,7 +81,7 @@ export default function Testimonials() {
             >
               <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
               <span className="text-base md:text-lg font-semibold text-foreground">
-                Testimonials
+                {t("label")}
               </span>
             </motion.div>
 
@@ -77,8 +93,7 @@ export default function Testimonials() {
               transition={{ duration: 0.6, delay: 0.1 }}
             >
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-                Hear from creators and supporters who found success on our
-                platform.
+                {t("heading")}
               </h2>
             </motion.div>
           </motion.div>
@@ -99,19 +114,29 @@ export default function Testimonials() {
                 >
                   <div className="flex items-start gap-4 mb-4">
                     <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-foreground font-bold text-sm flex-shrink-0">
-                      {testimonial.name.charAt(0)}
+                      {localized(
+                        testimonial.id,
+                        "name",
+                        testimonial.name,
+                      ).charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="font-semibold text-foreground text-sm mb-1">
-                        {testimonial.name}
+                        {localized(testimonial.id, "name", testimonial.name)}
                       </div>
                       <div className="text-xs text-muted">
-                        {testimonial.role}
+                        {t(ROLE_KEYS[testimonial.role])}
                       </div>
                     </div>
                   </div>
                   <p className="text-sm text-foreground leading-relaxed line-clamp-3">
-                    "{testimonial.feedback}"
+                    &quot;
+                    {localized(
+                      testimonial.id,
+                      "feedback",
+                      testimonial.feedback,
+                    )}
+                    &quot;
                   </p>
                   <div className="mt-4 pt-4 border-t border-border">
                     <span className="text-xs text-foreground">
@@ -136,19 +161,29 @@ export default function Testimonials() {
                 >
                   <div className="flex items-start gap-4 mb-4">
                     <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-foreground font-bold text-sm flex-shrink-0">
-                      {testimonial.name.charAt(0)}
+                      {localized(
+                        testimonial.id,
+                        "name",
+                        testimonial.name,
+                      ).charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="font-semibold text-foreground text-sm mb-1">
-                        {testimonial.name}
+                        {localized(testimonial.id, "name", testimonial.name)}
                       </div>
                       <div className="text-xs text-muted">
-                        {testimonial.role}
+                        {t(ROLE_KEYS[testimonial.role])}
                       </div>
                     </div>
                   </div>
                   <p className="text-sm text-foreground leading-relaxed line-clamp-3">
-                    "{testimonial.feedback}"
+                    &quot;
+                    {localized(
+                      testimonial.id,
+                      "feedback",
+                      testimonial.feedback,
+                    )}
+                    &quot;
                   </p>
                   <div className="mt-4 pt-4 border-t border-border">
                     <span className="text-xs text-foreground">

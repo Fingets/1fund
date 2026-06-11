@@ -18,10 +18,13 @@ import enAuth from "./en/auth.json";
 import enFounderShell from "./en/founder-shell.json";
 import enFounderDashboard from "./en/founder-dashboard.json";
 import enFounderProjects from "./en/founder-projects.json";
+import enFounderProjectDetail from "./en/founder-project-detail.json";
+import enFounderSettings from "./en/founder-settings.json";
 import enFounderMisc from "./en/founder-misc.json";
 import enSupporterShell from "./en/supporter-shell.json";
 import enSupporterDashboard from "./en/supporter-dashboard.json";
 import enSupporterProjects from "./en/supporter-projects.json";
+import enSupporterProjectDetail from "./en/supporter-project-detail.json";
 import enSupporterRewards from "./en/supporter-rewards.json";
 import enSupporterMisc from "./en/supporter-misc.json";
 
@@ -32,10 +35,13 @@ import uzAuth from "./uz/auth.json";
 import uzFounderShell from "./uz/founder-shell.json";
 import uzFounderDashboard from "./uz/founder-dashboard.json";
 import uzFounderProjects from "./uz/founder-projects.json";
+import uzFounderProjectDetail from "./uz/founder-project-detail.json";
+import uzFounderSettings from "./uz/founder-settings.json";
 import uzFounderMisc from "./uz/founder-misc.json";
 import uzSupporterShell from "./uz/supporter-shell.json";
 import uzSupporterDashboard from "./uz/supporter-dashboard.json";
 import uzSupporterProjects from "./uz/supporter-projects.json";
+import uzSupporterProjectDetail from "./uz/supporter-project-detail.json";
 import uzSupporterRewards from "./uz/supporter-rewards.json";
 import uzSupporterMisc from "./uz/supporter-misc.json";
 
@@ -46,10 +52,13 @@ import ruAuth from "./ru/auth.json";
 import ruFounderShell from "./ru/founder-shell.json";
 import ruFounderDashboard from "./ru/founder-dashboard.json";
 import ruFounderProjects from "./ru/founder-projects.json";
+import ruFounderProjectDetail from "./ru/founder-project-detail.json";
+import ruFounderSettings from "./ru/founder-settings.json";
 import ruFounderMisc from "./ru/founder-misc.json";
 import ruSupporterShell from "./ru/supporter-shell.json";
 import ruSupporterDashboard from "./ru/supporter-dashboard.json";
 import ruSupporterProjects from "./ru/supporter-projects.json";
+import ruSupporterProjectDetail from "./ru/supporter-project-detail.json";
 import ruSupporterRewards from "./ru/supporter-rewards.json";
 import ruSupporterMisc from "./ru/supporter-misc.json";
 
@@ -78,10 +87,13 @@ function buildCatalog(fragments: {
   founderShell: Messages;
   founderDashboard: Messages;
   founderProjects: Messages;
+  founderProjectDetail: Messages;
+  founderSettings: Messages;
   founderMisc: Messages;
   supporterShell: Messages;
   supporterDashboard: Messages;
   supporterProjects: Messages;
+  supporterProjectDetail: Messages;
   supporterRewards: Messages;
   supporterMisc: Messages;
 }): Messages {
@@ -96,10 +108,13 @@ const en = buildCatalog({
   founderShell: enFounderShell,
   founderDashboard: enFounderDashboard,
   founderProjects: enFounderProjects,
+  founderProjectDetail: enFounderProjectDetail,
+  founderSettings: enFounderSettings,
   founderMisc: enFounderMisc,
   supporterShell: enSupporterShell,
   supporterDashboard: enSupporterDashboard,
   supporterProjects: enSupporterProjects,
+  supporterProjectDetail: enSupporterProjectDetail,
   supporterRewards: enSupporterRewards,
   supporterMisc: enSupporterMisc,
 });
@@ -112,10 +127,13 @@ const uz = buildCatalog({
   founderShell: uzFounderShell,
   founderDashboard: uzFounderDashboard,
   founderProjects: uzFounderProjects,
+  founderProjectDetail: uzFounderProjectDetail,
+  founderSettings: uzFounderSettings,
   founderMisc: uzFounderMisc,
   supporterShell: uzSupporterShell,
   supporterDashboard: uzSupporterDashboard,
   supporterProjects: uzSupporterProjects,
+  supporterProjectDetail: uzSupporterProjectDetail,
   supporterRewards: uzSupporterRewards,
   supporterMisc: uzSupporterMisc,
 });
@@ -128,10 +146,13 @@ const ru = buildCatalog({
   founderShell: ruFounderShell,
   founderDashboard: ruFounderDashboard,
   founderProjects: ruFounderProjects,
+  founderProjectDetail: ruFounderProjectDetail,
+  founderSettings: ruFounderSettings,
   founderMisc: ruFounderMisc,
   supporterShell: ruSupporterShell,
   supporterDashboard: ruSupporterDashboard,
   supporterProjects: ruSupporterProjects,
+  supporterProjectDetail: ruSupporterProjectDetail,
   supporterRewards: ruSupporterRewards,
   supporterMisc: ruSupporterMisc,
 });

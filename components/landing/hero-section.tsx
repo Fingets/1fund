@@ -1,10 +1,12 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, useMotionValue, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
+import { useTranslations } from "next-intl";
 import AnimatedText from "@/components/ui/animated-text";
 
 export default function HeroSection() {
+  const t = useTranslations("landing.hero");
   const [bgWidth, setBgWidth] = useState(100);
   const heroRef = useRef<HTMLElement>(null);
 
@@ -67,7 +69,7 @@ export default function HeroSection() {
           >
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight">
               <AnimatedText
-                text="Back local ideas."
+                text={t("titleLine1")}
                 splitBy="words"
                 delay={0.2}
                 stagger={0.1}
@@ -75,7 +77,7 @@ export default function HeroSection() {
               />
               <br />
               <AnimatedText
-                text="Get rewarded."
+                text={t("titleLine2")}
                 splitBy="words"
                 delay={0.8}
                 stagger={0.1}
@@ -85,7 +87,7 @@ export default function HeroSection() {
 
             <p className="text-lg md:text-xl text-muted max-w-3xl mx-auto leading-relaxed">
               <AnimatedText
-                text="1Fund is Uzbekistan's crowdfunding marketplace. Support local projects and get exclusive rewards in return."
+                text={t("subtitle")}
                 splitBy="words"
                 delay={1.0}
                 stagger={0.03}
@@ -100,7 +102,7 @@ export default function HeroSection() {
                 whileTap={{ scale: 0.98 }}
                 className="relative bg-[var(--foreground)] text-white px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
               >
-                <span className="relative z-10">Browse Campaigns</span>
+                <span className="relative z-10">{t("browseCampaigns")}</span>
               </motion.a>
               <motion.a
                 href="/register"
@@ -108,7 +110,7 @@ export default function HeroSection() {
                 whileTap={{ scale: 0.98 }}
                 className="relative border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
               >
-                <span className="relative z-10">Start a Campaign</span>
+                <span className="relative z-10">{t("startCampaign")}</span>
                 {/* Double outline effect */}
                 <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
               </motion.a>

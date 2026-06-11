@@ -2,35 +2,33 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
+// Copy lives under landing.whyChooseUs.features.<key> in the message catalog
 const features = [
   {
-    title: "Secure & Verified",
-    description:
-      "Your funds are safely held in escrow, with verified campaigns and creators you can trust.",
+    titleKey: "features.secure.title",
+    descriptionKey: "features.secure.description",
     icon: "secure",
   },
   {
-    title: "Shariah-Compliant",
-    description:
-      "Fully aligned with Islamic finance principles and ethical funding standards.",
+    titleKey: "features.shariah.title",
+    descriptionKey: "features.shariah.description",
     icon: "shariah",
   },
   {
-    title: "Local & CIS Payments",
-    description: "Pay easily via Payme, Click, Uzcard, Humo, Kaspi, and MIR.",
+    titleKey: "features.payments.title",
+    descriptionKey: "features.payments.description",
     icon: "payments",
   },
   {
-    title: "Multi-language",
-    description:
-      "Available in Uzbek, Russian, and English for wider accessibility.",
+    titleKey: "features.language.title",
+    descriptionKey: "features.language.description",
     icon: "language",
   },
   {
-    title: "For All Projects",
-    description:
-      "Open to startups, SMEs, and social impact projects of all sizes.",
+    titleKey: "features.projects.title",
+    descriptionKey: "features.projects.description",
     icon: "projects",
   },
 ];
@@ -44,6 +42,8 @@ const iconMap = {
 };
 
 export default function WhyChooseUs() {
+  const t = useTranslations("landing.whyChooseUs");
+
   return (
     <section className="py-20 md:py-32 bg-background">
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
@@ -65,7 +65,7 @@ export default function WhyChooseUs() {
             >
               <div className="w-2 h-2 rounded-full bg-[var(--foreground)] flex-shrink-0"></div>
               <span className="text-sm md:text-base font-bold text-foreground uppercase tracking-wide">
-                Why Choose Us
+                {t("label")}
               </span>
             </motion.div>
 
@@ -78,7 +78,7 @@ export default function WhyChooseUs() {
               className="md:col-span-9"
             >
               <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-                Built for Creators and Supporters in Uzbekistan
+                {t("heading")}
               </h2>
             </motion.div>
           </div>
@@ -98,7 +98,7 @@ export default function WhyChooseUs() {
                 <div className="w-48 h-48 md:w-56 md:h-56 mb-6 flex items-center justify-center mx-auto relative">
                   <Image
                     src={iconMap[features[0].icon as keyof typeof iconMap]}
-                    alt={features[0].title}
+                    alt={t(features[0].titleKey)}
                     width={480}
                     height={480}
                     className="object-contain"
@@ -106,10 +106,10 @@ export default function WhyChooseUs() {
                 </div>
                 <div className="text-left">
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    {features[0].title}
+                    {t(features[0].titleKey)}
                   </h3>
                   <p className="text-base md:text-lg text-muted leading-relaxed">
-                    {features[0].description}
+                    {t(features[0].descriptionKey)}
                   </p>
                 </div>
               </div>
@@ -125,7 +125,7 @@ export default function WhyChooseUs() {
                 <div className="w-48 h-48 md:w-56 md:h-56 mb-6 flex items-center justify-center mx-auto relative">
                   <Image
                     src={iconMap[features[1].icon as keyof typeof iconMap]}
-                    alt={features[1].title}
+                    alt={t(features[1].titleKey)}
                     width={480}
                     height={480}
                     className="object-contain"
@@ -133,10 +133,10 @@ export default function WhyChooseUs() {
                 </div>
                 <div className="text-left">
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    {features[1].title}
+                    {t(features[1].titleKey)}
                   </h3>
                   <p className="text-base md:text-lg text-muted leading-relaxed">
-                    {features[1].description}
+                    {t(features[1].descriptionKey)}
                   </p>
                 </div>
               </div>
@@ -155,7 +155,7 @@ export default function WhyChooseUs() {
                 <div className="w-48 h-48 md:w-56 md:h-56 mb-6 flex items-center justify-center mx-auto relative">
                   <Image
                     src={iconMap[features[2].icon as keyof typeof iconMap]}
-                    alt={features[2].title}
+                    alt={t(features[2].titleKey)}
                     width={480}
                     height={480}
                     className="object-contain"
@@ -163,10 +163,10 @@ export default function WhyChooseUs() {
                 </div>
                 <div className="text-left">
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    {features[2].title}
+                    {t(features[2].titleKey)}
                   </h3>
                   <p className="text-base md:text-lg text-muted leading-relaxed">
-                    {features[2].description}
+                    {t(features[2].descriptionKey)}
                   </p>
                 </div>
               </div>
@@ -182,7 +182,7 @@ export default function WhyChooseUs() {
                 <div className="w-48 h-48 md:w-56 md:h-56 mb-6 flex items-center justify-center mx-auto relative">
                   <Image
                     src={iconMap[features[3].icon as keyof typeof iconMap]}
-                    alt={features[3].title}
+                    alt={t(features[3].titleKey)}
                     width={480}
                     height={480}
                     className="object-contain"
@@ -190,10 +190,10 @@ export default function WhyChooseUs() {
                 </div>
                 <div className="text-left">
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    {features[3].title}
+                    {t(features[3].titleKey)}
                   </h3>
                   <p className="text-base md:text-lg text-muted leading-relaxed">
-                    {features[3].description}
+                    {t(features[3].descriptionKey)}
                   </p>
                 </div>
               </div>
@@ -209,7 +209,7 @@ export default function WhyChooseUs() {
                 <div className="w-48 h-48 md:w-56 md:h-56 mb-6 flex items-center justify-center mx-auto relative">
                   <Image
                     src={iconMap[features[4].icon as keyof typeof iconMap]}
-                    alt={features[4].title}
+                    alt={t(features[4].titleKey)}
                     width={480}
                     height={480}
                     className="object-contain"
@@ -217,10 +217,10 @@ export default function WhyChooseUs() {
                 </div>
                 <div className="text-left">
                   <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-                    {features[4].title}
+                    {t(features[4].titleKey)}
                   </h3>
                   <p className="text-base md:text-lg text-muted leading-relaxed">
-                    {features[4].description}
+                    {t(features[4].descriptionKey)}
                   </p>
                 </div>
               </div>

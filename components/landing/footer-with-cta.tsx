@@ -4,14 +4,17 @@ import { useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 
+// labelKey resolves under the landing.footer translation namespace
 const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "Campaigns", href: "#campaigns" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
+  { labelKey: "links.home", href: "/" },
+  { labelKey: "links.campaigns", href: "#campaigns" },
+  { labelKey: "links.about", href: "#about" },
+  { labelKey: "links.faq", href: "#faq" },
 ];
 
+// Social network names are brand names — not translated
 const socialLinks = [
   { label: "Telegram", href: "https://t.me/1fund_uz" },
   { label: "Instagram", href: "#" },
@@ -19,12 +22,13 @@ const socialLinks = [
 ];
 
 const legalLinks = [
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms & Conditions", href: "/terms-conditions" },
-  { label: "Code of Conduct", href: "/code-of-conduct" },
+  { labelKey: "legal.privacyPolicy", href: "/privacy-policy" },
+  { labelKey: "legal.termsConditions", href: "/terms-conditions" },
+  { labelKey: "legal.codeOfConduct", href: "/code-of-conduct" },
 ];
 
 export default function FooterWithCTA() {
+  const t = useTranslations("landing.footer");
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const footerRef = useRef<HTMLElement>(null);
@@ -76,9 +80,7 @@ export default function FooterWithCTA() {
                 1Fund
               </span>
             </Link>
-            <p className="text-sm text-muted">
-              Uzbekistan&apos;s reward-based crowdfunding platform.
-            </p>
+            <p className="text-sm text-muted">{t("tagline")}</p>
           </motion.div>
 
           {/* Menu */}
@@ -88,23 +90,25 @@ export default function FooterWithCTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <h3 className="font-semibold text-foreground mb-4 text-sm">Menu</h3>
+            <h3 className="font-semibold text-foreground mb-4 text-sm">
+              {t("menuTitle")}
+            </h3>
             <ul className="space-y-2">
               {quickLinks.map((link) => (
-                <li key={link.label}>
+                <li key={link.labelKey}>
                   {link.href.startsWith("#") ? (
                     <button
                       onClick={() => handleScrollTo(link.href)}
                       className="text-sm text-muted hover:text-foreground transition-colors"
                     >
-                      {link.label}
+                      {t(link.labelKey)}
                     </button>
                   ) : (
                     <Link
                       href={link.href}
                       className="text-sm text-muted hover:text-foreground transition-colors"
                     >
-                      {link.label}
+                      {t(link.labelKey)}
                     </Link>
                   )}
                 </li>
@@ -120,7 +124,7 @@ export default function FooterWithCTA() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <h3 className="font-semibold text-foreground mb-4 text-sm">
-              Connect
+              {t("connectTitle")}
             </h3>
             <ul className="space-y-2">
               {socialLinks.map((social) => (
@@ -156,10 +160,10 @@ export default function FooterWithCTA() {
           >
             <div className="space-y-2">
               <h3 className="font-semibold text-foreground text-sm">
-                Stay updated
+                {t("newsletter.title")}
               </h3>
               <p className="text-sm text-muted leading-relaxed">
-                Get notified about new campaigns and rewards.
+                {t("newsletter.description")}
               </p>
             </div>
 
@@ -170,7 +174,7 @@ export default function FooterWithCTA() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter your email"
+                  placeholder={t("newsletter.emailPlaceholder")}
                   className="relative z-10 w-full border border-[var(--foreground)] bg-transparent px-4 py-2 text-sm text-foreground placeholder:text-muted focus:outline-none transition-opacity"
                   required
                 />
@@ -183,7 +187,9 @@ export default function FooterWithCTA() {
                 whileTap={{ scale: 0.98 }}
                 className="relative border border-[var(--foreground)] bg-transparent text-foreground px-6 py-2 text-sm font-normal hover:opacity-90 transition-opacity whitespace-nowrap"
               >
-                <span className="relative z-10">Subscribe</span>
+                <span className="relative z-10">
+                  {t("newsletter.subscribe")}
+                </span>
                 {/* Double outline effect */}
                 <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
               </motion.button>
@@ -196,7 +202,7 @@ export default function FooterWithCTA() {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-sm text-foreground"
               >
-                Thank you for subscribing!
+                {t("newsletter.success")}
               </motion.p>
             )}
           </motion.div>
@@ -210,17 +216,15 @@ export default function FooterWithCTA() {
           transition={{ delay: 0.3 }}
           className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
         >
-          <p className="text-sm text-muted">
-            © 2024 1Fund. All rights reserved.
-          </p>
+          <p className="text-sm text-muted">{t("copyright")}</p>
           <div className="flex gap-6 text-sm text-muted">
             {legalLinks.map((link) => (
               <Link
-                key={link.label}
+                key={link.labelKey}
                 href={link.href}
                 className="hover:text-foreground transition-colors"
               >
-                {link.label}
+                {t(link.labelKey)}
               </Link>
             ))}
           </div>

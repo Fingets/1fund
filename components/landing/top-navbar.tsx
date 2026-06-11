@@ -3,10 +3,12 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 
 export default function TopNavbar() {
+  const t = useTranslations("landing.navbar");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -19,10 +21,10 @@ export default function TopNavbar() {
   }, []);
 
   const navLinks = [
-    { label: "Campaigns", href: "#campaigns" },
-    { label: "How It Works", href: "#how-it-works" },
-    { label: "About", href: "#about" },
-    { label: "FAQ", href: "#faq" },
+    { label: t("links.campaigns"), href: "#campaigns" },
+    { label: t("links.howItWorks"), href: "#how-it-works" },
+    { label: t("links.about"), href: "#about" },
+    { label: t("links.faq"), href: "#faq" },
   ];
 
   const handleScrollTo = (href: string) => {
@@ -93,7 +95,7 @@ export default function TopNavbar() {
                 href="/login"
                 className="text-sm font-normal text-foreground hover:text-muted transition-colors"
               >
-                Login
+                {t("login")}
               </Link>
             </div>
             <div>
@@ -101,13 +103,13 @@ export default function TopNavbar() {
                 onClick={() => handleScrollTo("#campaigns")}
                 className="px-6 py-2 border border-[var(--foreground)] bg-transparent text-foreground text-sm font-normal hover:opacity-90 transition-opacity rounded-sm"
               >
-                Browse Campaigns
+                {t("browseCampaigns")}
               </button>
             </div>
             <div>
               <Link href="/register">
                 <button className="px-6 py-2 bg-[var(--foreground)] text-[var(--background)] text-sm font-normal hover:opacity-90 transition-opacity rounded-sm">
-                  Start a Campaign
+                  {t("startCampaign")}
                 </button>
               </Link>
             </div>
@@ -118,7 +120,7 @@ export default function TopNavbar() {
             whileTap={{ scale: 0.95 }}
             className="md:hidden p-2 rounded-xl hover:bg-background transition-colors"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={t("toggleMenu")}
           >
             <Icon
               name={mobileMenuOpen ? "back" : "menu"}
@@ -170,7 +172,7 @@ export default function TopNavbar() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="text-base font-normal text-foreground hover:text-muted transition-colors px-2 py-2 block"
                     >
-                      Login
+                      {t("login")}
                     </Link>
                   </div>
                   <div>
@@ -178,7 +180,7 @@ export default function TopNavbar() {
                       onClick={() => handleScrollTo("#campaigns")}
                       className="block w-full px-6 py-3 border border-[var(--foreground)] bg-transparent text-foreground text-sm font-normal hover:opacity-90 transition-opacity rounded-sm text-center"
                     >
-                      Browse Campaigns
+                      {t("browseCampaigns")}
                     </button>
                   </div>
                   <div>
@@ -187,7 +189,7 @@ export default function TopNavbar() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="block px-6 py-3 bg-[var(--foreground)] text-[var(--background)] text-sm font-normal hover:opacity-90 transition-opacity rounded-sm text-center"
                     >
-                      Start a Campaign
+                      {t("startCampaign")}
                     </Link>
                   </div>
                 </div>

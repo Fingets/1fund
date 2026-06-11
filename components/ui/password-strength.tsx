@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { useTranslations } from "next-intl";
 
 type PasswordStrengthProps = {
   password: string;
@@ -9,6 +10,7 @@ type PasswordStrengthProps = {
 type StrengthLevel = "weak" | "fair" | "good" | "strong";
 
 export function PasswordStrength({ password }: PasswordStrengthProps) {
+  const t = useTranslations("shared.passwordStrength");
   const strength = useMemo(() => {
     if (!password) return null;
 
@@ -47,13 +49,6 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
     failed: "bg-[var(--border)]",
   };
 
-  const labels = {
-    weak: "Weak",
-    fair: "Fair",
-    good: "Good",
-    strong: "Strong",
-  };
-
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
@@ -64,7 +59,7 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
           />
         </div>
         <span className="text-xs font-medium text-muted">
-          {labels[strength.level]}
+          {t(`levels.${strength.level}`)}
         </span>
       </div>
       <div className="grid grid-cols-2 gap-2 text-xs">
@@ -74,7 +69,7 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
               strength.checks.length ? checkColors.passed : checkColors.failed
             }`}
           />
-          <span className="text-muted">8+ characters</span>
+          <span className="text-muted">{t("checks.length")}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div
@@ -84,7 +79,7 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
                 : checkColors.failed
             }`}
           />
-          <span className="text-muted">Lowercase</span>
+          <span className="text-muted">{t("checks.lowercase")}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div
@@ -94,7 +89,7 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
                 : checkColors.failed
             }`}
           />
-          <span className="text-muted">Uppercase</span>
+          <span className="text-muted">{t("checks.uppercase")}</span>
         </div>
         <div className="flex items-center gap-1.5">
           <div
@@ -102,7 +97,7 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
               strength.checks.number ? checkColors.passed : checkColors.failed
             }`}
           />
-          <span className="text-muted">Number</span>
+          <span className="text-muted">{t("checks.number")}</span>
         </div>
         <div className="flex items-center gap-1.5 col-span-2">
           <div
@@ -110,7 +105,7 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
               strength.checks.special ? checkColors.passed : checkColors.failed
             }`}
           />
-          <span className="text-muted">Special character</span>
+          <span className="text-muted">{t("checks.special")}</span>
         </div>
       </div>
     </div>
