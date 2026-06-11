@@ -10,7 +10,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { formatCurrency } from "@/utils/format";
+import { useCurrency } from "@/hooks/use-currency";
 import type { PledgedReward } from "../_types/rewards.types";
 
 const REFUND_STEP_KEYS = [
@@ -43,6 +43,7 @@ interface RefundCardProps {
 
 export function RefundCard({ refund, index }: RefundCardProps) {
   const t = useTranslations("supporterRewards.refundCard");
+  const { format } = useCurrency();
   const completed = refund.refundStatus === "Refund Completed";
   // Step index the refund has reached (steps up to and including it are done)
   const reachedStep = completed ? 2 : 1;
@@ -62,7 +63,7 @@ export function RefundCard({ refund, index }: RefundCardProps) {
           <div className="text-xs text-muted mt-0.5">
             {t("tierPledgedLine", {
               tier: refund.rewardTier,
-              amount: formatCurrency(refund.pledgeAmount),
+              amount: format(refund.pledgeAmount),
             })}
           </div>
         </div>
@@ -115,7 +116,7 @@ export function RefundCard({ refund, index }: RefundCardProps) {
         {completed ? (
           <>
             <span className="font-medium text-foreground">
-              {formatCurrency(refund.pledgeAmount)}
+              {format(refund.pledgeAmount)}
             </span>{" "}
             {t("completedNote", {
               date: refund.refundCompletedDate
@@ -126,7 +127,7 @@ export function RefundCard({ refund, index }: RefundCardProps) {
         ) : (
           <>
             <span className="font-medium text-foreground">
-              {formatCurrency(refund.pledgeAmount)}
+              {format(refund.pledgeAmount)}
             </span>{" "}
             {refund.refundExpectedDate
               ? t("pendingNoteWithDate", {

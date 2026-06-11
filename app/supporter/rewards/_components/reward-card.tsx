@@ -9,7 +9,8 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { formatCurrency, formatDelivery } from "@/utils/format";
+import { formatDelivery } from "@/utils/format";
+import { useCurrency } from "@/hooks/use-currency";
 import type { PledgedReward, RewardStatus } from "../_types/rewards.types";
 
 const STATUS_STYLES: Record<RewardStatus, string> = {
@@ -44,6 +45,7 @@ interface RewardCardProps {
 
 export function RewardCard({ reward, index }: RewardCardProps) {
   const t = useTranslations("supporterRewards.rewardCard");
+  const { format } = useCurrency();
 
   return (
     <motion.div
@@ -87,7 +89,7 @@ export function RewardCard({ reward, index }: RewardCardProps) {
         </div>
         <div className="text-xs text-muted">
           {t("pledgedLine", {
-            amount: formatCurrency(reward.pledgeAmount),
+            amount: format(reward.pledgeAmount),
             date: new Date(`${reward.pledgeDate}T00:00:00`).toLocaleDateString(
               "en-US",
               { month: "short", day: "numeric", year: "numeric" },

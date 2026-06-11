@@ -8,8 +8,8 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
-import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
+import { useCurrency } from "@/hooks/use-currency";
 import type { Transaction } from "../../_types/history.types";
 
 interface PaymentSectionProps {
@@ -18,6 +18,7 @@ interface PaymentSectionProps {
 
 export function PaymentSection({ transaction }: PaymentSectionProps) {
   const t = useTranslations("supporterRewards.detail.payment");
+  const { format } = useCurrency();
   const { payment } = transaction;
 
   return (
@@ -50,7 +51,7 @@ export function PaymentSection({ transaction }: PaymentSectionProps) {
           <div>
             <div className="text-sm text-muted">{t("amount")}</div>
             <div className="text-lg font-semibold text-foreground mt-1">
-              {formatCurrency(transaction.amount)}
+              {format(transaction.amount)}
             </div>
           </div>
 

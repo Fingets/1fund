@@ -5,6 +5,7 @@ import { Icon } from "@/utils/icon-mapping";
 import notificationsData from "@/mock/notifications.json";
 import Link from "next/link";
 import { LanguageToggle } from "@/components/ui/language-toggle";
+import { CurrencyToggle } from "@/components/ui/currency-toggle";
 
 export default function InvestorHeader({
   collapsed,
@@ -83,6 +84,7 @@ export default function InvestorHeader({
         </div>
       </div>
       <div className="flex items-center gap-3">
+        <CurrencyToggle />
         <LanguageToggle />
         {/* Notifications Dropdown */}
         <div className="relative" ref={notificationsRef}>

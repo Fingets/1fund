@@ -99,7 +99,8 @@ All 18 critical items from the doc: landing rewrite (hero, who-we-are, why-choos
 
 ## Milestone 6 — Nice to have (post-launch)
 
-- [ ] 6.1 UZS/USD display toggle for international supporters.
+- [x] 6.1 UZS/USD display toggle for international supporters. (done 11 Jun 2026)
+  *Done notes: `hooks/use-currency.ts` (`useCurrency()` → `{currency, setCurrency, format}`, `useSyncExternalStore` on localStorage key `currency`, mirrors the locale hook — no provider needed) + `constants/currency.ts` (mock fixed rate `UZS_PER_USD = 12600`; USD renders with a `≈` prefix to signal it's a converted estimate) + `components/ui/currency-toggle.tsx` (UZS/USD pill in the supporter header, left of the language toggle). Applied `format()` to the **informational/portfolio** supporter money surfaces: dashboard summary + supported campaigns, campaign-detail stats, rewards + refund cards, history table + detail (pledge header, payment section), settings payment history. **Left canonical UZS by design:** the live pledge modal + its confirmation receipt (real UZS checkout), the CSV export (download integrity), and founder-side amounts. i18n keys under `common.currencyToggle` (EN; uz/ru batched in 6.8).*
 - [ ] 6.2 Featured Campaign highlight on homepage.
 - [ ] 6.3 "Recently Funded" success ticker.
 - [ ] 6.4 Campaign Performance Score (founder, after campaign ends).

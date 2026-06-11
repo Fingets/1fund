@@ -6,8 +6,8 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
+import { useCurrency } from "@/hooks/use-currency";
 import type { ColumnDef } from "@/components/ui/data-table";
 import type { Transaction } from "../_types/history.types";
 
@@ -32,6 +32,7 @@ const STATUS_KEYS: Record<string, string> = {
  */
 export function useTransactionColumns(): ColumnDef<Transaction>[] {
   const t = useTranslations("supporterRewards.history");
+  const { format } = useCurrency();
 
   return useMemo(
     () => [
@@ -76,7 +77,7 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         header: t("columns.amount"),
         cell: ({ row }) => (
           <div className="font-semibold text-foreground">
-            {formatCurrency(row.original.amount)}
+            {format(row.original.amount)}
           </div>
         ),
       },
@@ -120,6 +121,6 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         },
       },
     ],
-    [t],
+    [t, format],
   );
 }

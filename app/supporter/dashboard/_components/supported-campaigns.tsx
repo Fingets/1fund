@@ -8,7 +8,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { formatCurrency } from "@/utils/format";
+import { useCurrency } from "@/hooks/use-currency";
 import type { SupportedCampaign } from "../_types/dashboard.types";
 
 interface SupportedCampaignsProps {
@@ -24,6 +24,7 @@ export function SupportedCampaigns({
   delay = 0.4,
 }: SupportedCampaignsProps) {
   const t = useTranslations("supporterDashboard.supportedCampaigns");
+  const { format } = useCurrency();
 
   return (
     <motion.div
@@ -60,7 +61,7 @@ export function SupportedCampaigns({
                 )}
               </div>
               <div className="text-xs text-muted mb-3">
-                {formatCurrency(campaign.pledgeAmount)} • {campaign.rewardTier}
+                {format(campaign.pledgeAmount)} • {campaign.rewardTier}
               </div>
               <div className="space-y-1">
                 <div className="flex justify-between text-xs">

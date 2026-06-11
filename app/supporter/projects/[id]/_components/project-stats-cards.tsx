@@ -7,7 +7,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { formatCurrency } from "@/utils/format";
+import { useCurrency } from "@/hooks/use-currency";
 import type { Project } from "../../_types/project.types";
 
 interface ProjectStatsCardsProps {
@@ -16,12 +16,13 @@ interface ProjectStatsCardsProps {
 
 export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
   const t = useTranslations("supporterProjectDetail.stats");
+  const { format } = useCurrency();
 
   const getStats = () => {
     return [
       {
         label: t("fundingGoal"),
-        value: formatCurrency(project.fundingGoal),
+        value: format(project.fundingGoal),
         delay: 0.1,
       },
       {
@@ -31,7 +32,7 @@ export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
       },
       {
         label: t("startingFrom"),
-        value: formatCurrency(project.minimumContribution || 0),
+        value: format(project.minimumContribution || 0),
         delay: 0.2,
       },
       {

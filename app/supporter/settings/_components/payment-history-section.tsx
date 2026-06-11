@@ -9,8 +9,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
-import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
+import { useCurrency } from "@/hooks/use-currency";
 
 interface PaymentHistoryItem {
   id: string;
@@ -89,6 +89,7 @@ export function PaymentHistorySection({
   loading: externalLoading,
 }: PaymentHistorySectionProps) {
   const t = useTranslations("supporterMisc.settings.payment.history");
+  const { format } = useCurrency();
   const [paymentHistory] = useState<PaymentHistoryItem[]>(mockPaymentHistory);
   const [filter, setFilter] = useState<
     "all" | "pledge" | "withdrawal" | "refund"
@@ -225,7 +226,7 @@ export function PaymentHistorySection({
                     }`}
                   >
                     {item.type === "withdrawal" ? "-" : "+"}
-                    {formatCurrency(Math.abs(item.amount))}
+                    {format(Math.abs(item.amount))}
                   </div>
                 </div>
                 {getStatusBadge(item.status)}

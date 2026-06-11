@@ -7,8 +7,8 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
+import { useCurrency } from "@/hooks/use-currency";
 import type { Transaction } from "../../_types/history.types";
 
 interface PledgeHeaderProps {
@@ -30,6 +30,7 @@ const STATUS_KEYS: Record<string, string> = {
 
 export function PledgeHeader({ transaction }: PledgeHeaderProps) {
   const t = useTranslations("supporterRewards");
+  const { format } = useCurrency();
 
   return (
     <motion.div
@@ -67,7 +68,7 @@ export function PledgeHeader({ transaction }: PledgeHeaderProps) {
             {t("detail.header.pledgeAmount")}
           </div>
           <div className="text-xl font-semibold text-foreground mt-1">
-            {formatCurrency(transaction.amount)}
+            {format(transaction.amount)}
           </div>
         </div>
         <div>

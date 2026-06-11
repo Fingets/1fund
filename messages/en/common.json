@@ -8,6 +8,13 @@
   "languageToggle": {
     "label": "Language"
   },
+  "currencyToggle": {
+    "label": "Display currency",
+    "options": {
+      "UZS": "Show amounts in Uzbek soʻm",
+      "USD": "Show approximate amounts in US dollars"
+    }
+  },
   "timeAgo": {
     "justNow": "just now",
     "minutes": "{count, plural, other {#m ago}}",
