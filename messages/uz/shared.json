@@ -60,6 +60,18 @@
   "loader": {
     "loading": "Yuklanmoqda"
   },
+  "loyalty": {
+    "tiers": {
+      "community": {
+        "label": "Jamiyat homiysi",
+        "description": "3 yoki undan koʻp kampaniyani qoʻllab-quvvatlaganlik uchun beriladi"
+      },
+      "champion": {
+        "label": "Chempion homiy",
+        "description": "10 yoki undan koʻp kampaniyani qoʻllab-quvvatlaganlik uchun beriladi"
+      }
+    }
+  },
   "notifications": {
     "header": {
       "title": "Bildirishnomalar",

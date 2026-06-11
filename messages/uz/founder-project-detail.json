@@ -177,5 +177,21 @@
     "title": "Bosqichlar",
     "complete": "{percent}% bajarildi",
     "deadline": "Muddat: {date}"
+  },
+  "performance": {
+    "title": "Kampaniya samaradorligi balli",
+    "subtitle": "Ushbu kampaniya mablagʻ yigʻish, homiylar, muloqot va mukofotlar boʻyicha qanday natija koʻrsatgani.",
+    "grades": {
+      "excellent": "Aʼlo",
+      "good": "Yaxshi",
+      "fair": "Oʻrtacha",
+      "needsWork": "Yaxshilash kerak"
+    },
+    "factors": {
+      "funding": "Mablagʻ yigʻish natijasi",
+      "backers": "Homiylar faolligi",
+      "updates": "Homiylar bilan muloqot",
+      "rewards": "Mukofotlar sotilishi"
+    }
   }
 }

@@ -1,4 +1,50 @@
 {
+  "referrals": {
+    "header": {
+      "title": "Doʻstlaringizni taklif qiling, kredit oling",
+      "description": "Doʻstlaringizni 1Fund’ga taklif qiling va ularning har bir hissasidan 1% platforma krediti oling — uni keyingi kampaniyangizga sarflashingiz mumkin."
+    },
+    "stats": {
+      "friendsReferred": "Taklif qilingan doʻstlar",
+      "creditEarned": "Yigʻilgan kredit",
+      "creditPending": "Kutilayotgan kredit"
+    },
+    "linkCard": {
+      "title": "Sizning taklif havolangiz",
+      "subtitle": "Ushbu havolani ulashing — qoʻshilib hissa qoʻshgan doʻstlaringiz sizga 1% kredit olib keladi.",
+      "shareText": "1Fund’ga qoʻshiling va ajoyib kampaniyalarni qoʻllab-quvvatlang!",
+      "copy": "Nusxalash",
+      "copied": "Taklif havolasi vaqtinchalik xotiraga nusxalandi",
+      "copyFailed": "Havolani nusxalab boʻlmadi"
+    },
+    "howItWorks": {
+      "title": "Qanday ishlaydi",
+      "steps": {
+        "share": {
+          "title": "Havolangizni ulashing",
+          "description": "Shaxsiy taklif havolangizni doʻstlaringizga Telegram, WhatsApp yoki boshqa istalgan joy orqali joʻnating."
+        },
+        "pledge": {
+          "title": "Ular kampaniyani qoʻllab-quvvatlaydi",
+          "description": "Doʻstingiz havolangiz orqali roʻyxatdan oʻtib kampaniyaga hissa qoʻshsa, bu hissa sizga bogʻlanadi."
+        },
+        "earn": {
+          "title": "Siz 1% kredit olasiz",
+          "description": "Hissa tasdiqlangach, uning 1% miqdorini 1Fund krediti sifatida olasiz."
+        }
+      }
+    },
+    "list": {
+      "title": "Sizning taklif qilganlaringiz",
+      "empty": "Siz hali hech kimni taklif qilmagansiz. Boshlash uchun havolangizni ulashing.",
+      "joinedPledged": "Qoʻshilgan: {date} · hissa: {amount}",
+      "creditAmount": "+{amount}",
+      "status": {
+        "credited": "Hisobga olindi",
+        "pending": "Kutilmoqda"
+      }
+    }
+  },
   "messages": {
     "title": "Xabarlar",
     "description": "Siz qoʻllab-quvvatlagan kampaniyalar boʻyicha mualliflar bilan muloqot qiling",

@@ -8,6 +8,13 @@
   "languageToggle": {
     "label": "Til"
   },
+  "currencyToggle": {
+    "label": "Koʻrsatiladigan valyuta",
+    "options": {
+      "UZS": "Summalarni soʻmda koʻrsatish",
+      "USD": "Summalarni taxminan AQSh dollarida koʻrsatish"
+    }
+  },
   "timeAgo": {
     "justNow": "hozirgina",
     "minutes": "{count, plural, other {# daq. oldin}}",

@@ -119,6 +119,22 @@
     "supportersCount": "{count, plural, one {# спонсор} few {# спонсора} many {# спонсоров} other {# спонсора}}",
     "seeAll": "Смотреть все кампании"
   },
+  "recentlyFunded": {
+    "label": "Недавно профинансированные",
+    "ariaLabel": "Недавно профинансированные кампании",
+    "percentFunded": "собрано {percent}%",
+    "raisedFromBackers": "{raised} от {count, plural, one {# спонсора} few {# спонсоров} many {# спонсоров} other {# спонсоров}}"
+  },
+  "featuredCampaign": {
+    "label": "В центре внимания",
+    "almostThere": "Почти у цели",
+    "percentFunded": "собрано {progress}%",
+    "daysLeft": "{count, plural, one {Остался # день} few {Осталось # дня} many {Осталось # дней} other {Осталось # дня}}",
+    "raisedOfGoal": "собрано {raised} из {goal}",
+    "supportersCount": "{count, plural, one {# спонсор} few {# спонсора} many {# спонсоров} other {# спонсора}}",
+    "backThisCampaign": "Поддержать кампанию",
+    "browseAll": "Смотреть все кампании"
+  },
   "categories": {
     "label": "Категории",
     "heading": "Найдите кампании, которые вам близки.",

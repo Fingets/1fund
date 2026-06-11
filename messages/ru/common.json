@@ -8,6 +8,13 @@
   "languageToggle": {
     "label": "Язык"
   },
+  "currencyToggle": {
+    "label": "Валюта отображения",
+    "options": {
+      "UZS": "Показывать суммы в узбекских сумах",
+      "USD": "Показывать приблизительные суммы в долларах США"
+    }
+  },
   "timeAgo": {
     "justNow": "только что",
     "minutes": "{count, plural, one {# мин назад} few {# мин назад} many {# мин назад} other {# мин назад}}",

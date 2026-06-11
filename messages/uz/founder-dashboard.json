@@ -116,6 +116,21 @@
       "label": "Loyiha boʻyicha filtrlash:",
       "allProjects": "Barcha loyihalar"
     },
+    "engagement": {
+      "title": "Homiylar faolligi balli",
+      "repeatSummary": "{total} ta homiydan {repeat} tasi kampaniyalaringizdan bir nechtasini qoʻllab-quvvatlagan.",
+      "grades": {
+        "excellent": "Aʼlo",
+        "good": "Yaxshi",
+        "fair": "Oʻrtacha",
+        "needsWork": "Yaxshilash kerak"
+      },
+      "factors": {
+        "loyalty": "Qayta hissa qoʻshgan homiylar",
+        "highValue": "Yuqori qiymatli darajalar",
+        "depth": "Oʻrtacha hissa darajasi"
+      }
+    },
     "table": {
       "empty": {
         "title": "Homiylar topilmadi",

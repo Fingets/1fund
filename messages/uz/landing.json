@@ -119,6 +119,22 @@
     "supportersCount": "{count, plural, one {# ta homiy} other {# ta homiy}}",
     "seeAll": "Barcha kampaniyalarni koʻrish"
   },
+  "recentlyFunded": {
+    "label": "Yaqinda moliyalashtirildi",
+    "ariaLabel": "Yaqinda moliyalashtirilgan kampaniyalar",
+    "percentFunded": "{percent}% yigʻildi",
+    "raisedFromBackers": "{count, plural, one {# ta homiydan} other {# ta homiydan}} {raised}"
+  },
+  "featuredCampaign": {
+    "label": "Kampaniya tavsiyasi",
+    "almostThere": "Maqsadga oz qoldi",
+    "percentFunded": "{progress}% yigʻildi",
+    "daysLeft": "{count, plural, one {# kun qoldi} other {# kun qoldi}}",
+    "raisedOfGoal": "{goal} maqsaddan {raised} yigʻildi",
+    "supportersCount": "{count, plural, one {# ta homiy} other {# ta homiy}}",
+    "backThisCampaign": "Bu kampaniyani qoʻllab-quvvatlash",
+    "browseAll": "Barcha kampaniyalarni koʻrish"
+  },
   "categories": {
     "label": "Kategoriyalar",
     "heading": "Oʻzingizni qiziqtirgan kampaniyalarni toping.",
