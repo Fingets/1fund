@@ -1,0 +1,122 @@
+import { createClient } from "@/utils/supabase/client";
+import type {
+  CreateProjectFormData,
+  Milestone,
+} from "@/app/founder/projects/_types/project.types";
+
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+/**
+ * Create a campaign (E2.3 — the founder's first real write).
+ *
+ * Inserts the campaign owned by the logged-in founder plus its reward tiers,
+ * milestones, and team members. The MVP auto-publishes (status 'active'), so
+ * the campaign is immediately browsable and backable; there is no admin review
+ * step yet. RLS (campaigns_write / tiers_write / …) permits these inserts
+ * because owner_id = auth.uid().
+ *
+ * Returns the new campaign's slug (used to route to its public page). On a
+ * child-row failure the just-created campaign is best-effort deleted so we
+ * don't leave a campaign with no reward tiers behind (there is no transaction
+ * across the supabase-js calls).
+ */
+export async function createCampaign(
+  formData: CreateProjectFormData,
+  milestones: Milestone[],
+): Promise<{ slug: string }> {
+  const supabase = createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) throw new Error("Not authenticated");
+
+  // Unique slug: fall back to a short suffix if the base is already taken.
+  const base = slugify(formData.name) || "campaign";
+  const { data: clash } = await supabase
+    .from("campaigns")
+    .select("id")
+    .eq("slug", base)
+    .maybeSingle();
+  const slug = clash ? `${base}-${Date.now().toString(36).slice(-4)}` : base;
+
+  const { data: campaign, error } = await supabase
+    .from("campaigns")
+    .insert({
+      owner_id: user.id,
+      slug,
+      name: formData.name,
+      short_description: formData.shortDescription,
+      full_description: formData.fullDescription || null,
+      category: formData.category || null,
+      funding_type: "reward",
+      funding_goal: Number(formData.fundingGoal),
+      deadline: `${formData.campaignDeadline}T00:00:00Z`,
+      status: "active",
+      video_url: formData.videoURL || null,
+      image_urls: formData.images,
+      tags: formData.tags,
+    })
+    .select("id, slug")
+    .single();
+  if (error) throw error;
+  const campaignId = campaign.id;
+
+  try {
+    if (formData.rewardTiers.length) {
+      const { error: te } = await supabase.from("reward_tiers").insert(
+        formData.rewardTiers.map((t, i) => ({
+          campaign_id: campaignId,
+          name: t.name,
+          amount_uzs: t.amountUZS,
+          description: t.description,
+          estimated_delivery: t.estimatedDelivery,
+          quantity_limit: t.quantityLimit ?? null,
+          slots_taken: 0,
+          sort_order: i,
+        })),
+      );
+      if (te) throw te;
+    }
+
+    if (milestones.length) {
+      const { error: me } = await supabase.from("campaign_milestones").insert(
+        milestones.map((m, i) => ({
+          campaign_id: campaignId,
+          title: m.title,
+          description: m.description || null,
+          completion: 0,
+          deadline: m.deadline,
+          sort_order: i,
+        })),
+      );
+      if (me) throw me;
+    }
+
+    if (formData.team.length) {
+      const { error: tme } = await supabase.from("team_members").insert(
+        formData.team.map((tm, i) => ({
+          campaign_id: campaignId,
+          name: tm.name,
+          role: tm.role,
+          description: tm.description || null,
+          image_url: tm.image ?? null,
+          twitter_url: tm.twitter ?? null,
+          linkedin_url: tm.linkedin ?? null,
+          sort_order: i,
+        })),
+      );
+      if (tme) throw tme;
+    }
+  } catch (childError) {
+    // Roll back the orphaned campaign (best effort) before surfacing the error.
+    await supabase.from("campaigns").delete().eq("id", campaignId);
+    throw childError;
+  }
+
+  return { slug: campaign.slug };
+}

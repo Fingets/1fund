@@ -20,6 +20,7 @@ import {
   isTierDraftDirty,
   tierFromDraft,
 } from "../../_utils/reward-tiers";
+import { createCampaign } from "@/services/campaign-service";
 
 const initialFormData: CreateProjectFormData = {
   name: "",
@@ -255,8 +256,8 @@ export function useCreateProjectForm() {
 
     setLoading(true);
     try {
-      // Simulate API call - in real app, this would create project with status "Submitted"
-      await new Promise((resolve) => setTimeout(resolve, 1500));
+      // Real write: insert the campaign + tiers/milestones/team into Supabase.
+      await createCampaign(formData, milestones);
       setShowSuccessModal(true);
     } catch {
       toast.error(t("createFailed"));

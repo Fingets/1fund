@@ -199,11 +199,11 @@
       "empty": "Hozircha mukofot darajalari yoʻq. Homiylar hissa qoʻshishi mumkin boʻlgan kamida bitta daraja qoʻshing."
     },
     "successModal": {
-      "title": "Loyiha muvaffaqiyatli yuborildi",
-      "intro": "Loyihangiz muvaffaqiyatli yuborildi! Kampaniya ma’lumotlari va mukofot darajalaringizni qabul qilib oldik.",
-      "noticeTitle": "⚠️ Muhim eslatma",
-      "noticeBody": "Loyihangiz hozirda koʻrib chiqilmoqda. Jamoamiz kampaniya ma’lumotlari va mukofot darajalari qoidalarimizga mosligini tekshiradi. Tasdiqlangach, loyihangiz veb-saytda va boshqaruv panelida homiylar uchun ochiq boʻladi.",
-      "statusHint": "Loyihangiz holatini loyihalar roʻyxatidagi “Yuborilgan” boʻlimida kuzatishingiz mumkin. Tekshiruv yakunlangach, sizga xabar beramiz.",
+      "title": "Loyiha muvaffaqiyatli e’lon qilindi",
+      "intro": "Kampaniyangiz endi faol! Kampaniya ma’lumotlari va mukofot darajalaringizni saqladik.",
+      "noticeTitle": "✅ Kampaniyangiz faol",
+      "noticeBody": "Kampaniyangiz e’lon qilindi — u endi homiylar katalogida va oʻzining ommaviy sahifasida koʻrinadi hamda homiylik yigʻishga tayyor. Ma’lumotlarni istalgan vaqtda «Mening loyihalarim» boʻlimidan tahrirlashingiz mumkin.",
+      "statusHint": "Uni istalgan vaqtda «Mening loyihalarim» boʻlimidan topasiz va homiylik yigʻishni boshlash uchun ommaviy sahifasini ulashing.",
       "confirm": "Loyihalarni koʻrish",
       "cancel": "Yopish"
     },
