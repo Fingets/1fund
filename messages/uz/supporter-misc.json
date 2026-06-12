@@ -57,7 +57,9 @@
     "yesterday": "Kecha",
     "inputPlaceholder": "Xabar yozing…",
     "send": "Xabar yuborish",
-    "selectConversation": "Yozishmani boshlash uchun suhbat tanlang"
+    "selectConversation": "Yozishmani boshlash uchun suhbat tanlang",
+    "loading": "Suhbatlar yuklanmoqda…",
+    "sendError": "Xabaringizni yuborib boʻlmadi. Qaytadan urinib koʻring."
   },
   "notifications": {
     "description": "Hissalaringiz va xabarlaringizdan doim xabardor boʻling"

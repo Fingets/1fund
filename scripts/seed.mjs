@@ -137,6 +137,7 @@ async function main() {
   const fpById = Object.fromEntries(founderProjects.map((f) => [f.id, f]));
   const now = new Date();
   const campaignIdByMockId = {};
+  const ownerIdByMockId = {}; // mock project id -> owner (founder) profile id
   const tierIdByKey = {}; // `${campaignId}::${tierName}` -> tier id
   let tierCount = 0,
     updateCount = 0;
@@ -178,6 +179,7 @@ async function main() {
     if (error) throw new Error(`campaign ${p.name}: ${error.message}`);
     const campaignId = camp.id;
     campaignIdByMockId[p.id] = campaignId;
+    ownerIdByMockId[p.id] = founderIdByName[p.founder];
 
     if (fp?.rewardTiers?.length) {
       const rows = fp.rewardTiers.map((t, i) => ({
@@ -273,8 +275,52 @@ async function main() {
     })),
   );
 
+  // 6. Conversations + messages — Michael's threads with founders he backed.
+  const conversationsMock = read("mock/messages.json").conversations;
+  let convCount = 0,
+    messageCount = 0;
+  for (const conv of conversationsMock) {
+    const campaignId = campaignIdByMockId[conv.projectId];
+    const founderId = ownerIdByMockId[conv.projectId];
+    if (!campaignId || !founderId) continue;
+    const { data: c, error: ce } = await db
+      .from("conversations")
+      .insert({
+        project_id: campaignId,
+        founder_id: founderId,
+        supporter_id: michaelId,
+        created_at: conv.messages[0]?.timestamp,
+        updated_at: conv.lastMessageTime,
+      })
+      .select("id")
+      .single();
+    if (ce) {
+      console.warn(`conversation ${conv.id}: ${ce.message}`);
+      continue;
+    }
+    convCount++;
+    // The trailing `unreadCount` founder messages stay unread for Michael; his
+    // own messages (and earlier founder ones) are marked read.
+    const founderMsgs = conv.messages.filter((m) => m.sender === "founder");
+    const unreadIds = new Set(
+      conv.unreadCount > 0
+        ? founderMsgs.slice(-conv.unreadCount).map((m) => m.id)
+        : [],
+    );
+    const rows = conv.messages.map((m) => ({
+      conversation_id: c.id,
+      sender_id: m.sender === "founder" ? founderId : michaelId,
+      body: m.text,
+      created_at: m.timestamp,
+      read_at: unreadIds.has(m.id) ? null : m.timestamp,
+    }));
+    const { error: me } = await db.from("messages").insert(rows);
+    if (me) console.warn(`messages ${conv.id}: ${me.message}`);
+    else messageCount += rows.length;
+  }
+
   console.log(
-    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials.`,
+    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials, ${convCount} conversations, ${messageCount} messages.`,
   );
 }
 

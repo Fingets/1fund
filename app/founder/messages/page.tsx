@@ -1,60 +1,45 @@
 "use client";
 
-import DataEmpty from "@/components/ui/data-empty";
-import messagesData from "@/mock/messages.json";
-import { Icon } from "@/utils/icon-mapping";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { useEffect, useMemo, useRef, useState } from "react";
-
-type Message = {
-  id: string;
-  sender: "founder" | "supporter";
-  senderName: string;
-  text: string;
-  timestamp: string;
-};
-
-type Conversation = {
-  id: string;
-  projectId: string;
-  projectName: string;
-  founderName: string;
-  supporterName: string;
-  lastMessage: string;
-  lastMessageTime: string;
-  unreadCount: number;
-  messages: Message[];
-};
+import { toast } from "sonner";
+import { Icon } from "@/utils/icon-mapping";
+import DataEmpty from "@/components/ui/data-empty";
+import { useMessages } from "@/hooks/use-messages";
 
 export default function MessagesPage() {
   const t = useTranslations("founderMisc.messages");
-
-  // Transform conversations for founder view (swap founder/supporter names)
-  const conversations = useMemo(() => {
-    return (messagesData.conversations as any[]).map((conv) => ({
-      ...conv,
-      supporterName: conv.founderName, // In the mock data, founderName is actually the supporter
-      founderName: t("you"), // This will be the current founder
-    })) as Conversation[];
-  }, [t]);
+  const { conversations, currentUserId, loading, send, markRead } =
+    useMessages();
 
   const [selectedConversationId, setSelectedConversationId] = useState<
     string | null
-  >(conversations.length > 0 ? conversations[0].id : null);
+  >(null);
   const [newMessage, setNewMessage] = useState("");
+  const [sending, setSending] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!loading && !selectedConversationId && conversations.length > 0) {
+      setSelectedConversationId(conversations[0].id);
+    }
+  }, [loading, conversations, selectedConversationId]);
 
   const selectedConversation = useMemo(
     () => conversations.find((c) => c.id === selectedConversationId),
     [conversations, selectedConversationId],
   );
 
+  // Mark the open thread read.
+  useEffect(() => {
+    if (selectedConversationId) markRead(selectedConversationId);
+  }, [selectedConversationId, markRead]);
+
   const formatTime = (dateString: string) => {
     const date = new Date(dateString);
     const now = new Date();
     const diffInHours = (now.getTime() - date.getTime()) / (1000 * 60 * 60);
-
     if (diffInHours < 24) {
       return date.toLocaleTimeString("en-US", {
         hour: "numeric",
@@ -62,35 +47,39 @@ export default function MessagesPage() {
       });
     } else if (diffInHours < 48) {
       return t("yesterday");
-    } else {
-      return date.toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-      });
     }
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
   };
 
-  const formatMessageTime = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleTimeString("en-US", {
+  const formatMessageTime = (dateString: string) =>
+    new Date(dateString).toLocaleTimeString("en-US", {
       hour: "numeric",
       minute: "2-digit",
     });
-  };
 
-  const handleSendMessage = () => {
-    if (!newMessage.trim() || !selectedConversation) return;
+  const handleSendMessage = async () => {
+    const body = newMessage.trim();
+    if (!body || !selectedConversation || sending) return;
     setNewMessage("");
-    setTimeout(() => {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    setSending(true);
+    try {
+      await send(selectedConversation.id, body);
+      setTimeout(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    } catch {
+      setNewMessage(body);
+      toast.error(t("sendError"));
+    } finally {
+      setSending(false);
+    }
   };
 
   useEffect(() => {
     setTimeout(() => {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }, 100);
-  }, [selectedConversationId]);
+  }, [selectedConversationId, selectedConversation?.messages.length]);
 
   return (
     <div className="h-full flex flex-col">
@@ -102,7 +91,11 @@ export default function MessagesPage() {
         <p className="text-muted">{t("description")}</p>
       </div>
 
-      {conversations.length === 0 ? (
+      {loading ? (
+        <div className="flex-1 flex items-center justify-center text-muted">
+          {t("loading")}
+        </div>
+      ) : conversations.length === 0 ? (
         <DataEmpty
           title={t("empty.title")}
           description={t("empty.description")}
@@ -146,15 +139,17 @@ export default function MessagesPage() {
                           )}
                         </div>
                         <div className="text-xs text-muted mb-1 truncate">
-                          {conversation.projectName}
+                          {conversation.campaignName}
                         </div>
                         <div className="flex items-center justify-between">
                           <p className="text-sm text-muted line-clamp-1 truncate">
                             {conversation.lastMessage}
                           </p>
-                          <span className="text-xs text-muted ml-2 flex-shrink-0">
-                            {formatTime(conversation.lastMessageTime)}
-                          </span>
+                          {conversation.lastMessageTime && (
+                            <span className="text-xs text-muted ml-2 flex-shrink-0">
+                              {formatTime(conversation.lastMessageTime)}
+                            </span>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -179,7 +174,7 @@ export default function MessagesPage() {
                         {selectedConversation.supporterName}
                       </h3>
                       <p className="text-xs text-muted">
-                        {selectedConversation.projectName}
+                        {selectedConversation.campaignName}
                       </p>
                     </div>
                   </div>
@@ -189,25 +184,26 @@ export default function MessagesPage() {
                 <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-background/30">
                   <AnimatePresence>
                     {selectedConversation.messages.map((message, index) => {
-                      const isFounder = message.sender === "founder";
+                      const isMine = message.senderId === currentUserId;
                       const prevMessage =
                         index > 0
                           ? selectedConversation.messages[index - 1]
                           : null;
                       const showAvatar =
-                        !prevMessage || prevMessage.sender !== message.sender;
+                        !prevMessage ||
+                        prevMessage.senderId !== message.senderId;
                       const showTime =
                         !prevMessage ||
-                        new Date(message.timestamp).getTime() -
-                          new Date(prevMessage.timestamp).getTime() >
+                        new Date(message.createdAt).getTime() -
+                          new Date(prevMessage.createdAt).getTime() >
                           300000;
 
                       return (
                         <div
                           key={message.id}
-                          className={`flex gap-3 ${isFounder ? "flex-row-reverse" : ""}`}
+                          className={`flex gap-3 ${isMine ? "flex-row-reverse" : ""}`}
                         >
-                          {showAvatar && !isFounder && (
+                          {showAvatar && !isMine && (
                             <div className="h-8 w-8 rounded-full bg-[var(--accent)]/20 flex items-center justify-center flex-shrink-0">
                               <Icon
                                 name="users"
@@ -216,31 +212,31 @@ export default function MessagesPage() {
                               />
                             </div>
                           )}
-                          {showAvatar && isFounder && <div className="w-8" />}
+                          {showAvatar && isMine && <div className="w-8" />}
                           <div
-                            className={`flex-1 max-w-[70%] ${isFounder ? "flex flex-col items-end" : ""}`}
+                            className={`flex-1 max-w-[70%] ${isMine ? "flex flex-col items-end" : ""}`}
                           >
                             {showTime && (
                               <div
-                                className={`text-xs text-muted mb-2 ${isFounder ? "text-right" : ""}`}
+                                className={`text-xs text-muted mb-2 ${isMine ? "text-right" : ""}`}
                               >
-                                {formatMessageTime(message.timestamp)}
+                                {formatMessageTime(message.createdAt)}
                               </div>
                             )}
                             <div
                               className={`rounded-2xl px-4 py-2.5 ${
-                                isFounder
+                                isMine
                                   ? "bg-[var(--accent)] text-[var(--accent-contrast)] rounded-br-sm"
                                   : "bg-[var(--surface)] border border-border text-foreground rounded-bl-sm"
                               }`}
                             >
-                              {!isFounder && (
+                              {!isMine && (
                                 <div className="text-xs font-medium mb-1 opacity-70">
                                   {message.senderName}
                                 </div>
                               )}
                               <div className="text-sm leading-relaxed">
-                                {message.text}
+                                {message.body}
                               </div>
                             </div>
                           </div>
@@ -259,7 +255,7 @@ export default function MessagesPage() {
                         type="text"
                         value={newMessage}
                         onChange={(e) => setNewMessage(e.target.value)}
-                        onKeyPress={(e) => {
+                        onKeyDown={(e) => {
                           if (e.key === "Enter" && !e.shiftKey) {
                             e.preventDefault();
                             handleSendMessage();
@@ -271,7 +267,8 @@ export default function MessagesPage() {
                     </div>
                     <button
                       onClick={handleSendMessage}
-                      disabled={!newMessage.trim()}
+                      disabled={!newMessage.trim() || sending}
+                      aria-label={t("send")}
                       className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       <Icon name="message" size={18} />

@@ -87,7 +87,10 @@
     "you": "You",
     "yesterday": "Yesterday",
     "inputPlaceholder": "Type a message...",
-    "selectConversation": "Select a conversation to start chatting"
+    "selectConversation": "Select a conversation to start chatting",
+    "loading": "Loading conversations…",
+    "send": "Send message",
+    "sendError": "Couldn’t send your message. Please try again."
   },
   "notifications": {
     "description": "Stay updated on your projects, investments, and messages"
