@@ -19,7 +19,16 @@ import { useConfirmationData } from "./_hooks/use-confirmation-data";
 
 function ConfirmationContent() {
   const t = useTranslations("supporterProjectDetail.confirmation.notFound");
-  const { project, amount, txnId, matchedTier } = useConfirmationData();
+  const tLoader = useTranslations("shared.loader");
+  const { project, amount, txnId, matchedTier, loading } = useConfirmationData();
+
+  if (loading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-sm text-muted">
+        {tLoader("loading")}…
+      </div>
+    );
+  }
 
   if (!project) {
     return (

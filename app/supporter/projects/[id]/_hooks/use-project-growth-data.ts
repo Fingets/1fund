@@ -14,7 +14,7 @@ import type { StartupGrowthData } from "../_types/project-growth.types";
 /**
  * Gets startup growth data for a project ID
  */
-function getProjectGrowthData(projectId: string): StartupGrowthData {
+export function getProjectGrowthData(projectId: string): StartupGrowthData {
   const defaultData = STARTUP_GROWTH_DATA["ecotech-solutions"];
 
   // Find project to get its name/ID

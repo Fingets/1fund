@@ -1,24 +1,15 @@
 /**
- * Campaign data hooks for the supporter browse + detail.
+ * Campaign data hook for the supporter browse grid.
  *
- * E2.1: the BROWSE LIST (`useProjectsData`) now reads real campaigns from
- * Supabase (campaigns + campaign_stats + reward_tiers), addressed by `slug`.
- * The DETAIL (`useProjectData`) still serves the rich hardcoded mock content
- * (extended descriptions, market/traction, growth data — not yet modelled in
- * the schema), but resolves by slug too so the browse cards link through
- * correctly. The detail migrates to Supabase once that content is modelled.
+ * `useProjectsData` reads real campaigns from Supabase (campaigns +
+ * campaign_stats + reward_tiers), addressed by `slug`. The detail page resolves
+ * its campaign via `useSupporterCampaign` (the hybrid Supabase resolver), so
+ * this file no longer owns the detail lookup.
  */
 
-import { useEffect, useMemo, useState } from "react";
-import projectsData from "@/mock/projects.json";
+import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { Project } from "../_types/project.types";
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
 
 type CampaignRow = {
   id: string;
@@ -112,15 +103,4 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
   }, []);
 
   return { projects, loading };
-}
-
-/**
- * Single campaign for the detail page — still the rich mock content, resolved
- * by slug (the browse cards link by slug) or by legacy mock id.
- */
-export function useProjectData(slugOrId: string): Project | undefined {
-  return useMemo(() => {
-    const all = projectsData as Project[];
-    return all.find((p) => p.id === slugOrId || slugify(p.name) === slugOrId);
-  }, [slugOrId]);
 }

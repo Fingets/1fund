@@ -116,11 +116,15 @@ export function ProjectTeamSection({
                   {member.description}
                 </p>
               )}
-              <div className="flex items-center gap-2 text-xs text-muted">
-                <span>{member.experience}</span>
-                <span>•</span>
-                <span>{t("joined", { date: member.joined })}</span>
-              </div>
+              {(member.experience || member.joined) && (
+                <div className="flex items-center gap-2 text-xs text-muted">
+                  {member.experience && <span>{member.experience}</span>}
+                  {member.experience && member.joined && <span>•</span>}
+                  {member.joined && (
+                    <span>{t("joined", { date: member.joined })}</span>
+                  )}
+                </div>
+              )}
             </div>
           </motion.div>
         ))}

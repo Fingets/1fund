@@ -9,7 +9,7 @@ import type { Project, ProjectDetails } from "../../_types/project.types";
 /**
  * Gets extended description for a project
  */
-function getExtendedDescription(project: Project): string {
+export function getExtendedDescription(project: Project): string {
   const descriptions: Record<string, string> = {
     "1": "EcoTech Solutions is revolutionizing the renewable energy sector with breakthrough solar panel technology that increases efficiency by 40% compared to traditional panels. Our innovative design uses advanced materials and smart tracking systems to maximize energy capture throughout the day. With a proven prototype and strong market demand, we're positioned to become a leader in sustainable energy solutions. Our team combines decades of engineering expertise with a passion for environmental impact, making clean energy more accessible and affordable for businesses and homeowners worldwide.",
     "2": "HealthAI Diagnostics leverages cutting-edge artificial intelligence to transform early disease detection and medical diagnostics. Our platform analyzes medical imaging, lab results, and patient data with unprecedented accuracy, helping healthcare providers identify conditions at their earliest stages when treatment is most effective. By combining machine learning algorithms with clinical expertise, we're making advanced diagnostic capabilities available to healthcare facilities of all sizes. Our technology has already shown promising results in pilot programs, demonstrating significant improvements in detection rates and patient outcomes.",
@@ -29,7 +29,7 @@ function getExtendedDescription(project: Project): string {
 /**
  * Gets project tags
  */
-function getProjectTags(project: Project): string[] {
+export function getProjectTags(project: Project): string[] {
   const tagsMap: Record<string, string[]> = {
     "1": ["Clean Energy", "Technology", "Sustainability"],
     "2": ["Healthcare", "AI", "Medical"],
@@ -45,7 +45,7 @@ function getProjectTags(project: Project): string[] {
 /**
  * Gets additional project details
  */
-function getProjectDetails(project: Project): ProjectDetails {
+export function getProjectDetails(project: Project): ProjectDetails {
   const detailsMap: Record<string, ProjectDetails> = {
     "1": {
       problem:

@@ -1,18 +1,16 @@
 /**
  * Project Detail View
  *
- * Composes all campaign-detail sections for a resolved project. Used in two
- * modes so there is a single source of truth for the detail layout:
- * - "authed" (default): the in-app supporter view — the Support button opens the
- *   live pledge modal.
- * - "public": the shareable /campaigns/[id] view — no pledge modal, and the
- *   Support button routes a logged-out visitor to register (the creator-message
- *   link is hidden by ProjectHeader's `isPublic`).
+ * Presentational composition of all campaign-detail sections for a resolved
+ * project. The data (core fields + the rich content bundle) is fetched by the
+ * page via useSupporterCampaign and passed in, so this component stays free of
+ * data concerns. Synthetic-only sections (market position, strategic roadmap,
+ * video) render only when their data is present — created campaigns, which have
+ * no illustrative mock data, simply omit them.
  */
 
 "use client";
 
-import { useRouter } from "next/navigation";
 import { ProjectHeader } from "./project-header";
 import { ProjectStatsCards } from "./project-stats-cards";
 import { ProjectFundingProgress } from "./project-funding-progress";
@@ -24,29 +22,18 @@ import { StrategicRoadmapSection } from "./strategic-roadmap-section";
 import { ProjectVideoSection } from "./project-video-section";
 import { ProjectTeamSection } from "./project-team-section";
 import { CampaignImage } from "@/components/ui/campaign-image";
-import { useProjectDetails } from "../_hooks/use-project-details";
-import { useProjectGrowthData } from "../_hooks/use-project-growth-data";
 import { usePledge } from "../_hooks/use-pledge";
+import type { SupporterCampaignContent } from "../_hooks/use-supporter-campaign";
 import type { Project } from "../../_types/project.types";
 
 export function ProjectDetailView({
   project,
-  variant = "authed",
+  content,
 }: {
   project: Project;
-  variant?: "authed" | "public";
+  content: SupporterCampaignContent;
 }) {
-  const router = useRouter();
-  const isPublic = variant === "public";
-
-  // Project details (extended description, tags, etc.)
-  const { extendedDescription, tags, details } = useProjectDetails(project);
-
-  // Growth data (milestones, team, risks, plans, market)
-  const growthData = useProjectGrowthData(project.id);
-
-  // Pledge state and logic (campaignEnded is reused in both modes; the modal +
-  // pledge handlers are only wired up in the authed view)
+  // Pledge state and logic (the modal + handlers power the in-app supporter view)
   const {
     pledgeAmount,
     setPledgeAmount,
@@ -72,47 +59,51 @@ export function ProjectDetailView({
 
         <ProjectHeader
           project={project}
-          tags={tags}
+          tags={content.tags}
           campaignEnded={campaignEnded}
-          isPublic={isPublic}
-          onSupportClick={
-            isPublic ? () => router.push("/register") : handlePledge
-          }
+          isPublic={false}
+          onSupportClick={handlePledge}
         />
 
         <ProjectStatsCards project={project} />
 
         <ProjectFundingProgress project={project} />
 
-        <ProjectVideoSection videoURL={growthData.videoURL} />
+        {content.videoURL && (
+          <ProjectVideoSection videoURL={content.videoURL} />
+        )}
 
         <ProjectDescriptionSection
-          extendedDescription={extendedDescription}
-          details={details}
+          extendedDescription={content.extendedDescription}
+          details={content.details}
         />
 
-        <MarketPositionSection market={growthData.market} />
+        {content.market && <MarketPositionSection market={content.market} />}
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <MilestonesSection milestones={growthData.milestones} />
-          <StrategicRoadmapSection plans={growthData.plans} />
-        </div>
+        {(content.milestones.length > 0 || content.plans.length > 0) && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {content.milestones.length > 0 && (
+              <MilestonesSection milestones={content.milestones} />
+            )}
+            {content.plans.length > 0 && (
+              <StrategicRoadmapSection plans={content.plans} />
+            )}
+          </div>
+        )}
 
-        <ProjectTeamSection team={growthData.team} />
+        <ProjectTeamSection team={content.team} />
       </div>
 
-      {!isPublic && (
-        <PledgeModal
-          open={showPledgeModal}
-          onOpenChange={handleModalOpenChange}
-          project={project}
-          pledgeAmount={pledgeAmount}
-          onPledgeAmountChange={setPledgeAmount}
-          pledgeStatus={pledgeStatus}
-          onConfirmPledge={handleConfirmPledge}
-          onBackToAmountInput={handleBackToAmountInput}
-        />
-      )}
+      <PledgeModal
+        open={showPledgeModal}
+        onOpenChange={handleModalOpenChange}
+        project={project}
+        pledgeAmount={pledgeAmount}
+        onPledgeAmountChange={setPledgeAmount}
+        pledgeStatus={pledgeStatus}
+        onConfirmPledge={handleConfirmPledge}
+        onBackToAmountInput={handleBackToAmountInput}
+      />
     </>
   );
 }
