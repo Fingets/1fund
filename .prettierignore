@@ -3,3 +3,5 @@ out/
 build/
 node_modules/
 package-lock.json
+supabase/
+types/database.types.ts

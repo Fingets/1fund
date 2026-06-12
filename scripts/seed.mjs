@@ -1,0 +1,284 @@
+/**
+ * Seed the Supabase database from the mock JSON (E2.0).
+ *
+ * Run: node --env-file=.env.local scripts/seed.mjs   (or: yarn seed)
+ *
+ * - Creates real Supabase Auth users (email_confirm) so logins work; the
+ *   handle_new_user trigger creates each profile (role/name from metadata).
+ * - Merges mock/projects.json (7 campaigns) + mock/founderProjects.json (rich
+ *   content for 1-5) into one campaigns tree; maps the founder name -> owner.
+ * - Converts reward tier slotsLeft -> slots_taken; seeds a representative pledge
+ *   set (Michael backs campaigns 1,2,3,4,7,8) so campaign_stats shows funding.
+ * - Idempotent: clears the app tables and re-inserts; reuses existing auth users.
+ *
+ * All seeded users share the password "password123".
+ */
+
+import { createClient } from "@supabase/supabase-js";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
+
+const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!url || !serviceKey) {
+  console.error(
+    "Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY",
+  );
+  process.exit(1);
+}
+const db = createClient(url, serviceKey, {
+  auth: { autoRefreshToken: false, persistSession: false },
+});
+
+const projects = read("mock/projects.json");
+const founderProjects = read("mock/founderProjects.json");
+const pledgesMock = read("mock/supporterPledges.json").pledges;
+const testimonials = read("mock/testimonials.json");
+
+const SEED_PASSWORD = "password123";
+const slugify = (s) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+const emailForFounder = (name) =>
+  name === "Sarah Chen"
+    ? "founder2@example.com" // reuse the known demo founder cred
+    : `${name
+        .replace(/^Dr\.\s+/, "")
+        .toLowerCase()
+        .split(/\s+/)
+        .slice(0, 2)
+        .join(".")}@1fund.dev`;
+
+// ── auth users (get-or-create by email) ──────────────────────────────────────
+let userCache = null;
+async function allUsers() {
+  if (userCache) return userCache;
+  const { data, error } = await db.auth.admin.listUsers({
+    page: 1,
+    perPage: 1000,
+  });
+  if (error) throw error;
+  userCache = data.users;
+  return userCache;
+}
+async function getOrCreateUser(email, name, role) {
+  const existing = (await allUsers()).find((u) => u.email === email);
+  if (existing) return existing.id;
+  const { data, error } = await db.auth.admin.createUser({
+    email,
+    password: SEED_PASSWORD,
+    email_confirm: true,
+    user_metadata: { name, role },
+  });
+  if (error) throw new Error(`createUser ${email}: ${error.message}`);
+  userCache.push(data.user);
+  return data.user.id;
+}
+
+const FULFILL = {
+  Pending: "pending",
+  "In Production": "in_production",
+  Shipped: "shipped",
+  Delivered: "delivered",
+};
+
+async function main() {
+  // 1. Clear app tables (FK-safe order; profiles + auth users are reused).
+  const clearOrder = [
+    "transactions",
+    "refunds",
+    "pledges",
+    "payouts",
+    "reward_tiers",
+    "campaign_updates",
+    "campaign_milestones",
+    "team_members",
+    "messages",
+    "conversations",
+    "notifications",
+    "referrals",
+    "testimonials",
+    "campaigns",
+  ];
+  for (const t of clearOrder) {
+    const { error } = await db
+      .from(t)
+      .delete()
+      .neq("id", "00000000-0000-0000-0000-000000000000");
+    if (error) console.warn(`clear ${t}: ${error.message}`);
+  }
+
+  // 2. Users — a founder per unique campaign founder + the demo accounts.
+  const founderIdByName = {};
+  for (const p of projects) {
+    if (!founderIdByName[p.founder]) {
+      founderIdByName[p.founder] = await getOrCreateUser(
+        emailForFounder(p.founder),
+        p.founder,
+        "founder",
+      );
+    }
+  }
+  await getOrCreateUser("founder@example.com", "Alex Thompson", "founder");
+  const michaelId = await getOrCreateUser(
+    "investor@example.com",
+    "Michael Roberts",
+    "supporter",
+  );
+  await getOrCreateUser("investor2@example.com", "Emily Johnson", "supporter");
+
+  // 3. Campaigns + children (merge the two datasets).
+  const fpById = Object.fromEntries(founderProjects.map((f) => [f.id, f]));
+  const now = new Date();
+  const campaignIdByMockId = {};
+  const tierIdByKey = {}; // `${campaignId}::${tierName}` -> tier id
+  let tierCount = 0,
+    updateCount = 0;
+
+  for (const p of projects) {
+    const fp = fpById[p.id];
+    const past = new Date(p.campaignEndDate) < now;
+    const raised = p.fundsRaised ?? 0;
+    const status = past
+      ? raised >= p.fundingGoal
+        ? "successful"
+        : "ended"
+      : "active";
+
+    const { data: camp, error } = await db
+      .from("campaigns")
+      .insert({
+        owner_id: founderIdByName[p.founder],
+        slug: slugify(p.name),
+        name: p.name,
+        short_description: p.shortDescription,
+        full_description: fp?.fullDescription ?? null,
+        category: p.category ?? null,
+        funding_type: "reward",
+        funding_goal: p.fundingGoal,
+        deadline: p.campaignEndDate,
+        status,
+        thumbnail_url: p.thumbnailURL || null,
+        video_url: fp?.videoURL ?? null,
+        image_urls: [],
+        tags: fp?.tags ?? p.tags ?? [],
+        mission: fp?.mission ?? null,
+        vision: fp?.vision ?? null,
+        problem: fp?.problem ?? null,
+        solution: fp?.solution ?? null,
+      })
+      .select("id")
+      .single();
+    if (error) throw new Error(`campaign ${p.name}: ${error.message}`);
+    const campaignId = camp.id;
+    campaignIdByMockId[p.id] = campaignId;
+
+    if (fp?.rewardTiers?.length) {
+      const rows = fp.rewardTiers.map((t, i) => ({
+        campaign_id: campaignId,
+        name: t.name,
+        amount_uzs: t.amountUZS,
+        description: t.description,
+        estimated_delivery: t.estimatedDelivery,
+        quantity_limit: t.quantityLimit ?? null,
+        slots_taken:
+          t.quantityLimit != null
+            ? Math.max(0, t.quantityLimit - (t.slotsLeft ?? t.quantityLimit))
+            : 0,
+        sort_order: i,
+      }));
+      const { data: tiers, error: te } = await db
+        .from("reward_tiers")
+        .insert(rows)
+        .select("id,name");
+      if (te) throw new Error(`tiers ${p.name}: ${te.message}`);
+      tiers.forEach((tr) => (tierIdByKey[`${campaignId}::${tr.name}`] = tr.id));
+      tierCount += tiers.length;
+    }
+    if (fp?.updates?.length) {
+      await db.from("campaign_updates").insert(
+        fp.updates.map((u) => ({
+          campaign_id: campaignId,
+          title: u.title,
+          body: u.body,
+          created_at: u.createdAt,
+        })),
+      );
+      updateCount += fp.updates.length;
+    }
+    if (fp?.milestones?.length) {
+      await db.from("campaign_milestones").insert(
+        fp.milestones.map((m, i) => ({
+          campaign_id: campaignId,
+          title: m.title,
+          description: m.description ?? null,
+          completion: m.completion ?? 0,
+          deadline: m.deadline,
+          sort_order: i,
+        })),
+      );
+    }
+    if (fp?.team?.length) {
+      await db.from("team_members").insert(
+        fp.team.map((tm, i) => ({
+          campaign_id: campaignId,
+          name: tm.name,
+          role: tm.role,
+          description: tm.description ?? null,
+          sort_order: i,
+        })),
+      );
+    }
+  }
+
+  // 4. Pledges — Michael backs the pledges that map to seeded campaigns.
+  let pledgeCount = 0;
+  for (const pl of pledgesMock) {
+    if (!pl.projectId || pl.refundStatus) continue; // skip unseeded/failed campaigns
+    const campaignId = campaignIdByMockId[pl.projectId];
+    if (!campaignId) continue;
+    const { error } = await db.from("pledges").insert({
+      backer_id: michaelId,
+      campaign_id: campaignId,
+      reward_tier_id: tierIdByKey[`${campaignId}::${pl.rewardTier}`] ?? null,
+      amount: pl.pledgeAmount,
+      status: "authorized",
+      reward_fulfillment_status: FULFILL[pl.rewardStatus] ?? "pending",
+      txn_ref: pl.txnId,
+      pledged_at: pl.pledgeDate,
+    });
+    if (error) console.warn(`pledge ${pl.txnId}: ${error.message}`);
+    else pledgeCount++;
+  }
+
+  // 5. Testimonials (curated landing content).
+  await db.from("testimonials").insert(
+    testimonials.map((t, i) => ({
+      name: t.name,
+      role: t.role,
+      location: t.location ?? null,
+      project_supported: t.projectSupported,
+      feedback: t.feedback,
+      avatar_url: t.avatarURL ?? null,
+      pledge_amount: t.pledgeAmount ?? null,
+      reward_tier: t.rewardTier ?? null,
+      funds_raised: t.fundsRaised ?? null,
+      sort_order: i,
+    })),
+  );
+
+  console.log(
+    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials.`,
+  );
+}
+
+main().catch((e) => {
+  console.error("SEED FAILED:", e.message || e);
+  process.exit(1);
+});
