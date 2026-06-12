@@ -394,8 +394,27 @@ async function main() {
   if (ne) console.warn(`notifications: ${ne.message}`);
   else notifCount = notifRows.length;
 
+  // 8. Referrals — Michael's referred friends (1% pledge credit). The referral
+  // code + headline totals are derived at read time, not stored; crediting
+  // itself is E3. Seeded from the mock so the amounts stay internally consistent.
+  const REFERRAL_STATUS = { Credited: "credited", Pending: "pending" };
+  const referralRows = read("mock/supporterReferrals.json").referrals.map(
+    (r) => ({
+      referrer_id: michaelId,
+      referred_name: r.name,
+      joined_date: r.joinedDate,
+      pledged_amount: r.pledgedUZS,
+      credited_amount: r.creditUZS,
+      status: REFERRAL_STATUS[r.status] ?? "pending",
+    }),
+  );
+  let referralCount = 0;
+  const { error: rfe } = await db.from("referrals").insert(referralRows);
+  if (rfe) console.warn(`referrals: ${rfe.message}`);
+  else referralCount = referralRows.length;
+
   console.log(
-    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials, ${convCount} conversations, ${messageCount} messages, ${notifCount} notifications.`,
+    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials, ${convCount} conversations, ${messageCount} messages, ${notifCount} notifications, ${referralCount} referrals.`,
   );
 }
 

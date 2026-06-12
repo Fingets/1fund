@@ -1,5 +1,6 @@
 {
   "referrals": {
+    "loading": "Loading your referrals…",
     "header": {
       "title": "Refer friends, earn credit",
       "description": "Invite friends to 1Fund and earn 1% of every pledge they make as platform credit you can put toward your next campaign."
