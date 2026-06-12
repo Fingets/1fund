@@ -13,6 +13,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   SettingsHeader,
   SettingsTabs,
@@ -32,6 +33,7 @@ import { useSettingsForms } from "./_hooks/use-settings-forms";
  * 3. Handles page layout
  */
 export default function FounderSettingsPage() {
+  const tLoader = useTranslations("shared.loader");
   const {
     activeTab,
     setActiveTab,
@@ -45,11 +47,20 @@ export default function FounderSettingsPage() {
     setNewPassword,
     confirmPassword,
     setConfirmPassword,
+    initialLoading,
     loading,
     handleSaveSecurity,
     handleChangePassword,
     handleSavePreferences,
   } = useSettingsForms();
+
+  if (initialLoading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-sm text-muted">
+        {tLoader("loading")}…
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">

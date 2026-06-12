@@ -132,3 +132,50 @@ export async function updateMyProfile(u: ProfileUpdate): Promise<void> {
     .eq("id", user.id);
   if (error) throw error;
 }
+
+export interface Preferences {
+  emailNotifications: boolean;
+  loginAlerts: boolean;
+}
+
+/** The logged-in user's notification preferences, or null if unauthenticated. */
+export async function getMyPreferences(): Promise<Preferences | null> {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return null;
+
+  const { data } = await supabase
+    .from("profiles")
+    .select("email_notifications, login_alerts")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  return {
+    emailNotifications: data?.email_notifications ?? true,
+    loginAlerts: data?.login_alerts ?? true,
+  };
+}
+
+/** Update the logged-in user's notification preferences (provided fields only). */
+export async function updateMyPreferences(
+  p: Partial<Preferences>,
+): Promise<void> {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) throw new Error("Not authenticated");
+
+  const patch: ProfilePatch = {};
+  if (p.emailNotifications !== undefined)
+    patch.email_notifications = p.emailNotifications;
+  if (p.loginAlerts !== undefined) patch.login_alerts = p.loginAlerts;
+
+  const { error } = await supabase
+    .from("profiles")
+    .update(patch)
+    .eq("id", user.id);
+  if (error) throw error;
+}
