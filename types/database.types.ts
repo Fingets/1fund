@@ -961,7 +961,14 @@ export type Database = {
       }
     }
     Functions: {
-      [_ in never]: never
+      create_pledge: {
+        Args: { p_amount: number; p_campaign_id: string }
+        Returns: {
+          pledge_id: string
+          reward_tier_id: string
+          txn_ref: string
+        }[]
+      }
     }
     Enums: {
       account_status: "active" | "suspended" | "deleted"

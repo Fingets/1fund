@@ -71,7 +71,8 @@
     },
     "processing": {
       "title": "Hissa qayta ishlanmoqda…",
-      "body": "Hissangiz qayta ishlanmoqda, iltimos, kuting."
+      "body": "Hissangiz qayta ishlanmoqda, iltimos, kuting.",
+      "error": "Hissangizni yakunlab boʻlmadi. Qaytadan urinib koʻring."
     }
   },
   "confirmation": {

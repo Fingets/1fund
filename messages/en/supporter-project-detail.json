@@ -71,7 +71,8 @@
     },
     "processing": {
       "title": "Processing Pledge...",
-      "body": "Please wait while we process your pledge."
+      "body": "Please wait while we process your pledge.",
+      "error": "We couldn’t complete your pledge. Please try again."
     }
   },
   "confirmation": {
