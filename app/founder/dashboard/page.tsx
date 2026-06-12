@@ -24,6 +24,7 @@ import {
   PointElement,
   Tooltip,
 } from "chart.js";
+import { useTranslations } from "next-intl";
 import {
   DashboardHeader,
   FundingProgressChart,
@@ -52,8 +53,17 @@ ChartJS.register(
  * 3. Handles page layout
  */
 export default function FounderDashboard() {
-  // Data layer - single source of truth
+  const tLoader = useTranslations("shared.loader");
+  // Data layer - the logged-in founder's campaigns + pledges from Supabase
   const dashboardData = useDashboardData();
+
+  if (dashboardData.loading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-sm text-muted">
+        {tLoader("loading")}…
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

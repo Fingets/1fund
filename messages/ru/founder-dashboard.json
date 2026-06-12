@@ -49,7 +49,9 @@
       "title": "Недавняя активность",
       "subtitle": "Последние события в ваших проектах",
       "viewAll": "Смотреть все →",
-      "viewProject": "Открыть {projectName} →"
+      "viewProject": "Открыть {projectName} →",
+      "newSupporterTitle": "Новый спонсор",
+      "newSupporterDescription": "{name} поддержал на {amount}"
     },
     "quickActions": {
       "createProject": {

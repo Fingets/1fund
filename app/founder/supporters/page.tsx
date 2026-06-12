@@ -16,6 +16,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import {
   SupportersHeader,
   SupportersSummaryCards,
@@ -36,15 +37,24 @@ import { useSupportersFilter } from "./_hooks/use-supporters-filter";
  * 4. Composes UI components
  */
 export default function SupportersPage() {
+  const tLoader = useTranslations("shared.loader");
   // State management - local to page
   const [selectedProject, setSelectedProject] = useState<string>("all");
 
-  // Data layer - single source of truth
-  const supporters = useSupportersData();
+  // Data layer - supporters of the logged-in founder's campaigns (Supabase)
+  const { supporters, loading } = useSupportersData();
 
   // Filtering and calculations
   const { projects, filteredSupporters, totalPledged, tiersClaimed } =
     useSupportersFilter(supporters, selectedProject);
+
+  if (loading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-sm text-muted">
+        {tLoader("loading")}…
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">

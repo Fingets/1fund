@@ -49,7 +49,9 @@
       "title": "Soʻnggi faollik",
       "subtitle": "Loyihalaringizdagi soʻnggi yangiliklar",
       "viewAll": "Barchasini koʻrish →",
-      "viewProject": "{projectName} loyihasini koʻrish →"
+      "viewProject": "{projectName} loyihasini koʻrish →",
+      "newSupporterTitle": "Yangi homiy",
+      "newSupporterDescription": "{name} {amount} mablagʻ tikdi"
     },
     "quickActions": {
       "createProject": {
