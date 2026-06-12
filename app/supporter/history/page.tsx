@@ -16,6 +16,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import { HistoryHeader, TransactionsTable } from "./_components";
 import { useHistoryData } from "./_hooks/use-history-data";
 import { useTransactionColumns } from "./_hooks/use-transaction-columns";
@@ -31,14 +32,23 @@ import { useCSVExport } from "./_hooks/use-csv-export";
  * 4. Composes UI components
  */
 export default function SupportHistoryPage() {
-  // Data layer - single source of truth
-  const transactions = useHistoryData();
+  const tLoader = useTranslations("shared.loader");
+  // Data layer - the logged-in supporter's pledges from Supabase
+  const { transactions, loading } = useHistoryData();
 
   // Column definitions
   const columns = useTransactionColumns();
 
   // CSV export
   const { exportTransactions } = useCSVExport();
+
+  if (loading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-sm text-muted">
+        {tLoader("loading")}…
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
