@@ -14,6 +14,7 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import {
   ProfileHeader,
   PersonalInfoForm,
@@ -31,14 +32,24 @@ import { useProfileForms } from "./_hooks/use-profile-forms";
  * 3. Handles page layout
  */
 export default function SupporterProfilePage() {
+  const tLoader = useTranslations("shared.loader");
   const {
     personalInfo,
     setPersonalInfo,
     kycStatus,
+    initialLoading,
     loading,
     activityOverview,
     handleSaveProfile,
   } = useProfileForms();
+
+  if (initialLoading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-sm text-muted">
+        {tLoader("loading")}…
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">
