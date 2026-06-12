@@ -62,11 +62,15 @@ count-down `slotsLeft`, rewritten wholesale with no concurrency safety, is gone.
 - [~] **E2.1 Campaign reads** — **public `/campaigns/[slug]` page done** (12 Jun): server-rendered
   from Supabase (`utils/supabase/public.ts` cookie-less client + `_data/get-campaign.ts`),
   `generateMetadata`/`generateStaticParams` from the DB, by slug; renders header/stats/funding
-  + About/tiers/team/updates from live data; verified logged-out. **Remaining:** swap
-  `use-projects-data` (founder + supporter browse/detail) + the confirmation tier-match to
-  Supabase, collapse the hardcoded `use-project-details` per-id maps into `campaigns` columns,
-  and repoint the share links + browse cards to the new slug URLs (the mock-id `/campaigns/1`
-  share links don't resolve against slugs yet).
+  + About/tiers/team/updates from live data; verified logged-out. **Supporter browse list
+  done** (12 Jun): `useProjectsData` reads campaigns + campaign_stats + reward_tiers from
+  Supabase (by slug, with a loading state); cards link by slug and show the real derived
+  funding. The supporter **detail** still serves the rich hardcoded mock content (extended
+  descriptions, market/traction, growth data — not yet modelled in the schema) but
+  `useProjectData` now resolves by slug too, so card→detail links work. **Remaining:** the
+  founder browse/detail + dashboards, the confirmation tier-match, modelling the detail's
+  rich content so it can move to Supabase, and repointing the mock-id `/campaigns/1` share
+  links to slugs.
 - [ ] **E2.3 Campaign writes** — the create wizard `handleSubmit` (today a no-op `setTimeout`) → `insert` into `campaigns` + bulk-insert `reward_tiers`/`milestones`/`team_members`; **build the missing edit page**; point `project-updates-service` + `reward-tiers-service` at real `insert`/`upsert` (the tiers PUT-replace becomes an upsert/diff so pledge FKs aren't orphaned). Move team/cover images from base64 data-URLs to **Supabase Storage** (`campaign-media` bucket).
 - [ ] **E2.x Money reads** — swap `rewards`/`history`/`supporters`/`confirmation` hooks to read seeded `pledges` + `transactions` + `refunds` + `payouts`. *(The real pledge **write** + the all-or-nothing settlement engine is **E3** — the schema already supports it via per-pledge status + the payouts/refunds tables.)*
 - [ ] **E2.x Engagement** — `referrals`, `notifications` (+ the first real writes: mark-as-read), `messages` (+ send-message write). These are direct-import reads today with no service layer.
