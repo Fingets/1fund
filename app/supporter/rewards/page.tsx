@@ -20,7 +20,16 @@ import { useRewardsData } from "./_hooks/use-rewards-data";
 
 export default function MyRewardsPage() {
   const t = useTranslations("supporterRewards.rewardsPage");
-  const { rewards, refunds } = useRewardsData();
+  const tLoader = useTranslations("shared.loader");
+  const { rewards, refunds, loading } = useRewardsData();
+
+  if (loading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-sm text-muted">
+        {tLoader("loading")}…
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
