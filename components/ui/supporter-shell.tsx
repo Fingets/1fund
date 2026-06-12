@@ -6,8 +6,9 @@ import MobileNavDrawer from "@/components/ui/mobile-nav-drawer";
 import { CurrencyToggle } from "@/components/ui/currency-toggle";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { useEffect, useState } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { createClient } from "@/utils/supabase/client";
 
 export default function InvestorShell({
   children,
@@ -15,37 +16,43 @@ export default function InvestorShell({
   children: React.ReactNode;
 }) {
   const router = useRouter();
-  const pathname = usePathname();
-  const [mounted, setMounted] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const tHeader = useTranslations("supporterShell.header");
+  const [auth, setAuth] = useState<{
+    status: "loading" | "ok";
+    name: string | null;
+  }>({ status: "loading", name: null });
 
   useEffect(() => {
-    setMounted(true);
-
-    const auth = localStorage.getItem("auth");
-    if (!auth && pathname !== "/login" && pathname !== "/register") {
-      router.replace("/login");
-      return;
-    }
-
-    if (auth) {
-      // Check if user is actually a supporter
-      try {
-        const authData = JSON.parse(auth);
-        const userRole = authData?.user?.role?.toLowerCase();
-        if (userRole !== "supporter") {
-          router.replace("/login");
-        }
-      } catch {
+    const supabase = createClient();
+    let active = true;
+    (async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (!user) {
         router.replace("/login");
+        return;
       }
-    }
-  }, [router, pathname]);
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role, name")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (!profile || profile.role !== "supporter") {
+        router.replace("/login");
+        return;
+      }
+      if (active) setAuth({ status: "ok", name: profile.name });
+    })();
+    return () => {
+      active = false;
+    };
+  }, [router]);
 
-  // Prevent hydration mismatch by not rendering until mounted
-  if (!mounted) {
+  // Render nothing until the session + role are confirmed
+  if (auth.status !== "ok") {
     return null;
   }
 
@@ -57,6 +64,7 @@ export default function InvestorShell({
           collapsed={collapsed}
           onToggleSidebar={() => setCollapsed((v) => !v)}
           onOpenMobileNav={() => setMobileNavOpen(true)}
+          userName={auth.name}
         />
       </div>
 

@@ -6,7 +6,8 @@ import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
 import { PasswordStrength } from "@/components/ui/password-strength";
-import { register } from "@/services/auth-service";
+import { signUpUser } from "@/services/auth-service";
+import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -28,21 +29,18 @@ export default function RegisterPage() {
   const router = useRouter();
 
   useEffect(() => {
-    const auth = localStorage.getItem("auth");
-    if (auth) {
-      try {
-        const authData = JSON.parse(auth);
-        const userRole = authData?.user?.role?.toLowerCase();
-
-        if (userRole === "founder") {
-          router.replace("/founder/dashboard");
-        } else if (userRole === "supporter") {
-          router.replace("/supporter/dashboard");
-        }
-      } catch {
-        localStorage.removeItem("auth");
-      }
-    }
+    const supabase = createClient();
+    supabase.auth.getUser().then(async ({ data: { user } }) => {
+      if (!user) return;
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (profile?.role === "founder") router.replace("/founder/dashboard");
+      else if (profile?.role === "supporter")
+        router.replace("/supporter/dashboard");
+    });
   }, [router]);
 
   const validateForm = () => {
@@ -98,13 +96,20 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      const res = await register(name.trim(), email.trim(), password, role);
-      toast.success(t("successToast", { role }));
-      localStorage.setItem(
-        "auth",
-        JSON.stringify({ user: res.user, token: "mock" }),
+      const { needsConfirmation } = await signUpUser(
+        name.trim(),
+        email.trim(),
+        password,
+        role,
       );
 
+      if (needsConfirmation) {
+        toast.success(t("confirmEmailToast"));
+        router.push("/login");
+        return;
+      }
+
+      toast.success(t("successToast", { role }));
       if (role === "founder") {
         router.push("/founder/dashboard");
       } else {

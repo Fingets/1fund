@@ -2,11 +2,13 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database.types";
 
+const PROTECTED_PREFIXES = ["/founder", "/supporter"];
+
 /**
- * Refreshes the Supabase session on each request and re-issues the auth cookies
- * so Server Components see a valid token. Wire this from the root `middleware.ts`
- * when auth goes live (E2.2). Does not redirect — route protection stays in the
- * shells/pages until E2.2 moves it here.
+ * Refreshes the Supabase session on each request, re-issues the auth cookies so
+ * Server Components see a valid token, and enforces the server-side auth gate:
+ * an unauthenticated request to a /founder/* or /supporter/* route is redirected
+ * to /login. (Role enforcement — founder vs supporter — stays in the shells.)
  */
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -32,8 +34,21 @@ export async function updateSession(request: NextRequest) {
     },
   );
 
-  // Touch the session so it refreshes (must be the first auth call).
-  await supabase.auth.getUser();
+  // IMPORTANT: getUser() (not getSession) revalidates the token. Must run right
+  // after creating the client and before any redirect.
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const path = request.nextUrl.pathname;
+  const isProtected = PROTECTED_PREFIXES.some(
+    (p) => path === p || path.startsWith(`${p}/`),
+  );
+  if (!user && isProtected) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/login";
+    return NextResponse.redirect(url);
+  }
 
   return response;
 }

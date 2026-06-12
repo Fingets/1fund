@@ -5,7 +5,8 @@ import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
-import { login } from "@/services/auth-service";
+import { signIn } from "@/services/auth-service";
+import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -23,21 +24,18 @@ export default function LoginPage() {
   const router = useRouter();
 
   useEffect(() => {
-    const auth = localStorage.getItem("auth");
-    if (auth) {
-      try {
-        const authData = JSON.parse(auth);
-        const role = authData?.user?.role?.toLowerCase();
-
-        if (role === "founder") {
-          router.replace("/founder/dashboard");
-        } else if (role === "supporter") {
-          router.replace("/supporter/dashboard");
-        }
-      } catch {
-        localStorage.removeItem("auth");
-      }
-    }
+    const supabase = createClient();
+    supabase.auth.getUser().then(async ({ data: { user } }) => {
+      if (!user) return;
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", user.id)
+        .maybeSingle();
+      if (profile?.role === "founder") router.replace("/founder/dashboard");
+      else if (profile?.role === "supporter")
+        router.replace("/supporter/dashboard");
+    });
   }, [router]);
 
   const validateForm = () => {
@@ -68,8 +66,7 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      const res = await login(email, password);
-      localStorage.setItem("auth", JSON.stringify(res));
+      const { role } = await signIn(email, password);
 
       if (rememberMe) {
         localStorage.setItem("rememberEmail", email);
@@ -79,7 +76,6 @@ export default function LoginPage() {
 
       toast.success(t("successToast"));
 
-      const role = res.user?.role?.toLowerCase();
       if (role === "founder") {
         router.push("/founder/dashboard");
       } else if (role === "supporter") {

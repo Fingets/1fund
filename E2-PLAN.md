@@ -46,7 +46,19 @@ count-down `slotsLeft`, rewritten wholesale with no concurrency safety, is gone.
   `types/database.types.ts` generated; `scripts/seed.mjs` (`yarn seed`) loads the mock JSON
   (real auth users, merged campaigns, slotsLeft→slots_taken, pledges, testimonials) — all
   REST-verified, `campaign_stats` view working.
-- [ ] **E2.2 Auth** *(do early — per-user data depends on it)* — replace `services/auth-service.ts` + the `/api/mock/auth/*` routes with `supabase.auth.signUp/signInWithPassword`; the `handle_new_user` trigger seeds `profiles` (role from signup metadata). Replace the `localStorage('auth')` gate in `{founder,supporter}-shell.tsx` with the Supabase session (+ server-side enforcement via middleware). Login/register read `role` from `profiles` to route. Persist consent (E1.1) as signup metadata.
+- [x] **E2.2 Auth** *(done 12 Jun 2026)* — `services/auth-service.ts` now wraps
+  `supabase.auth.signInWithPassword` / `signUp` (role+name in metadata → `handle_new_user`
+  trigger creates the profile). Login/register use it + read `role` from `profiles` to
+  route; the `localStorage('auth')` gate in both shells is replaced by a real Supabase
+  session + `profiles.role` check (passes the user's name to the header avatar); logout
+  is `supabase.auth.signOut()`. **Server-side enforcement** via `proxy.ts` (Next 16's
+  renamed middleware) → `updateSession` refreshes the session and redirects unauthenticated
+  `/founder/*` + `/supporter/*` requests to `/login`. Verified live: logged-out
+  /founder/dashboard → 307 /login; login as `founder2@example.com` → real session cookie →
+  /founder/dashboard with the "S" (Sarah Chen) avatar from the live profile.
+  **Note:** new-user registration needs the project's "Confirm email" toggle OFF (Supabase
+  dashboard → Authentication → Sign In/Providers → Email) until E3 wires email — the code
+  already handles the `needsConfirmation` case gracefully. Seeded users are pre-confirmed.
 - [~] **E2.1 Campaign reads** — **public `/campaigns/[slug]` page done** (12 Jun): server-rendered
   from Supabase (`utils/supabase/public.ts` cookie-less client + `_data/get-campaign.ts`),
   `generateMetadata`/`generateStaticParams` from the DB, by slug; renders header/stats/funding

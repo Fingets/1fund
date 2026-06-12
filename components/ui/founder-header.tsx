@@ -11,27 +11,17 @@ export default function FounderHeader({
   collapsed,
   onToggleSidebar,
   onOpenMobileNav,
+  userName,
 }: {
   collapsed?: boolean;
   onToggleSidebar?: () => void;
   onOpenMobileNav?: () => void;
+  userName?: string | null;
 }) {
   const t = useTranslations("founderShell.header");
   const [query, setQuery] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const notificationsRef = useRef<HTMLDivElement>(null);
-  // The shell renders this header only after mount, so reading auth lazily
-  // here is hydration-safe
-  const [user] = useState<{ name?: string; email?: string } | null>(() => {
-    if (typeof window === "undefined") return null;
-    try {
-      const auth = localStorage.getItem("auth");
-      return auth ? (JSON.parse(auth)?.user ?? null) : null;
-    } catch {
-      return null;
-    }
-  });
-
   const notifications = notificationsData.notifications as {
     id: string;
     title: string;
@@ -168,9 +158,9 @@ export default function FounderHeader({
           href="/founder/profile"
           className="h-9 w-9 flex items-center justify-center rounded-full bg-[var(--accent)]/20 border border-border hover:bg-[var(--accent)]/30 transition-colors"
         >
-          {user?.name ? (
+          {userName ? (
             <span className="text-xs font-medium text-accent">
-              {user.name.charAt(0).toUpperCase()}
+              {userName.charAt(0).toUpperCase()}
             </span>
           ) : (
             <Icon name="users" size={16} />
