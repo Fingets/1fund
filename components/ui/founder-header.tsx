@@ -1,8 +1,8 @@
 "use client";
-import { useState, useMemo, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
-import notificationsData from "@/mock/notifications.json";
+import { useNotifications } from "@/hooks/use-notifications";
 import Link from "next/link";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 import { SupportMenu } from "@/components/ui/support-contact";
@@ -22,16 +22,7 @@ export default function FounderHeader({
   const [query, setQuery] = useState("");
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const notificationsRef = useRef<HTMLDivElement>(null);
-  const notifications = notificationsData.notifications as {
-    id: string;
-    title: string;
-    message: string;
-    read?: boolean;
-  }[];
-  const notificationsCount = useMemo(
-    () => notifications.filter((n) => !n.read).length,
-    [notifications],
-  );
+  const { notifications, unreadCount } = useNotifications("founder");
 
   // Close notifications dropdown when clicking outside
   useEffect(() => {
@@ -96,9 +87,9 @@ export default function FounderHeader({
             className="relative flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           >
             <Icon name="bell" size={16} />
-            {notificationsCount > 0 && (
+            {unreadCount > 0 && (
               <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)] text-xs font-medium text-[var(--accent-contrast)]">
-                {notificationsCount > 9 ? "9+" : notificationsCount}
+                {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             )}
           </button>
@@ -119,7 +110,7 @@ export default function FounderHeader({
                 </Link>
               </div>
               <div className="overflow-y-auto flex-1">
-                {notificationsCount === 0 ? (
+                {unreadCount === 0 ? (
                   <div className="p-8 text-center text-sm text-muted">
                     {t("notifications.empty")}
                   </div>

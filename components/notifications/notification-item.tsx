@@ -66,12 +66,14 @@ export function NotificationItem({
               {timeAgo(notification.timestamp)}
             </span>
             <div className="flex items-center gap-2">
-              <Link
-                href={`${projectBasePath}/${notification.projectId}`}
-                className="text-xs text-accent hover:underline"
-              >
-                {t("viewProject")}
-              </Link>
+              {notification.projectId && (
+                <Link
+                  href={`${projectBasePath}/${notification.projectId}`}
+                  className="text-xs text-accent hover:underline"
+                >
+                  {t("viewProject")}
+                </Link>
+              )}
               {!notification.read && (
                 <button
                   onClick={() => onMarkAsRead(notification.id)}

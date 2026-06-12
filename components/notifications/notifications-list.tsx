@@ -10,14 +10,22 @@ interface NotificationsListProps {
   notifications: Notification[];
   projectBasePath: string;
   onMarkAsRead: (id: string) => void;
+  loading?: boolean;
 }
 
 export function NotificationsList({
   notifications,
   projectBasePath,
   onMarkAsRead,
+  loading = false,
 }: NotificationsListProps) {
   const t = useTranslations("shared.notifications.list");
+
+  if (loading) {
+    return (
+      <div className="py-12 text-center text-sm text-muted">{t("loading")}</div>
+    );
+  }
 
   if (notifications.length === 0) {
     return (

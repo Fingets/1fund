@@ -87,7 +87,8 @@
     },
     "list": {
       "emptyTitle": "No notifications",
-      "emptyDescription": "You’re all caught up! No new notifications."
+      "emptyDescription": "You’re all caught up! No new notifications.",
+      "loading": "Loading notifications…"
     },
     "item": {
       "viewProject": "View Project →",

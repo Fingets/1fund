@@ -1,8 +1,6 @@
 "use client";
 
-import notificationsData from "@/mock/notifications.json";
 import { useTranslations } from "next-intl";
-import { Notification } from "@/types/notification";
 import { useNotifications } from "@/hooks/use-notifications";
 import {
   NotificationHeader,
@@ -12,15 +10,15 @@ import {
 
 export default function NotificationsPage() {
   const t = useTranslations("supporterMisc.notifications");
-  const notifications = notificationsData.notifications as Notification[];
   const {
+    loading,
     filterRead,
     setFilterRead,
     filteredNotifications,
     unreadCount,
     handleMarkAsRead,
     handleMarkAllAsRead,
-  } = useNotifications(notifications);
+  } = useNotifications("supporter");
 
   return (
     <div className="space-y-8">
@@ -41,6 +39,7 @@ export default function NotificationsPage() {
         notifications={filteredNotifications}
         projectBasePath="/supporter/projects"
         onMarkAsRead={handleMarkAsRead}
+        loading={loading}
       />
     </div>
   );

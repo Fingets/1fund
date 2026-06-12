@@ -319,8 +319,83 @@ async function main() {
     else messageCount += rows.length;
   }
 
+  // 7. Notifications — Michael's activity feed + a couple of founder alerts.
+  // (Mock copy is reworded off the equity era: pledges/backers, not investments.)
+  const eco = campaignIdByMockId["1"];
+  const sarahId = ownerIdByMockId["1"];
+  const notifRows = [
+    {
+      user_id: michaelId,
+      type: "investment_confirmed",
+      title: "Pledge Confirmed",
+      message: "Your pledge to EcoTech Solutions has been confirmed.",
+      project_id: eco,
+      read: false,
+      created_at: "2026-06-12T14:30:00Z",
+    },
+    {
+      user_id: michaelId,
+      type: "project_update",
+      title: "Campaign Update",
+      message: "HealthAI Diagnostics has reached 42% of its funding goal.",
+      project_id: campaignIdByMockId["2"],
+      read: false,
+      created_at: "2026-06-11T16:45:00Z",
+    },
+    {
+      user_id: michaelId,
+      type: "new_message",
+      title: "New Message",
+      message: "You have a new message from Sarah Chen (EcoTech Solutions).",
+      project_id: eco,
+      read: false,
+      created_at: "2026-06-12T15:00:00Z",
+    },
+    {
+      user_id: michaelId,
+      type: "project_update",
+      title: "Campaign Update",
+      message: "FoodWaste Zero has reached 88% of its funding goal.",
+      project_id: campaignIdByMockId["3"],
+      read: true,
+      created_at: "2026-06-09T11:20:00Z",
+    },
+    {
+      user_id: michaelId,
+      type: "investment_confirmed",
+      title: "Pledge Confirmed",
+      message: "Your pledge to QuantumSecure has been confirmed.",
+      project_id: campaignIdByMockId["4"],
+      read: true,
+      created_at: "2026-06-07T10:15:00Z",
+    },
+    {
+      user_id: sarahId,
+      type: "new_message",
+      title: "New Message",
+      message:
+        "You have a new message from Michael Roberts about EcoTech Solutions.",
+      project_id: eco,
+      read: false,
+      created_at: "2026-06-12T14:35:00Z",
+    },
+    {
+      user_id: sarahId,
+      type: "investment_confirmed",
+      title: "New Backer",
+      message: "Michael Roberts backed EcoTech Solutions.",
+      project_id: eco,
+      read: true,
+      created_at: "2026-06-05T09:00:00Z",
+    },
+  ].filter((n) => n.user_id && n.project_id);
+  let notifCount = 0;
+  const { error: ne } = await db.from("notifications").insert(notifRows);
+  if (ne) console.warn(`notifications: ${ne.message}`);
+  else notifCount = notifRows.length;
+
   console.log(
-    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials, ${convCount} conversations, ${messageCount} messages.`,
+    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials, ${convCount} conversations, ${messageCount} messages, ${notifCount} notifications.`,
   );
 }
 

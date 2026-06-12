@@ -87,7 +87,8 @@
     },
     "list": {
       "emptyTitle": "Bildirishnomalar yoʻq",
-      "emptyDescription": "Hammasi koʻrib chiqildi! Yangi bildirishnomalar yoʻq."
+      "emptyDescription": "Hammasi koʻrib chiqildi! Yangi bildirishnomalar yoʻq.",
+      "loading": "Bildirishnomalar yuklanmoqda…"
     },
     "item": {
       "viewProject": "Loyihani koʻrish →",
