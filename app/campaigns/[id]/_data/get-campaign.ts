@@ -1,0 +1,74 @@
+import { createPublicClient } from "@/utils/supabase/public";
+
+/**
+ * Server-side reads for the public campaign page (anon RLS, cookie-less so the
+ * page stays statically prerenderable). Campaigns are addressed by slug.
+ */
+
+const CAMPAIGN_SELECT = `
+  id, slug, name, short_description, full_description, category, funding_goal,
+  deadline, status, thumbnail_url, video_url, tags, mission, vision, problem, solution,
+  owner:profiles!campaigns_owner_id_fkey ( name ),
+  reward_tiers ( id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order ),
+  team_members ( id, name, role, description, image_url, sort_order ),
+  campaign_updates ( id, title, body, created_at )
+`;
+
+export async function getPublicCampaign(slug: string) {
+  const supabase = createPublicClient();
+
+  const { data: campaign } = await supabase
+    .from("campaigns")
+    .select(CAMPAIGN_SELECT)
+    .eq("slug", slug)
+    .maybeSingle();
+  if (!campaign) return null;
+
+  const { data: stats } = await supabase
+    .from("campaign_stats")
+    .select("funds_raised, backers_count, progress")
+    .eq("campaign_id", campaign.id)
+    .maybeSingle();
+
+  const tiers = [...(campaign.reward_tiers ?? [])].sort(
+    (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0),
+  );
+  const limitedSlotsLeft = tiers.reduce(
+    (sum, t) =>
+      t.quantity_limit != null
+        ? sum + Math.max(0, t.quantity_limit - t.slots_taken)
+        : sum,
+    0,
+  );
+
+  return {
+    ...campaign,
+    tiers,
+    team: [...(campaign.team_members ?? [])].sort(
+      (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0),
+    ),
+    updates: [...(campaign.campaign_updates ?? [])].sort(
+      (a, b) => +new Date(b.created_at) - +new Date(a.created_at),
+    ),
+    founderName: campaign.owner?.name ?? "—",
+    fundsRaised: Number(stats?.funds_raised ?? 0),
+    backersCount: Number(stats?.backers_count ?? 0),
+    progress: Number(stats?.progress ?? 0),
+    minimumContribution: tiers.length
+      ? Math.min(...tiers.map((t) => Number(t.amount_uzs)))
+      : 0,
+    rewardSlotsLeft: tiers.some((t) => t.quantity_limit != null)
+      ? limitedSlotsLeft
+      : null,
+  };
+}
+
+export type PublicCampaign = NonNullable<
+  Awaited<ReturnType<typeof getPublicCampaign>>
+>;
+
+export async function listCampaignSlugs(): Promise<string[]> {
+  const supabase = createPublicClient();
+  const { data } = await supabase.from("campaigns").select("slug");
+  return (data ?? []).map((r) => r.slug);
+}

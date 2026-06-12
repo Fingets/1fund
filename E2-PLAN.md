@@ -40,9 +40,21 @@ count-down `slotsLeft`, rewritten wholesale with no concurrency safety, is gone.
 
 ## Migration sequence (lowest-risk first)
 
-- [ ] **E2.0 Foundation** — provision Supabase (below); `npm i @supabase/supabase-js @supabase/ssr`; create browser + server clients (`utils/supabase/{client,server}.ts`) + Next middleware for session refresh; apply `0001_initial_schema.sql`; write a **seed script** that loads the mock JSON into the tables (handling the reconciliations below).
+- [x] **E2.0 Foundation** *(done 12 Jun 2026)* — Supabase project provisioned (eu-central-1)
+  + linked; `0001_initial_schema.sql` applied; `@supabase/supabase-js` + `@supabase/ssr`
+  installed; typed clients in `utils/supabase/{client,server,admin,public,middleware}.ts`;
+  `types/database.types.ts` generated; `scripts/seed.mjs` (`yarn seed`) loads the mock JSON
+  (real auth users, merged campaigns, slotsLeft→slots_taken, pledges, testimonials) — all
+  REST-verified, `campaign_stats` view working.
 - [ ] **E2.2 Auth** *(do early — per-user data depends on it)* — replace `services/auth-service.ts` + the `/api/mock/auth/*` routes with `supabase.auth.signUp/signInWithPassword`; the `handle_new_user` trigger seeds `profiles` (role from signup metadata). Replace the `localStorage('auth')` gate in `{founder,supporter}-shell.tsx` with the Supabase session (+ server-side enforcement via middleware). Login/register read `role` from `profiles` to route. Persist consent (E1.1) as signup metadata.
-- [ ] **E2.1 Campaign reads** — swap `use-projects-data` (founder + supporter), the detail hooks (`use-project-details` — collapse its hardcoded per-id maps into `campaigns` columns), the public `/campaigns/[id]` data path, and the confirmation tier-match to Supabase. Founder/supporter now read the **same** `campaigns` tree (the build-time staleness caveat disappears).
+- [~] **E2.1 Campaign reads** — **public `/campaigns/[slug]` page done** (12 Jun): server-rendered
+  from Supabase (`utils/supabase/public.ts` cookie-less client + `_data/get-campaign.ts`),
+  `generateMetadata`/`generateStaticParams` from the DB, by slug; renders header/stats/funding
+  + About/tiers/team/updates from live data; verified logged-out. **Remaining:** swap
+  `use-projects-data` (founder + supporter browse/detail) + the confirmation tier-match to
+  Supabase, collapse the hardcoded `use-project-details` per-id maps into `campaigns` columns,
+  and repoint the share links + browse cards to the new slug URLs (the mock-id `/campaigns/1`
+  share links don't resolve against slugs yet).
 - [ ] **E2.3 Campaign writes** — the create wizard `handleSubmit` (today a no-op `setTimeout`) → `insert` into `campaigns` + bulk-insert `reward_tiers`/`milestones`/`team_members`; **build the missing edit page**; point `project-updates-service` + `reward-tiers-service` at real `insert`/`upsert` (the tiers PUT-replace becomes an upsert/diff so pledge FKs aren't orphaned). Move team/cover images from base64 data-URLs to **Supabase Storage** (`campaign-media` bucket).
 - [ ] **E2.x Money reads** — swap `rewards`/`history`/`supporters`/`confirmation` hooks to read seeded `pledges` + `transactions` + `refunds` + `payouts`. *(The real pledge **write** + the all-or-nothing settlement engine is **E3** — the schema already supports it via per-pledge status + the payouts/refunds tables.)*
 - [ ] **E2.x Engagement** — `referrals`, `notifications` (+ the first real writes: mark-as-read), `messages` (+ send-message write). These are direct-import reads today with no service layer.

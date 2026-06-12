@@ -5,5 +5,17 @@
     "title": "Кампания не найдена",
     "description": "Возможно, кампания завершилась или ссылка указана неверно.",
     "browse": "Смотреть кампании"
-  }
+  },
+  "fundingRaised": "Собрано {raised} из {goal}",
+  "fundingBackers": "{count} спонсоров",
+  "fundingDaysLeft": "Осталось {count} дн.",
+  "campaignEnded": "Кампания завершена",
+  "about": "О кампании",
+  "rewardsTitle": "Уровни вознаграждений",
+  "rewardFrom": "От {amount}",
+  "rewardDelivery": "Ожидаемая доставка: {date}",
+  "rewardSlotsLeft": "Осталось {count}",
+  "rewardSoldOut": "Распродано",
+  "teamTitle": "Команда",
+  "updatesTitle": "Последние новости"
 }
