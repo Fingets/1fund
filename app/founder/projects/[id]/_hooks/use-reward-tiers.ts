@@ -1,14 +1,22 @@
 /**
  * Hook for the Rewards management tab.
- * Loads tiers from the mock API (founderProjects.json) and persists every
- * add / edit / delete through the same route. Falls back to the statically
- * imported tiers if the mock API is unavailable.
+ *
+ * Reads/writes the reward_tiers table in Supabase. The detail page is still
+ * mock-backed, so the route's mock id is mapped to the real campaign by slug;
+ * every add / edit / delete is diffed onto the rows by saveRewardTiers (RLS
+ * tiers_write is owner-only). Falls back to the statically imported tiers if
+ * the campaign can't be resolved.
  */
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { getRewardTiers, saveRewardTiers } from "@/services/reward-tiers-service";
+import { createClient } from "@/utils/supabase/client";
+import projectsMock from "@/mock/projects.json";
+import {
+  getRewardTiers,
+  saveRewardTiers,
+} from "@/services/reward-tiers-service";
 import {
   emptyTierDraft,
   draftFromTier,
@@ -16,10 +24,24 @@ import {
 } from "../../_utils/reward-tiers";
 import type { RewardTier, RewardTierDraft } from "../../_types/project.types";
 
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+const SLUG_BY_MOCK_ID: Record<string, string> = Object.fromEntries(
+  (projectsMock as { id: string; name: string }[]).map((p) => [
+    p.id,
+    slugify(p.name),
+  ]),
+);
+
 export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
   const t = useTranslations("founderProjectDetail.rewards");
   // tierFromDraft returns message keys under this shared namespace
   const tValidation = useTranslations("founderProjects.tierValidation");
+  const [campaignId, setCampaignId] = useState<string | null>(null);
   const [tiers, setTiers] = useState<RewardTier[]>(initialTiers);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -30,16 +52,29 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
 
   useEffect(() => {
     let cancelled = false;
-    getRewardTiers(projectId)
-      .then((data) => {
+    (async () => {
+      const supabase = createClient();
+      const slug = SLUG_BY_MOCK_ID[projectId] ?? projectId;
+      const { data: campaign } = await supabase
+        .from("campaigns")
+        .select("id")
+        .eq("slug", slug)
+        .maybeSingle();
+      if (cancelled) return;
+      if (!campaign) {
+        setLoading(false);
+        return;
+      }
+      setCampaignId(campaign.id);
+      try {
+        const data = await getRewardTiers(campaign.id);
         if (!cancelled && !mutatedRef.current) setTiers(data);
-      })
-      .catch(() => {
-        // Mock API unavailable — keep the statically imported tiers
-      })
-      .finally(() => {
+      } catch {
+        // Read failed — keep the statically imported tiers
+      } finally {
         if (!cancelled) setLoading(false);
-      });
+      }
+    })();
     return () => {
       cancelled = true;
     };
@@ -47,9 +82,10 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
 
   const persist = useCallback(
     async (next: RewardTier[]): Promise<boolean> => {
+      if (!campaignId) return false;
       setSaving(true);
       try {
-        const saved = await saveRewardTiers(projectId, next);
+        const saved = await saveRewardTiers(campaignId, next);
         mutatedRef.current = true;
         setTiers(saved);
         return true;
@@ -60,7 +96,7 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
         setSaving(false);
       }
     },
-    [projectId, t],
+    [campaignId, t],
   );
 
   const saveTier = useCallback(async () => {
@@ -79,7 +115,10 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
         existing.quantityLimit != null && existing.slotsLeft != null
           ? existing.quantityLimit - existing.slotsLeft
           : 0;
-      if (result.tier.quantityLimit != null && result.tier.quantityLimit < claimed) {
+      if (
+        result.tier.quantityLimit != null &&
+        result.tier.quantityLimit < claimed
+      ) {
         toast.error(t("toast.limitBelowClaimed", { count: claimed }));
         return;
       }
