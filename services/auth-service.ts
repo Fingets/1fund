@@ -44,3 +44,32 @@ export async function signOut() {
   const supabase = createClient();
   await supabase.auth.signOut();
 }
+
+/**
+ * Change the signed-in user's password (E2.13).
+ *
+ * `auth.updateUser({ password })` does NOT require the current password, so we
+ * first re-authenticate with `signInWithPassword` to prove it — same user/email,
+ * so this just refreshes the session and doesn't disrupt the logged-in state. A
+ * failed re-auth throws (wrong current password) so the caller can surface it;
+ * any updateUser error (e.g. weak/identical password) throws too.
+ */
+export async function changePassword(
+  currentPassword: string,
+  newPassword: string,
+): Promise<void> {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user?.email) throw new Error("Not authenticated");
+
+  const { error: reauthError } = await supabase.auth.signInWithPassword({
+    email: user.email,
+    password: currentPassword,
+  });
+  if (reauthError) throw reauthError;
+
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  if (error) throw error;
+}

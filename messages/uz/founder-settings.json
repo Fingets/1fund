@@ -20,7 +20,7 @@
       "fillAllFields": "Iltimos, barcha parol maydonlarini toʻldiring",
       "mismatch": "Yangi parollar bir-biriga mos kelmaydi",
       "minLength": "Parol kamida 8 ta belgidan iborat boʻlishi kerak",
-      "success": "Parol muvaffaqiyatli oʻzgartirildi (sinov)",
+      "success": "Parol muvaffaqiyatli oʻzgartirildi",
       "error": "Parolni oʻzgartirib boʻlmadi"
     }
   },
@@ -37,7 +37,7 @@
     "submit": "Sozlamalarni saqlash",
     "submitting": "Saqlanmoqda…",
     "toasts": {
-      "success": "Xavfsizlik sozlamalari muvaffaqiyatli yangilandi (sinov)",
+      "success": "Xavfsizlik sozlamalari muvaffaqiyatli yangilandi",
       "error": "Xavfsizlik sozlamalarini yangilab boʻlmadi"
     }
   },
@@ -149,7 +149,7 @@
     "save": "Afzalliklarni saqlash",
     "saving": "Saqlanmoqda…",
     "toasts": {
-      "success": "Afzalliklar muvaffaqiyatli yangilandi (sinov)",
+      "success": "Afzalliklar muvaffaqiyatli yangilandi",
       "error": "Afzalliklarni yangilab boʻlmadi"
     }
   },

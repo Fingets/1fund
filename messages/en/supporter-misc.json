@@ -132,10 +132,10 @@
         "documentsSubmitted": "Documents Submitted",
         "identityVerified": "Identity Verified",
         "addressVerified": "Address Verified",
-        "identityVerifiedKyc": "Identity Verified (KYC)",
-        "submit": "Submit"
+        "submit": "Submit",
+        "accredited": "Accredited Supporter"
       },
-      "note": "Complete your KYC verification to start supporting campaigns. This is a mock demo - in production, this would require real document submission.",
+      "note": "Complete your KYC verification to support campaigns. Submitting opens a verification request — document upload isn’t available yet.",
       "startVerification": "Start Verification"
     },
     "verificationChecklist": {
@@ -180,6 +180,7 @@
       "description": "For pledges above certain amounts, identity verification is required by law (AML compliance). Verifying your identity also unlocks higher pledge limits and faster refunds.",
       "statusLabel": "Verification status",
       "notVerified": "Not verified",
+      "verified": "Verified",
       "startVerification": "Start verification"
     },
     "preferences": {

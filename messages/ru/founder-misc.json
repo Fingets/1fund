@@ -67,12 +67,15 @@
       "title": "Статус идентификации (KYC)",
       "accountVerification": "Идентификация аккаунта",
       "accountVerificationHint": "Статус идентификации личности и бизнеса",
-      "notVerified": "Не пройдена"
+      "notVerified": "Не пройдена",
+      "pending": "На рассмотрении",
+      "verified": "Пройдена",
+      "rejected": "Отклонена"
     },
     "toasts": {
-      "profileUpdated": "Профиль успешно обновлён (имитация)",
+      "profileUpdated": "Профиль успешно обновлён",
       "profileUpdateFailed": "Не удалось обновить профиль",
-      "startupUpdated": "Информация о стартапе успешно обновлена (имитация)",
+      "startupUpdated": "Информация о стартапе успешно обновлена",
       "startupUpdateFailed": "Не удалось обновить информацию о стартапе"
     }
   },

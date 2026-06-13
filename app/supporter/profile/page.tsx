@@ -36,7 +36,6 @@ export default function SupporterProfilePage() {
   const {
     personalInfo,
     setPersonalInfo,
-    kycStatus,
     initialLoading,
     loading,
     activityOverview,
@@ -68,7 +67,7 @@ export default function SupporterProfilePage() {
       />
 
       {/* KYC Status Section */}
-      <KYCStatusSection kycStatus={kycStatus} />
+      <KYCStatusSection />
     </div>
   );
 }

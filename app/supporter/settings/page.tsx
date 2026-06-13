@@ -11,6 +11,8 @@ import {
   getMyPreferences,
   updateMyPreferences,
 } from "@/services/profile-service";
+import { changePassword } from "@/services/auth-service";
+import { useKyc } from "@/hooks/use-kyc";
 import { PaymentTabContent } from "./_components";
 
 export default function SupporterSettingsPage() {
@@ -23,6 +25,8 @@ export default function SupporterSettingsPage() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const { kyc } = useKyc();
+  const kycVerified = kyc?.status === "verified";
 
   // Load the persisted email-notifications preference (the toggle lives on the
   // Preferences tab, so a brief default before this resolves is not visible).
@@ -57,7 +61,7 @@ export default function SupporterSettingsPage() {
 
     setLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await changePassword(currentPassword, newPassword);
       toast.success(t("security.toasts.changed"));
       setCurrentPassword("");
       setNewPassword("");
@@ -234,16 +238,22 @@ export default function SupporterSettingsPage() {
               <div className="font-semibold text-foreground">
                 {t("verification.statusLabel")}
               </div>
-              <div className="text-sm text-amber-600">
-                {t("verification.notVerified")}
+              <div
+                className={`text-sm ${kycVerified ? "text-emerald-600" : "text-amber-600"}`}
+              >
+                {kycVerified
+                  ? t("verification.verified")
+                  : t("verification.notVerified")}
               </div>
             </div>
-            <Link
-              href="/supporter/profile"
-              className="px-4 py-2 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-sm hover:opacity-90 transition-opacity"
-            >
-              {t("verification.startVerification")}
-            </Link>
+            {!kycVerified && (
+              <Link
+                href="/supporter/profile"
+                className="px-4 py-2 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-sm hover:opacity-90 transition-opacity"
+              >
+                {t("verification.startVerification")}
+              </Link>
+            )}
           </div>
         </motion.div>
       )}

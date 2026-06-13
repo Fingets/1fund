@@ -20,7 +20,7 @@
       "fillAllFields": "Please fill in all password fields",
       "mismatch": "New passwords do not match",
       "minLength": "Password must be at least 8 characters long",
-      "success": "Password changed successfully (Mock)",
+      "success": "Password changed successfully",
       "error": "Failed to change password"
     }
   },
@@ -37,7 +37,7 @@
     "submit": "Save Settings",
     "submitting": "Saving...",
     "toasts": {
-      "success": "Security settings updated successfully (Mock)",
+      "success": "Security settings updated successfully",
       "error": "Failed to update security settings"
     }
   },
@@ -149,7 +149,7 @@
     "save": "Save Preferences",
     "saving": "Saving...",
     "toasts": {
-      "success": "Preferences updated successfully (Mock)",
+      "success": "Preferences updated successfully",
       "error": "Failed to update preferences"
     }
   },

@@ -103,6 +103,7 @@ async function main() {
     "conversations",
     "notifications",
     "referrals",
+    "kyc_verifications",
     "testimonials",
     "campaigns",
   ];
@@ -413,8 +414,38 @@ async function main() {
   if (rfe) console.warn(`referrals: ${rfe.message}`);
   else referralCount = referralRows.length;
 
+  // 9. KYC — illustrate the states the UI renders: Michael verified, Sarah
+  // submitted/pending; everyone else has no row (getMyKyc -> not-started, can
+  // submit). Submitted via the service-role client, which bypasses the
+  // read-only RLS (real users submit through the submit_kyc RPC).
+  const kycRows = [
+    {
+      profile_id: michaelId,
+      status: "verified",
+      documents_submitted: true,
+      identity_verified: true,
+      address_verified: true,
+      accredited: false,
+      submitted_at: "2026-05-20T09:00:00Z",
+      verified_at: "2026-05-22T12:00:00Z",
+    },
+    {
+      profile_id: sarahId,
+      status: "pending",
+      documents_submitted: true,
+      identity_verified: false,
+      address_verified: false,
+      accredited: false,
+      submitted_at: "2026-06-10T09:00:00Z",
+    },
+  ].filter((r) => r.profile_id);
+  let kycCount = 0;
+  const { error: ke } = await db.from("kyc_verifications").insert(kycRows);
+  if (ke) console.warn(`kyc: ${ke.message}`);
+  else kycCount = kycRows.length;
+
   console.log(
-    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials, ${convCount} conversations, ${messageCount} messages, ${notifCount} notifications, ${referralCount} referrals.`,
+    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials, ${convCount} conversations, ${messageCount} messages, ${notifCount} notifications, ${referralCount} referrals, ${kycCount} kyc.`,
   );
 }
 

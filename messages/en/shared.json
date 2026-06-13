@@ -60,6 +60,15 @@
   "loader": {
     "loading": "Loading"
   },
+  "kyc": {
+    "startVerification": "Start Verification",
+    "submitting": "Submitting…",
+    "toasts": {
+      "submitted": "Verification request submitted",
+      "submitFailed": "Couldn’t submit your verification request. Please try again.",
+      "loadFailed": "Couldn’t load your verification status. Please refresh."
+    }
+  },
   "loyalty": {
     "tiers": {
       "community": {

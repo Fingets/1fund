@@ -132,10 +132,10 @@
         "documentsSubmitted": "Hujjatlar topshirilgan",
         "identityVerified": "Shaxs tasdiqlangan",
         "addressVerified": "Manzil tasdiqlangan",
-        "identityVerifiedKyc": "Shaxs tasdiqlangan (KYC)",
-        "submit": "Yuborish"
+        "submit": "Yuborish",
+        "accredited": "Akkreditatsiyalangan homiy"
       },
-      "note": "Kampaniyalarni qoʻllab-quvvatlashni boshlash uchun identifikatsiyadan (KYC) oʻting. Bu sinov demosi — haqiqiy tizimda buning uchun haqiqiy hujjatlarni topshirish talab etiladi.",
+      "note": "Kampaniyalarni qoʻllab-quvvatlash uchun identifikatsiyadan (KYC) oʻting. Yuborish tasdiqlash soʻrovini ochadi — hujjat yuklash hozircha mavjud emas.",
       "startVerification": "Identifikatsiyani boshlash"
     },
     "verificationChecklist": {
@@ -180,6 +180,7 @@
       "description": "Muayyan summadan yuqori hissalar uchun qonun boʻyicha identifikatsiyadan oʻtish talab etiladi (AML talablari). Identifikatsiyadan oʻtish, shuningdek, yuqoriroq hissa limitlari va pulni tezroq qaytarish imkonini beradi.",
       "statusLabel": "Identifikatsiya holati",
       "notVerified": "Tasdiqlanmagan",
+      "verified": "Tasdiqlangan",
       "startVerification": "Identifikatsiyani boshlash"
     },
     "preferences": {

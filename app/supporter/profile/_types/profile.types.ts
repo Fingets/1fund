@@ -20,17 +20,6 @@ export interface PersonalInfo {
   following?: number;
 }
 
-export type KYCStatusType = "pending" | "verified" | "rejected";
-
-export interface KYCStatus {
-  status: KYCStatusType;
-  verificationDate: string | null;
-  documentsSubmitted: boolean;
-  identityVerified: boolean;
-  addressVerified: boolean;
-  accreditedSupporter: boolean;
-}
-
 export interface ActivityItem {
   id: string;
   type: "pledge" | "project" | "update" | "feedback" | "milestone";

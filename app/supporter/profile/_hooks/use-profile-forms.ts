@@ -2,18 +2,16 @@
  * Hook for managing supporter profile form state.
  *
  * Loads the logged-in supporter's account fields from the profiles table and
- * persists edits back to it (E2.8). KYC status + activity feed stay mock —
- * they are not basic profile fields.
+ * persists edits back to it (E2.8). KYC now reads from Supabase via its own
+ * hook (useKyc, E2.13); the activity feed stays mock — not a basic profile field.
  */
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
-import supporterProfileData from "@/mock/supporterProfile.json";
 import { getMyProfile, updateMyProfile } from "@/services/profile-service";
 import type {
   PersonalInfo,
-  KYCStatus,
   ActivityItem,
   ActivityOverview,
 } from "../_types/profile.types";
@@ -75,9 +73,6 @@ export function useProfileForms() {
     useState<PersonalInfo>(emptyPersonalInfo);
   const [originalPersonalInfo, setOriginalPersonalInfo] =
     useState<PersonalInfo>(emptyPersonalInfo);
-  const [kycStatus] = useState<KYCStatus>(
-    supporterProfileData.kycStatus as KYCStatus,
-  );
   const [initialLoading, setInitialLoading] = useState(true);
   const [loading, setLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
@@ -154,7 +149,6 @@ export function useProfileForms() {
   return {
     personalInfo,
     setPersonalInfo,
-    kycStatus,
     initialLoading,
     loading,
     isEditing,

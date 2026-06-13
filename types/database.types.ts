@@ -969,6 +969,31 @@ export type Database = {
           txn_ref: string
         }[]
       }
+      submit_kyc: {
+        Args: never
+        Returns: {
+          accredited: boolean
+          address_verified: boolean
+          created_at: string
+          documents_submitted: boolean
+          id: string
+          identity_verified: boolean
+          profile_id: string
+          provider: string | null
+          provider_ref: string | null
+          rejected_reason: string | null
+          status: Database["public"]["Enums"]["kyc_status"]
+          submitted_at: string | null
+          updated_at: string
+          verified_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "kyc_verifications"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
     }
     Enums: {
       account_status: "active" | "suspended" | "deleted"

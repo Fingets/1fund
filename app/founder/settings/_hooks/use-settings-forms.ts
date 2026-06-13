@@ -10,6 +10,7 @@ import {
   getMyPreferences,
   updateMyPreferences,
 } from "@/services/profile-service";
+import { changePassword } from "@/services/auth-service";
 import type {
   PreferencesSettings,
   SecuritySettings,
@@ -95,7 +96,7 @@ export function useSettingsForms() {
 
     setLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await changePassword(currentPassword, newPassword);
       toast.success(t("changePassword.toasts.success"));
       setCurrentPassword("");
       setNewPassword("");
