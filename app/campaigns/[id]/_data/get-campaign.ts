@@ -3,7 +3,18 @@ import { createPublicClient } from "@/utils/supabase/public";
 /**
  * Server-side reads for the public campaign page (anon RLS, cookie-less so the
  * page stays statically prerenderable). Campaigns are addressed by slug.
+ *
+ * Guarded against a missing Supabase env: when the public env vars are absent
+ * (e.g. a build environment where they aren't wired up), the reads
+ * short-circuit instead of throwing, so `next build` doesn't hard-fail in
+ * generateStaticParams — the route simply renders on-demand once the env is set.
  */
+
+const hasSupabaseEnv = () =>
+  Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  );
 
 const CAMPAIGN_SELECT = `
   id, slug, name, short_description, full_description, category, funding_goal,
@@ -15,6 +26,7 @@ const CAMPAIGN_SELECT = `
 `;
 
 export async function getPublicCampaign(slug: string) {
+  if (!hasSupabaseEnv()) return null;
   const supabase = createPublicClient();
 
   const { data: campaign } = await supabase
@@ -68,6 +80,7 @@ export type PublicCampaign = NonNullable<
 >;
 
 export async function listCampaignSlugs(): Promise<string[]> {
+  if (!hasSupabaseEnv()) return [];
   const supabase = createPublicClient();
   const { data } = await supabase.from("campaigns").select("slug");
   return (data ?? []).map((r) => r.slug);
