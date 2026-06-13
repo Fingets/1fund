@@ -4,17 +4,24 @@
  */
 
 /**
- * Formats a number as currency (UZS)
- * @param amount - The amount to format
- * @returns Formatted currency string (e.g., "1,000 so'm")
+ * Formats a number as currency (UZS), e.g. "7 200 000 soʻm".
+ *
+ * Formatted manually rather than via Intl.NumberFormat: the same fixed locale
+ * ("uz-UZ", currency UZS) renders differently depending on the runtime's ICU
+ * data — the Vercel Node server falls back to "UZS 7,200,000" while the browser
+ * emits "7 200 000 soʻm" — which causes a React hydration mismatch for any
+ * SSR'd amount. Manual grouping is byte-identical on the server and the client.
+ *
+ * Non-breaking spaces (U+00A0) keep the number and unit from wrapping.
+ *
+ * @param amount - The amount to format (UZS, no fractional unit)
+ * @returns Formatted currency string (e.g., "7 200 000 soʻm")
  */
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("uz-UZ", {
-    style: "currency",
-    currency: "UZS",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(amount);
+  const grouped = Math.round(amount)
+    .toString()
+    .replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  return `${grouped} soʻm`;
 }
 
 /**
