@@ -7,6 +7,7 @@ import HowItWorks from "@/components/landing/how-it-works";
 import StatsBar from "@/components/landing/stats-bar";
 import RecentlyFundedTicker from "@/components/landing/recently-funded-ticker";
 import WhyChooseUs from "@/components/landing/why-choose-us";
+import PartnersSection from "@/components/landing/partners-section";
 import FeaturedCampaign from "@/components/landing/featured-campaign";
 import FeaturedStartups from "@/components/landing/featured-startups";
 import CategoriesGrid from "@/components/landing/categories-grid";
@@ -16,12 +17,10 @@ import FAQSection from "@/components/landing/faq-section";
 import FooterWithCTA from "@/components/landing/footer-with-cta";
 import StructuredData from "@/components/landing/structured-data";
 import SmoothScrollProvider from "@/components/layout/smooth-scroll-provider";
-import CursorFollower from "@/components/ui/cursor-follower";
 
 export default function Home() {
   return (
     <>
-      <CursorFollower />
       <SmoothScrollProvider>
         <div className="relative w-full">
           {/* Top Navbar */}
@@ -35,6 +34,7 @@ export default function Home() {
             <StatsBar />
             <RecentlyFundedTicker />
             <WhyChooseUs />
+            <PartnersSection />
             <FeaturedCampaign />
             <FeaturedStartups />
             <CategoriesGrid />

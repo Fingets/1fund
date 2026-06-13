@@ -67,12 +67,15 @@
       "title": "Verification Status",
       "accountVerification": "Account Verification",
       "accountVerificationHint": "Identity and business verification status",
-      "notVerified": "Not Verified"
+      "notVerified": "Not Verified",
+      "pending": "Pending",
+      "verified": "Verified",
+      "rejected": "Rejected"
     },
     "toasts": {
-      "profileUpdated": "Profile updated successfully (Mock)",
+      "profileUpdated": "Profile updated successfully",
       "profileUpdateFailed": "Failed to update profile",
-      "startupUpdated": "Startup information updated successfully (Mock)",
+      "startupUpdated": "Startup information updated successfully",
       "startupUpdateFailed": "Failed to update startup information"
     }
   },
@@ -87,7 +90,10 @@
     "you": "You",
     "yesterday": "Yesterday",
     "inputPlaceholder": "Type a message...",
-    "selectConversation": "Select a conversation to start chatting"
+    "selectConversation": "Select a conversation to start chatting",
+    "loading": "Loading conversations…",
+    "send": "Send message",
+    "sendError": "Couldn’t send your message. Please try again."
   },
   "notifications": {
     "description": "Stay updated on your projects, investments, and messages"

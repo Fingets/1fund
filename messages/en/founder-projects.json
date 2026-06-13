@@ -199,11 +199,11 @@
       "empty": "No reward tiers yet. Add at least one tier supporters can pledge for."
     },
     "successModal": {
-      "title": "Project Submitted Successfully",
-      "intro": "Your project has been submitted successfully! We have received your campaign details and reward tiers.",
-      "noticeTitle": "⚠️ Important Notice",
-      "noticeBody": "Your project is currently under review. Our team will check your campaign details and reward tiers to make sure they meet our guidelines. Once approved, your project will be available on the website and dashboard for supporters to view.",
-      "statusHint": "You can check the status of your project in the \"Submitted\" section of your projects list. We’ll notify you once the review is complete.",
+      "title": "Project Published Successfully",
+      "intro": "Your campaign is now live! We’ve saved your campaign details and reward tiers.",
+      "noticeTitle": "✅ Your campaign is live",
+      "noticeBody": "Your campaign is published — it now appears in the supporter browse and on its own public page, ready to collect pledges. You can post updates and edit the details any time from My Projects.",
+      "statusHint": "Find it any time in My Projects, and share its public page to start collecting pledges.",
       "confirm": "View Projects",
       "cancel": "Close"
     },

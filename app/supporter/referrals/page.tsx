@@ -23,7 +23,7 @@ import { useReferralData } from "./_hooks/use-referral-data";
 
 export default function ReferralsPage() {
   const t = useTranslations("supporterMisc.referrals");
-  const data = useReferralData();
+  const { data, loading } = useReferralData();
 
   return (
     <div className="space-y-6">
@@ -36,17 +36,25 @@ export default function ReferralsPage() {
         </p>
       </div>
 
-      <ReferralStats
-        referralsCount={data.referralsCount}
-        creditEarnedUZS={data.creditEarnedUZS}
-        pendingCreditUZS={data.pendingCreditUZS}
-      />
+      {loading || !data ? (
+        <div className="py-12 text-center text-sm text-muted">
+          {t("loading")}
+        </div>
+      ) : (
+        <>
+          <ReferralStats
+            referralsCount={data.referralsCount}
+            creditEarnedUZS={data.creditEarnedUZS}
+            pendingCreditUZS={data.pendingCreditUZS}
+          />
 
-      <ReferralLinkCard referralCode={data.referralCode} />
+          <ReferralLinkCard referralCode={data.referralCode} />
 
-      <HowReferralsWork />
+          <HowReferralsWork />
 
-      <ReferralsList referrals={data.referrals} />
+          <ReferralsList referrals={data.referrals} />
+        </>
+      )}
     </div>
   );
 }

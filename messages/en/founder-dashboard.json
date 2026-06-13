@@ -49,7 +49,9 @@
       "title": "Recent Activity",
       "subtitle": "Latest updates from your projects",
       "viewAll": "View all →",
-      "viewProject": "View {projectName} →"
+      "viewProject": "View {projectName} →",
+      "newSupporterTitle": "New supporter",
+      "newSupporterDescription": "{name} pledged {amount}"
     },
     "quickActions": {
       "createProject": {

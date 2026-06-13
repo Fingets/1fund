@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
                 1. Introduction
               </h2>
               <p className="text-base text-foreground leading-relaxed">
-                Welcome to 1Fund (&quot;we,&quot; &quot;our,&quot; or
+                Welcome to 1fund (&quot;we,&quot; &quot;our,&quot; or
                 &quot;us&quot;). We are committed to protecting your privacy and
                 ensuring the security of your personal information. This Privacy
                 Policy explains how we collect, use, disclose, and safeguard
@@ -49,7 +49,7 @@ export default function PrivacyPolicyPage() {
                 platform, which connects supporters with campaign creators.
               </p>
               <p className="text-base text-foreground leading-relaxed">
-                By using 1Fund, you agree to the collection and use of
+                By using 1fund, you agree to the collection and use of
                 information in accordance with this policy. If you do not agree
                 with our policies and practices, please do not use our services.
               </p>
@@ -80,7 +80,7 @@ export default function PrivacyPolicyPage() {
                   <li>
                     Payment information necessary for pledge transactions and
                     refunds (processed securely through third-party payment
-                    processors such as Payme and Click)
+                    processors such as Payme, Uzcard, and Humo)
                   </li>
                   <li>
                     Documents and information submitted for campaign listings or
@@ -265,10 +265,10 @@ export default function PrivacyPolicyPage() {
               </p>
               <div className="bg-background p-6 rounded-xl space-y-2">
                 <p className="text-base text-foreground">
-                  <strong>Email:</strong> privacy@1fund.com
+                  <strong>Email:</strong> privacy@1fund.uz
                 </p>
                 <p className="text-base text-foreground">
-                  <strong>Address:</strong> 1Fund Platform
+                  <strong>Address:</strong> 1fund Platform
                 </p>
               </div>
             </section>

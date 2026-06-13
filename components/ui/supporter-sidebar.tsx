@@ -8,6 +8,7 @@ import {
   SUPPORTER_NAV_SECONDARY,
 } from "@/constants/supporter-nav";
 import { Icon } from "@/utils/icon-mapping";
+import { createClient } from "@/utils/supabase/client";
 
 // browseCampaigns / myRewards / supportHistory intentionally fall through to
 // "default" — the pre-i18n label map only matched older labels ("Browse
@@ -34,10 +35,9 @@ export default function InvestorSidebar({
   const pathname = usePathname();
   const router = useRouter();
 
-  const logout = () => {
-    try {
-      localStorage.removeItem("auth");
-    } catch {}
+  const logout = async () => {
+    const supabase = createClient();
+    await supabase.auth.signOut();
     router.replace("/login");
   };
 
@@ -60,7 +60,7 @@ export default function InvestorSidebar({
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
                 1
               </div>
-              <span className="text-lg font-semibold">1Fund</span>
+              <span className="text-lg font-semibold">1fund</span>
             </Link>
           </div>
         )}

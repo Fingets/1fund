@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { formatCurrency, formatDelivery } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import { ShareMenu } from "@/components/ui/share-menu";
+import { SupportContact } from "@/components/ui/support-contact";
 import type { Project } from "../../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
@@ -102,7 +103,7 @@ export function ConfirmationCard({
         {/* Share + navigation */}
         <div className="flex items-center justify-center gap-3 flex-wrap pt-2">
           <ShareMenu
-            path={`/supporter/projects/${project.id}`}
+            path={`/campaigns/${project.id}`}
             title={t("shareTitle", { name: project.name })}
           />
           <Link
@@ -118,6 +119,9 @@ export function ConfirmationCard({
             {t("browseMore")}
           </Link>
         </div>
+
+        {/* Help / contact — reassurance right after checkout */}
+        <SupportContact className="text-left" />
       </motion.div>
     </div>
   );

@@ -3,9 +3,14 @@
  * Encapsulates all settings state management and submission logic
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import {
+  getMyPreferences,
+  updateMyPreferences,
+} from "@/services/profile-service";
+import { changePassword } from "@/services/auth-service";
 import type {
   PreferencesSettings,
   SecuritySettings,
@@ -34,15 +39,37 @@ export function useSettingsForms() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [preferencesSettings, setPreferencesSettings] =
     useState<PreferencesSettings>(initialPreferencesSettings);
+  const [initialLoading, setInitialLoading] = useState(true);
   const [loading, setLoading] = useState(false);
+
+  // Load the persisted notification preferences (login_alerts +
+  // email_notifications); 2FA / session timeout / language stay UI-only.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const prefs = await getMyPreferences();
+      if (cancelled) return;
+      if (prefs) {
+        setSecuritySettings((s) => ({ ...s, loginAlerts: prefs.loginAlerts }));
+        setPreferencesSettings((p) => ({
+          ...p,
+          emailNotifications: prefs.emailNotifications,
+        }));
+      }
+      setInitialLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleSaveSecurity = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await updateMyPreferences({ loginAlerts: securitySettings.loginAlerts });
       toast.success(t("securityPreferences.toasts.success"));
-    } catch (error) {
+    } catch {
       toast.error(t("securityPreferences.toasts.error"));
     } finally {
       setLoading(false);
@@ -69,12 +96,12 @@ export function useSettingsForms() {
 
     setLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await changePassword(currentPassword, newPassword);
       toast.success(t("changePassword.toasts.success"));
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
-    } catch (error) {
+    } catch {
       toast.error(t("changePassword.toasts.error"));
     } finally {
       setLoading(false);
@@ -84,9 +111,11 @@ export function useSettingsForms() {
   const handleSavePreferences = async () => {
     setLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await updateMyPreferences({
+        emailNotifications: preferencesSettings.emailNotifications,
+      });
       toast.success(t("preferences.toasts.success"));
-    } catch (error) {
+    } catch {
       toast.error(t("preferences.toasts.error"));
     } finally {
       setLoading(false);
@@ -106,6 +135,7 @@ export function useSettingsForms() {
     setNewPassword,
     confirmPassword,
     setConfirmPassword,
+    initialLoading,
     loading,
     handleSaveSecurity,
     handleChangePassword,

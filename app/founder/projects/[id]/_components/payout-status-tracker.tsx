@@ -2,7 +2,7 @@
  * Payout Status Tracker Component
  * Shown on the project detail page once a campaign has ended.
  * Successful campaigns see the payout pipeline (ended → processing →
- * sent → received) with the net amount (raised − 5% platform fee);
+ * sent → received) with the net amount (raised − 7% platform fee);
  * failed campaigns see the all-or-nothing refund notice instead.
  *
  * The current stage is mocked from days elapsed since the campaign end —
@@ -17,7 +17,7 @@ import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
 import type { Project } from "../../_types/project.types";
 
-const PLATFORM_FEE_RATE = 0.05;
+const PLATFORM_FEE_RATE = 0.07;
 
 /** Translation keys under founderProjectDetail.payout.steps, in pipeline order */
 const PAYOUT_STEP_KEYS = ["ended", "processing", "sent", "received"] as const;

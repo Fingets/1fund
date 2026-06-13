@@ -11,7 +11,7 @@
     },
     "header": {
       "title": "Профиль",
-      "description": "Управляйте личной информацией и данными о стартапе",
+      "description": "Управляйте личной информацией и данными о проекте",
       "editProfile": "Редактировать профиль",
       "cancel": "Отмена"
     },
@@ -43,20 +43,20 @@
       "connectTwitter": "Подключить Twitter"
     },
     "startupForm": {
-      "title": "Информация о стартапе",
-      "companyNameLabel": "Название компании",
+      "title": "Информация о проекте",
+      "companyNameLabel": "Название проекта",
       "websiteLabel": "Веб-сайт",
       "industryLabel": "Отрасль",
       "industryPlaceholder": "Например: чистая энергетика, здравоохранение",
-      "descriptionLabel": "Описание компании",
-      "descriptionPlaceholder": "Опишите свой стартап…",
+      "descriptionLabel": "Описание проекта",
+      "descriptionPlaceholder": "Опишите свой проект…",
       "saving": "Сохранение…",
       "saveChanges": "Сохранить изменения"
     },
     "activityOverview": {
       "title": "Обзор активности",
       "totalProjects": "Всего проектов",
-      "totalSupporters": "Всего спонсоров",
+      "totalSupporters": "Всего сторонников",
       "recentActivity": "Недавняя активность"
     },
     "recentActivity": {
@@ -67,29 +67,35 @@
       "title": "Статус идентификации (KYC)",
       "accountVerification": "Идентификация аккаунта",
       "accountVerificationHint": "Статус идентификации личности и бизнеса",
-      "notVerified": "Не пройдена"
+      "notVerified": "Не пройдена",
+      "pending": "На рассмотрении",
+      "verified": "Пройдена",
+      "rejected": "Отклонена"
     },
     "toasts": {
-      "profileUpdated": "Профиль успешно обновлён (имитация)",
+      "profileUpdated": "Профиль успешно обновлён",
       "profileUpdateFailed": "Не удалось обновить профиль",
-      "startupUpdated": "Информация о стартапе успешно обновлена (имитация)",
-      "startupUpdateFailed": "Не удалось обновить информацию о стартапе"
+      "startupUpdated": "Информация о проекте успешно обновлена",
+      "startupUpdateFailed": "Не удалось обновить информацию о проекте"
     }
   },
   "messages": {
     "title": "Сообщения",
-    "description": "Общайтесь со спонсорами по поводу ваших кампаний",
+    "description": "Общайтесь со сторонниками по поводу ваших проектов",
     "empty": {
       "title": "Сообщений пока нет",
-      "description": "Спонсоры смогут писать вам, как только поддержат ваши кампании."
+      "description": "Сторонники смогут писать вам, как только поддержат ваши проекты."
     },
     "conversations": "Диалоги",
     "you": "Вы",
     "yesterday": "Вчера",
     "inputPlaceholder": "Введите сообщение…",
-    "selectConversation": "Выберите диалог, чтобы начать общение"
+    "selectConversation": "Выберите диалог, чтобы начать общение",
+    "loading": "Загрузка диалогов…",
+    "send": "Отправить сообщение",
+    "sendError": "Не удалось отправить сообщение. Попробуйте ещё раз."
   },
   "notifications": {
-    "description": "Будьте в курсе своих проектов, инвестиций и сообщений"
+    "description": "Будьте в курсе своих проектов и сообщений"
   }
 }

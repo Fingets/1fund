@@ -1,0 +1,1192 @@
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
+
+export type Database = {
+  // Allows to automatically instantiate createClient with right options
+  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
+  __InternalSupabase: {
+    PostgrestVersion: "14.5"
+  }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+  public: {
+    Tables: {
+      campaign_milestones: {
+        Row: {
+          campaign_id: string
+          completion: number
+          deadline: string
+          description: string | null
+          id: string
+          sort_order: number | null
+          title: string
+        }
+        Insert: {
+          campaign_id: string
+          completion?: number
+          deadline: string
+          description?: string | null
+          id?: string
+          sort_order?: number | null
+          title: string
+        }
+        Update: {
+          campaign_id?: string
+          completion?: number
+          deadline?: string
+          description?: string | null
+          id?: string
+          sort_order?: number | null
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_milestones_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "campaign_milestones_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaign_updates: {
+        Row: {
+          body: string
+          campaign_id: string
+          created_at: string
+          id: string
+          title: string
+        }
+        Insert: {
+          body: string
+          campaign_id: string
+          created_at?: string
+          id?: string
+          title: string
+        }
+        Update: {
+          body?: string
+          campaign_id?: string
+          created_at?: string
+          id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_updates_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "campaign_updates_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaigns: {
+        Row: {
+          category: string | null
+          created_at: string
+          deadline: string
+          full_description: string | null
+          funding_goal: number
+          funding_type: Database["public"]["Enums"]["funding_type"]
+          id: string
+          image_urls: Json
+          market: string | null
+          mission: string | null
+          name: string
+          owner_id: string
+          problem: string | null
+          short_description: string
+          slug: string
+          solution: string | null
+          status: Database["public"]["Enums"]["campaign_status"]
+          tags: Json
+          thumbnail_url: string | null
+          traction: string | null
+          updated_at: string
+          video_url: string | null
+          vision: string | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          deadline: string
+          full_description?: string | null
+          funding_goal: number
+          funding_type?: Database["public"]["Enums"]["funding_type"]
+          id?: string
+          image_urls?: Json
+          market?: string | null
+          mission?: string | null
+          name: string
+          owner_id: string
+          problem?: string | null
+          short_description: string
+          slug: string
+          solution?: string | null
+          status?: Database["public"]["Enums"]["campaign_status"]
+          tags?: Json
+          thumbnail_url?: string | null
+          traction?: string | null
+          updated_at?: string
+          video_url?: string | null
+          vision?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          deadline?: string
+          full_description?: string | null
+          funding_goal?: number
+          funding_type?: Database["public"]["Enums"]["funding_type"]
+          id?: string
+          image_urls?: Json
+          market?: string | null
+          mission?: string | null
+          name?: string
+          owner_id?: string
+          problem?: string | null
+          short_description?: string
+          slug?: string
+          solution?: string | null
+          status?: Database["public"]["Enums"]["campaign_status"]
+          tags?: Json
+          thumbnail_url?: string | null
+          traction?: string | null
+          updated_at?: string
+          video_url?: string | null
+          vision?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaigns_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversations: {
+        Row: {
+          created_at: string
+          founder_id: string
+          id: string
+          project_id: string
+          supporter_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          founder_id: string
+          id?: string
+          project_id: string
+          supporter_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          founder_id?: string
+          id?: string
+          project_id?: string
+          supporter_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversations_founder_id_fkey"
+            columns: ["founder_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "conversations_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "conversations_supporter_id_fkey"
+            columns: ["supporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      kyc_verifications: {
+        Row: {
+          accredited: boolean
+          address_verified: boolean
+          created_at: string
+          documents_submitted: boolean
+          id: string
+          identity_verified: boolean
+          profile_id: string
+          provider: string | null
+          provider_ref: string | null
+          rejected_reason: string | null
+          status: Database["public"]["Enums"]["kyc_status"]
+          submitted_at: string | null
+          updated_at: string
+          verified_at: string | null
+        }
+        Insert: {
+          accredited?: boolean
+          address_verified?: boolean
+          created_at?: string
+          documents_submitted?: boolean
+          id?: string
+          identity_verified?: boolean
+          profile_id: string
+          provider?: string | null
+          provider_ref?: string | null
+          rejected_reason?: string | null
+          status?: Database["public"]["Enums"]["kyc_status"]
+          submitted_at?: string | null
+          updated_at?: string
+          verified_at?: string | null
+        }
+        Update: {
+          accredited?: boolean
+          address_verified?: boolean
+          created_at?: string
+          documents_submitted?: boolean
+          id?: string
+          identity_verified?: boolean
+          profile_id?: string
+          provider?: string | null
+          provider_ref?: string | null
+          rejected_reason?: string | null
+          status?: Database["public"]["Enums"]["kyc_status"]
+          submitted_at?: string | null
+          updated_at?: string
+          verified_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "kyc_verifications_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      messages: {
+        Row: {
+          body: string
+          conversation_id: string
+          created_at: string
+          id: string
+          read_at: string | null
+          sender_id: string | null
+        }
+        Insert: {
+          body: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          sender_id?: string | null
+        }
+        Update: {
+          body?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          read_at?: string | null
+          sender_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "messages_sender_id_fkey"
+            columns: ["sender_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notifications: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+          project_id: string | null
+          read: boolean
+          title: string
+          type: Database["public"]["Enums"]["notification_type"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+          project_id?: string | null
+          read?: boolean
+          title: string
+          type: Database["public"]["Enums"]["notification_type"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+          project_id?: string | null
+          read?: boolean
+          title?: string
+          type?: Database["public"]["Enums"]["notification_type"]
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notifications_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "notifications_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notifications_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      payouts: {
+        Row: {
+          campaign_id: string
+          created_at: string
+          creator_id: string
+          gross_amount: number
+          id: string
+          net_amount: number
+          platform_fee_amount: number
+          platform_fee_rate: number
+          received_at: string | null
+          sent_at: string | null
+          settled_at: string | null
+          status: Database["public"]["Enums"]["payout_status"]
+        }
+        Insert: {
+          campaign_id: string
+          created_at?: string
+          creator_id: string
+          gross_amount: number
+          id?: string
+          net_amount: number
+          platform_fee_amount: number
+          platform_fee_rate?: number
+          received_at?: string | null
+          sent_at?: string | null
+          settled_at?: string | null
+          status?: Database["public"]["Enums"]["payout_status"]
+        }
+        Update: {
+          campaign_id?: string
+          created_at?: string
+          creator_id?: string
+          gross_amount?: number
+          id?: string
+          net_amount?: number
+          platform_fee_amount?: number
+          platform_fee_rate?: number
+          received_at?: string | null
+          sent_at?: string | null
+          settled_at?: string | null
+          status?: Database["public"]["Enums"]["payout_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payouts_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: true
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "payouts_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: true
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "payouts_creator_id_fkey"
+            columns: ["creator_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pledges: {
+        Row: {
+          amount: number
+          backer_id: string
+          campaign_id: string
+          created_at: string
+          id: string
+          pledged_at: string
+          reward_fulfillment_status: Database["public"]["Enums"]["reward_fulfillment"]
+          reward_tier_id: string | null
+          status: Database["public"]["Enums"]["pledge_status"]
+          txn_ref: string
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          backer_id: string
+          campaign_id: string
+          created_at?: string
+          id?: string
+          pledged_at?: string
+          reward_fulfillment_status?: Database["public"]["Enums"]["reward_fulfillment"]
+          reward_tier_id?: string | null
+          status?: Database["public"]["Enums"]["pledge_status"]
+          txn_ref: string
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          backer_id?: string
+          campaign_id?: string
+          created_at?: string
+          id?: string
+          pledged_at?: string
+          reward_fulfillment_status?: Database["public"]["Enums"]["reward_fulfillment"]
+          reward_tier_id?: string | null
+          status?: Database["public"]["Enums"]["pledge_status"]
+          txn_ref?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pledges_backer_id_fkey"
+            columns: ["backer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pledges_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "pledges_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pledges_reward_tier_id_fkey"
+            columns: ["reward_tier_id"]
+            isOneToOne: false
+            referencedRelation: "reward_tiers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          banner_url: string | null
+          bio: string | null
+          company_name: string | null
+          created_at: string
+          currency: string
+          email_notifications: boolean
+          id: string
+          industry: string | null
+          investment_focus: string | null
+          locale: string
+          location: string | null
+          login_alerts: boolean
+          max_investment: number | null
+          min_investment: number | null
+          name: string
+          phone: string | null
+          preferred_industries: Json
+          preferred_stages: Json
+          project_description: string | null
+          referral_code: string | null
+          referral_credit_uzs: number
+          role: Database["public"]["Enums"]["user_role"]
+          social_links: Json
+          status: Database["public"]["Enums"]["account_status"]
+          updated_at: string
+          username: string | null
+          website: string | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          banner_url?: string | null
+          bio?: string | null
+          company_name?: string | null
+          created_at?: string
+          currency?: string
+          email_notifications?: boolean
+          id: string
+          industry?: string | null
+          investment_focus?: string | null
+          locale?: string
+          location?: string | null
+          login_alerts?: boolean
+          max_investment?: number | null
+          min_investment?: number | null
+          name: string
+          phone?: string | null
+          preferred_industries?: Json
+          preferred_stages?: Json
+          project_description?: string | null
+          referral_code?: string | null
+          referral_credit_uzs?: number
+          role: Database["public"]["Enums"]["user_role"]
+          social_links?: Json
+          status?: Database["public"]["Enums"]["account_status"]
+          updated_at?: string
+          username?: string | null
+          website?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          banner_url?: string | null
+          bio?: string | null
+          company_name?: string | null
+          created_at?: string
+          currency?: string
+          email_notifications?: boolean
+          id?: string
+          industry?: string | null
+          investment_focus?: string | null
+          locale?: string
+          location?: string | null
+          login_alerts?: boolean
+          max_investment?: number | null
+          min_investment?: number | null
+          name?: string
+          phone?: string | null
+          preferred_industries?: Json
+          preferred_stages?: Json
+          project_description?: string | null
+          referral_code?: string | null
+          referral_credit_uzs?: number
+          role?: Database["public"]["Enums"]["user_role"]
+          social_links?: Json
+          status?: Database["public"]["Enums"]["account_status"]
+          updated_at?: string
+          username?: string | null
+          website?: string | null
+        }
+        Relationships: []
+      }
+      referrals: {
+        Row: {
+          created_at: string
+          credited_amount: number
+          id: string
+          joined_date: string
+          pledged_amount: number
+          referred_name: string | null
+          referred_profile_id: string | null
+          referrer_id: string
+          status: Database["public"]["Enums"]["referral_status"]
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          credited_amount?: number
+          id?: string
+          joined_date: string
+          pledged_amount?: number
+          referred_name?: string | null
+          referred_profile_id?: string | null
+          referrer_id: string
+          status?: Database["public"]["Enums"]["referral_status"]
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          credited_amount?: number
+          id?: string
+          joined_date?: string
+          pledged_amount?: number
+          referred_name?: string | null
+          referred_profile_id?: string | null
+          referrer_id?: string
+          status?: Database["public"]["Enums"]["referral_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "referrals_referred_profile_id_fkey"
+            columns: ["referred_profile_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "referrals_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      refunds: {
+        Row: {
+          amount: number
+          completed_at: string | null
+          created_at: string
+          expected_at: string | null
+          id: string
+          pledge_id: string
+          status: Database["public"]["Enums"]["refund_status"]
+          transaction_id: string | null
+        }
+        Insert: {
+          amount: number
+          completed_at?: string | null
+          created_at?: string
+          expected_at?: string | null
+          id?: string
+          pledge_id: string
+          status?: Database["public"]["Enums"]["refund_status"]
+          transaction_id?: string | null
+        }
+        Update: {
+          amount?: number
+          completed_at?: string | null
+          created_at?: string
+          expected_at?: string | null
+          id?: string
+          pledge_id?: string
+          status?: Database["public"]["Enums"]["refund_status"]
+          transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "refunds_pledge_id_fkey"
+            columns: ["pledge_id"]
+            isOneToOne: true
+            referencedRelation: "pledges"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "refunds_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reward_tiers: {
+        Row: {
+          amount_uzs: number
+          campaign_id: string
+          created_at: string
+          description: string
+          estimated_delivery: string
+          id: string
+          name: string
+          quantity_limit: number | null
+          slots_taken: number
+          sort_order: number | null
+        }
+        Insert: {
+          amount_uzs: number
+          campaign_id: string
+          created_at?: string
+          description: string
+          estimated_delivery: string
+          id?: string
+          name: string
+          quantity_limit?: number | null
+          slots_taken?: number
+          sort_order?: number | null
+        }
+        Update: {
+          amount_uzs?: number
+          campaign_id?: string
+          created_at?: string
+          description?: string
+          estimated_delivery?: string
+          id?: string
+          name?: string
+          quantity_limit?: number | null
+          slots_taken?: number
+          sort_order?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reward_tiers_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "reward_tiers_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_members: {
+        Row: {
+          campaign_id: string
+          description: string | null
+          id: string
+          image_url: string | null
+          linkedin_url: string | null
+          name: string
+          role: string
+          sort_order: number | null
+          twitter_url: string | null
+        }
+        Insert: {
+          campaign_id: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          linkedin_url?: string | null
+          name: string
+          role: string
+          sort_order?: number | null
+          twitter_url?: string | null
+        }
+        Update: {
+          campaign_id?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          linkedin_url?: string | null
+          name?: string
+          role?: string
+          sort_order?: number | null
+          twitter_url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_members_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "team_members_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      testimonials: {
+        Row: {
+          avatar_url: string | null
+          feedback: string
+          funds_raised: number | null
+          id: string
+          location: string | null
+          name: string
+          pledge_amount: number | null
+          project_supported: string
+          published: boolean
+          reward_tier: string | null
+          role: Database["public"]["Enums"]["testimonial_role"]
+          sort_order: number
+        }
+        Insert: {
+          avatar_url?: string | null
+          feedback: string
+          funds_raised?: number | null
+          id?: string
+          location?: string | null
+          name: string
+          pledge_amount?: number | null
+          project_supported: string
+          published?: boolean
+          reward_tier?: string | null
+          role: Database["public"]["Enums"]["testimonial_role"]
+          sort_order?: number
+        }
+        Update: {
+          avatar_url?: string | null
+          feedback?: string
+          funds_raised?: number | null
+          id?: string
+          location?: string | null
+          name?: string
+          pledge_amount?: number | null
+          project_supported?: string
+          published?: boolean
+          reward_tier?: string | null
+          role?: Database["public"]["Enums"]["testimonial_role"]
+          sort_order?: number
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          amount: number
+          created_at: string
+          gateway: Database["public"]["Enums"]["payment_gateway"]
+          gateway_ref: string | null
+          id: string
+          paid_at: string | null
+          pledge_id: string
+          receipt_url: string | null
+          status: Database["public"]["Enums"]["transaction_status"]
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          gateway: Database["public"]["Enums"]["payment_gateway"]
+          gateway_ref?: string | null
+          id?: string
+          paid_at?: string | null
+          pledge_id: string
+          receipt_url?: string | null
+          status?: Database["public"]["Enums"]["transaction_status"]
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          gateway?: Database["public"]["Enums"]["payment_gateway"]
+          gateway_ref?: string | null
+          id?: string
+          paid_at?: string | null
+          pledge_id?: string
+          receipt_url?: string | null
+          status?: Database["public"]["Enums"]["transaction_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "transactions_pledge_id_fkey"
+            columns: ["pledge_id"]
+            isOneToOne: true
+            referencedRelation: "pledges"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+    }
+    Views: {
+      campaign_stats: {
+        Row: {
+          backers_count: number | null
+          campaign_id: string | null
+          funds_raised: number | null
+          progress: number | null
+        }
+        Relationships: []
+      }
+    }
+    Functions: {
+      create_pledge: {
+        Args: { p_amount: number; p_campaign_id: string }
+        Returns: {
+          pledge_id: string
+          reward_tier_id: string
+          txn_ref: string
+        }[]
+      }
+      submit_kyc: {
+        Args: never
+        Returns: {
+          accredited: boolean
+          address_verified: boolean
+          created_at: string
+          documents_submitted: boolean
+          id: string
+          identity_verified: boolean
+          profile_id: string
+          provider: string | null
+          provider_ref: string | null
+          rejected_reason: string | null
+          status: Database["public"]["Enums"]["kyc_status"]
+          submitted_at: string | null
+          updated_at: string
+          verified_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "kyc_verifications"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+    }
+    Enums: {
+      account_status: "active" | "suspended" | "deleted"
+      campaign_status:
+        | "draft"
+        | "submitted"
+        | "active"
+        | "successful"
+        | "ended"
+        | "cancelled"
+      funding_type: "reward"
+      kyc_status: "pending" | "verified" | "rejected"
+      notification_type:
+        | "investment_confirmed"
+        | "project_update"
+        | "new_message"
+      payment_gateway: "payme" | "click" | "bank_transfer"
+      payout_status: "ended" | "processing" | "sent" | "received"
+      pledge_status:
+        | "pending"
+        | "authorized"
+        | "captured"
+        | "refunded"
+        | "failed"
+        | "canceled"
+      referral_status: "pending" | "credited"
+      refund_status: "initiated" | "completed" | "failed"
+      reward_fulfillment: "pending" | "in_production" | "shipped" | "delivered"
+      testimonial_role: "Supporter" | "Creator"
+      transaction_status: "pending" | "confirmed" | "failed" | "refunded"
+      user_role: "founder" | "supporter"
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
+}
+
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+        Row: infer R
+      }
+      ? R
+      : never
+    : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Insert: infer I
+      }
+      ? I
+      : never
+    : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never,
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+        Update: infer U
+      }
+      ? U
+      : never
+    : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never,
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+    : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never,
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals
+}
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+    : never
+
+export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
+  public: {
+    Enums: {
+      account_status: ["active", "suspended", "deleted"],
+      campaign_status: [
+        "draft",
+        "submitted",
+        "active",
+        "successful",
+        "ended",
+        "cancelled",
+      ],
+      funding_type: ["reward"],
+      kyc_status: ["pending", "verified", "rejected"],
+      notification_type: [
+        "investment_confirmed",
+        "project_update",
+        "new_message",
+      ],
+      payment_gateway: ["payme", "click", "bank_transfer"],
+      payout_status: ["ended", "processing", "sent", "received"],
+      pledge_status: [
+        "pending",
+        "authorized",
+        "captured",
+        "refunded",
+        "failed",
+        "canceled",
+      ],
+      referral_status: ["pending", "credited"],
+      refund_status: ["initiated", "completed", "failed"],
+      reward_fulfillment: ["pending", "in_production", "shipped", "delivered"],
+      testimonial_role: ["Supporter", "Creator"],
+      transaction_status: ["pending", "confirmed", "failed", "refunded"],
+      user_role: ["founder", "supporter"],
+    },
+  },
+} as const

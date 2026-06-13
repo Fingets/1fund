@@ -17,6 +17,8 @@
   "header": {
     "expandSidebar": "Yon panelni kengaytirish",
     "collapseSidebar": "Yon panelni yigʻish",
+    "openMenu": "Menyuni ochish",
+    "navMenu": "Navigatsiya menyusi",
     "searchPlaceholder": "Kampaniyalarni qidirish…",
     "notifications": {
       "title": "Bildirishnomalar",

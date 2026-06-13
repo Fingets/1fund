@@ -1,8 +1,9 @@
 {
   "referrals": {
+    "loading": "Loading your referrals…",
     "header": {
       "title": "Refer friends, earn credit",
-      "description": "Invite friends to 1Fund and earn 1% of every pledge they make as platform credit you can put toward your next campaign."
+      "description": "Invite friends to 1fund and earn 1% of every pledge they make as platform credit you can put toward your next campaign."
     },
     "stats": {
       "friendsReferred": "Friends Referred",
@@ -12,7 +13,7 @@
     "linkCard": {
       "title": "Your referral link",
       "subtitle": "Share this link — friends who join and pledge earn you 1% credit.",
-      "shareText": "Join me on 1Fund and back great campaigns!",
+      "shareText": "Join me on 1fund and back great campaigns!",
       "copy": "Copy",
       "copied": "Referral link copied to clipboard",
       "copyFailed": "Could not copy the link"
@@ -30,7 +31,7 @@
         },
         "earn": {
           "title": "You earn 1% credit",
-          "description": "You receive 1% of their pledge as 1Fund credit once the pledge is confirmed."
+          "description": "You receive 1% of their pledge as 1fund credit once the pledge is confirmed."
         }
       }
     },
@@ -57,7 +58,9 @@
     "yesterday": "Yesterday",
     "inputPlaceholder": "Type a message...",
     "send": "Send message",
-    "selectConversation": "Select a conversation to start chatting"
+    "selectConversation": "Select a conversation to start chatting",
+    "loading": "Loading conversations…",
+    "sendError": "Couldn’t send your message. Please try again."
   },
   "notifications": {
     "description": "Stay updated on your pledges and messages"
@@ -129,10 +132,10 @@
         "documentsSubmitted": "Documents Submitted",
         "identityVerified": "Identity Verified",
         "addressVerified": "Address Verified",
-        "identityVerifiedKyc": "Identity Verified (KYC)",
-        "submit": "Submit"
+        "submit": "Submit",
+        "accredited": "Accredited Supporter"
       },
-      "note": "Complete your KYC verification to start supporting campaigns. This is a mock demo - in production, this would require real document submission.",
+      "note": "Complete your KYC verification to support campaigns. Submitting opens a verification request — document upload isn’t available yet.",
       "startVerification": "Start Verification"
     },
     "verificationChecklist": {
@@ -177,6 +180,7 @@
       "description": "For pledges above certain amounts, identity verification is required by law (AML compliance). Verifying your identity also unlocks higher pledge limits and faster refunds.",
       "statusLabel": "Verification status",
       "notVerified": "Not verified",
+      "verified": "Verified",
       "startVerification": "Start verification"
     },
     "preferences": {

@@ -11,7 +11,7 @@
     "postUpdate": "Yangilik joylash",
     "preview": "Oldindan koʻrish",
     "edit": "Tahrirlash",
-    "shareTitle": "1Fund platformasida {name} kampaniyasini qoʻllab-quvvatlang",
+    "shareTitle": "1fund platformasida {name} kampaniyasini qoʻllab-quvvatlang",
     "fundingType": {
       "reward": "mukofot"
     }
@@ -33,7 +33,7 @@
     "failedBody": "Kampaniyangiz {date} kuni yakunlandi: {goal} maqsaddan {raised} yigʻildi. “Hammasi yoki hech narsa” tamoyiliga koʻra, har bir homiyga pul avtomatik tarzda toʻliq qaytariladi va hech qanday komissiya olinmaydi. Gʻoyangizni takomillashtirib, istalgan vaqtda yangi kampaniya boshlashingiz mumkin.",
     "title": "Mablagʻ toʻlovi holati",
     "subtitle": "Kampaniya {date} kuni yakunlandi — {percent}% yigʻildi",
-    "feeBreakdown": "{gross} yigʻildi − 5% platforma komissiyasi ({fee})",
+    "feeBreakdown": "{gross} yigʻildi − 7% platforma komissiyasi ({fee})",
     "currentBadge": "Joriy",
     "steps": {
       "ended": {

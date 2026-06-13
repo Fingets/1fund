@@ -77,7 +77,7 @@ export default function FooterWithCTA() {
           >
             <Link href="/" className="flex items-center mb-4">
               <span className="text-xl font-bold text-foreground tracking-tight">
-                1Fund
+                1fund
               </span>
             </Link>
             <p className="text-sm text-muted">{t("tagline")}</p>

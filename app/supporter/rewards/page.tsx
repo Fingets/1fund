@@ -15,11 +15,21 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { RewardsHeader, RewardCard, RefundCard } from "./_components";
+import { SupportContact } from "@/components/ui/support-contact";
 import { useRewardsData } from "./_hooks/use-rewards-data";
 
 export default function MyRewardsPage() {
   const t = useTranslations("supporterRewards.rewardsPage");
-  const { rewards, refunds } = useRewardsData();
+  const tLoader = useTranslations("shared.loader");
+  const { rewards, refunds, loading } = useRewardsData();
+
+  if (loading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-sm text-muted">
+        {tLoader("loading")}…
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -57,6 +67,7 @@ export default function MyRewardsPage() {
               <RefundCard key={refund.id} refund={refund} index={index} />
             ))}
           </div>
+          <SupportContact />
         </section>
       )}
     </div>

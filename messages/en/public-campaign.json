@@ -1,0 +1,21 @@
+{
+  "login": "Log in",
+  "getStarted": "Get started",
+  "notFound": {
+    "title": "Campaign not found",
+    "description": "This campaign may have ended, or the link is incorrect.",
+    "browse": "Explore campaigns"
+  },
+  "fundingRaised": "{raised} raised of {goal}",
+  "fundingBackers": "{count} backers",
+  "fundingDaysLeft": "{count} days left",
+  "campaignEnded": "Campaign ended",
+  "about": "About this campaign",
+  "rewardsTitle": "Reward tiers",
+  "rewardFrom": "From {amount}",
+  "rewardDelivery": "Est. delivery {date}",
+  "rewardSlotsLeft": "{count} left",
+  "rewardSoldOut": "Sold out",
+  "teamTitle": "Team",
+  "updatesTitle": "Latest updates"
+}

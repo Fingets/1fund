@@ -67,12 +67,15 @@
       "title": "Identifikatsiya (KYC) holati",
       "accountVerification": "Hisob identifikatsiyasi",
       "accountVerificationHint": "Shaxs va biznes identifikatsiyasi holati",
-      "notVerified": "Tasdiqlanmagan"
+      "notVerified": "Tasdiqlanmagan",
+      "pending": "Koʻrib chiqilmoqda",
+      "verified": "Tasdiqlangan",
+      "rejected": "Rad etilgan"
     },
     "toasts": {
-      "profileUpdated": "Profil muvaffaqiyatli yangilandi (sinov)",
+      "profileUpdated": "Profil muvaffaqiyatli yangilandi",
       "profileUpdateFailed": "Profilni yangilab boʻlmadi",
-      "startupUpdated": "Startap ma’lumotlari muvaffaqiyatli yangilandi (sinov)",
+      "startupUpdated": "Startap ma’lumotlari muvaffaqiyatli yangilandi",
       "startupUpdateFailed": "Startap ma’lumotlarini yangilab boʻlmadi"
     }
   },
@@ -87,7 +90,10 @@
     "you": "Siz",
     "yesterday": "Kecha",
     "inputPlaceholder": "Xabar yozing…",
-    "selectConversation": "Yozishmani boshlash uchun suhbat tanlang"
+    "selectConversation": "Yozishmani boshlash uchun suhbat tanlang",
+    "loading": "Suhbatlar yuklanmoqda…",
+    "send": "Xabar yuborish",
+    "sendError": "Xabaringizni yuborib boʻlmadi. Qaytadan urinib koʻring."
   },
   "notifications": {
     "description": "Loyihalaringiz, investitsiyalaringiz va xabarlaringizdan doim xabardor boʻling"

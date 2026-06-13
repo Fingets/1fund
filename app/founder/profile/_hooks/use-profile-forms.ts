@@ -1,32 +1,36 @@
 /**
- * Hook for managing profile form state
- * Encapsulates form state management for personal and startup info
+ * Hook for managing founder profile form state.
+ *
+ * Loads the logged-in founder's account fields from the profiles table and
+ * persists edits back to it (E2.8). Activity feed + overview stay mock — they
+ * are not profile fields.
  */
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { getMyProfile, updateMyProfile } from "@/services/profile-service";
 import type {
   PersonalInfo,
-  StartupInfo,
   ActivityItem,
   ActivityOverview,
 } from "../_types/profile.types";
 
-const initialPersonalInfo: PersonalInfo = {
-  name: "Alex Thompson",
-  email: "founder@example.com",
-  phone: "+1 (555) 123-4567",
-  location: "San Francisco, CA",
-  bio: "Entrepreneur passionate about building innovative solutions.",
+const emptyPersonalInfo: PersonalInfo = {
+  name: "",
+  email: "",
+  phone: "",
+  location: "",
+  bio: "",
   profilePicture: null,
-  username: "alex-thompson",
+  bannerImage: null,
+  username: "",
   followers: 0,
-  following: 48,
-  website: "www.techstart.com",
-  facebook: "www.facebook.com/alexthompson",
-  twitter: undefined,
-  linkedin: "www.linkedin.com/in/alexthompson",
+  following: 0,
+  website: "",
+  facebook: "",
+  twitter: "",
+  linkedin: "",
 };
 
 const mockActivities: ActivityItem[] = [
@@ -68,23 +72,47 @@ const mockActivityOverview: ActivityOverview = {
   recentActivity: 3,
 };
 
-const initialStartupInfo: StartupInfo = {
-  companyName: "",
-  website: "",
-  industry: "",
-  description: "",
-};
-
 export function useProfileForms() {
   const t = useTranslations("founderMisc.profile.toasts");
   const [personalInfo, setPersonalInfo] =
-    useState<PersonalInfo>(initialPersonalInfo);
-  const [startupInfo, setStartupInfo] =
-    useState<StartupInfo>(initialStartupInfo);
+    useState<PersonalInfo>(emptyPersonalInfo);
+  const [originalPersonalInfo, setOriginalPersonalInfo] =
+    useState<PersonalInfo>(emptyPersonalInfo);
+  const [initialLoading, setInitialLoading] = useState(true);
   const [loading, setLoading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
-  const [originalPersonalInfo, setOriginalPersonalInfo] =
-    useState<PersonalInfo>(initialPersonalInfo);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const p = await getMyProfile();
+      if (cancelled || !p) {
+        if (!cancelled) setInitialLoading(false);
+        return;
+      }
+      const info: PersonalInfo = {
+        ...emptyPersonalInfo,
+        name: p.name,
+        email: p.email,
+        phone: p.phone,
+        location: p.location,
+        bio: p.bio,
+        profilePicture: p.avatarUrl,
+        bannerImage: p.bannerUrl,
+        website: p.website,
+        username: p.username,
+        facebook: p.facebook,
+        twitter: p.twitter,
+        linkedin: p.linkedin,
+      };
+      setPersonalInfo(info);
+      setOriginalPersonalInfo(info);
+      setInitialLoading(false);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleEditClick = () => {
     setOriginalPersonalInfo({ ...personalInfo });
@@ -100,25 +128,24 @@ export function useProfileForms() {
     e.preventDefault();
     setLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await updateMyProfile({
+        name: personalInfo.name,
+        phone: personalInfo.phone,
+        location: personalInfo.location,
+        bio: personalInfo.bio,
+        avatarUrl: personalInfo.profilePicture,
+        bannerUrl: personalInfo.bannerImage ?? null,
+        website: personalInfo.website,
+        username: personalInfo.username,
+        facebook: personalInfo.facebook,
+        twitter: personalInfo.twitter,
+        linkedin: personalInfo.linkedin,
+      });
       setOriginalPersonalInfo({ ...personalInfo });
       setIsEditing(false);
       toast.success(t("profileUpdated"));
-    } catch (error) {
+    } catch {
       toast.error(t("profileUpdateFailed"));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleSaveStartup = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
-      toast.success(t("startupUpdated"));
-    } catch (error) {
-      toast.error(t("startupUpdateFailed"));
     } finally {
       setLoading(false);
     }
@@ -127,8 +154,7 @@ export function useProfileForms() {
   return {
     personalInfo,
     setPersonalInfo,
-    startupInfo,
-    setStartupInfo,
+    initialLoading,
     loading,
     isEditing,
     activities: mockActivities,
@@ -136,6 +162,5 @@ export function useProfileForms() {
     handleEditClick,
     handleCancelClick,
     handleSaveProfile,
-    handleSaveStartup,
   };
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Info } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { PLATFORM_STATS } from "@/constants/landing-stats";
 
@@ -38,6 +39,10 @@ export default function StatsBar() {
               </motion.div>
             ))}
           </dl>
+          <p className="mt-6 flex items-center justify-center gap-1.5 text-center text-xs text-[var(--background)]/50">
+            <Info size={13} aria-hidden="true" />
+            {t("illustrative")}
+          </p>
         </motion.div>
       </div>
     </section>

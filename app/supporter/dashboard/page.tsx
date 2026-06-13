@@ -35,11 +35,8 @@ import {
   SupportActivityChart,
   SupportedCampaigns,
 } from "./_components";
-import {
-  useDashboardData,
-  usePledgesData,
-} from "./_hooks/use-dashboard-data";
-import { useCampaignUpdatesFeed } from "./_hooks/use-campaign-updates-feed";
+import { useTranslations } from "next-intl";
+import { useSupporterDashboard } from "./_hooks/use-dashboard-data";
 
 // Register Chart.js components globally
 ChartJS.register(
@@ -62,32 +59,45 @@ ChartJS.register(
  * 3. Handles page layout
  */
 export default function SupporterDashboard() {
-  // Data layer - single source of truth
-  const dashboardData = useDashboardData();
-  const pledges = usePledgesData();
-  const { feed, projectsWithNewUpdates } = useCampaignUpdatesFeed();
+  const tLoader = useTranslations("shared.loader");
+  // Data layer - one per-user fetch powering every surface
+  const {
+    summary,
+    supportActivity,
+    supportedCampaigns,
+    pledges,
+    feed,
+    projectsWithNewUpdates,
+    loading,
+  } = useSupporterDashboard();
+
+  if (loading) {
+    return (
+      <div className="flex h-64 items-center justify-center text-sm text-muted">
+        {tLoader("loading")}…
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <DashboardHeader
-        campaignsSupported={dashboardData.summary.campaignsSupported}
-      />
+      <DashboardHeader campaignsSupported={summary.campaignsSupported} />
 
       {/* Summary Cards */}
-      <SummaryCards summary={dashboardData.summary} />
+      <SummaryCards summary={summary} />
 
       {/* Bento Grid Layout */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* My Support Activity */}
-        <SupportActivityChart data={dashboardData.supportActivity} delay={0} />
+        <SupportActivityChart data={supportActivity} delay={0} />
 
         {/* Campaigns by Category */}
         <CampaignsByCategoryChart pledges={pledges} delay={0.1} />
 
         {/* Campaigns I'm Supporting */}
         <SupportedCampaigns
-          campaigns={dashboardData.supportedCampaigns}
+          campaigns={supportedCampaigns}
           newUpdateProjectIds={projectsWithNewUpdates}
           delay={0.4}
         />

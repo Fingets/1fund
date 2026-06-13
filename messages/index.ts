@@ -27,6 +27,7 @@ import enSupporterProjects from "./en/supporter-projects.json";
 import enSupporterProjectDetail from "./en/supporter-project-detail.json";
 import enSupporterRewards from "./en/supporter-rewards.json";
 import enSupporterMisc from "./en/supporter-misc.json";
+import enPublicCampaign from "./en/public-campaign.json";
 
 import uzCommon from "./uz/common.json";
 import uzLanding from "./uz/landing.json";
@@ -44,6 +45,7 @@ import uzSupporterProjects from "./uz/supporter-projects.json";
 import uzSupporterProjectDetail from "./uz/supporter-project-detail.json";
 import uzSupporterRewards from "./uz/supporter-rewards.json";
 import uzSupporterMisc from "./uz/supporter-misc.json";
+import uzPublicCampaign from "./uz/public-campaign.json";
 
 import ruCommon from "./ru/common.json";
 import ruLanding from "./ru/landing.json";
@@ -61,6 +63,7 @@ import ruSupporterProjects from "./ru/supporter-projects.json";
 import ruSupporterProjectDetail from "./ru/supporter-project-detail.json";
 import ruSupporterRewards from "./ru/supporter-rewards.json";
 import ruSupporterMisc from "./ru/supporter-misc.json";
+import ruPublicCampaign from "./ru/public-campaign.json";
 
 export const LOCALES = ["en", "uz", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -96,6 +99,7 @@ function buildCatalog(fragments: {
   supporterProjectDetail: Messages;
   supporterRewards: Messages;
   supporterMisc: Messages;
+  publicCampaign: Messages;
 }): Messages {
   return { ...fragments };
 }
@@ -117,6 +121,7 @@ const en = buildCatalog({
   supporterProjectDetail: enSupporterProjectDetail,
   supporterRewards: enSupporterRewards,
   supporterMisc: enSupporterMisc,
+  publicCampaign: enPublicCampaign,
 });
 
 const uz = buildCatalog({
@@ -136,6 +141,7 @@ const uz = buildCatalog({
   supporterProjectDetail: uzSupporterProjectDetail,
   supporterRewards: uzSupporterRewards,
   supporterMisc: uzSupporterMisc,
+  publicCampaign: uzPublicCampaign,
 });
 
 const ru = buildCatalog({
@@ -155,6 +161,7 @@ const ru = buildCatalog({
   supporterProjectDetail: ruSupporterProjectDetail,
   supporterRewards: ruSupporterRewards,
   supporterMisc: ruSupporterMisc,
+  publicCampaign: ruPublicCampaign,
 });
 
 function isPlainObject(value: unknown): value is Messages {

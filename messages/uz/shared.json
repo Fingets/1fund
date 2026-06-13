@@ -60,6 +60,15 @@
   "loader": {
     "loading": "Yuklanmoqda"
   },
+  "kyc": {
+    "startVerification": "Tasdiqlashni boshlash",
+    "submitting": "Yuborilmoqda…",
+    "toasts": {
+      "submitted": "Tasdiqlash soʻrovi yuborildi",
+      "submitFailed": "Tasdiqlash soʻrovini yuborib boʻlmadi. Qaytadan urinib koʻring.",
+      "loadFailed": "Tasdiqlash holatini yuklab boʻlmadi. Sahifani yangilang."
+    }
+  },
   "loyalty": {
     "tiers": {
       "community": {
@@ -87,11 +96,19 @@
     },
     "list": {
       "emptyTitle": "Bildirishnomalar yoʻq",
-      "emptyDescription": "Hammasi koʻrib chiqildi! Yangi bildirishnomalar yoʻq."
+      "emptyDescription": "Hammasi koʻrib chiqildi! Yangi bildirishnomalar yoʻq.",
+      "loading": "Bildirishnomalar yuklanmoqda…"
     },
     "item": {
       "viewProject": "Loyihani koʻrish →",
       "markAsRead": "Oʻqilgan deb belgilash"
     }
+  },
+  "support": {
+    "needHelp": "Yordam kerakmi?",
+    "subtitle": "Agar biror narsa notoʻgʻri koʻrinsa, jamoamiz yordam berishga tayyor.",
+    "emailUs": "Bizga email yozing",
+    "telegram": "Telegram orqali yozing",
+    "menuLabel": "Yordam va qoʻllab-quvvatlash"
   }
 }

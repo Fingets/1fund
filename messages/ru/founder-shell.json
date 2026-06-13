@@ -14,7 +14,9 @@
   "header": {
     "expandSidebar": "Развернуть боковую панель",
     "collapseSidebar": "Свернуть боковую панель",
-    "searchPlaceholder": "Поиск кампаний и спонсоров…",
+    "openMenu": "Открыть меню",
+    "navMenu": "Меню навигации",
+    "searchPlaceholder": "Поиск проектов и сторонников…",
     "notifications": {
       "title": "Уведомления",
       "viewAll": "Показать все →",

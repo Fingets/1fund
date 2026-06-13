@@ -1,0 +1,21 @@
+{
+  "login": "Войти",
+  "getStarted": "Начать",
+  "notFound": {
+    "title": "Проект не найден",
+    "description": "Возможно, проект завершился или ссылка указана неверно.",
+    "browse": "Смотреть проекты"
+  },
+  "fundingRaised": "Собрано {raised} из {goal}",
+  "fundingBackers": "{count} сторонников",
+  "fundingDaysLeft": "Осталось {count} дн.",
+  "campaignEnded": "Проект завершён",
+  "about": "О проекте",
+  "rewardsTitle": "Уровни вознаграждений",
+  "rewardFrom": "От {amount}",
+  "rewardDelivery": "Ожидаемая доставка: {date}",
+  "rewardSlotsLeft": "Осталось {count}",
+  "rewardSoldOut": "Распродано",
+  "teamTitle": "Команда",
+  "updatesTitle": "Последние новости"
+}

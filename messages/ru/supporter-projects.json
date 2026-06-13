@@ -1,6 +1,6 @@
 {
   "filters": {
-    "resultsCount": "{count, plural, one {Найдена # кампания} few {Найдено # кампании} many {Найдено # кампаний} other {Найдено # кампании}}",
+    "resultsCount": "{count, plural, one {Найден # проект} few {Найдено # проекта} many {Найдено # проектов} other {Найдено # проекта}}",
     "reset": "Сбросить",
     "categoryLabel": "Категория",
     "allCategories": "Все категории",
@@ -33,9 +33,9 @@
     },
     "moreTags": "+{count}",
     "progress": "Прогресс",
-    "supporters": "Спонсоры",
+    "supporters": "Сторонники",
     "daysLeft": "Осталось дней",
-    "campaignEnded": "Кампания завершена",
+    "campaignEnded": "Проект завершён",
     "limitedRewardsSoldOut": "Ограниченные вознаграждения распроданы",
     "limitedSlotsLeft": "{count, plural, one {осталось # место с ограниченным вознаграждением} few {осталось # места с ограниченным вознаграждением} many {осталось # мест с ограниченным вознаграждением} other {осталось # места с ограниченным вознаграждением}}",
     "viewProject": "Открыть проект"

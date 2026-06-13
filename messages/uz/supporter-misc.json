@@ -1,8 +1,9 @@
 {
   "referrals": {
+    "loading": "Takliflaringiz yuklanmoqda…",
     "header": {
       "title": "Doʻstlaringizni taklif qiling, kredit oling",
-      "description": "Doʻstlaringizni 1Fund’ga taklif qiling va ularning har bir hissasidan 1% platforma krediti oling — uni keyingi kampaniyangizga sarflashingiz mumkin."
+      "description": "Doʻstlaringizni 1fund’ga taklif qiling va ularning har bir hissasidan 1% platforma krediti oling — uni keyingi kampaniyangizga sarflashingiz mumkin."
     },
     "stats": {
       "friendsReferred": "Taklif qilingan doʻstlar",
@@ -12,7 +13,7 @@
     "linkCard": {
       "title": "Sizning taklif havolangiz",
       "subtitle": "Ushbu havolani ulashing — qoʻshilib hissa qoʻshgan doʻstlaringiz sizga 1% kredit olib keladi.",
-      "shareText": "1Fund’ga qoʻshiling va ajoyib kampaniyalarni qoʻllab-quvvatlang!",
+      "shareText": "1fund’ga qoʻshiling va ajoyib kampaniyalarni qoʻllab-quvvatlang!",
       "copy": "Nusxalash",
       "copied": "Taklif havolasi vaqtinchalik xotiraga nusxalandi",
       "copyFailed": "Havolani nusxalab boʻlmadi"
@@ -30,7 +31,7 @@
         },
         "earn": {
           "title": "Siz 1% kredit olasiz",
-          "description": "Hissa tasdiqlangach, uning 1% miqdorini 1Fund krediti sifatida olasiz."
+          "description": "Hissa tasdiqlangach, uning 1% miqdorini 1fund krediti sifatida olasiz."
         }
       }
     },
@@ -57,7 +58,9 @@
     "yesterday": "Kecha",
     "inputPlaceholder": "Xabar yozing…",
     "send": "Xabar yuborish",
-    "selectConversation": "Yozishmani boshlash uchun suhbat tanlang"
+    "selectConversation": "Yozishmani boshlash uchun suhbat tanlang",
+    "loading": "Suhbatlar yuklanmoqda…",
+    "sendError": "Xabaringizni yuborib boʻlmadi. Qaytadan urinib koʻring."
   },
   "notifications": {
     "description": "Hissalaringiz va xabarlaringizdan doim xabardor boʻling"
@@ -129,10 +132,10 @@
         "documentsSubmitted": "Hujjatlar topshirilgan",
         "identityVerified": "Shaxs tasdiqlangan",
         "addressVerified": "Manzil tasdiqlangan",
-        "identityVerifiedKyc": "Shaxs tasdiqlangan (KYC)",
-        "submit": "Yuborish"
+        "submit": "Yuborish",
+        "accredited": "Akkreditatsiyalangan homiy"
       },
-      "note": "Kampaniyalarni qoʻllab-quvvatlashni boshlash uchun identifikatsiyadan (KYC) oʻting. Bu sinov demosi — haqiqiy tizimda buning uchun haqiqiy hujjatlarni topshirish talab etiladi.",
+      "note": "Kampaniyalarni qoʻllab-quvvatlash uchun identifikatsiyadan (KYC) oʻting. Yuborish tasdiqlash soʻrovini ochadi — hujjat yuklash hozircha mavjud emas.",
       "startVerification": "Identifikatsiyani boshlash"
     },
     "verificationChecklist": {
@@ -177,6 +180,7 @@
       "description": "Muayyan summadan yuqori hissalar uchun qonun boʻyicha identifikatsiyadan oʻtish talab etiladi (AML talablari). Identifikatsiyadan oʻtish, shuningdek, yuqoriroq hissa limitlari va pulni tezroq qaytarish imkonini beradi.",
       "statusLabel": "Identifikatsiya holati",
       "notVerified": "Tasdiqlanmagan",
+      "verified": "Tasdiqlangan",
       "startVerification": "Identifikatsiyani boshlash"
     },
     "preferences": {

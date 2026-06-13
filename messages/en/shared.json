@@ -60,6 +60,15 @@
   "loader": {
     "loading": "Loading"
   },
+  "kyc": {
+    "startVerification": "Start Verification",
+    "submitting": "Submitting…",
+    "toasts": {
+      "submitted": "Verification request submitted",
+      "submitFailed": "Couldn’t submit your verification request. Please try again.",
+      "loadFailed": "Couldn’t load your verification status. Please refresh."
+    }
+  },
   "loyalty": {
     "tiers": {
       "community": {
@@ -87,11 +96,19 @@
     },
     "list": {
       "emptyTitle": "No notifications",
-      "emptyDescription": "You’re all caught up! No new notifications."
+      "emptyDescription": "You’re all caught up! No new notifications.",
+      "loading": "Loading notifications…"
     },
     "item": {
       "viewProject": "View Project →",
       "markAsRead": "Mark as read"
     }
+  },
+  "support": {
+    "needHelp": "Need help?",
+    "subtitle": "If anything looks wrong, our team is here to help.",
+    "emailUs": "Email us",
+    "telegram": "Message us on Telegram",
+    "menuLabel": "Help & support"
   }
 }

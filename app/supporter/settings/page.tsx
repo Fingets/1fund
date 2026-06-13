@@ -1,13 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import ActionButton from "@/components/ui/action-button";
-import { Icon } from "@/utils/icon-mapping";
 import { toast } from "sonner";
+import {
+  getMyPreferences,
+  updateMyPreferences,
+} from "@/services/profile-service";
+import { changePassword } from "@/services/auth-service";
+import { useKyc } from "@/hooks/use-kyc";
 import { PaymentTabContent } from "./_components";
 
 export default function SupporterSettingsPage() {
@@ -20,6 +25,21 @@ export default function SupporterSettingsPage() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const { kyc } = useKyc();
+  const kycVerified = kyc?.status === "verified";
+
+  // Load the persisted email-notifications preference (the toggle lives on the
+  // Preferences tab, so a brief default before this resolves is not visible).
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const prefs = await getMyPreferences();
+      if (!cancelled && prefs) setEmailNotifications(prefs.emailNotifications);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,12 +61,12 @@ export default function SupporterSettingsPage() {
 
     setLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await changePassword(currentPassword, newPassword);
       toast.success(t("security.toasts.changed"));
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
-    } catch (error) {
+    } catch {
       toast.error(t("security.toasts.changeFailed"));
     } finally {
       setLoading(false);
@@ -56,9 +76,9 @@ export default function SupporterSettingsPage() {
   const handleSavePreferences = async () => {
     setLoading(true);
     try {
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await updateMyPreferences({ emailNotifications });
       toast.success(t("preferences.toasts.saved"));
-    } catch (error) {
+    } catch {
       toast.error(t("preferences.toasts.saveFailed"));
     } finally {
       setLoading(false);
@@ -218,16 +238,22 @@ export default function SupporterSettingsPage() {
               <div className="font-semibold text-foreground">
                 {t("verification.statusLabel")}
               </div>
-              <div className="text-sm text-amber-600">
-                {t("verification.notVerified")}
+              <div
+                className={`text-sm ${kycVerified ? "text-emerald-600" : "text-amber-600"}`}
+              >
+                {kycVerified
+                  ? t("verification.verified")
+                  : t("verification.notVerified")}
               </div>
             </div>
-            <Link
-              href="/supporter/profile"
-              className="px-4 py-2 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-sm hover:opacity-90 transition-opacity"
-            >
-              {t("verification.startVerification")}
-            </Link>
+            {!kycVerified && (
+              <Link
+                href="/supporter/profile"
+                className="px-4 py-2 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-sm hover:opacity-90 transition-opacity"
+              >
+                {t("verification.startVerification")}
+              </Link>
+            )}
           </div>
         </motion.div>
       )}
