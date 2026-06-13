@@ -16,7 +16,6 @@ const FAQ_KEYS = [
   "pledgeSafety",
   "missedGoal",
   "verification",
-  "fees",
   "rewardDelivery",
 ] as const;
 

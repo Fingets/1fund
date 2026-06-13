@@ -53,7 +53,7 @@
       ],
       "status": "Confirmed",
       "payment": {
-        "method": "Click",
+        "method": "Humo",
         "transactionRef": "CL-2026-A77M2H",
         "paidAt": "2026-02-10T14:20:00Z",
         "receiptUrl": "/documents/receipts/TXN-A77M2H.pdf"
@@ -157,7 +157,7 @@
       ],
       "status": "Confirmed",
       "payment": {
-        "method": "Click",
+        "method": "Humo",
         "transactionRef": "CL-2026-D83RT5",
         "paidAt": "2026-04-02T13:10:00Z",
         "receiptUrl": "/documents/receipts/TXN-D83RT5.pdf"
@@ -222,7 +222,7 @@
       ],
       "status": "Confirmed",
       "payment": {
-        "method": "Click",
+        "method": "Humo",
         "transactionRef": "CL-2026-F66NB2",
         "paidAt": "2026-05-01T09:40:00Z",
         "receiptUrl": "/documents/receipts/TXN-F66NB2.pdf"
@@ -286,7 +286,7 @@
       ],
       "status": "Refunded",
       "payment": {
-        "method": "Click",
+        "method": "Humo",
         "transactionRef": "CL-2026-H73JM4",
         "paidAt": "2026-05-12T10:05:00Z",
         "receiptUrl": "/documents/receipts/TXN-H73JM4.pdf"

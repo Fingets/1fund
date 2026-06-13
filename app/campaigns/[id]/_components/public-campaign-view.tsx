@@ -1,7 +1,7 @@
 /**
  * Public Campaign View
  *
- * Public chrome (1Fund brand + log in / get started) wrapping a real,
+ * Public chrome (1fund brand + log in / get started) wrapping a real,
  * Supabase-backed campaign passed in from the server page. Reuses the
  * clean-mapping detail components (header/stats/funding) and purpose-builds the
  * About / reward tiers / team / updates sections from the live data. In this
@@ -36,7 +36,7 @@ function PublicChrome({ children }: { children: React.ReactNode }) {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
               1
             </div>
-            <span className="text-lg font-semibold text-foreground">1Fund</span>
+            <span className="text-lg font-semibold text-foreground">1fund</span>
           </Link>
           <div className="flex items-center gap-2 sm:gap-3">
             <LanguageToggle />

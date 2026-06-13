@@ -87,7 +87,7 @@
     "estimatedDelivery": "Estimated delivery:",
     "transactionId": "Transaction ID:",
     "allOrNothingReminder": "Your money is held securely until the campaign ends. If {name} doesn’t reach its goal by the deadline, you get a 100% refund to your original payment method — automatically.",
-    "shareTitle": "I just backed {name} on 1Fund — join me!",
+    "shareTitle": "I just backed {name} on 1fund — join me!",
     "backToCampaign": "Back to Campaign",
     "browseMore": "Browse More Campaigns"
   }

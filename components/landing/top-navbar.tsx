@@ -59,7 +59,7 @@ export default function TopNavbar() {
           <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
             <Link href="/" className="flex items-center gap-1">
               <span className="text-2xl font-bold text-foreground tracking-tight">
-                1Fund
+                1fund
               </span>
             </Link>
           </motion.div>
@@ -96,21 +96,6 @@ export default function TopNavbar() {
                 className="text-sm font-normal text-foreground hover:text-muted transition-colors"
               >
                 {t("login")}
-              </Link>
-            </div>
-            <div>
-              <button
-                onClick={() => handleScrollTo("#campaigns")}
-                className="px-6 py-2 border border-[var(--foreground)] bg-transparent text-foreground text-sm font-normal hover:opacity-90 transition-opacity rounded-sm"
-              >
-                {t("browseCampaigns")}
-              </button>
-            </div>
-            <div>
-              <Link href="/register">
-                <button className="px-6 py-2 bg-[var(--foreground)] text-[var(--background)] text-sm font-normal hover:opacity-90 transition-opacity rounded-sm">
-                  {t("startCampaign")}
-                </button>
               </Link>
             </div>
           </div>
@@ -173,23 +158,6 @@ export default function TopNavbar() {
                       className="text-base font-normal text-foreground hover:text-muted transition-colors px-2 py-2 block"
                     >
                       {t("login")}
-                    </Link>
-                  </div>
-                  <div>
-                    <button
-                      onClick={() => handleScrollTo("#campaigns")}
-                      className="block w-full px-6 py-3 border border-[var(--foreground)] bg-transparent text-foreground text-sm font-normal hover:opacity-90 transition-opacity rounded-sm text-center"
-                    >
-                      {t("browseCampaigns")}
-                    </button>
-                  </div>
-                  <div>
-                    <Link
-                      href="/register"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block px-6 py-3 bg-[var(--foreground)] text-[var(--background)] text-sm font-normal hover:opacity-90 transition-opacity rounded-sm text-center"
-                    >
-                      {t("startCampaign")}
                     </Link>
                   </div>
                 </div>

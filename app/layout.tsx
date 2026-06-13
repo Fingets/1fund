@@ -15,24 +15,25 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_TITLE = "1Fund — Uzbekistan's Reward-Based Crowdfunding Platform";
+const SITE_TITLE = "1fund — Uzbekistan's Reward-Based Crowdfunding Platform";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s · 1Fund",
+    template: "%s · 1fund",
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: [
-    "1Fund",
+    "1fund",
     "crowdfunding",
     "Uzbekistan",
     "reward crowdfunding",
     "all-or-nothing",
     "Payme",
-    "Click",
+    "Uzcard",
+    "Humo",
   ],
   openGraph: {
     type: "website",

@@ -1,22 +1,22 @@
 {
   "header": {
     "title": "С возвращением!",
-    "description": "Здесь собрана полная картина ваших взносов, вознаграждений и кампаний, которые вы поддерживаете."
+    "description": "Здесь собрана полная картина ваших взносов, вознаграждений и проектов, которые вы поддерживаете."
   },
   "summaryCards": {
     "totalPledged": "Всего внесено",
-    "campaignsSupported": "Поддержанные кампании",
-    "campaignsSupportedChange": "{count, plural, one {# новая} few {# новые} many {# новых} other {# новых}}",
+    "campaignsSupported": "Поддержанные проекты",
+    "campaignsSupportedChange": "{count, plural, one {# новый} few {# новых} many {# новых} other {# новых}}",
     "rewardsPending": "Ожидаемые вознаграждения",
-    "campaignsSaved": "Сохранённые кампании"
+    "campaignsSaved": "Сохранённые проекты"
   },
   "supportActivity": {
     "title": "Моя активность поддержки",
-    "datasetLabel": "Поддержанные кампании",
-    "tooltipValue": "{count, plural, one {# кампания} few {# кампании} many {# кампаний} other {# кампаний}}"
+    "datasetLabel": "Поддержанные проекты",
+    "tooltipValue": "{count, plural, one {# проект} few {# проекта} many {# проектов} other {# проектов}}"
   },
   "campaignsByCategory": {
-    "title": "Кампании по категориям",
+    "title": "Проекты по категориям",
     "names": {
       "tech": "Технологии",
       "foodDrink": "Еда и напитки",
@@ -27,13 +27,13 @@
     }
   },
   "supportedCampaigns": {
-    "title": "Кампании, которые я поддерживаю",
+    "title": "Проекты, которые я поддерживаю",
     "subtitle": "Ваши последние взносы и их прогресс",
     "newUpdate": "Свежая новость",
     "progress": "Прогресс"
   },
   "updatesFeed": {
-    "title": "Новости ваших кампаний",
+    "title": "Новости ваших проектов",
     "subtitle": "Отчёты о прогрессе от авторов, которых вы поддерживаете",
     "empty": "Новостей пока нет — авторы публикуют их не реже раза в месяц, загляните позже.",
     "showingRecent": "{count, plural, one {Показана # последняя новость} few {Показаны # последние новости} many {Показано # последних новостей} other {Показано # последних новостей}}"

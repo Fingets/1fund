@@ -7,14 +7,12 @@
       "faq": "FAQ"
     },
     "login": "Login",
-    "browseCampaigns": "Browse Campaigns",
-    "startCampaign": "Start a Campaign",
     "toggleMenu": "Toggle menu"
   },
   "hero": {
     "titleLine1": "Back local ideas.",
     "titleLine2": "Get rewarded.",
-    "subtitle": "1Fund is Uzbekistan’s crowdfunding marketplace. Support local projects and get exclusive rewards in return.",
+    "subtitle": "1fund is Uzbekistan’s crowdfunding marketplace. Support local projects and get exclusive rewards in return.",
     "browseCampaigns": "Browse Campaigns",
     "startCampaign": "Start a Campaign"
   },
@@ -22,9 +20,9 @@
     "label": "Who we are",
     "videoLine1": "people",
     "videoLine2": "business",
-    "videoTitle": "1Fund Showreel",
+    "videoTitle": "1fund Showreel",
     "heading": "Connecting creators with supporters",
-    "paragraph1": "We bring together creative projects and the people who want to see them happen. Creators post campaigns with a funding goal and rewards; supporters back the ideas they believe in and receive exclusive rewards when campaigns succeed — across Uzbekistan and the CIS.",
+    "paragraph1": "We bring together creative projects and the people who want to see them happen. Creators post campaigns with a funding goal and rewards; supporters back the ideas they believe in and receive exclusive rewards when campaigns succeed — across Uzbekistan.",
     "paragraph2": "Every campaign is all-or-nothing: if it reaches its goal, the creator gets funded and delivers the rewards. If it doesn’t, every supporter receives a full refund. Simple, transparent, and safe for both sides.",
     "aboutUs": "About us"
   },
@@ -40,7 +38,7 @@
       },
       "step2": {
         "title": "Pledge for a reward",
-        "description": "Pick a reward tier you like and pledge via Payme or Click. Your money is held securely until the campaign ends."
+        "description": "Pick a reward tier you like and pledge via Payme, Humo, or Uzcard. Your money is held securely until the campaign ends."
       },
       "step3": {
         "title": "Campaign succeeds — you get your reward",
@@ -62,7 +60,7 @@
       },
       "step3": {
         "title": "Get funded on success",
-        "description": "Reach your goal and receive the funds, minus a 5% platform fee. Miss it, and nobody pays anything."
+        "description": "Reach your goal and receive the funds, minus a 7% platform fee. Miss it, and nobody pays anything."
       },
       "step4": {
         "title": "Deliver your rewards",
@@ -90,13 +88,9 @@
         "title": "Secure & Verified",
         "description": "Your funds are safely held in escrow, with verified campaigns and creators you can trust."
       },
-      "shariah": {
-        "title": "Shariah-Compliant",
-        "description": "Fully aligned with Islamic finance principles and ethical funding standards."
-      },
       "payments": {
-        "title": "Local & CIS Payments",
-        "description": "Pay easily via Payme, Click, Uzcard, Humo, Kaspi, and MIR."
+        "title": "Local Payments",
+        "description": "Pay easily via Payme, Uzcard, and Humo."
       },
       "language": {
         "title": "Multi-language",
@@ -107,6 +101,10 @@
         "description": "Open to startups, SMEs, and social impact projects of all sizes."
       }
     }
+  },
+  "partners": {
+    "label": "Partners",
+    "heading": "Powered by Uzbekistan’s trusted payment partners."
   },
   "recentlyFunded": {
     "label": "Recently Funded",
@@ -178,23 +176,23 @@
       },
       "5": {
         "name": "Bekzod R.",
-        "feedback": "1Fund let us test demand before committing to production. Our supporters pre-ordered ride minutes, and the campaign page made it simple to share everything on Telegram."
+        "feedback": "1fund let us test demand before committing to production. Our supporters pre-ordered ride minutes, and the campaign page made it simple to share everything on Telegram."
       }
     }
   },
   "cta": {
     "label": "For creators",
-    "heading": "Have a product idea? Fund it with 1Fund.",
+    "heading": "Have a product idea? Fund it with 1fund.",
     "body": "Set a funding goal, build reward tiers, and pick a deadline. If your community backs you, you get funded — no loans, no equity given away. If the goal isn’t reached, nobody pays anything.",
     "startCampaign": "Start a Campaign"
   },
   "faq": {
     "label": "FAQ",
-    "heading": "Everything about backing a campaign on 1Fund.",
+    "heading": "Everything about backing a campaign on 1fund.",
     "items": {
       "howItWorks": {
         "question": "How does the platform work?",
-        "answer": "Creators post campaigns with a funding goal, a deadline, and reward tiers. You browse campaigns, choose a reward tier you like, and pledge via Payme or Click. If the campaign reaches its goal, the creator gets funded and delivers your reward. If it doesn’t, you receive a full refund — automatically."
+        "answer": "Creators post campaigns with a funding goal, a deadline, and reward tiers. You browse campaigns, choose a reward tier you like, and pledge via Payme, Humo, or Uzcard. If the campaign reaches its goal, the creator gets funded and delivers your reward. If it doesn’t, you receive a full refund — automatically."
       },
       "pledgeSafety": {
         "question": "Is my pledge safe?",
@@ -206,11 +204,7 @@
       },
       "verification": {
         "question": "How are creators verified?",
-        "answer": "All creators go through identity verification (KYC) and campaign review before going live. We check that the project is real, the rewards are deliverable, and the creator is who they say they are. Only verified creators can launch campaigns on 1Fund."
-      },
-      "fees": {
-        "question": "What fees do you charge?",
-        "answer": "Supporters pay a small 2% payment processing fee on top of their pledge. Creators pay a 5% platform fee — and only if their campaign succeeds. If a campaign doesn’t reach its goal, nobody pays anything."
+        "answer": "All creators go through identity verification (KYC) and campaign review before going live. We check that the project is real, the rewards are deliverable, and the creator is who they say they are. Only verified creators can launch campaigns on 1fund."
       },
       "rewardDelivery": {
         "question": "When do I receive my reward?",
@@ -240,6 +234,6 @@
       "subscribe": "Subscribe",
       "success": "Thank you for subscribing!"
     },
-    "copyright": "© 2024 1Fund. All rights reserved."
+    "copyright": "© 2024 1fund. All rights reserved."
   }
 }

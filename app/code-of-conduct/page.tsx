@@ -41,7 +41,7 @@ export default function CodeOfConductPage() {
                 Our Commitment
               </h2>
               <p className="text-base text-foreground leading-relaxed">
-                At 1Fund, we are committed to fostering a respectful, inclusive,
+                At 1fund, we are committed to fostering a respectful, inclusive,
                 and trustworthy community that connects supporters with creators
                 bringing new products and ideas to life. This Code of Conduct
                 outlines the standards of behavior we expect from all members of
@@ -299,14 +299,14 @@ export default function CodeOfConductPage() {
                   <strong>Email:</strong> support@1fund.uz
                 </p>
                 <p className="text-base text-foreground">
-                  <strong>Address:</strong> 1Fund Platform
+                  <strong>Address:</strong> 1fund Platform
                 </p>
               </div>
             </section>
 
             <div className="border-t border-border pt-8 mt-8">
               <p className="text-sm text-muted italic">
-                By participating in the 1Fund community, you commit to upholding
+                By participating in the 1fund community, you commit to upholding
                 these standards and contributing to a positive, respectful, and
                 successful platform for all.
               </p>

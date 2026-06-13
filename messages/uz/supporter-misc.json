@@ -3,7 +3,7 @@
     "loading": "Takliflaringiz yuklanmoqda…",
     "header": {
       "title": "Doʻstlaringizni taklif qiling, kredit oling",
-      "description": "Doʻstlaringizni 1Fund’ga taklif qiling va ularning har bir hissasidan 1% platforma krediti oling — uni keyingi kampaniyangizga sarflashingiz mumkin."
+      "description": "Doʻstlaringizni 1fund’ga taklif qiling va ularning har bir hissasidan 1% platforma krediti oling — uni keyingi kampaniyangizga sarflashingiz mumkin."
     },
     "stats": {
       "friendsReferred": "Taklif qilingan doʻstlar",
@@ -13,7 +13,7 @@
     "linkCard": {
       "title": "Sizning taklif havolangiz",
       "subtitle": "Ushbu havolani ulashing — qoʻshilib hissa qoʻshgan doʻstlaringiz sizga 1% kredit olib keladi.",
-      "shareText": "1Fund’ga qoʻshiling va ajoyib kampaniyalarni qoʻllab-quvvatlang!",
+      "shareText": "1fund’ga qoʻshiling va ajoyib kampaniyalarni qoʻllab-quvvatlang!",
       "copy": "Nusxalash",
       "copied": "Taklif havolasi vaqtinchalik xotiraga nusxalandi",
       "copyFailed": "Havolani nusxalab boʻlmadi"
@@ -31,7 +31,7 @@
         },
         "earn": {
           "title": "Siz 1% kredit olasiz",
-          "description": "Hissa tasdiqlangach, uning 1% miqdorini 1Fund krediti sifatida olasiz."
+          "description": "Hissa tasdiqlangach, uning 1% miqdorini 1fund krediti sifatida olasiz."
         }
       }
     },

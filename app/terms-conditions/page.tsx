@@ -41,7 +41,7 @@ export default function TermsConditionsPage() {
                 1. Acceptance of Terms
               </h2>
               <p className="text-base text-foreground leading-relaxed">
-                By accessing or using 1Fund (&quot;the Platform&quot;), you
+                By accessing or using 1fund (&quot;the Platform&quot;), you
                 agree to be bound by these Terms & Conditions
                 (&quot;Terms&quot;). If you do not agree to these Terms, you may
                 not access or use our services. These Terms apply to all users,
@@ -60,7 +60,7 @@ export default function TermsConditionsPage() {
                 2. Description of Service
               </h2>
               <p className="text-base text-foreground leading-relaxed">
-                1Fund is a reward-based crowdfunding platform that connects
+                1fund is a reward-based crowdfunding platform that connects
                 supporters with creators bringing new products and ideas to
                 life. Our services include:
               </p>
@@ -71,7 +71,7 @@ export default function TermsConditionsPage() {
                 </li>
                 <li>
                   Processing pledges through licensed third-party payment
-                  providers (such as Payme and Click)
+                  providers (such as Payme, Uzcard, and Humo)
                 </li>
                 <li>
                   Operating an all-or-nothing funding model: if a campaign does
@@ -166,7 +166,7 @@ export default function TermsConditionsPage() {
                 <p className="text-base text-foreground leading-relaxed">
                   A pledge is a contribution to a creator&apos;s campaign in
                   exchange for a promised reward. It is not an investment and
-                  not a retail purchase from 1Fund. You acknowledge that:
+                  not a retail purchase from 1fund. You acknowledge that:
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                   <li>
@@ -178,7 +178,7 @@ export default function TermsConditionsPage() {
                     delivered
                   </li>
                   <li>
-                    The campaign creator — not 1Fund — is responsible for
+                    The campaign creator — not 1fund — is responsible for
                     producing and delivering rewards
                   </li>
                   <li>
@@ -260,7 +260,7 @@ export default function TermsConditionsPage() {
                 7. Fees and Payments
               </h2>
               <p className="text-base text-foreground leading-relaxed">
-                If a campaign reaches its funding goal, 1Fund deducts a 5%
+                If a campaign reaches its funding goal, 1fund deducts a 7%
                 platform fee from the total amount raised before transferring
                 funds to the creator. Supporters pay a 2% payment processing fee
                 on top of their pledge. If a campaign does not reach its goal,
@@ -281,7 +281,7 @@ export default function TermsConditionsPage() {
               </h2>
               <p className="text-base text-foreground leading-relaxed">
                 The Platform and its content, including but not limited to text,
-                graphics, logos, software, and design, are owned by 1Fund or its
+                graphics, logos, software, and design, are owned by 1fund or its
                 licensors and are protected by intellectual property laws. You
                 may not reproduce, distribute, or create derivative works
                 without our written permission.
@@ -315,7 +315,7 @@ export default function TermsConditionsPage() {
                   9.2 Limitation of Liability
                 </h3>
                 <p className="text-base text-foreground leading-relaxed">
-                  To the maximum extent permitted by law, 1Fund and its
+                  To the maximum extent permitted by law, 1fund and its
                   affiliates shall not be liable for any indirect, incidental,
                   special, consequential, or punitive damages, including loss of
                   profits, data, or pledged funds, arising from your use of the
@@ -329,7 +329,7 @@ export default function TermsConditionsPage() {
                 10. Indemnification
               </h2>
               <p className="text-base text-foreground leading-relaxed">
-                You agree to indemnify and hold harmless 1Fund, its affiliates,
+                You agree to indemnify and hold harmless 1fund, its affiliates,
                 officers, directors, employees, and agents from any claims,
                 damages, losses, liabilities, and expenses (including legal
                 fees) arising from your use of the platform, violation of these
@@ -387,7 +387,7 @@ export default function TermsConditionsPage() {
                   <strong>Email:</strong> legal@1fund.uz
                 </p>
                 <p className="text-base text-foreground">
-                  <strong>Address:</strong> 1Fund Platform
+                  <strong>Address:</strong> 1fund Platform
                 </p>
               </div>
             </section>

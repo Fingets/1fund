@@ -1,5 +1,5 @@
 /**
- * Central contact details for 1Fund support — single source of truth so the
+ * Central contact details for 1fund support — single source of truth so the
  * support email and Telegram channel can be updated in one place (and swapped
  * for a real support desk later). The public site is 1fund.uz.
  */

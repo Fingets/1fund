@@ -2,15 +2,15 @@
   "login": "Войти",
   "getStarted": "Начать",
   "notFound": {
-    "title": "Кампания не найдена",
-    "description": "Возможно, кампания завершилась или ссылка указана неверно.",
-    "browse": "Смотреть кампании"
+    "title": "Проект не найден",
+    "description": "Возможно, проект завершился или ссылка указана неверно.",
+    "browse": "Смотреть проекты"
   },
   "fundingRaised": "Собрано {raised} из {goal}",
-  "fundingBackers": "{count} спонсоров",
+  "fundingBackers": "{count} сторонников",
   "fundingDaysLeft": "Осталось {count} дн.",
-  "campaignEnded": "Кампания завершена",
-  "about": "О кампании",
+  "campaignEnded": "Проект завершён",
+  "about": "О проекте",
   "rewardsTitle": "Уровни вознаграждений",
   "rewardFrom": "От {amount}",
   "rewardDelivery": "Ожидаемая доставка: {date}",

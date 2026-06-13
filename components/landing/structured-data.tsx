@@ -28,7 +28,7 @@ export default function StructuredData() {
   const itemList = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "1Fund campaigns",
+    name: "1fund campaigns",
     itemListElement: (projectsData as Campaign[]).map((project, index) => ({
       "@type": "ListItem",
       position: index + 1,

@@ -5,7 +5,7 @@
     },
     "nav": {
       "overview": "Обзор",
-      "browseCampaigns": "Смотреть кампании",
+      "browseCampaigns": "Смотреть проекты",
       "myRewards": "Мои вознаграждения",
       "supportHistory": "История поддержки",
       "referrals": "Приглашения",
@@ -19,7 +19,7 @@
     "collapseSidebar": "Свернуть боковую панель",
     "openMenu": "Открыть меню",
     "navMenu": "Меню навигации",
-    "searchPlaceholder": "Поиск кампаний…",
+    "searchPlaceholder": "Поиск проектов…",
     "notifications": {
       "title": "Уведомления",
       "viewAll": "Показать все →",

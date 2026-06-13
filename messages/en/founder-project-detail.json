@@ -11,7 +11,7 @@
     "postUpdate": "Post Update",
     "preview": "Preview",
     "edit": "Edit",
-    "shareTitle": "Support {name} on 1Fund",
+    "shareTitle": "Support {name} on 1fund",
     "fundingType": {
       "reward": "reward"
     }
@@ -33,7 +33,7 @@
     "failedBody": "Your campaign ended on {date} at {raised} of its {goal} goal. Under the all-or-nothing model, every supporter receives a full automatic refund and no fees are charged. You can refine your idea and launch a new campaign anytime.",
     "title": "Payout Status",
     "subtitle": "Campaign ended {date} — funded at {percent}%",
-    "feeBreakdown": "{gross} raised − 5% platform fee ({fee})",
+    "feeBreakdown": "{gross} raised − 7% platform fee ({fee})",
     "currentBadge": "Current",
     "steps": {
       "ended": {

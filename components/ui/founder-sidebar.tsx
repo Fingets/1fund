@@ -52,7 +52,7 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
                 1
               </div>
-              <span className="text-lg font-semibold">1Fund</span>
+              <span className="text-lg font-semibold">1fund</span>
             </Link>
           </div>
         )}
