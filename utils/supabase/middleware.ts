@@ -13,9 +13,20 @@ const PROTECTED_PREFIXES = ["/founder", "/supporter"];
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
 
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  // Without the Supabase env at runtime, skip session refresh + auth gating
+  // rather than letting createServerClient throw. A throw here runs on every
+  // request (the matcher covers all routes) and 500s the entire site — public
+  // pages included. Degrading to "no gate" keeps the site up; protected routes
+  // still fall back to the client-side shell session check.
+  if (!supabaseUrl || !supabaseAnonKey) {
+    return response;
+  }
+
   const supabase = createServerClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    supabaseUrl,
+    supabaseAnonKey,
     {
       cookies: {
         getAll() {
