@@ -197,7 +197,7 @@ into E1 if we want a cleaner launch surface.*
 ## Phase E2 — Backend foundation 🔒 GATE: Supabase project provisioned
 
 **Stack decided (11 Jun 2026): Supabase (Postgres + Auth + Storage) on Vercel.**
-The schema is designed (`supabase/migrations/0001_initial_schema.sql` — 17 tables,
+The schema is designed (`supabase/migrations/0001_initial_schema.sql` — 16 tables,
 enums, triggers, RLS, a `campaign_stats` view) and the migration is sequenced into
 vertical slices in **`E2-PLAN.md`**. Remaining gate: provision the Supabase project
 + drop the keys into `.env.local`, then E2.0 (client + apply migration + seed) → E2.2

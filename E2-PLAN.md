@@ -5,7 +5,7 @@
 replaces the `mock/*.json` layer, the fake `localStorage` auth, and the
 `fs`-writing `app/api/mock/**` routes with a real database.
 
-The full schema is in **`supabase/migrations/0001_initial_schema.sql`** (17
+The full schema is in **`supabase/migrations/0001_initial_schema.sql`** (16
 tables + enums + triggers + RLS + a `campaign_stats` view). This doc is the
 *execution* roadmap: what to provision, how the swap is sequenced, and the
 reconciliation gotchas. It was derived from a mapping pass over every mock file
