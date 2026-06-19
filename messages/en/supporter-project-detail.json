@@ -10,48 +10,50 @@
   },
   "stats": {
     "fundingGoal": "Funding Goal",
-    "rewardTiersAvailable": "Reward Tiers Available",
-    "startingFrom": "Starting from",
+    "raised": "Raised",
+    "supporters": "Supporters",
+    "daysLeft": "Days Left",
     "creator": "Creator"
   },
   "fundingProgress": {
-    "title": "Funding Progress"
+    "title": "Funding Progress",
+    "raisedOfGoal": "{raised} of {goal} raised"
+  },
+  "rewards": {
+    "title": "Choose your reward",
+    "chooseButton": "Select",
+    "popularBadge": "Most popular",
+    "delivery": "Delivery: {date}",
+    "slotsLeft": "{left} of {limit} left",
+    "soldOut": "Sold out",
+    "unlimited": "Unlimited",
+    "chargedOnlyIfGoalMet": "Funds are charged only if the goal is reached"
   },
   "video": {
     "title": "Project Introduction Video",
-    "subtitle": "Watch our project overview",
-    "closeAria": "Close video",
     "unsupported": "Your browser does not support the video tag."
   },
   "description": {
     "about": "About This Project",
     "problem": "The Problem",
     "solution": "Our Solution",
-    "market": "Market Opportunity",
-    "traction": "Traction & Milestones",
-    "team": "Team & Expertise"
-  },
-  "marketPosition": {
-    "title": "Market Position",
-    "marketSize": "Market Size",
-    "marketGrowth": "Market Growth",
-    "competitivePosition": "Competitive Position",
-    "directCompetitors": "Direct Competitors",
-    "competitorsIdentified": "{count} identified"
+    "traction": "Traction & Milestones"
   },
   "milestones": {
     "title": "Milestones & Progress",
     "inProgress": "In Progress"
-  },
-  "roadmap": {
-    "title": "Strategic Roadmap & Next Plans",
-    "moreGoals": "{count, plural, one {+# more goal} other {+# more goals}}"
   },
   "team": {
     "title": "Team",
     "twitterAria": "Twitter",
     "linkedinAria": "LinkedIn",
     "joined": "Joined {date}"
+  },
+  "updates": {
+    "title": "Updates"
+  },
+  "risks": {
+    "title": "Risks & Challenges"
   },
   "pledgeModal": {
     "title": "Support Project",

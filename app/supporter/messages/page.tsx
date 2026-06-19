@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import Link from "next/link";
 import { Icon } from "@/utils/icon-mapping";
 import DataEmpty from "@/components/ui/data-empty";
+import LoadingState from "@/components/ui/loading-state";
 import { useMessages } from "@/hooks/use-messages";
 
 function MessagesInner() {
@@ -119,9 +120,7 @@ function MessagesInner() {
       </div>
 
       {loading ? (
-        <div className="flex-1 flex items-center justify-center text-muted">
-          {t("loading")}
-        </div>
+        <LoadingState label={t("loading")} className="flex-1" />
       ) : conversations.length === 0 ? (
         <DataEmpty
           title={t("empty.title")}

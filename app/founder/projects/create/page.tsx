@@ -175,6 +175,19 @@ export default function CreateProjectPage() {
 
             <div>
               <label className="block text-sm font-medium text-foreground mb-2">
+                {t("step1.risks.label")}
+              </label>
+              <textarea
+                value={formData.risks}
+                onChange={(e) => handleInputChange("risks", e.target.value)}
+                rows={3}
+                className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+                placeholder={t("step1.risks.placeholder")}
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-2">
                 {t("step1.tags.label")}
               </label>
               <div className="space-y-3">
@@ -677,6 +690,17 @@ export default function CreateProjectPage() {
                   placeholder={t("step6.quantityLimit.placeholder")}
                 />
               </div>
+              <label className="flex items-center gap-2 text-sm text-foreground">
+                <input
+                  type="checkbox"
+                  checked={newTier.isPopular}
+                  onChange={(e) =>
+                    setNewTier({ ...newTier, isPopular: e.target.checked })
+                  }
+                  className="h-4 w-4 accent-[var(--accent)]"
+                />
+                {t("step6.popularLabel")}
+              </label>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
@@ -723,6 +747,11 @@ export default function CreateProjectPage() {
                         <span className="text-sm font-medium text-accent">
                           {formatCurrency(tier.amountUZS)}
                         </span>
+                        {tier.isPopular && (
+                          <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-[var(--accent)] text-[var(--accent-contrast)]">
+                            {t("step6.list.popular")}
+                          </span>
+                        )}
                       </div>
                       <div className="text-sm text-muted mt-1">
                         {tier.description}

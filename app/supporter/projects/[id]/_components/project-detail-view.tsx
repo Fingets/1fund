@@ -2,26 +2,28 @@
  * Project Detail View
  *
  * Presentational composition of all campaign-detail sections for a resolved
- * project. The data (core fields + the rich content bundle) is fetched by the
- * page via useSupporterCampaign and passed in, so this component stays free of
- * data concerns. Synthetic-only sections (market position, strategic roadmap,
- * video) render only when their data is present — created campaigns, which have
- * no illustrative mock data, simply omit them.
+ * project (reward-based layout). Data is fetched by the page via
+ * useSupporterCampaign and passed in, so this component stays free of data
+ * concerns. Sections self-hide when their data is absent.
+ *
+ * Order (per the reward-based spec): media → title/tags → support+badges →
+ * stats → progress → REWARD TIERS → about → problem/solution → traction →
+ * team → updates → risks.
  */
 
 "use client";
 
+import { ProjectHeroMedia } from "./project-hero-media";
 import { ProjectHeader } from "./project-header";
 import { ProjectStatsCards } from "./project-stats-cards";
 import { ProjectFundingProgress } from "./project-funding-progress";
+import { RewardTiersSection } from "./reward-tiers-section";
 import { ProjectDescriptionSection } from "./project-description-section";
-import { PledgeModal } from "./pledge-modal";
-import { MarketPositionSection } from "./market-position-section";
 import { MilestonesSection } from "./milestones-section";
-import { StrategicRoadmapSection } from "./strategic-roadmap-section";
-import { ProjectVideoSection } from "./project-video-section";
 import { ProjectTeamSection } from "./project-team-section";
-import { CampaignImage } from "@/components/ui/campaign-image";
+import { UpdatesSection } from "./updates-section";
+import { RisksSection } from "./risks-section";
+import { PledgeModal } from "./pledge-modal";
 import { usePledge } from "../_hooks/use-pledge";
 import type { SupporterCampaignContent } from "../_hooks/use-supporter-campaign";
 import type { Project } from "../../_types/project.types";
@@ -40,7 +42,9 @@ export function ProjectDetailView({
     showPledgeModal,
     pledgeStatus,
     campaignEnded,
+    minimumPledge,
     handlePledge,
+    handleSelectTier,
     handleModalOpenChange,
     handleConfirmPledge,
     handleBackToAmountInput,
@@ -49,12 +53,12 @@ export function ProjectDetailView({
   return (
     <>
       <div className="space-y-6">
-        {/* Campaign hero image (branded placeholder until a real photo exists) */}
-        <CampaignImage
+        <ProjectHeroMedia
           name={project.name}
-          imageUrl={project.thumbnailURL}
           seed={project.id}
-          className="h-44 w-full rounded-2xl md:h-60"
+          thumbnailURL={project.thumbnailURL}
+          imageURLs={project.imageURLs}
+          videoURL={project.videoURL}
         />
 
         <ProjectHeader
@@ -69,29 +73,26 @@ export function ProjectDetailView({
 
         <ProjectFundingProgress project={project} />
 
-        {content.videoURL && (
-          <ProjectVideoSection videoURL={content.videoURL} />
-        )}
+        <RewardTiersSection
+          tiers={project.rewardTiers ?? []}
+          campaignEnded={campaignEnded}
+          onSelect={handleSelectTier}
+        />
 
         <ProjectDescriptionSection
           extendedDescription={content.extendedDescription}
           details={content.details}
         />
 
-        {content.market && <MarketPositionSection market={content.market} />}
-
-        {(content.milestones.length > 0 || content.plans.length > 0) && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {content.milestones.length > 0 && (
-              <MilestonesSection milestones={content.milestones} />
-            )}
-            {content.plans.length > 0 && (
-              <StrategicRoadmapSection plans={content.plans} />
-            )}
-          </div>
+        {content.milestones.length > 0 && (
+          <MilestonesSection milestones={content.milestones} />
         )}
 
         <ProjectTeamSection team={content.team} />
+
+        <UpdatesSection updates={content.updates} />
+
+        <RisksSection risks={content.risks} />
       </div>
 
       <PledgeModal
@@ -101,6 +102,7 @@ export function ProjectDetailView({
         pledgeAmount={pledgeAmount}
         onPledgeAmountChange={setPledgeAmount}
         pledgeStatus={pledgeStatus}
+        minimumPledge={minimumPledge}
         onConfirmPledge={handleConfirmPledge}
         onBackToAmountInput={handleBackToAmountInput}
       />

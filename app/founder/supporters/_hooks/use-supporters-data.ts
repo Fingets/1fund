@@ -4,27 +4,13 @@
  * RLS lets a campaign owner read the pledges on their own campaigns
  * (pledges_owner_read); the backer's display name comes from the public
  * profiles table. Email is not exposed (it lives in auth.users, unreadable
- * client-side), so supporterEmail stays blank for the MVP. projectId is bridged
- * back to the mock id by slug so the table's project links keep resolving.
+ * client-side), so supporterEmail stays blank for the MVP. projectId is the
+ * campaign slug — the canonical route token for the table's project links.
  */
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
-import projectsMock from "@/mock/projects.json";
 import type { Supporter } from "../_types/supporters.types";
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-const MOCK_ID_BY_SLUG: Record<string, string> = Object.fromEntries(
-  (projectsMock as { id: string; name: string }[]).map((p) => [
-    slugify(p.name),
-    p.id,
-  ]),
-);
 
 type PledgeRow = {
   id: string;
@@ -95,9 +81,7 @@ export function useSupportersData(): {
 
       const mapped: Supporter[] = rows.map((p) => ({
         id: p.id,
-        projectId: p.campaign
-          ? (MOCK_ID_BY_SLUG[p.campaign.slug] ?? p.campaign.slug)
-          : "",
+        projectId: p.campaign?.slug ?? "",
         projectName: p.campaign?.name ?? "—",
         supporterId: p.backer_id,
         supporterName: p.backer?.name ?? "—",

@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency, formatDelivery } from "@/utils/format";
 import ConfirmationModal from "@/components/ui/confirmation-modal";
+import LoadingState from "@/components/ui/loading-state";
 import { useRewardTiers } from "../_hooks/use-reward-tiers";
 import type { Project, RewardTier } from "../../_types/project.types";
 
@@ -69,7 +70,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
         </div>
 
         {loading ? (
-          <p className="text-sm text-muted">{t("loading")}</p>
+          <LoadingState label={t("loading")} className="py-8" />
         ) : tiers.length === 0 ? (
           <p className="text-sm text-muted">{t("empty")}</p>
         ) : (
@@ -91,6 +92,11 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
                     <span className="text-sm font-medium text-foreground">
                       {formatCurrency(tier.amountUZS)}
                     </span>
+                    {tier.isPopular && (
+                      <span className="px-2 py-0.5 text-xs font-medium rounded-full bg-[var(--accent)] text-[var(--accent-contrast)]">
+                        {t("popularBadge")}
+                      </span>
+                    )}
                     <span
                       className={`px-2 py-0.5 text-xs font-medium rounded-full border ${
                         tier.quantityLimit != null &&
@@ -241,6 +247,16 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
             />
           </div>
         </div>
+
+        <label className="mt-4 flex items-center gap-2 text-sm text-foreground">
+          <input
+            type="checkbox"
+            checked={draft.isPopular}
+            onChange={(e) => setDraft({ ...draft, isPopular: e.target.checked })}
+            className="h-4 w-4 accent-[var(--accent)]"
+          />
+          {t("form.popularLabel")}
+        </label>
 
         <div className="flex items-center gap-3 mt-4">
           <button

@@ -77,6 +77,10 @@
         "label": "Full Description",
         "placeholder": "Detailed description of your startup, vision, and goals..."
       },
+      "risks": {
+        "label": "Risks & Challenges",
+        "placeholder": "Honestly describe what could delay delivery (optional). Admitting risks builds trust."
+      },
       "tags": {
         "label": "Tags",
         "placeholder": "Add a tag (e.g., AI, Fintech, Green Energy)",
@@ -185,6 +189,7 @@
         "label": "Quantity Limit (optional)",
         "placeholder": "Leave empty for unlimited"
       },
+      "popularLabel": "Mark this as the most popular tier",
       "updateTierButton": "Update Tier",
       "addTierButton": "Add Reward Tier",
       "cancelButton": "Cancel",
@@ -194,7 +199,8 @@
         "limitedTo": "Limited to {count}",
         "unlimited": "Unlimited",
         "editAria": "Edit tier {name}",
-        "removeAria": "Remove tier {name}"
+        "removeAria": "Remove tier {name}",
+        "popular": "Most popular"
       },
       "empty": "No reward tiers yet. Add at least one tier supporters can pledge for."
     },

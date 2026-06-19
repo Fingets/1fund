@@ -17,7 +17,7 @@
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import { ProjectsFilters, ProjectsGrid } from "./_components";
 import { useProjectsData } from "./_hooks/use-projects-data";
 import { useProjectsFilter } from "./_hooks/use-projects-filter";
@@ -32,7 +32,6 @@ import { useProjectsFilter } from "./_hooks/use-projects-filter";
  * 4. Composes UI components
  */
 function BrowseProjectsContent() {
-  const tLoader = useTranslations("shared.loader");
   const searchParams = useSearchParams();
   const { projects, loading } = useProjectsData();
   const {
@@ -47,9 +46,7 @@ function BrowseProjectsContent() {
 
   if (loading) {
     return (
-      <div className="flex h-64 items-center justify-center text-sm text-muted">
-        {tLoader("loading")}…
-      </div>
+      <LoadingState />
     );
   }
 

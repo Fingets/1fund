@@ -8,6 +8,7 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { formatPercentage } from "@/utils/format";
+import { useCurrency } from "@/hooks/use-currency";
 import type { Project } from "../../_types/project.types";
 
 interface ProjectFundingProgressProps {
@@ -20,6 +21,7 @@ export function ProjectFundingProgress({
   delay = 0.3,
 }: ProjectFundingProgressProps) {
   const t = useTranslations("supporterProjectDetail.fundingProgress");
+  const { format } = useCurrency();
 
   return (
     <motion.div
@@ -40,6 +42,12 @@ export function ProjectFundingProgress({
           style={{ width: `${project.progress}%` }}
         />
       </div>
+      <p className="mt-3 text-sm text-foreground">
+        {t("raisedOfGoal", {
+          raised: format(project.fundsRaised),
+          goal: format(project.fundingGoal),
+        })}
+      </p>
     </motion.div>
   );
 }

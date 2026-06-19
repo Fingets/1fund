@@ -99,6 +99,7 @@
     "estimatedDelivery": "Taxminiy yetkazib berish sanasi: {date}",
     "editTierAria": "{name} darajasini tahrirlash",
     "removeTierAria": "{name} darajasini olib tashlash",
+    "popularBadge": "Eng ommabop",
     "form": {
       "editTitle": "Darajani tahrirlash",
       "addTitle": "Daraja qoʻshish",
@@ -113,6 +114,7 @@
       "limitLabel": "Miqdor chegarasi",
       "limitOptional": "(ixtiyoriy)",
       "limitPlaceholder": "Cheklanmagan boʻlishi uchun boʻsh qoldiring",
+      "popularLabel": "Eng ommabop deb belgilash",
       "saving": "Saqlanmoqda…",
       "updateTier": "Darajani yangilash",
       "addTier": "Daraja qoʻshish",

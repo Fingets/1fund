@@ -65,6 +65,8 @@ export interface RewardTier {
   estimatedDelivery: string; // ISO date string; displayed as month + year
   quantityLimit?: number; // undefined = unlimited
   slotsLeft?: number;
+  /** Founder-flagged "most popular" tier (≤1 per campaign); drives the badge */
+  isPopular?: boolean;
 }
 
 /** String-typed tier fields while being edited in the create wizard form */
@@ -74,6 +76,7 @@ export interface RewardTierDraft {
   description: string;
   estimatedDelivery: string;
   quantityLimit: string;
+  isPopular: boolean;
 }
 
 export interface CreateProjectFormData {
@@ -82,6 +85,8 @@ export interface CreateProjectFormData {
   fundingType: string;
   shortDescription: string;
   fullDescription: string;
+  /** Honest risks/challenges note («Риски и сложности»); optional */
+  risks: string;
   tags: string[];
   // Media
   videoURL: string;

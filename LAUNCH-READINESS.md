@@ -1,3 +1,9 @@
+> ⚠️ **PARTLY SUPERSEDED by `SOFT-LAUNCH-PLAN.md` (verified 14 Jun 2026).** The
+> engineering status here is **stale** (written 11 Jun, before most of E2 shipped —
+> auth/reads/engagement/KYC-submit are now real; the "no contact anywhere" and "no
+> consent checkbox" claims are also fixed). The **legal/business/regulatory** context
+> (sections A & C) remains useful. Use `SOFT-LAUNCH-PLAN.md` for current engineering state.
+
 # 1Fund — What's Left to Launch
 
 *A plain-language summary for the whole team. Last updated: 11 June 2026.*

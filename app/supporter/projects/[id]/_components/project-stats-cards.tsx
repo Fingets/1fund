@@ -5,9 +5,11 @@
 
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useCurrency } from "@/hooks/use-currency";
+import { daysLeftUntil } from "@/utils/format";
 import type { Project } from "../../_types/project.types";
 
 interface ProjectStatsCardsProps {
@@ -17,6 +19,9 @@ interface ProjectStatsCardsProps {
 export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
   const t = useTranslations("supporterProjectDetail.stats");
   const { format } = useCurrency();
+  // Captured once on mount so render stays pure (react-hooks/purity)
+  const [now] = useState(() => Date.now());
+  const daysLeft = daysLeftUntil(project.campaignEndDate, now);
 
   const getStats = () => {
     return [
@@ -26,19 +31,24 @@ export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
         delay: 0.1,
       },
       {
-        label: t("rewardTiersAvailable"),
-        value: project.rewardsAvailable?.toLocaleString() || "0",
+        label: t("raised"),
+        value: format(project.fundsRaised),
         delay: 0.15,
       },
       {
-        label: t("startingFrom"),
-        value: format(project.minimumContribution || 0),
+        label: t("supporters"),
+        value: (project.backersCount ?? 0).toLocaleString(),
         delay: 0.2,
+      },
+      {
+        label: t("daysLeft"),
+        value: daysLeft.toLocaleString(),
+        delay: 0.25,
       },
       {
         label: t("creator"),
         value: project.founder,
-        delay: 0.25,
+        delay: 0.3,
         isText: true,
       },
     ];
@@ -47,7 +57,7 @@ export function ProjectStatsCards({ project }: ProjectStatsCardsProps) {
   const stats = getStats();
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
       {stats.map((stat) => (
         <motion.div
           key={stat.label}

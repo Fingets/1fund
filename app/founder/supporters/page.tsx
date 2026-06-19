@@ -16,7 +16,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import {
   SupportersHeader,
   SupportersSummaryCards,
@@ -37,7 +37,6 @@ import { useSupportersFilter } from "./_hooks/use-supporters-filter";
  * 4. Composes UI components
  */
 export default function SupportersPage() {
-  const tLoader = useTranslations("shared.loader");
   // State management - local to page
   const [selectedProject, setSelectedProject] = useState<string>("all");
 
@@ -49,11 +48,7 @@ export default function SupportersPage() {
     useSupportersFilter(supporters, selectedProject);
 
   if (loading) {
-    return (
-      <div className="flex h-64 items-center justify-center text-sm text-muted">
-        {tLoader("loading")}…
-      </div>
-    );
+    return <LoadingState />;
   }
 
   return (

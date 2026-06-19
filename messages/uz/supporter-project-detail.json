@@ -10,48 +10,50 @@
   },
   "stats": {
     "fundingGoal": "Maqsadli summa",
-    "rewardTiersAvailable": "Mavjud mukofot darajalari",
-    "startingFrom": "Boshlangʻich summa",
+    "raised": "Yigʻilgan",
+    "supporters": "Qoʻllab-quvvatlovchilar",
+    "daysLeft": "Qolgan kunlar",
     "creator": "Muallif"
   },
   "fundingProgress": {
-    "title": "Mablagʻ yigʻish jarayoni"
+    "title": "Mablagʻ yigʻish jarayoni",
+    "raisedOfGoal": "{goal} dan {raised} yigʻildi"
+  },
+  "rewards": {
+    "title": "Mukofotni tanlang",
+    "chooseButton": "Tanlash",
+    "popularBadge": "Eng ommabop",
+    "delivery": "Yetkazib berish: {date}",
+    "slotsLeft": "{limit} tadan {left} ta qoldi",
+    "soldOut": "Sotib boʻlindi",
+    "unlimited": "Cheksiz",
+    "chargedOnlyIfGoalMet": "Mablagʻ faqat maqsadga erishilgandagina yechib olinadi"
   },
   "video": {
     "title": "Loyiha tanishtiruv videosi",
-    "subtitle": "Loyihamiz haqidagi videoni tomosha qiling",
-    "closeAria": "Videoni yopish",
     "unsupported": "Brauzeringiz video tegini qoʻllab-quvvatlamaydi."
   },
   "description": {
     "about": "Loyiha haqida",
     "problem": "Muammo",
     "solution": "Bizning yechimimiz",
-    "market": "Bozor imkoniyati",
-    "traction": "Natijalar va bosqichlar",
-    "team": "Jamoa va tajriba"
-  },
-  "marketPosition": {
-    "title": "Bozordagi oʻrni",
-    "marketSize": "Bozor hajmi",
-    "marketGrowth": "Bozor oʻsishi",
-    "competitivePosition": "Raqobatdagi oʻrni",
-    "directCompetitors": "Bevosita raqobatchilar",
-    "competitorsIdentified": "{count} ta aniqlangan"
+    "traction": "Natijalar va bosqichlar"
   },
   "milestones": {
     "title": "Bosqichlar va jarayon",
     "inProgress": "Jarayonda"
-  },
-  "roadmap": {
-    "title": "Strategik yoʻl xaritasi va keyingi rejalar",
-    "moreGoals": "{count, plural, one {+# ta maqsad} other {+# ta maqsad}}"
   },
   "team": {
     "title": "Jamoa",
     "twitterAria": "Twitter",
     "linkedinAria": "LinkedIn",
     "joined": "Qoʻshilgan sana: {date}"
+  },
+  "updates": {
+    "title": "Yangiliklar"
+  },
+  "risks": {
+    "title": "Xavf-xatarlar va qiyinchiliklar"
   },
   "pledgeModal": {
     "title": "Loyihani qoʻllab-quvvatlash",

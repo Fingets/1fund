@@ -16,19 +16,15 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { RewardsHeader, RewardCard, RefundCard } from "./_components";
 import { SupportContact } from "@/components/ui/support-contact";
+import LoadingState from "@/components/ui/loading-state";
 import { useRewardsData } from "./_hooks/use-rewards-data";
 
 export default function MyRewardsPage() {
   const t = useTranslations("supporterRewards.rewardsPage");
-  const tLoader = useTranslations("shared.loader");
   const { rewards, refunds, loading } = useRewardsData();
 
   if (loading) {
-    return (
-      <div className="flex h-64 items-center justify-center text-sm text-muted">
-        {tLoader("loading")}…
-      </div>
-    );
+    return <LoadingState />;
   }
 
   return (

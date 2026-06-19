@@ -16,7 +16,7 @@
 
 "use client";
 
-import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import { HistoryHeader, TransactionsTable } from "./_components";
 import { useHistoryData } from "./_hooks/use-history-data";
 import { useTransactionColumns } from "./_hooks/use-transaction-columns";
@@ -32,7 +32,6 @@ import { useCSVExport } from "./_hooks/use-csv-export";
  * 4. Composes UI components
  */
 export default function SupportHistoryPage() {
-  const tLoader = useTranslations("shared.loader");
   // Data layer - the logged-in supporter's pledges from Supabase
   const { transactions, loading } = useHistoryData();
 
@@ -43,11 +42,7 @@ export default function SupportHistoryPage() {
   const { exportTransactions } = useCSVExport();
 
   if (loading) {
-    return (
-      <div className="flex h-64 items-center justify-center text-sm text-muted">
-        {tLoader("loading")}…
-      </div>
-    );
+    return <LoadingState />;
   }
 
   return (

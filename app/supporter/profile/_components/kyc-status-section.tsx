@@ -9,6 +9,7 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { VerificationChecklistItem } from "./verification-checklist-item";
+import LoadingState from "@/components/ui/loading-state";
 import { useKyc } from "@/hooks/use-kyc";
 import type { KycStatusValue } from "@/services/kyc-service";
 
@@ -43,7 +44,6 @@ function formatVerificationDate(dateString: string | null): string {
 export function KYCStatusSection() {
   const t = useTranslations("supporterMisc.profile.kyc");
   const tShared = useTranslations("shared.kyc");
-  const tLoader = useTranslations("shared.loader");
   const { kyc, loading, submitting, submit } = useKyc();
 
   return (
@@ -56,9 +56,7 @@ export function KYCStatusSection() {
       <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
 
       {loading || !kyc ? (
-        <div className="py-8 text-center text-sm text-muted">
-          {tLoader("loading")}…
-        </div>
+        <LoadingState className="py-8" />
       ) : (
         <div className="space-y-6">
           {/* Status Badge */}

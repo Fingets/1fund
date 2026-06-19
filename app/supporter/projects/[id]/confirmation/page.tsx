@@ -14,20 +14,16 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import { ConfirmationCard } from "./_components";
 import { useConfirmationData } from "./_hooks/use-confirmation-data";
 
 function ConfirmationContent() {
   const t = useTranslations("supporterProjectDetail.confirmation.notFound");
-  const tLoader = useTranslations("shared.loader");
   const { project, amount, txnId, matchedTier, loading } = useConfirmationData();
 
   if (loading) {
-    return (
-      <div className="flex h-64 items-center justify-center text-sm text-muted">
-        {tLoader("loading")}…
-      </div>
-    );
+    return <LoadingState />;
   }
 
   if (!project) {

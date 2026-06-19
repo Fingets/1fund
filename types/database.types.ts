@@ -138,6 +138,7 @@ export type Database = {
           name: string
           owner_id: string
           problem: string | null
+          risks: string | null
           short_description: string
           slug: string
           solution: string | null
@@ -163,6 +164,7 @@ export type Database = {
           name: string
           owner_id: string
           problem?: string | null
+          risks?: string | null
           short_description: string
           slug: string
           solution?: string | null
@@ -188,6 +190,7 @@ export type Database = {
           name?: string
           owner_id?: string
           problem?: string | null
+          risks?: string | null
           short_description?: string
           slug?: string
           solution?: string | null
@@ -569,6 +572,7 @@ export type Database = {
           currency: string
           email_notifications: boolean
           id: string
+          identity_verified: boolean
           industry: string | null
           investment_focus: string | null
           locale: string
@@ -599,6 +603,7 @@ export type Database = {
           currency?: string
           email_notifications?: boolean
           id: string
+          identity_verified?: boolean
           industry?: string | null
           investment_focus?: string | null
           locale?: string
@@ -629,6 +634,7 @@ export type Database = {
           currency?: string
           email_notifications?: boolean
           id?: string
+          identity_verified?: boolean
           industry?: string | null
           investment_focus?: string | null
           locale?: string
@@ -762,6 +768,7 @@ export type Database = {
           description: string
           estimated_delivery: string
           id: string
+          is_popular: boolean
           name: string
           quantity_limit: number | null
           slots_taken: number
@@ -774,6 +781,7 @@ export type Database = {
           description: string
           estimated_delivery: string
           id?: string
+          is_popular?: boolean
           name: string
           quantity_limit?: number | null
           slots_taken?: number
@@ -786,6 +794,7 @@ export type Database = {
           description?: string
           estimated_delivery?: string
           id?: string
+          is_popular?: boolean
           name?: string
           quantity_limit?: number | null
           slots_taken?: number
@@ -962,7 +971,11 @@ export type Database = {
     }
     Functions: {
       create_pledge: {
-        Args: { p_amount: number; p_campaign_id: string }
+        Args: {
+          p_amount: number
+          p_campaign_id: string
+          p_reward_tier_id?: string
+        }
         Returns: {
           pledge_id: string
           reward_tier_id: string

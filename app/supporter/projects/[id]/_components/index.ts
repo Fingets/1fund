@@ -4,14 +4,15 @@
  */
 
 export { ProjectNotFound } from "./project-not-found";
+export { ProjectHeroMedia } from "./project-hero-media";
 export { ProjectHeader } from "./project-header";
 export { ProjectStatsCards } from "./project-stats-cards";
 export { ProjectFundingProgress } from "./project-funding-progress";
+export { RewardTiersSection } from "./reward-tiers-section";
 export { ProjectDescriptionSection } from "./project-description-section";
 export { PledgeModal } from "./pledge-modal";
-export { MarketPositionSection } from "./market-position-section";
 export { MilestonesSection } from "./milestones-section";
-export { StrategicRoadmapSection } from "./strategic-roadmap-section";
-export { ProjectVideoSection } from "./project-video-section";
 export { ProjectTeamSection } from "./project-team-section";
+export { UpdatesSection } from "./updates-section";
+export { RisksSection } from "./risks-section";
 export { ProjectDetailView } from "./project-detail-view";

@@ -76,23 +76,6 @@ export function ProjectDescriptionSection({
         </div>
       )}
 
-      {/* Market Opportunity */}
-      {details.market && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.5 }}
-          className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
-        >
-          <h2 className="text-lg font-semibold text-foreground mb-4">
-            {t("market")}
-          </h2>
-          <p className="text-sm text-foreground leading-relaxed">
-            {details.market}
-          </p>
-        </motion.div>
-      )}
-
       {/* Traction */}
       {details.traction && (
         <motion.div
@@ -117,23 +100,6 @@ export function ProjectDescriptionSection({
               ))}
             </div>
           )}
-        </motion.div>
-      )}
-
-      {/* Team */}
-      {details.team && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.6 }}
-          className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm"
-        >
-          <h2 className="text-lg font-semibold text-foreground mb-4">
-            {t("team")}
-          </h2>
-          <p className="text-sm text-foreground leading-relaxed">
-            {details.team}
-          </p>
         </motion.div>
       )}
     </>

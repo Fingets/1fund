@@ -15,23 +15,18 @@
 "use client";
 
 import { useParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import { ProjectNotFound, ProjectDetailView } from "./_components";
 import { useSupporterCampaign } from "./_hooks/use-supporter-campaign";
 
 export default function ProjectDetail() {
-  const tLoader = useTranslations("shared.loader");
   const params = useParams();
   const projectId = params?.id as string;
 
   const { project, loading, ...content } = useSupporterCampaign(projectId);
 
   if (loading) {
-    return (
-      <div className="flex h-64 items-center justify-center text-sm text-muted">
-        {tLoader("loading")}…
-      </div>
-    );
+    return <LoadingState />;
   }
 
   if (!project) {

@@ -1,3 +1,8 @@
+> ⚠️ **SUPERSEDED by `SOFT-LAUNCH-PLAN.md` (verified 14 Jun 2026).** This doc was
+> written 11 Jun 2026, before most of E2 shipped, so its status claims (plaintext
+> passwords, one shared persona, nothing saves, fake login) are **stale**. Kept for
+> history. Use `SOFT-LAUNCH-PLAN.md` for the current phased plan.
+
 # 1Fund — Launch Plan (Must-Have, Phased)
 
 **This is the filtered "definitely must do" roadmap.** It takes only the 🔴 *Must

@@ -2,6 +2,9 @@
   "allOrNothingBadge": {
     "label": "Безопасный взнос: 100% возврат средств, если цель не достигнута"
   },
+  "verificationBadge": {
+    "label": "Личность подтверждена через MyID"
+  },
   "loyalty": {
     "tiers": {
       "community": {

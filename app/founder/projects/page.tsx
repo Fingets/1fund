@@ -15,7 +15,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import {
   ProjectsHeader,
   StatusFilter,
@@ -35,7 +35,6 @@ import { useProjectsFilter } from "./_hooks/use-projects-filter";
  * 4. Composes UI components
  */
 export default function MyProjects() {
-  const tLoader = useTranslations("shared.loader");
   const [statusFilter, setStatusFilter] = useState<string>("all");
 
   // Data layer - the logged-in founder's campaigns from Supabase
@@ -46,9 +45,7 @@ export default function MyProjects() {
 
   if (loading) {
     return (
-      <div className="flex h-64 items-center justify-center text-sm text-muted">
-        {tLoader("loading")}…
-      </div>
+      <LoadingState />
     );
   }
 

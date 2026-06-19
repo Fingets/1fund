@@ -20,6 +20,8 @@ interface PledgeModalProps {
   pledgeAmount: string;
   onPledgeAmountChange: (amount: string) => void;
   pledgeStatus: PledgeStatus;
+  /** Lowest valid amount — the chosen tier's price, else the cheapest tier */
+  minimumPledge: number;
   onConfirmPledge: () => void;
   onBackToAmountInput: () => void;
 }
@@ -31,13 +33,11 @@ export function PledgeModal({
   pledgeAmount,
   onPledgeAmountChange,
   pledgeStatus,
+  minimumPledge,
   onConfirmPledge,
   onBackToAmountInput,
 }: PledgeModalProps) {
   const t = useTranslations("supporterProjectDetail.pledgeModal");
-
-  // Minimum pledge comes from the lowest reward tier
-  const minimumPledge = project.minimumContribution || 0;
 
   const parsedAmount = parsePledgeAmount(pledgeAmount);
   const isValidAmount = parsedAmount !== null && parsedAmount >= minimumPledge;

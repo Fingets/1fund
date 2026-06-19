@@ -53,3 +53,54 @@ export function formatDelivery(isoDate: string): string {
   if (Number.isNaN(date.getTime())) return isoDate;
   return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }
+
+const MONTHS_EN = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/**
+ * Formats an ISO date-time as "D Month YYYY" (e.g. "5 June 2026").
+ *
+ * Built manually from UTC parts (no Intl/toLocaleDateString) so the output is
+ * byte-identical on the server and the client — avoiding the React hydration
+ * mismatch that ICU-backed date formatting causes on SSR'd pages.
+ *
+ * @param isoDate - ISO date or date-time string
+ * @returns Formatted date; the raw string if unparseable
+ */
+export function formatDate(isoDate: string): string {
+  const d = new Date(isoDate);
+  if (Number.isNaN(d.getTime())) return isoDate;
+  return `${d.getUTCDate()} ${MONTHS_EN[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
+/**
+ * Whole days remaining until a deadline, clamped at 0 (never negative).
+ *
+ * `now` is passed in (rather than read here) so callers can capture it once on
+ * mount — keeping render pure (react-hooks/purity) and SSR/CSR consistent.
+ *
+ * @param isoDate - deadline ISO string; undefined → 0
+ * @param now - reference timestamp in ms (e.g. a mount-captured Date.now())
+ */
+export function daysLeftUntil(
+  isoDate: string | undefined,
+  now: number,
+): number {
+  if (!isoDate) return 0;
+  return Math.max(
+    0,
+    Math.ceil((new Date(isoDate).getTime() - now) / (1000 * 60 * 60 * 24)),
+  );
+}

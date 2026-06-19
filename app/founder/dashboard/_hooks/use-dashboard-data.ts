@@ -12,7 +12,6 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/utils/supabase/client";
 import { formatCurrency } from "@/utils/format";
-import projectsMock from "@/mock/projects.json";
 import type {
   FounderDashboardData,
   DashboardSummary,
@@ -21,19 +20,6 @@ import type {
 } from "../_types/dashboard.types";
 
 const RECENT_ACTIVITY_LIMIT = 6;
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-const MOCK_ID_BY_SLUG: Record<string, string> = Object.fromEntries(
-  (projectsMock as { id: string; name: string }[]).map((p) => [
-    slugify(p.name),
-    p.id,
-  ]),
-);
 
 type CampaignRow = { id: string; status: string };
 type PledgeRow = {
@@ -195,7 +181,7 @@ export function useDashboardData(): FounderDashboardData & { loading: boolean } 
       amount: formatCurrency(a.amountUZS),
     }),
     timestamp: a.pledgedAt,
-    projectId: MOCK_ID_BY_SLUG[a.campaignSlug] ?? a.campaignSlug,
+    projectId: a.campaignSlug,
     projectName: a.campaignName,
   }));
 

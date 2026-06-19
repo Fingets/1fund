@@ -11,10 +11,10 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import DataEmpty from "@/components/ui/data-empty";
+import LoadingState from "@/components/ui/loading-state";
 import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
-import projectSupportersData from "@/mock/projectSupporters.json";
-import type { Supporter } from "@/app/founder/supporters/_types/supporters.types";
+import { useProjectSupporters } from "../_hooks/use-project-supporters";
 import type { Project } from "../../_types/project.types";
 
 interface ProjectSupportersTabProps {
@@ -28,12 +28,10 @@ const STATUS_KEYS: Record<string, string> = {
 
 export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
   const t = useTranslations("founderProjectDetail.supporters");
-  // Get supporters for this project
-  const projectSupporters = useMemo(() => {
-    return projectSupportersData.filter(
-      (inv) => inv.projectId === project.id,
-    ) as Supporter[];
-  }, [project.id]);
+  // Real pledges for this campaign (resolved by slug, RLS-scoped to the owner)
+  const { supporters: projectSupporters, loading } = useProjectSupporters(
+    project.id,
+  );
 
   // Calculate summary stats
   const summaryStats = useMemo(() => {
@@ -50,6 +48,10 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
       tiersClaimed,
     };
   }, [projectSupporters]);
+
+  if (loading) {
+    return <LoadingState />;
+  }
 
   if (projectSupporters.length === 0) {
     return (

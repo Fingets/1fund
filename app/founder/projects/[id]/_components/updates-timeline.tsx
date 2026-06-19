@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import type { CampaignUpdate } from "../../_types/project.types";
 
 interface UpdatesTimelineProps {
@@ -36,7 +37,7 @@ export function UpdatesTimeline({ updates, loading }: UpdatesTimelineProps) {
       <h3 className="text-lg font-bold text-foreground mb-4">{t("title")}</h3>
 
       {loading ? (
-        <p className="text-sm text-muted">{t("loading")}</p>
+        <LoadingState label={t("loading")} className="py-8" />
       ) : updates.length === 0 ? (
         <p className="text-sm text-muted">{t("empty")}</p>
       ) : (

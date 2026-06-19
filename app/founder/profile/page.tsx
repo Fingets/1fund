@@ -13,7 +13,7 @@
 
 "use client";
 
-import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import {
   ProfileBanner,
   PersonalInfoForm,
@@ -33,7 +33,6 @@ import { useProfileForms } from "./_hooks/use-profile-forms";
  * 3. Handles page layout
  */
 export default function FounderProfilePage() {
-  const tLoader = useTranslations("shared.loader");
   const {
     personalInfo,
     setPersonalInfo,
@@ -48,9 +47,7 @@ export default function FounderProfilePage() {
 
   if (initialLoading) {
     return (
-      <div className="flex h-64 items-center justify-center text-sm text-muted">
-        {tLoader("loading")}…
-      </div>
+      <LoadingState />
     );
   }
 

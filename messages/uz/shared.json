@@ -2,6 +2,9 @@
   "allOrNothingBadge": {
     "label": "Xavfsiz hissa: maqsadga erishilmasa, pul 100% qaytariladi"
   },
+  "verificationBadge": {
+    "label": "Shaxs MyID orqali tasdiqlangan"
+  },
   "comingSoon": {
     "title": "Tez orada",
     "description": "Bu sahifa ishlab chiqilmoqda. Keyinroq qaytib koʻring."

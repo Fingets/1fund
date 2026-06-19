@@ -3,6 +3,8 @@
  * Shared across projects list and detail pages
  */
 
+import type { RewardTier } from "@/app/founder/projects/_types/project.types";
+
 export interface Project {
   id: string;
   name: string;
@@ -15,7 +17,17 @@ export interface Project {
   tags?: string[];
   category?: string;
   founder: string;
+  /** Campaign DB uuid — used for pledge writes / tier-scoped reads */
+  campaignId?: string;
+  /** Owner passed MyID identity verification (drives the creator badge) */
+  creatorVerified?: boolean;
+  /** Product photo gallery (campaigns.image_urls); thumbnailURL is the primary */
+  imageURLs?: string[];
+  /** Promo video (campaigns.video_url) for the hero media */
+  videoURL?: string;
   // Reward-based fields
+  /** Full reward tiers for the reward-selection section */
+  rewardTiers?: RewardTier[];
   backersCount?: number;
   minimumContribution?: number;
   rewardsAvailable?: number;

@@ -115,6 +115,7 @@
     "estimatedDelivery": "Estimated delivery: {date}",
     "editTierAria": "Edit tier {name}",
     "removeTierAria": "Remove tier {name}",
+    "popularBadge": "Most popular",
     "form": {
       "editTitle": "Edit Tier",
       "addTitle": "Add a Tier",
@@ -129,6 +130,7 @@
       "limitLabel": "Quantity Limit",
       "limitOptional": "(optional)",
       "limitPlaceholder": "Leave empty for unlimited",
+      "popularLabel": "Mark as most popular",
       "saving": "Saving…",
       "updateTier": "Update Tier",
       "addTier": "Add Tier",

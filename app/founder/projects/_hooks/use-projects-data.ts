@@ -3,31 +3,15 @@
  * (RLS: campaigns are publicly readable, so we filter by owner_id explicitly).
  * Funding/backers come from the campaign_stats view (never stored on the row).
  *
- * The list `id` is bridged back to the mock id by slug, so the existing detail
- * and edit pages (/founder/projects/[id]) keep resolving their rich mock
- * content. useProjectData therefore stays mock-backed and is decoupled from the
- * Supabase list below.
+ * The list `id` is the campaign slug — the canonical route token everywhere
+ * (cards link to /founder/projects/<slug>, the detail page reads the real
+ * campaign by slug). The old mock-id bridge + mock-backed useProjectData were
+ * removed in S2.1.
  */
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
-import founderProjectsData from "@/mock/founderProjects.json";
-import projectsMock from "@/mock/projects.json";
 import type { Project } from "../_types/project.types";
-
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-// slug -> mock id, so list cards link to the existing (mock-backed) detail pages
-const MOCK_ID_BY_SLUG: Record<string, string> = Object.fromEntries(
-  (projectsMock as { id: string; name: string }[]).map((p) => [
-    slugify(p.name),
-    p.id,
-  ]),
-);
 
 type CampaignRow = {
   id: string;
@@ -87,7 +71,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
       const mapped: Project[] = rows.map((c) => {
         const stats = statsById.get(c.id);
         return {
-          id: MOCK_ID_BY_SLUG[c.slug] ?? c.slug,
+          id: c.slug,
           name: c.name,
           description: c.short_description,
           fundingType: "reward",
@@ -112,20 +96,4 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
   }, []);
 
   return { projects, loading };
-}
-
-/**
- * Hook to get a single project by ID for the detail/edit pages.
- *
- * Stays mock-backed: the founder detail page renders rich content (team,
- * milestones, updates, reward tiers) that is not modelled end-to-end yet, so it
- * continues to read founderProjects.json, resolved by the same mock id the list
- * cards link with.
- */
-export function useProjectData(projectId: string): Project | undefined {
-  return useMemo(
-    () =>
-      (founderProjectsData as Project[]).find((p) => p.id === projectId),
-    [projectId],
-  );
 }

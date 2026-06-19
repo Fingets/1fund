@@ -5,17 +5,5 @@
     "title": "Kampaniya topilmadi",
     "description": "Bu kampaniya tugagan boʻlishi yoki havola notoʻgʻri boʻlishi mumkin.",
     "browse": "Kampaniyalarni koʻrish"
-  },
-  "fundingRaised": "{goal} dan {raised} yigʻildi",
-  "fundingBackers": "{count} homiy",
-  "fundingDaysLeft": "{count} kun qoldi",
-  "campaignEnded": "Kampaniya tugadi",
-  "about": "Kampaniya haqida",
-  "rewardsTitle": "Mukofot darajalari",
-  "rewardFrom": "{amount} dan",
-  "rewardDelivery": "Taxminiy yetkazib berish: {date}",
-  "rewardSlotsLeft": "{count} ta qoldi",
-  "rewardSoldOut": "Tugadi",
-  "teamTitle": "Jamoa",
-  "updatesTitle": "Soʻnggi yangiliklar"
+  }
 }

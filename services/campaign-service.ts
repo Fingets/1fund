@@ -60,6 +60,7 @@ export async function createCampaign(
       video_url: formData.videoURL || null,
       image_urls: formData.images,
       tags: formData.tags,
+      risks: formData.risks || null,
     })
     .select("id, slug")
     .single();
@@ -76,6 +77,7 @@ export async function createCampaign(
           description: t.description,
           estimated_delivery: t.estimatedDelivery,
           quantity_limit: t.quantityLimit ?? null,
+          is_popular: t.isPopular ?? false,
           slots_taken: 0,
           sort_order: i,
         })),

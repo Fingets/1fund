@@ -13,6 +13,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import {
   ReferralLinkCard,
   ReferralStats,
@@ -37,9 +38,7 @@ export default function ReferralsPage() {
       </div>
 
       {loading || !data ? (
-        <div className="py-12 text-center text-sm text-muted">
-          {t("loading")}
-        </div>
+        <LoadingState label={t("loading")} className="py-12" />
       ) : (
         <>
           <ReferralStats

@@ -2,10 +2,11 @@
  * Public Campaign View
  *
  * Public chrome (1fund brand + log in / get started) wrapping a real,
- * Supabase-backed campaign passed in from the server page. Reuses the
- * clean-mapping detail components (header/stats/funding) and purpose-builds the
- * About / reward tiers / team / updates sections from the live data. In this
- * public view the Support button routes a visitor to register.
+ * Supabase-backed campaign passed in from the server page. Composes the SAME
+ * reward-based detail components the supporter page uses (hero media, header,
+ * stats, progress, reward tiers, description, team, updates, risks) so the two
+ * views stay in lockstep. The Support / «Выбрать» actions route a visitor to
+ * register instead of opening the pledge flow.
  */
 
 "use client";
@@ -15,15 +16,26 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { LanguageToggle } from "@/components/ui/language-toggle";
-import { CampaignImage } from "@/components/ui/campaign-image";
-import { InitialAvatar } from "@/components/ui/initial-avatar";
 import {
+  ProjectHeroMedia,
   ProjectHeader,
   ProjectStatsCards,
   ProjectFundingProgress,
+  RewardTiersSection,
+  ProjectDescriptionSection,
+  ProjectTeamSection,
+  UpdatesSection,
+  RisksSection,
 } from "@/app/supporter/projects/[id]/_components";
-import { formatCurrency, formatDelivery } from "@/utils/format";
-import type { Project } from "@/app/supporter/projects/_types/project.types";
+import type {
+  Project,
+  ProjectDetails,
+} from "@/app/supporter/projects/_types/project.types";
+import type {
+  RewardTier,
+  CampaignUpdate,
+} from "@/app/founder/projects/_types/project.types";
+import type { TeamMember } from "@/app/supporter/projects/[id]/_types/project-growth.types";
 import type { PublicCampaign } from "../_data/get-campaign";
 
 function PublicChrome({ children }: { children: React.ReactNode }) {
@@ -91,29 +103,68 @@ export function PublicCampaignView({
   }
 
   const campaignEnded = new Date(campaign.deadline).getTime() < now;
-  const daysLeft = Math.max(
-    0,
-    Math.ceil(
-      (new Date(campaign.deadline).getTime() - now) / (1000 * 60 * 60 * 24),
-    ),
-  );
+  const goToRegister = () => router.push("/register");
 
-  // Map the live campaign onto the shape the reused detail components expect.
+  const tiers: RewardTier[] = campaign.tiers.map((tier) => ({
+    id: tier.id,
+    name: tier.name,
+    amountUZS: Number(tier.amount_uzs),
+    description: tier.description,
+    estimatedDelivery: tier.estimated_delivery,
+    quantityLimit: tier.quantity_limit ?? undefined,
+    slotsLeft:
+      tier.quantity_limit != null
+        ? Math.max(0, tier.quantity_limit - tier.slots_taken)
+        : undefined,
+    isPopular: Boolean(tier.is_popular),
+  }));
+
+  const team: TeamMember[] = campaign.team.map((m) => ({
+    name: m.name,
+    role: m.role,
+    joined: "",
+    experience: "",
+    image: m.image_url ?? undefined,
+    description: m.description ?? undefined,
+  }));
+
+  const updates: CampaignUpdate[] = campaign.updates.map((u) => ({
+    id: u.id,
+    title: u.title,
+    body: u.body,
+    createdAt: u.created_at,
+  }));
+
+  const details: ProjectDetails = {
+    problem: campaign.problem ?? "",
+    solution: campaign.solution ?? "",
+    market: "",
+    traction: "",
+    team: "",
+    milestones: [],
+  };
+
+  // Map the live campaign onto the shape the shared detail components expect.
   const project: Project = {
     id: campaign.id,
+    campaignId: campaign.id,
     name: campaign.name,
     shortDescription: campaign.short_description,
     fundingGoal: Number(campaign.funding_goal),
     fundsRaised: campaign.fundsRaised,
     progress: campaign.progress,
-    thumbnailURL: "",
+    thumbnailURL: campaign.thumbnail_url ?? "",
+    imageURLs: (campaign.image_urls as string[] | null) ?? [],
+    videoURL: campaign.video_url ?? undefined,
     fundingType: "reward",
     tags: (campaign.tags as string[] | null) ?? [],
     category: campaign.category ?? undefined,
     founder: campaign.founderName,
+    creatorVerified: campaign.founderVerified,
+    rewardTiers: tiers,
     backersCount: campaign.backersCount,
     minimumContribution: campaign.minimumContribution,
-    rewardsAvailable: campaign.tiers.length,
+    rewardsAvailable: tiers.length,
     rewardSlotsLeft: campaign.rewardSlotsLeft ?? undefined,
     campaignEndDate: campaign.deadline,
   };
@@ -121,11 +172,12 @@ export function PublicCampaignView({
   return (
     <PublicChrome>
       <div className="space-y-6">
-        <CampaignImage
+        <ProjectHeroMedia
           name={campaign.name}
-          imageUrl={campaign.thumbnail_url ?? undefined}
           seed={campaign.id}
-          className="h-44 w-full rounded-2xl md:h-60"
+          thumbnailURL={campaign.thumbnail_url ?? undefined}
+          imageURLs={project.imageURLs}
+          videoURL={project.videoURL}
         />
 
         <ProjectHeader
@@ -133,145 +185,31 @@ export function PublicCampaignView({
           tags={project.tags ?? []}
           campaignEnded={campaignEnded}
           isPublic
-          onSupportClick={() => router.push("/register")}
+          onSupportClick={goToRegister}
         />
 
         <ProjectStatsCards project={project} />
 
         <ProjectFundingProgress project={project} />
 
-        {/* Funding summary */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-1 rounded-xl border border-border bg-[var(--surface)] px-6 py-4 text-sm shadow-sm">
-          <span className="font-semibold text-foreground">
-            {t("fundingRaised", {
-              raised: formatCurrency(campaign.fundsRaised),
-              goal: formatCurrency(Number(campaign.funding_goal)),
-            })}
-          </span>
-          <span className="text-muted">
-            {t("fundingBackers", { count: campaign.backersCount })}
-          </span>
-          <span className="text-muted">
-            {campaignEnded
-              ? t("campaignEnded")
-              : t("fundingDaysLeft", { count: daysLeft })}
-          </span>
-        </div>
+        <RewardTiersSection
+          tiers={tiers}
+          campaignEnded={campaignEnded}
+          onSelect={goToRegister}
+        />
 
-        {/* About */}
-        {(campaign.full_description || campaign.short_description) && (
-          <section className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm">
-            <h2 className="mb-3 text-lg font-semibold text-foreground">
-              {t("about")}
-            </h2>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-foreground">
-              {campaign.full_description || campaign.short_description}
-            </p>
-          </section>
-        )}
+        <ProjectDescriptionSection
+          extendedDescription={
+            campaign.full_description || campaign.short_description
+          }
+          details={details}
+        />
 
-        {/* Reward tiers */}
-        {campaign.tiers.length > 0 && (
-          <section className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-semibold text-foreground">
-              {t("rewardsTitle")}
-            </h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              {campaign.tiers.map((tier) => {
-                const left =
-                  tier.quantity_limit != null
-                    ? Math.max(0, tier.quantity_limit - tier.slots_taken)
-                    : null;
-                return (
-                  <div
-                    key={tier.id}
-                    className="rounded-xl border border-border bg-background p-4"
-                  >
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-semibold text-foreground">
-                        {tier.name}
-                      </span>
-                      <span className="whitespace-nowrap text-sm font-medium text-accent">
-                        {t("rewardFrom", {
-                          amount: formatCurrency(Number(tier.amount_uzs)),
-                        })}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-sm text-muted">{tier.description}</p>
-                    <div className="mt-3 flex items-center justify-between text-xs">
-                      <span className="text-muted">
-                        {t("rewardDelivery", {
-                          date: formatDelivery(tier.estimated_delivery),
-                        })}
-                      </span>
-                      {left != null && (
-                        <span
-                          className={
-                            left === 0
-                              ? "font-medium text-red-600"
-                              : "text-muted"
-                          }
-                        >
-                          {left === 0
-                            ? t("rewardSoldOut")
-                            : t("rewardSlotsLeft", { count: left })}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
+        <ProjectTeamSection team={team} />
 
-        {/* Team */}
-        {campaign.team.length > 0 && (
-          <section className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-semibold text-foreground">
-              {t("teamTitle")}
-            </h2>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {campaign.team.map((m) => (
-                <div key={m.id} className="flex items-start gap-3">
-                  <InitialAvatar
-                    name={m.name}
-                    className="h-10 w-10 flex-shrink-0 text-base"
-                  />
-                  <div className="min-w-0">
-                    <div className="font-medium text-foreground">{m.name}</div>
-                    <div className="text-xs text-accent">{m.role}</div>
-                    {m.description && (
-                      <p className="mt-1 text-xs text-muted">{m.description}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        <UpdatesSection updates={updates} />
 
-        {/* Latest updates */}
-        {campaign.updates.length > 0 && (
-          <section className="rounded-xl border border-border bg-[var(--surface)] p-6 shadow-sm">
-            <h2 className="mb-4 text-lg font-semibold text-foreground">
-              {t("updatesTitle")}
-            </h2>
-            <div className="space-y-4">
-              {campaign.updates.slice(0, 3).map((u) => (
-                <div
-                  key={u.id}
-                  className="border-l-2 border-border pl-4"
-                >
-                  <div className="font-medium text-foreground">{u.title}</div>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">
-                    {u.body}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
+        <RisksSection risks={campaign.risks ?? null} />
       </div>
     </PublicChrome>
   );

@@ -10,48 +10,50 @@
   },
   "stats": {
     "fundingGoal": "Цель сбора",
-    "rewardTiersAvailable": "Доступные уровни вознаграждения",
-    "startingFrom": "От",
+    "raised": "Собрано",
+    "supporters": "Сторонников",
+    "daysLeft": "Осталось дней",
     "creator": "Автор"
   },
   "fundingProgress": {
-    "title": "Прогресс сбора"
+    "title": "Прогресс сбора",
+    "raisedOfGoal": "{raised} из {goal} собрано"
+  },
+  "rewards": {
+    "title": "Выберите вознаграждение",
+    "chooseButton": "Выбрать",
+    "popularBadge": "Самый популярный",
+    "delivery": "Доставка: {date}",
+    "slotsLeft": "Осталось {left} из {limit}",
+    "soldOut": "Распродано",
+    "unlimited": "Неограничено",
+    "chargedOnlyIfGoalMet": "Средства спишутся только при достижении цели"
   },
   "video": {
     "title": "Видеопрезентация проекта",
-    "subtitle": "Посмотрите обзор нашего проекта",
-    "closeAria": "Закрыть видео",
     "unsupported": "Ваш браузер не поддерживает воспроизведение видео."
   },
   "description": {
     "about": "О проекте",
     "problem": "Проблема",
     "solution": "Наше решение",
-    "market": "Рыночные возможности",
-    "traction": "Достижения и этапы",
-    "team": "Команда и экспертиза"
-  },
-  "marketPosition": {
-    "title": "Положение на рынке",
-    "marketSize": "Размер рынка",
-    "marketGrowth": "Рост рынка",
-    "competitivePosition": "Конкурентное положение",
-    "directCompetitors": "Прямые конкуренты",
-    "competitorsIdentified": "{count} выявлено"
+    "traction": "Достижения и этапы"
   },
   "milestones": {
     "title": "Этапы и прогресс",
     "inProgress": "В процессе"
-  },
-  "roadmap": {
-    "title": "Стратегический план и дальнейшие шаги",
-    "moreGoals": "{count, plural, one {+# цель} few {+# цели} many {+# целей} other {+# цели}}"
   },
   "team": {
     "title": "Команда",
     "twitterAria": "Twitter",
     "linkedinAria": "LinkedIn",
     "joined": "Присоединился(ась) {date}"
+  },
+  "updates": {
+    "title": "Обновления"
+  },
+  "risks": {
+    "title": "Риски и сложности"
   },
   "pledgeModal": {
     "title": "Поддержать проект",

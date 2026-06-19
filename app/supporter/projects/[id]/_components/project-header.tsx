@@ -9,6 +9,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
+import { VerificationBadge } from "@/components/ui/verification-badge";
 import type { Project } from "../../_types/project.types";
 
 interface ProjectHeaderProps {
@@ -64,7 +65,10 @@ export function ProjectHeader({
               </button>
             )}
           </div>
-          <AllOrNothingBadge />
+          <div className="flex flex-col items-end gap-2">
+            {project.creatorVerified && <VerificationBadge />}
+            <AllOrNothingBadge />
+          </div>
         </div>
       </div>
 

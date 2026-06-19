@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import type { Project, PledgeStatus } from "../../_types/project.types";
+import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 import { parsePledgeAmount } from "../_utils/parse-pledge-amount";
 import { createPledge } from "@/services/pledge-service";
 
@@ -25,6 +26,8 @@ export function usePledge(project: Project) {
   const [pledgeAmount, setPledgeAmount] = useState<string>("");
   const [showPledgeModal, setShowPledgeModal] = useState(false);
   const [pledgeStatus, setPledgeStatus] = useState<PledgeStatus>(null);
+  // The tier picked via «Выбрать» (null = generic "Support" → server auto-match)
+  const [selectedTier, setSelectedTier] = useState<RewardTier | null>(null);
   // Set when the modal closes or the page unmounts — guards against navigating
   // (or touching state) after an in-flight pledge resolves.
   const abortedRef = useRef(false);
@@ -33,7 +36,8 @@ export function usePledge(project: Project) {
     ? new Date(project.campaignEndDate).getTime() < now
     : false;
 
-  const minimumPledge = project.minimumContribution || 0;
+  // A chosen tier raises the floor to its own price; otherwise the lowest tier.
+  const minimumPledge = selectedTier?.amountUZS ?? project.minimumContribution ?? 0;
   const parsedAmount = parsePledgeAmount(pledgeAmount);
   const isPledgeDisabled = parsedAmount === null || parsedAmount < minimumPledge;
 
@@ -44,9 +48,22 @@ export function usePledge(project: Project) {
     };
   }, []);
 
+  /** Generic "Support this campaign" — no tier; server auto-matches by amount. */
   const handlePledge = () => {
     if (campaignEnded) return;
     abortedRef.current = false;
+    setSelectedTier(null);
+    setPledgeAmount("");
+    setShowPledgeModal(true);
+    setPledgeStatus(null);
+  };
+
+  /** «Выбрать» on a specific tier — prefill its amount and claim that tier. */
+  const handleSelectTier = (tier: RewardTier) => {
+    if (campaignEnded) return;
+    abortedRef.current = false;
+    setSelectedTier(tier);
+    setPledgeAmount(String(tier.amountUZS));
     setShowPledgeModal(true);
     setPledgeStatus(null);
   };
@@ -57,6 +74,7 @@ export function usePledge(project: Project) {
       // Closing mid-processing abandons the pending pledge redirect
       abortedRef.current = true;
       setPledgeStatus(null);
+      setSelectedTier(null);
     }
     setShowPledgeModal(open);
   };
@@ -76,7 +94,11 @@ export function usePledge(project: Project) {
     abortedRef.current = false;
     setPledgeStatus("processing");
     try {
-      const { txnRef } = await createPledge(project, parsedAmount);
+      const { txnRef } = await createPledge(
+        project,
+        parsedAmount,
+        selectedTier?.id,
+      );
       if (abortedRef.current) return;
       router.push(
         `/supporter/projects/${project.id}/confirmation?amount=${parsedAmount}&txn=${txnRef}`,
@@ -98,7 +120,10 @@ export function usePledge(project: Project) {
     showPledgeModal,
     pledgeStatus,
     campaignEnded,
+    selectedTier,
+    minimumPledge,
     handlePledge,
+    handleSelectTier,
     handleModalOpenChange,
     handleConfirmPledge,
     handleBackToAmountInput,

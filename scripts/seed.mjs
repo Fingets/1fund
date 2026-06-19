@@ -88,6 +88,10 @@ const FULFILL = {
   Delivered: "delivered",
 };
 
+// Honest reward-based risks note for the rich demo campaigns («Риски и сложности»).
+const RISKS_NOTE =
+  "Like any product still in development, our timeline carries some risk. The most likely sources of delay are component supply and manufacturing lead times. We've added buffer to every delivery estimate, line up production partners in advance, and post a progress update at least once a month so backers always know where things stand.";
+
 async function main() {
   // 1. Clear app tables (FK-safe order; profiles + auth users are reused).
   const clearOrder = [
@@ -126,7 +130,11 @@ async function main() {
       );
     }
   }
-  await getOrCreateUser("founder@example.com", "Alex Thompson", "founder");
+  const alexId = await getOrCreateUser(
+    "founder@example.com",
+    "Alex Thompson",
+    "founder",
+  );
   const michaelId = await getOrCreateUser(
     "investor@example.com",
     "Michael Roberts",
@@ -174,6 +182,7 @@ async function main() {
         vision: fp?.vision ?? null,
         problem: fp?.problem ?? null,
         solution: fp?.solution ?? null,
+        risks: fp ? RISKS_NOTE : null,
       })
       .select("id")
       .single();
@@ -183,6 +192,8 @@ async function main() {
     ownerIdByMockId[p.id] = founderIdByName[p.founder];
 
     if (fp?.rewardTiers?.length) {
+      // Flag one tier (the second, or the only one) as the recommended pick.
+      const popularIndex = Math.min(1, fp.rewardTiers.length - 1);
       const rows = fp.rewardTiers.map((t, i) => ({
         campaign_id: campaignId,
         name: t.name,
@@ -190,6 +201,7 @@ async function main() {
         description: t.description,
         estimated_delivery: t.estimatedDelivery,
         quantity_limit: t.quantityLimit ?? null,
+        is_popular: i === popularIndex,
         slots_taken:
           t.quantityLimit != null
             ? Math.max(0, t.quantityLimit - (t.slotsLeft ?? t.quantityLimit))
@@ -414,10 +426,17 @@ async function main() {
   if (rfe) console.warn(`referrals: ${rfe.message}`);
   else referralCount = referralRows.length;
 
-  // 9. KYC — illustrate the states the UI renders: Michael verified, Sarah
-  // submitted/pending; everyone else has no row (getMyKyc -> not-started, can
-  // submit). Submitted via the service-role client, which bypasses the
-  // read-only RLS (real users submit through the submit_kyc RPC).
+  // 9. KYC — illustrate the states the UI renders: Michael (supporter) and
+  // Sarah (founder of EcoTech) verified — so EcoTech shows the MyID creator
+  // badge; Alex (a founder with no live campaign) pending; everyone else has no
+  // row (getMyKyc -> not-started, can submit). Submitted via the service-role
+  // client, which bypasses the read-only RLS (real users submit through the
+  // submit_kyc RPC). The verified flag is mirrored onto profiles by the
+  // sync_identity_verified trigger; reset profiles first so reseeds are idempotent.
+  await db
+    .from("profiles")
+    .update({ identity_verified: false })
+    .neq("id", "00000000-0000-0000-0000-000000000000");
   const kycRows = [
     {
       profile_id: michaelId,
@@ -431,6 +450,16 @@ async function main() {
     },
     {
       profile_id: sarahId,
+      status: "verified",
+      documents_submitted: true,
+      identity_verified: true,
+      address_verified: true,
+      accredited: false,
+      submitted_at: "2026-05-18T09:00:00Z",
+      verified_at: "2026-05-21T12:00:00Z",
+    },
+    {
+      profile_id: alexId,
       status: "pending",
       documents_submitted: true,
       identity_verified: false,

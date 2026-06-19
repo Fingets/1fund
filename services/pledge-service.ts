@@ -10,16 +10,18 @@ const slugify = (s: string) =>
 /**
  * Back a campaign (E2.4 — the supporter's real write).
  *
- * The supporter detail page is still mock-backed, so we resolve the real
- * campaign by slug (slugify(name) matches the seeded slug) and then call the
- * create_pledge RPC. The RPC (SECURITY DEFINER) inserts the pledge for the
- * logged-in backer, auto-matches the highest affordable reward tier, and claims
- * a slot atomically — work a backer can't do directly under RLS. Returns the
+ * Calls the create_pledge RPC (SECURITY DEFINER) which inserts the pledge for the
+ * logged-in backer and claims a reward slot atomically — work a backer can't do
+ * directly under RLS. When `rewardTierId` is given (the «Выбрать» flow), the RPC
+ * claims THAT specific tier or fails; otherwise it auto-matches the highest
+ * affordable tier. The campaign id comes straight off the resolved project
+ * (`campaignId`); we fall back to a slug lookup only if it's missing. Returns the
  * server-generated txn_ref the confirmation page is routed to.
  */
 export async function createPledge(
   project: Project,
   amount: number,
+  rewardTierId?: string,
 ): Promise<{ txnRef: string }> {
   const supabase = createClient();
 
@@ -28,16 +30,21 @@ export async function createPledge(
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
-  const { data: campaign } = await supabase
-    .from("campaigns")
-    .select("id")
-    .eq("slug", slugify(project.name))
-    .maybeSingle();
-  if (!campaign) throw new Error("Campaign not found");
+  let campaignId = project.campaignId;
+  if (!campaignId) {
+    const { data: campaign } = await supabase
+      .from("campaigns")
+      .select("id")
+      .eq("slug", slugify(project.name))
+      .maybeSingle();
+    if (!campaign) throw new Error("Campaign not found");
+    campaignId = campaign.id;
+  }
 
   const { data, error } = await supabase.rpc("create_pledge", {
-    p_campaign_id: campaign.id,
+    p_campaign_id: campaignId,
     p_amount: amount,
+    ...(rewardTierId ? { p_reward_tier_id: rewardTierId } : {}),
   });
   if (error) throw error;
 

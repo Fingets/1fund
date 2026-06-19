@@ -33,7 +33,8 @@ import {
   PerformanceScoreCard,
   type ProjectTab,
 } from "./_components";
-import { useProjectData } from "../_hooks/use-projects-data";
+import LoadingState from "@/components/ui/loading-state";
+import { useFounderProject } from "./_hooks/use-founder-project";
 import { getProgressPercentage } from "../_hooks/use-project-progress";
 import { useProjectUpdates } from "./_hooks/use-project-updates";
 
@@ -50,11 +51,15 @@ export default function ProjectDetailPage() {
   const t = useTranslations("founderProjectDetail.notFound");
   const params = useParams();
   const projectId = params?.id as string;
-  const project = useProjectData(projectId);
+  const { project, loading: projectLoading } = useFounderProject(projectId);
   const [activeTab, setActiveTab] = useState<ProjectTab>("overview");
   const [showPostUpdateModal, setShowPostUpdateModal] = useState(false);
   const { updates, loading, posting, postUpdate } =
     useProjectUpdates(projectId);
+
+  if (projectLoading) {
+    return <LoadingState />;
+  }
 
   if (!project) {
     return (

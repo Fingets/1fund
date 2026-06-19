@@ -24,7 +24,7 @@ import {
   useDoughnutChartOptions,
   CHART_COLORS,
 } from "@/app/founder/analytics/_hooks/use-chart-options";
-import projectSupportersData from "@/mock/projectSupporters.json";
+import { useProjectSupporters } from "../_hooks/use-project-supporters";
 import type { Project } from "../../_types/project.types";
 
 // Register Chart.js components
@@ -44,10 +44,8 @@ interface ProjectAnalyticsTabProps {
 
 export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
   const t = useTranslations("founderProjectDetail.analytics");
-  // Get supporters for this project
-  const projectSupporters = useMemo(() => {
-    return projectSupportersData.filter((inv) => inv.projectId === project.id);
-  }, [project.id]);
+  // Real pledges for this campaign (resolved by slug, RLS-scoped to the owner)
+  const { supporters: projectSupporters } = useProjectSupporters(project.id);
 
   const sortedSupporters = useMemo(() => {
     return [...projectSupporters].sort(

@@ -18,9 +18,9 @@ const hasSupabaseEnv = () =>
 
 const CAMPAIGN_SELECT = `
   id, slug, name, short_description, full_description, category, funding_goal,
-  deadline, status, thumbnail_url, video_url, tags, mission, vision, problem, solution,
-  owner:profiles!campaigns_owner_id_fkey ( name ),
-  reward_tiers ( id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order ),
+  deadline, status, thumbnail_url, video_url, image_urls, tags, mission, vision, problem, solution, risks,
+  owner:profiles!campaigns_owner_id_fkey ( name, identity_verified ),
+  reward_tiers ( id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular ),
   team_members ( id, name, role, description, image_url, sort_order ),
   campaign_updates ( id, title, body, created_at )
 `;
@@ -63,6 +63,7 @@ export async function getPublicCampaign(slug: string) {
       (a, b) => +new Date(b.created_at) - +new Date(a.created_at),
     ),
     founderName: campaign.owner?.name ?? "—",
+    founderVerified: campaign.owner?.identity_verified ?? false,
     fundsRaised: Number(stats?.funds_raised ?? 0),
     backersCount: Number(stats?.backers_count ?? 0),
     progress: Number(stats?.progress ?? 0),

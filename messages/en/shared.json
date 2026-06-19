@@ -2,6 +2,9 @@
   "allOrNothingBadge": {
     "label": "Safe pledge: 100% refund if goal not reached"
   },
+  "verificationBadge": {
+    "label": "Identity verified via MyID"
+  },
   "comingSoon": {
     "title": "Coming Soon",
     "description": "This page is under construction. Check back later."

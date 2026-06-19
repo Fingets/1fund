@@ -13,8 +13,9 @@ type Role = "founder" | "supporter";
 
 /**
  * Loads the current user's notifications from Supabase (RLS-scoped) and wraps
- * the mark-as-read writes with optimistic updates. The route token for each
- * notification's project link is resolved per role in the service layer.
+ * the mark-as-read writes with optimistic updates. Each notification's project
+ * link carries the campaign slug; the consuming page prefixes /founder or
+ * /supporter (the `role` arg distinguishes which page mounted the hook).
  */
 export function useNotifications(role: Role) {
   const [notifications, setNotifications] = useState<Notification[]>([]);
@@ -25,7 +26,7 @@ export function useNotifications(role: Role) {
     let active = true;
     (async () => {
       try {
-        const data = await listNotifications(role);
+        const data = await listNotifications();
         if (active) setNotifications(data);
       } finally {
         if (active) setLoading(false);

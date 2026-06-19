@@ -11,6 +11,7 @@ export const emptyTierDraft: RewardTierDraft = {
   description: "",
   estimatedDelivery: "",
   quantityLimit: "",
+  isPopular: false,
 };
 
 export function draftFromTier(tier: RewardTier): RewardTierDraft {
@@ -20,11 +21,19 @@ export function draftFromTier(tier: RewardTier): RewardTierDraft {
     description: tier.description,
     estimatedDelivery: tier.estimatedDelivery,
     quantityLimit: tier.quantityLimit != null ? String(tier.quantityLimit) : "",
+    isPopular: tier.isPopular ?? false,
   };
 }
 
 export function isTierDraftDirty(draft: RewardTierDraft): boolean {
-  return Object.values(draft).some((value) => value.trim() !== "");
+  // Only the text fields signal an unsaved tier; the popular flag alone doesn't.
+  return [
+    draft.name,
+    draft.amountUZS,
+    draft.description,
+    draft.estimatedDelivery,
+    draft.quantityLimit,
+  ].some((value) => value.trim() !== "");
 }
 
 export type TierDraftResult =
@@ -73,6 +82,7 @@ export function tierFromDraft(draft: RewardTierDraft): TierDraftResult {
       description,
       estimatedDelivery: draft.estimatedDelivery,
       quantityLimit,
+      isPopular: draft.isPopular,
     },
   };
 }

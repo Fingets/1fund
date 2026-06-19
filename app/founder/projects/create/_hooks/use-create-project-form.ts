@@ -27,6 +27,7 @@ const initialFormData: CreateProjectFormData = {
   fundingType: "",
   shortDescription: "",
   fullDescription: "",
+  risks: "",
   tags: [],
   videoURL: "",
   images: [],
@@ -154,12 +155,18 @@ export function useCreateProjectForm() {
       ...result.tier,
       id: editingTierId ?? Date.now().toString(),
     };
-    setFormData((prev) => ({
-      ...prev,
-      rewardTiers: editingTierId
+    setFormData((prev) => {
+      let rewardTiers = editingTierId
         ? prev.rewardTiers.map((t) => (t.id === editingTierId ? tier : t))
-        : [...prev.rewardTiers, tier],
-    }));
+        : [...prev.rewardTiers, tier];
+      // Only one tier may be the most popular.
+      if (tier.isPopular) {
+        rewardTiers = rewardTiers.map((t) =>
+          t.id === tier.id ? t : { ...t, isPopular: false },
+        );
+      }
+      return { ...prev, rewardTiers };
+    });
     setNewTier(emptyTierDraft);
     setEditingTierId(null);
   };

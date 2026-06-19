@@ -77,6 +77,10 @@
         "label": "Toʻliq tavsif",
         "placeholder": "Startapingiz, uning istiqboli va maqsadlari haqida batafsil tavsif…"
       },
+      "risks": {
+        "label": "Xavf-xatarlar va qiyinchiliklar",
+        "placeholder": "Yetkazib berishni nima kechiktirishi mumkinligini halol yozing (ixtiyoriy). Xavflarni tan olish ishonchni oshiradi."
+      },
       "tags": {
         "label": "Teglar",
         "placeholder": "Teg qoʻshing (masalan, AI, Fintech, Yashil energiya)",
@@ -185,6 +189,7 @@
         "label": "Miqdor chegarasi (ixtiyoriy)",
         "placeholder": "Cheklanmagan boʻlsa, boʻsh qoldiring"
       },
+      "popularLabel": "Eng ommabop daraja sifatida belgilang",
       "updateTierButton": "Darajani yangilash",
       "addTierButton": "Mukofot darajasini qoʻshish",
       "cancelButton": "Bekor qilish",
@@ -194,7 +199,8 @@
         "limitedTo": "{count} ta bilan cheklangan",
         "unlimited": "Cheklanmagan",
         "editAria": "{name} darajasini tahrirlash",
-        "removeAria": "{name} darajasini oʻchirish"
+        "removeAria": "{name} darajasini oʻchirish",
+        "popular": "Eng ommabop"
       },
       "empty": "Hozircha mukofot darajalari yoʻq. Homiylar hissa qoʻshishi mumkin boʻlgan kamida bitta daraja qoʻshing."
     },

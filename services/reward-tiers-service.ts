@@ -10,6 +10,7 @@ type Row = {
   quantity_limit: number | null;
   slots_taken: number;
   sort_order: number | null;
+  is_popular: boolean;
 };
 
 const toTier = (r: Row): RewardTier => ({
@@ -24,6 +25,7 @@ const toTier = (r: Row): RewardTier => ({
     r.quantity_limit != null
       ? Math.max(0, r.quantity_limit - r.slots_taken)
       : undefined,
+  isPopular: r.is_popular,
 });
 
 /** Campaign's reward tiers (public read), ordered for stable display. */
@@ -34,7 +36,7 @@ export async function getRewardTiers(
   const { data, error } = await supabase
     .from("reward_tiers")
     .select(
-      "id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order",
+      "id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular",
     )
     .eq("campaign_id", campaignId)
     .order("sort_order", { ascending: true, nullsFirst: false })
@@ -80,6 +82,19 @@ export async function saveRewardTiers(
     if (error) throw error;
   }
 
+  // One popular tier per campaign: clear existing flags first so the per-row
+  // writes below can set the single chosen tier without tripping the
+  // one-popular-per-campaign unique index mid-loop. The caller guarantees the
+  // list has at most one popular tier.
+  if (tiers.some((t) => t.isPopular)) {
+    const { error: pe } = await supabase
+      .from("reward_tiers")
+      .update({ is_popular: false })
+      .eq("campaign_id", campaignId)
+      .eq("is_popular", true);
+    if (pe) throw pe;
+  }
+
   for (let i = 0; i < tiers.length; i++) {
     const tier = tiers[i];
     const fields = {
@@ -88,6 +103,7 @@ export async function saveRewardTiers(
       description: tier.description,
       estimated_delivery: tier.estimatedDelivery,
       quantity_limit: tier.quantityLimit ?? null,
+      is_popular: tier.isPopular ?? false,
       sort_order: i,
     };
     if (dbIds.has(tier.id)) {

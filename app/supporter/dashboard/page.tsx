@@ -35,7 +35,7 @@ import {
   SupportActivityChart,
   SupportedCampaigns,
 } from "./_components";
-import { useTranslations } from "next-intl";
+import LoadingState from "@/components/ui/loading-state";
 import { useSupporterDashboard } from "./_hooks/use-dashboard-data";
 
 // Register Chart.js components globally
@@ -59,7 +59,6 @@ ChartJS.register(
  * 3. Handles page layout
  */
 export default function SupporterDashboard() {
-  const tLoader = useTranslations("shared.loader");
   // Data layer - one per-user fetch powering every surface
   const {
     summary,
@@ -73,9 +72,7 @@ export default function SupporterDashboard() {
 
   if (loading) {
     return (
-      <div className="flex h-64 items-center justify-center text-sm text-muted">
-        {tLoader("loading")}…
-      </div>
+      <LoadingState />
     );
   }
 
