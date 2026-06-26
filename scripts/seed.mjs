@@ -103,10 +103,7 @@ async function main() {
     "campaign_updates",
     "campaign_milestones",
     "team_members",
-    "messages",
-    "conversations",
     "notifications",
-    "referrals",
     "kyc_verifications",
     "testimonials",
     "campaigns",
@@ -288,51 +285,7 @@ async function main() {
     })),
   );
 
-  // 6. Conversations + messages — Michael's threads with founders he backed.
-  const conversationsMock = read("mock/messages.json").conversations;
-  let convCount = 0,
-    messageCount = 0;
-  for (const conv of conversationsMock) {
-    const campaignId = campaignIdByMockId[conv.projectId];
-    const founderId = ownerIdByMockId[conv.projectId];
-    if (!campaignId || !founderId) continue;
-    const { data: c, error: ce } = await db
-      .from("conversations")
-      .insert({
-        project_id: campaignId,
-        founder_id: founderId,
-        supporter_id: michaelId,
-        created_at: conv.messages[0]?.timestamp,
-        updated_at: conv.lastMessageTime,
-      })
-      .select("id")
-      .single();
-    if (ce) {
-      console.warn(`conversation ${conv.id}: ${ce.message}`);
-      continue;
-    }
-    convCount++;
-    // The trailing `unreadCount` founder messages stay unread for Michael; his
-    // own messages (and earlier founder ones) are marked read.
-    const founderMsgs = conv.messages.filter((m) => m.sender === "founder");
-    const unreadIds = new Set(
-      conv.unreadCount > 0
-        ? founderMsgs.slice(-conv.unreadCount).map((m) => m.id)
-        : [],
-    );
-    const rows = conv.messages.map((m) => ({
-      conversation_id: c.id,
-      sender_id: m.sender === "founder" ? founderId : michaelId,
-      body: m.text,
-      created_at: m.timestamp,
-      read_at: unreadIds.has(m.id) ? null : m.timestamp,
-    }));
-    const { error: me } = await db.from("messages").insert(rows);
-    if (me) console.warn(`messages ${conv.id}: ${me.message}`);
-    else messageCount += rows.length;
-  }
-
-  // 7. Notifications — Michael's activity feed + a couple of founder alerts.
+  // 6. Notifications — Michael's activity feed + a couple of founder alerts.
   // (Mock copy is reworded off the equity era: pledges/backers, not investments.)
   const eco = campaignIdByMockId["1"];
   const sarahId = ownerIdByMockId["1"];
@@ -357,15 +310,6 @@ async function main() {
     },
     {
       user_id: michaelId,
-      type: "new_message",
-      title: "New Message",
-      message: "You have a new message from Sarah Chen (EcoTech Solutions).",
-      project_id: eco,
-      read: false,
-      created_at: "2026-06-12T15:00:00Z",
-    },
-    {
-      user_id: michaelId,
       type: "project_update",
       title: "Campaign Update",
       message: "FoodWaste Zero has reached 88% of its funding goal.",
@@ -384,16 +328,6 @@ async function main() {
     },
     {
       user_id: sarahId,
-      type: "new_message",
-      title: "New Message",
-      message:
-        "You have a new message from Michael Roberts about EcoTech Solutions.",
-      project_id: eco,
-      read: false,
-      created_at: "2026-06-12T14:35:00Z",
-    },
-    {
-      user_id: sarahId,
       type: "investment_confirmed",
       title: "New Backer",
       message: "Michael Roberts backed EcoTech Solutions.",
@@ -407,26 +341,7 @@ async function main() {
   if (ne) console.warn(`notifications: ${ne.message}`);
   else notifCount = notifRows.length;
 
-  // 8. Referrals — Michael's referred friends (1% pledge credit). The referral
-  // code + headline totals are derived at read time, not stored; crediting
-  // itself is E3. Seeded from the mock so the amounts stay internally consistent.
-  const REFERRAL_STATUS = { Credited: "credited", Pending: "pending" };
-  const referralRows = read("mock/supporterReferrals.json").referrals.map(
-    (r) => ({
-      referrer_id: michaelId,
-      referred_name: r.name,
-      joined_date: r.joinedDate,
-      pledged_amount: r.pledgedUZS,
-      credited_amount: r.creditUZS,
-      status: REFERRAL_STATUS[r.status] ?? "pending",
-    }),
-  );
-  let referralCount = 0;
-  const { error: rfe } = await db.from("referrals").insert(referralRows);
-  if (rfe) console.warn(`referrals: ${rfe.message}`);
-  else referralCount = referralRows.length;
-
-  // 9. KYC — illustrate the states the UI renders: Michael (supporter) and
+  // 8. KYC — illustrate the states the UI renders: Michael (supporter) and
   // Sarah (founder of EcoTech) verified — so EcoTech shows the MyID creator
   // badge; Alex (a founder with no live campaign) pending; everyone else has no
   // row (getMyKyc -> not-started, can submit). Submitted via the service-role
@@ -474,7 +389,7 @@ async function main() {
   else kycCount = kycRows.length;
 
   console.log(
-    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials, ${convCount} conversations, ${messageCount} messages, ${notifCount} notifications, ${referralCount} referrals, ${kycCount} kyc.`,
+    `Seed complete: ${projects.length} campaigns, ${tierCount} tiers, ${updateCount} updates, ${pledgeCount} pledges, ${testimonials.length} testimonials, ${notifCount} notifications, ${kycCount} kyc.`,
   );
 }
 

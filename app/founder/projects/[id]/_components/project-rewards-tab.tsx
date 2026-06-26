@@ -246,13 +246,36 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
               className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
             />
           </div>
+          <div className="md:col-span-2">
+            <label
+              htmlFor="tier-telegram"
+              className="block text-sm font-medium text-foreground mb-2"
+            >
+              {t("form.telegramLabel")}{" "}
+              <span className="text-muted font-normal">
+                {t("form.telegramOptional")}
+              </span>
+            </label>
+            <input
+              id="tier-telegram"
+              type="url"
+              value={draft.telegramLink}
+              onChange={(e) =>
+                setDraft({ ...draft, telegramLink: e.target.value })
+              }
+              placeholder={t("form.telegramPlaceholder")}
+              className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
+            />
+          </div>
         </div>
 
         <label className="mt-4 flex items-center gap-2 text-sm text-foreground">
           <input
             type="checkbox"
             checked={draft.isPopular}
-            onChange={(e) => setDraft({ ...draft, isPopular: e.target.checked })}
+            onChange={(e) =>
+              setDraft({ ...draft, isPopular: e.target.checked })
+            }
             className="h-4 w-4 accent-[var(--accent)]"
           />
           {t("form.popularLabel")}
@@ -303,9 +326,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
                   })}{" "}
                 </>
               )}
-              {tiers.length === 1 && (
-                <>{t("deleteModal.onlyTierWarning")} </>
-              )}
+              {tiers.length === 1 && <>{t("deleteModal.onlyTierWarning")} </>}
               {t("deleteModal.cannotUndo")}
             </span>
           )

@@ -1,6 +1,8 @@
 /**
  * Project Card Component
- * Individual project card for the projects grid
+ * Compact project card for the projects grid: image, category, name,
+ * funding progress, one key metric line, and a CTA. Richer detail lives on
+ * the project page.
  */
 
 "use client";
@@ -10,15 +12,8 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { formatPercentage } from "@/utils/format";
-import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import { CampaignImage } from "@/components/ui/campaign-image";
 import type { Project } from "../_types/project.types";
-
-// Display-only translation keys for canonical data values. The underlying
-// value is data (stored on the project) and stays as-is.
-const FUNDING_TYPE_KEYS: Record<string, string> = {
-  reward: "reward",
-};
 
 interface ProjectCardProps {
   project: Project;
@@ -61,46 +56,22 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
       {/* Project Content - Compact */}
       <div className="p-4 space-y-3">
-        {/* Funding Type */}
-        <div className="flex items-center gap-1.5">
-          <span className="w-1 h-1 bg-[var(--foreground)] rounded-full"></span>
-          <span className="text-xs text-muted capitalize">
-            {FUNDING_TYPE_KEYS[project.fundingType]
-              ? t(`fundingType.${FUNDING_TYPE_KEYS[project.fundingType]}`)
-              : project.fundingType.replace("-", " ")}
-          </span>
-        </div>
+        {/* Category */}
+        {project.category && (
+          <div className="flex items-center gap-1.5">
+            <span className="w-1 h-1 bg-[var(--foreground)] rounded-full"></span>
+            <span className="text-xs text-muted capitalize">
+              {project.category}
+            </span>
+          </div>
+        )}
 
         {/* Project Name */}
         <Link href={`/supporter/projects/${project.id}`}>
-          <h3 className="text-base font-bold text-foreground underline decoration-1 underline-offset-2 group-hover:text-accent transition-colors line-clamp-1">
+          <h3 className="text-base font-bold text-foreground group-hover:text-accent transition-colors line-clamp-1">
             {project.name}
           </h3>
         </Link>
-
-        {/* Description */}
-        <p className="text-xs text-foreground leading-relaxed line-clamp-2 overflow-hidden">
-          {project.shortDescription}
-        </p>
-
-        {/* Tags */}
-        {project.tags && project.tags.length > 0 && (
-          <div className="flex items-center gap-1.5 flex-wrap">
-            {project.tags.slice(0, 2).map((tag, index) => (
-              <span
-                key={index}
-                className="px-2 py-0.5 text-xs font-medium rounded bg-background text-muted"
-              >
-                {tag}
-              </span>
-            ))}
-            {project.tags.length > 2 && (
-              <span className="px-2 py-0.5 text-xs font-medium rounded bg-background text-muted">
-                {t("moreTags", { count: project.tags.length - 2 })}
-              </span>
-            )}
-          </div>
-        )}
 
         {/* Funding Progress */}
         <div className="space-y-1.5">
@@ -118,46 +89,15 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </div>
         </div>
 
-        {/* Campaign Info */}
-        <div className="grid grid-cols-2 gap-3 pt-2 border-t border-border">
-          <div>
-            <div className="text-xs text-muted mb-0.5">{t("supporters")}</div>
-            <div className="text-sm font-bold text-foreground">
-              {project.backersCount || 0}
-            </div>
-          </div>
-          <div>
-            <div className="text-xs text-muted mb-0.5">{t("daysLeft")}</div>
-            <div className="text-sm font-bold text-foreground">{daysLeft}</div>
-          </div>
-        </div>
-
-        {/* Reward Preview (rewards can no longer be claimed once the campaign ends) */}
-        {campaignEnded ? (
-          <p className="text-xs font-medium text-muted">{t("campaignEnded")}</p>
-        ) : (
-          (project.rewardPreview || project.rewardSlotsLeft != null) && (
-            <div className="space-y-0.5">
-              {project.rewardPreview && (
-                <p className="text-xs font-medium text-emerald-700">
-                  {project.rewardPreview}
-                </p>
-              )}
-              {project.rewardSlotsLeft != null &&
-                (project.rewardSlotsLeft === 0 ? (
-                  <p className="text-xs font-medium text-red-600">
-                    {t("limitedRewardsSoldOut")}
-                  </p>
-                ) : (
-                  <p className="text-xs text-muted">
-                    {t("limitedSlotsLeft", { count: project.rewardSlotsLeft })}
-                  </p>
-                ))}
-            </div>
-          )
-        )}
-
-        <AllOrNothingBadge variant="panel" />
+        {/* Single key metric line */}
+        <p className="text-xs text-muted">
+          {campaignEnded
+            ? t("campaignEnded")
+            : t("metaLine", {
+                backers: project.backersCount || 0,
+                days: daysLeft,
+              })}
+        </p>
 
         {/* CTA Button - Compact */}
         <Link

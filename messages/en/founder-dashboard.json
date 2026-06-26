@@ -148,7 +148,6 @@
         "status": "Status",
         "actions": "Actions"
       },
-      "sendMessage": "Send Message",
       "status": {
         "confirmed": "Confirmed"
       }

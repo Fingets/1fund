@@ -67,6 +67,8 @@ export interface RewardTier {
   slotsLeft?: number;
   /** Founder-flagged "most popular" tier (≤1 per campaign); drives the badge */
   isPopular?: boolean;
+  /** Private Telegram group/channel invite link shown to backers of this tier */
+  telegramLink?: string;
 }
 
 /** String-typed tier fields while being edited in the create wizard form */
@@ -77,6 +79,7 @@ export interface RewardTierDraft {
   estimatedDelivery: string;
   quantityLimit: string;
   isPopular: boolean;
+  telegramLink: string;
 }
 
 export interface CreateProjectFormData {

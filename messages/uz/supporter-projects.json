@@ -38,6 +38,7 @@
     "campaignEnded": "Kampaniya yakunlandi",
     "limitedRewardsSoldOut": "Cheklangan mukofotlar tugagan",
     "limitedSlotsLeft": "{count, plural, one {# ta cheklangan mukofot joyi qoldi} other {# ta cheklangan mukofot joyi qoldi}}",
-    "viewProject": "Loyihani koʻrish"
+    "viewProject": "Loyihani koʻrish",
+    "metaLine": "{backers} qoʻllab-quvvatlovchi · {days} kun qoldi"
   }
 }

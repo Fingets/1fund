@@ -38,6 +38,22 @@
     "deliveryRequired": "Estimated delivery date is required",
     "quantityInvalid": "Quantity limit must be a positive whole number"
   },
+  "edit": {
+    "title": "Edit project",
+    "subtitle": "Update your campaign details. Reward tiers are managed on the Rewards tab.",
+    "rewardsNote": "Reward tiers are managed on the project’s Rewards tab.",
+    "save": "Save changes",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "notFound": {
+      "title": "Project not found",
+      "back": "← Back to projects"
+    },
+    "toasts": {
+      "updated": "Project updated",
+      "updateFailed": "Couldn’t save your changes. Please try again."
+    }
+  },
   "create": {
     "header": {
       "title": "Create New Project",
@@ -202,7 +218,11 @@
         "removeAria": "Remove tier {name}",
         "popular": "Most popular"
       },
-      "empty": "No reward tiers yet. Add at least one tier supporters can pledge for."
+      "empty": "No reward tiers yet. Add at least one tier supporters can pledge for.",
+      "telegramLink": {
+        "label": "Telegram Group Link (optional)",
+        "placeholder": "https://t.me/+..."
+      }
     },
     "successModal": {
       "title": "Project Published Successfully",

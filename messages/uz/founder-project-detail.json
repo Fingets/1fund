@@ -118,7 +118,10 @@
       "saving": "Saqlanmoqda…",
       "updateTier": "Darajani yangilash",
       "addTier": "Daraja qoʻshish",
-      "cancel": "Bekor qilish"
+      "cancel": "Bekor qilish",
+      "telegramLabel": "Telegram guruh havolasi",
+      "telegramOptional": "(ixtiyoriy)",
+      "telegramPlaceholder": "https://t.me/+..."
     },
     "deleteModal": {
       "title": "Mukofot darajasi olib tashlansinmi?",
@@ -167,8 +170,7 @@
     },
     "status": {
       "confirmed": "Tasdiqlangan"
-    },
-    "sendMessage": "Xabar yuborish"
+    }
   },
   "team": {
     "title": "Jamoa",

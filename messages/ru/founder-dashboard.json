@@ -148,7 +148,6 @@
         "status": "Статус",
         "actions": "Действия"
       },
-      "sendMessage": "Отправить сообщение",
       "status": {
         "confirmed": "Подтверждён"
       }

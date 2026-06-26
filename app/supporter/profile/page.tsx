@@ -16,9 +16,11 @@
 
 import LoadingState from "@/components/ui/loading-state";
 import {
-  ProfileHeader,
+  ProfileBanner,
   PersonalInfoForm,
+  PersonalInfoView,
   ActivityOverview,
+  RecentActivity,
   KYCStatusSection,
 } from "./_components";
 import { useProfileForms } from "./_hooks/use-profile-forms";
@@ -29,7 +31,7 @@ import { useProfileForms } from "./_hooks/use-profile-forms";
  * Minimal orchestration layer that:
  * 1. Manages form state via custom hook
  * 2. Composes UI components
- * 3. Handles page layout
+ * 3. Handles page layout (mirrors the founder profile layout)
  */
 export default function SupporterProfilePage() {
   const {
@@ -37,7 +39,10 @@ export default function SupporterProfilePage() {
     setPersonalInfo,
     initialLoading,
     loading,
+    isEditing,
+    activities,
     activityOverview,
+    handleEditClick,
     handleSaveProfile,
   } = useProfileForms();
 
@@ -47,22 +52,35 @@ export default function SupporterProfilePage() {
 
   return (
     <div className="space-y-8">
-      {/* Page Header */}
-      <ProfileHeader />
-
-      {/* Activity overview + earned loyalty badge */}
-      <ActivityOverview overview={activityOverview} />
-
-      {/* Personal Information Form */}
-      <PersonalInfoForm
+      {/* Profile Banner */}
+      <ProfileBanner
         personalInfo={personalInfo}
-        onPersonalInfoChange={setPersonalInfo}
-        onSubmit={handleSaveProfile}
-        loading={loading}
+        onEditClick={isEditing ? undefined : handleEditClick}
       />
 
-      {/* KYC Status Section */}
-      <KYCStatusSection />
+      {/* Two Column Layout */}
+      <div className="grid lg:grid-cols-3 gap-6">
+        {/* Left Column - Personal Information */}
+        <div className="lg:col-span-1">
+          {isEditing ? (
+            <PersonalInfoForm
+              personalInfo={personalInfo}
+              onPersonalInfoChange={setPersonalInfo}
+              onSubmit={handleSaveProfile}
+              loading={loading}
+            />
+          ) : (
+            <PersonalInfoView personalInfo={personalInfo} />
+          )}
+        </div>
+
+        {/* Right Column - Activity Overview, Recent Activity & KYC */}
+        <div className="lg:col-span-2 space-y-6">
+          <ActivityOverview overview={activityOverview} />
+          <RecentActivity activities={activities} />
+          <KYCStatusSection />
+        </div>
+      </div>
     </div>
   );
 }

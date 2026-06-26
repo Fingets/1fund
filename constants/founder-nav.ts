@@ -5,7 +5,6 @@
 export const FOUNDER_TOP_NAV_ITEMS = [
   { labelKey: "overview", href: "/founder/dashboard", icon: "dashboard" },
   { labelKey: "myProjects", href: "/founder/projects", icon: "products" },
-  { labelKey: "messages", href: "/founder/messages", icon: "message" },
 ];
 
 // Sidebar navigation groups
@@ -15,7 +14,6 @@ export const FOUNDER_NAV_GROUPS = [
     items: [
       { labelKey: "overview", href: "/founder/dashboard" },
       { labelKey: "myProjects", href: "/founder/projects" },
-      { labelKey: "messages", href: "/founder/messages" },
     ],
   },
 ];

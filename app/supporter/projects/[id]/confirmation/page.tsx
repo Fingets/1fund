@@ -20,7 +20,8 @@ import { useConfirmationData } from "./_hooks/use-confirmation-data";
 
 function ConfirmationContent() {
   const t = useTranslations("supporterProjectDetail.confirmation.notFound");
-  const { project, amount, txnId, matchedTier, loading } = useConfirmationData();
+  const { project, amount, txnId, matchedTier, paymentMethod, loading } =
+    useConfirmationData();
 
   if (loading) {
     return <LoadingState />;
@@ -48,6 +49,7 @@ function ConfirmationContent() {
       amount={amount}
       txnId={txnId}
       matchedTier={matchedTier}
+      paymentMethod={paymentMethod}
     />
   );
 }

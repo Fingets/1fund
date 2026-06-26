@@ -12,6 +12,7 @@ export const emptyTierDraft: RewardTierDraft = {
   estimatedDelivery: "",
   quantityLimit: "",
   isPopular: false,
+  telegramLink: "",
 };
 
 export function draftFromTier(tier: RewardTier): RewardTierDraft {
@@ -22,6 +23,7 @@ export function draftFromTier(tier: RewardTier): RewardTierDraft {
     estimatedDelivery: tier.estimatedDelivery,
     quantityLimit: tier.quantityLimit != null ? String(tier.quantityLimit) : "",
     isPopular: tier.isPopular ?? false,
+    telegramLink: tier.telegramLink ?? "",
   };
 }
 
@@ -83,6 +85,7 @@ export function tierFromDraft(draft: RewardTierDraft): TierDraftResult {
       estimatedDelivery: draft.estimatedDelivery,
       quantityLimit,
       isPopular: draft.isPopular,
+      telegramLink: draft.telegramLink.trim() || undefined,
     },
   };
 }

@@ -212,62 +212,6 @@ export type Database = {
           },
         ]
       }
-      conversations: {
-        Row: {
-          created_at: string
-          founder_id: string
-          id: string
-          project_id: string
-          supporter_id: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          founder_id: string
-          id?: string
-          project_id: string
-          supporter_id: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          founder_id?: string
-          id?: string
-          project_id?: string
-          supporter_id?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "conversations_founder_id_fkey"
-            columns: ["founder_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "conversations_project_id_fkey"
-            columns: ["project_id"]
-            isOneToOne: false
-            referencedRelation: "campaign_stats"
-            referencedColumns: ["campaign_id"]
-          },
-          {
-            foreignKeyName: "conversations_project_id_fkey"
-            columns: ["project_id"]
-            isOneToOne: false
-            referencedRelation: "campaigns"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "conversations_supporter_id_fkey"
-            columns: ["supporter_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       kyc_verifications: {
         Row: {
           accredited: boolean
@@ -322,48 +266,6 @@ export type Database = {
             foreignKeyName: "kyc_verifications_profile_id_fkey"
             columns: ["profile_id"]
             isOneToOne: true
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
-      messages: {
-        Row: {
-          body: string
-          conversation_id: string
-          created_at: string
-          id: string
-          read_at: string | null
-          sender_id: string | null
-        }
-        Insert: {
-          body: string
-          conversation_id: string
-          created_at?: string
-          id?: string
-          read_at?: string | null
-          sender_id?: string | null
-        }
-        Update: {
-          body?: string
-          conversation_id?: string
-          created_at?: string
-          id?: string
-          read_at?: string | null
-          sender_id?: string | null
-        }
-        Relationships: [
-          {
-            foreignKeyName: "messages_conversation_id_fkey"
-            columns: ["conversation_id"]
-            isOneToOne: false
-            referencedRelation: "conversations"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "messages_sender_id_fkey"
-            columns: ["sender_id"]
-            isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
@@ -773,6 +675,7 @@ export type Database = {
           quantity_limit: number | null
           slots_taken: number
           sort_order: number | null
+          telegram_link: string | null
         }
         Insert: {
           amount_uzs: number
@@ -786,6 +689,7 @@ export type Database = {
           quantity_limit?: number | null
           slots_taken?: number
           sort_order?: number | null
+          telegram_link?: string | null
         }
         Update: {
           amount_uzs?: number
@@ -799,6 +703,7 @@ export type Database = {
           quantity_limit?: number | null
           slots_taken?: number
           sort_order?: number | null
+          telegram_link?: string | null
         }
         Relationships: [
           {

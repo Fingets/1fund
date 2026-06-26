@@ -38,6 +38,7 @@
     "campaignEnded": "Campaign ended",
     "limitedRewardsSoldOut": "Limited rewards sold out",
     "limitedSlotsLeft": "{count, plural, one {# limited reward slot left} other {# limited reward slots left}}",
-    "viewProject": "View Project"
+    "viewProject": "View Project",
+    "metaLine": "{backers} supporters · {days} days left"
   }
 }

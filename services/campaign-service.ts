@@ -78,6 +78,7 @@ export async function createCampaign(
           estimated_delivery: t.estimatedDelivery,
           quantity_limit: t.quantityLimit ?? null,
           is_popular: t.isPopular ?? false,
+          telegram_link: t.telegramLink ?? null,
           slots_taken: 0,
           sort_order: i,
         })),
@@ -121,4 +122,99 @@ export async function createCampaign(
   }
 
   return { slug: campaign.slug };
+}
+
+/**
+ * Update a campaign's core details (the founder's edit).
+ *
+ * Resolves the campaign by slug scoped to the logged-in owner, updates the row
+ * in place — the slug, status, and ownership never change — then replaces the
+ * team + milestones wholesale. Both are display-only with no inbound foreign
+ * keys, so a delete + re-insert is safe; milestone `completion` is carried
+ * through so progress isn't reset. Reward tiers are intentionally NOT touched
+ * here — they carry claimed-slot accounting and pledge references and are
+ * edited on the Rewards tab. RLS (campaigns_write / team_write /
+ * milestones_write) permits all of this because owner_id = auth.uid().
+ */
+export async function updateCampaign(
+  slug: string,
+  formData: CreateProjectFormData,
+  milestones: Milestone[],
+): Promise<{ slug: string }> {
+  const supabase = createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) throw new Error("Not authenticated");
+
+  const { data: campaign } = await supabase
+    .from("campaigns")
+    .select("id")
+    .eq("slug", slug)
+    .eq("owner_id", user.id)
+    .maybeSingle();
+  if (!campaign) throw new Error("Campaign not found");
+  const campaignId = campaign.id;
+
+  const { error: ue } = await supabase
+    .from("campaigns")
+    .update({
+      name: formData.name,
+      short_description: formData.shortDescription,
+      full_description: formData.fullDescription || null,
+      category: formData.category || null,
+      funding_goal: Number(formData.fundingGoal),
+      deadline: `${formData.campaignDeadline}T00:00:00Z`,
+      video_url: formData.videoURL || null,
+      image_urls: formData.images,
+      tags: formData.tags,
+      risks: formData.risks || null,
+    })
+    .eq("id", campaignId);
+  if (ue) throw ue;
+
+  // Team — replace wholesale (no inbound FKs, nothing to preserve).
+  const { error: tde } = await supabase
+    .from("team_members")
+    .delete()
+    .eq("campaign_id", campaignId);
+  if (tde) throw tde;
+  if (formData.team.length) {
+    const { error: tie } = await supabase.from("team_members").insert(
+      formData.team.map((tm, i) => ({
+        campaign_id: campaignId,
+        name: tm.name,
+        role: tm.role,
+        description: tm.description || null,
+        image_url: tm.image ?? null,
+        twitter_url: tm.twitter ?? null,
+        linkedin_url: tm.linkedin ?? null,
+        sort_order: i,
+      })),
+    );
+    if (tie) throw tie;
+  }
+
+  // Milestones — replace wholesale, carrying completion so progress survives.
+  const { error: mde } = await supabase
+    .from("campaign_milestones")
+    .delete()
+    .eq("campaign_id", campaignId);
+  if (mde) throw mde;
+  if (milestones.length) {
+    const { error: mie } = await supabase.from("campaign_milestones").insert(
+      milestones.map((m, i) => ({
+        campaign_id: campaignId,
+        title: m.title,
+        description: m.description || null,
+        completion: m.completion ?? 0,
+        deadline: m.deadline,
+        sort_order: i,
+      })),
+    );
+    if (mie) throw mie;
+  }
+
+  return { slug };
 }

@@ -49,7 +49,7 @@ These are the product "laws" that shape every screen and flow.
         ┌──────────────────┐                        ┌──────────────────────┐
         │     FOUNDER      │                        │      SUPPORTER       │
         │ (creates a       │                        │ (backs a project &   │
-        │  project, runs   │  ◀── messages ──▶       │  earns rewards)      │
+        │  project, runs   │  ◀── Telegram ──▶       │  earns rewards)      │
         │  the campaign)   │                        │                      │
         └──────────────────┘                        └──────────────────────┘
          • Create campaign                            • Browse projects
@@ -59,7 +59,7 @@ These are the product "laws" that shape every screen and flow.
 ```
 
 A founder and a supporter are **separate accounts** with separate dashboards. The one place
-they meet is **direct messaging** (a supporter can ask a creator a question, and vice-versa).
+they meet is each reward's **Telegram group** — after backing, supporters join the group for their reward to reach the creator, and vice-versa.
 
 ---
 
@@ -120,11 +120,7 @@ Landing page → Sign up (as Supporter) → Dashboard → Browse projects → Op
    Status moves to "Pending" while the 1fund team reviews, then becomes "Verified" or
    "Rejected." They cannot approve themselves.
 
-10. **(Optional) Refers friends.** A Referrals page gives them a personal link to share (Telegram
-    / WhatsApp). When a referred friend pledges, the supporter earns **1% credit**. The page
-    tracks who they referred and how much credit they've earned.
-
-**Plus, anytime:** message a creator, read their notifications, edit their profile, change
+**Plus, anytime:** read their notifications, edit their profile, change
 password/preferences, and toggle currency (UZS ↔ USD) or language (EN/UZ/RU).
 
 ---
@@ -136,7 +132,7 @@ This is the path a creator takes from sign-up to running a live campaign.
 ```
 Sign up (as Founder) → Dashboard → "Create Project" wizard (6 steps) → Campaign goes live
    → Manage it (overview, rewards, analytics, supporters, updates, preview)
-   → Talk to backers (messages) → See results & payout status when it ends
+   → See results & payout status when it ends
 ```
 
 ### Step-by-step
@@ -173,12 +169,13 @@ Sign up (as Founder) → Dashboard → "Create Project" wizard (6 steps) → Cam
    - **Analytics** — live charts: funding over time, supporters over time, and which reward
      tiers are most popular.
    - **Supporters** — a list of everyone who backed the project (name, amount, reward tier,
-     date, status) with a button to message any of them.
+     date, status).
    - **Preview** — see exactly what the public sees.
    - **Share / Edit** — share the campaign link or edit its details.
 
-5. **Talks to backers** via the Messages inbox (two-panel chat: conversations on the left, the
-   thread on the right).
+5. **Reaches backers** through each reward's **Telegram group** — backers who claim a reward get
+   a join link on their My Rewards card, and the creator uses the group to coordinate delivery
+   and answer questions.
 
 6. **Watches the outcome.** When a campaign ends:
    - **If it succeeded** — a **payout tracker** appears showing the pipeline (Ended → Processing
@@ -195,8 +192,8 @@ profile, settings (security, verification, payment, preferences), and notificati
 
 | Feature | Supporter use | Founder use |
 |---------|---------------|-------------|
-| **Messaging** | Ask a creator questions about a project. | Answer backers, coordinate reward delivery. |
-| **Notifications** | Pledge confirmations, new updates, new messages. | New pledges, messages, project events. |
+| **Telegram groups** | Join a reward's group to reach the creator. | Coordinate reward delivery with backers. |
+| **Notifications** | Pledge confirmations and new updates. | New pledges and project events. |
 | **Profile & KYC** | Edit details; submit ID for verification. | Edit public profile; submit ID for verification. |
 | **Settings** | Password, language, currency, email preferences. | Password, security, payment, preferences. |
 | **Languages** | Switch EN / UZ / RU at any time. | Switch EN / UZ / RU at any time. |
@@ -214,8 +211,8 @@ deliberately a **no-real-money** release).
 - Creating campaigns with rewards, milestones, and team members.
 - Browsing projects and viewing live funding progress.
 - Placing a pledge (it's recorded, matched to a reward tier, and reserves a slot).
-- Pledge history, rewards tracking, referrals.
-- Messaging, notifications, profile editing.
+- Pledge history, rewards tracking.
+- Notifications, profile editing.
 - Submitting ID documents for verification (KYC).
 
 ### ⏳ Simulated or coming next (no real money / not yet wired)
@@ -244,13 +241,13 @@ deliberately a **no-real-money** release).
 
 **Supporter**
 - Dashboard · Browse Projects · Project Detail · Pledge pop-up · Confirmation receipt ·
-  History (+ per-pledge detail) · My Rewards · Referrals · Messages · Notifications ·
+  History (+ per-pledge detail) · My Rewards · Notifications ·
   Profile (+ KYC) · Settings
 
 **Founder**
 - Dashboard · My Projects · Create Project (6-step wizard) · Project Detail
   (Overview · Rewards · Analytics · Supporters · Team · Milestones) · Post Update · Preview ·
-  Supporters (all campaigns) · Analytics (all campaigns) · Messages · Notifications ·
+  Supporters (all campaigns) · Analytics (all campaigns) · Notifications ·
   Profile (+ KYC) · Settings
 
 ---

@@ -10,6 +10,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { formatDelivery } from "@/utils/format";
+import { Icon } from "@/utils/icon-mapping";
 import { useCurrency } from "@/hooks/use-currency";
 import type { PledgedReward, RewardStatus } from "../_types/rewards.types";
 
@@ -46,6 +47,13 @@ interface RewardCardProps {
 export function RewardCard({ reward, index }: RewardCardProps) {
   const t = useTranslations("supporterRewards.rewardCard");
   const { format } = useCurrency();
+
+  const tg = reward.telegramLink?.trim();
+  const telegramHref = tg
+    ? tg.startsWith("http")
+      ? tg
+      : `https://${tg}`
+    : null;
 
   return (
     <motion.div
@@ -106,16 +114,17 @@ export function RewardCard({ reward, index }: RewardCardProps) {
 
       <div className="flex items-center justify-between gap-2 mt-auto pt-1">
         <span className="text-xs text-muted">{reward.txnId}</span>
-        <Link
-          href={
-            reward.projectId
-              ? `/supporter/messages?project=${reward.projectId}`
-              : "/supporter/messages"
-          }
-          className="text-xs font-medium border border-border rounded-lg px-3 py-1.5 hover:bg-background transition-colors"
-        >
-          {t("contactCreator")}
-        </Link>
+        {telegramHref && (
+          <a
+            href={telegramHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-xs font-medium border border-border rounded-lg px-3 py-1.5 hover:bg-background transition-colors"
+          >
+            <Icon name="speech" size={14} />
+            {t("joinTelegram")}
+          </a>
+        )}
       </div>
     </motion.div>
   );

@@ -10,7 +10,11 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import type { Project, PledgeStatus } from "../../_types/project.types";
+import type {
+  Project,
+  PledgeStatus,
+  PaymentMethod,
+} from "../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 import { parsePledgeAmount } from "../_utils/parse-pledge-amount";
 import { createPledge } from "@/services/pledge-service";
@@ -28,6 +32,8 @@ export function usePledge(project: Project) {
   const [pledgeStatus, setPledgeStatus] = useState<PledgeStatus>(null);
   // The tier picked via «Выбрать» (null = generic "Support" → server auto-match)
   const [selectedTier, setSelectedTier] = useState<RewardTier | null>(null);
+  // How the supporter chooses to pay (presentational until real rails land — E3)
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("payme");
   // Set when the modal closes or the page unmounts — guards against navigating
   // (or touching state) after an in-flight pledge resolves.
   const abortedRef = useRef(false);
@@ -54,6 +60,7 @@ export function usePledge(project: Project) {
     abortedRef.current = false;
     setSelectedTier(null);
     setPledgeAmount("");
+    setPaymentMethod("payme");
     setShowPledgeModal(true);
     setPledgeStatus(null);
   };
@@ -64,6 +71,7 @@ export function usePledge(project: Project) {
     abortedRef.current = false;
     setSelectedTier(tier);
     setPledgeAmount(String(tier.amountUZS));
+    setPaymentMethod("payme");
     setShowPledgeModal(true);
     setPledgeStatus(null);
   };
@@ -101,7 +109,7 @@ export function usePledge(project: Project) {
       );
       if (abortedRef.current) return;
       router.push(
-        `/supporter/projects/${project.id}/confirmation?amount=${parsedAmount}&txn=${txnRef}`,
+        `/supporter/projects/${project.id}/confirmation?amount=${parsedAmount}&txn=${txnRef}&method=${paymentMethod}`,
       );
     } catch {
       if (abortedRef.current) return;
@@ -122,6 +130,8 @@ export function usePledge(project: Project) {
     campaignEnded,
     selectedTier,
     minimumPledge,
+    paymentMethod,
+    setPaymentMethod,
     handlePledge,
     handleSelectTier,
     handleModalOpenChange,

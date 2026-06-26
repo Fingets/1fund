@@ -184,7 +184,6 @@ export function PublicCampaignView({
           project={project}
           tags={project.tags ?? []}
           campaignEnded={campaignEnded}
-          isPublic
           onSupportClick={goToRegister}
         />
 

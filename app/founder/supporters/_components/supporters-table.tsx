@@ -75,9 +75,6 @@ export function SupportersTable({
               <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                 {t("headers.status")}
               </th>
-              <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                {t("headers.actions")}
-              </th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--border)]">
@@ -131,17 +128,6 @@ export function SupportersTable({
                       ? t(`status.${STATUS_KEYS[supporter.status]}`)
                       : supporter.status}
                   </span>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="flex items-center gap-2">
-                    <Link
-                      href={`/founder/messages?supporter=${supporter.supporterId}`}
-                      className="p-2 rounded-lg border border-border hover:bg-background transition-colors"
-                      title={t("sendMessage")}
-                    >
-                      <Icon name="message" size={16} />
-                    </Link>
-                  </div>
                 </td>
               </motion.tr>
             ))}

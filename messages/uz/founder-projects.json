@@ -38,6 +38,22 @@
     "deliveryRequired": "Taxminiy yetkazib berish sanasini kiritish shart",
     "quantityInvalid": "Miqdor chegarasi musbat butun son boʻlishi kerak"
   },
+  "edit": {
+    "title": "Loyihani tahrirlash",
+    "subtitle": "Kampaniya tafsilotlarini yangilang. Mukofot darajalari Mukofotlar boʻlimida boshqariladi.",
+    "rewardsNote": "Mukofot darajalari loyihaning Mukofotlar boʻlimida boshqariladi.",
+    "save": "Oʻzgarishlarni saqlash",
+    "saving": "Saqlanmoqda…",
+    "cancel": "Bekor qilish",
+    "notFound": {
+      "title": "Loyiha topilmadi",
+      "back": "← Loyihalarga qaytish"
+    },
+    "toasts": {
+      "updated": "Loyiha yangilandi",
+      "updateFailed": "Oʻzgarishlarni saqlab boʻlmadi. Qaytadan urinib koʻring."
+    }
+  },
   "create": {
     "header": {
       "title": "Yangi loyiha yaratish",
@@ -202,7 +218,11 @@
         "removeAria": "{name} darajasini oʻchirish",
         "popular": "Eng ommabop"
       },
-      "empty": "Hozircha mukofot darajalari yoʻq. Homiylar hissa qoʻshishi mumkin boʻlgan kamida bitta daraja qoʻshing."
+      "empty": "Hozircha mukofot darajalari yoʻq. Homiylar hissa qoʻshishi mumkin boʻlgan kamida bitta daraja qoʻshing.",
+      "telegramLink": {
+        "label": "Telegram guruh havolasi (ixtiyoriy)",
+        "placeholder": "https://t.me/+..."
+      }
     },
     "successModal": {
       "title": "Loyiha muvaffaqiyatli e’lon qilindi",

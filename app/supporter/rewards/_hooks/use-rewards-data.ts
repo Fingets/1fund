@@ -38,8 +38,16 @@ type PledgeRow = {
     category: string | null;
     status: string;
   } | null;
-  reward_tier: { name: string; estimated_delivery: string } | null;
-  refund: { status: string; expected_at: string | null; completed_at: string | null }[];
+  reward_tier: {
+    name: string;
+    estimated_delivery: string;
+    telegram_link: string | null;
+  } | null;
+  refund: {
+    status: string;
+    expected_at: string | null;
+    completed_at: string | null;
+  }[];
 };
 
 function toPledgedReward(p: PledgeRow): PledgedReward {
@@ -57,6 +65,7 @@ function toPledgedReward(p: PledgeRow): PledgedReward {
     estimatedDelivery: p.reward_tier?.estimated_delivery ?? "",
     rewardStatus: FULFILL_DISPLAY[p.reward_fulfillment_status] ?? "Pending",
     txnId: p.txn_ref,
+    telegramLink: p.reward_tier?.telegram_link ?? undefined,
     ...(refund
       ? {
           refundStatus: REFUND_DISPLAY[refund.status],
@@ -90,12 +99,14 @@ export function useRewardsData(): {
       const { data } = await supabase
         .from("pledges")
         .select(
-          "id, amount, pledged_at, reward_fulfillment_status, txn_ref, campaign:campaigns(slug, name, category, status), reward_tier:reward_tiers(name, estimated_delivery), refund:refunds(status, expected_at, completed_at)",
+          "id, amount, pledged_at, reward_fulfillment_status, txn_ref, campaign:campaigns(slug, name, category, status), reward_tier:reward_tiers(name, estimated_delivery, telegram_link), refund:refunds(status, expected_at, completed_at)",
         )
         .eq("backer_id", user.id)
         .order("pledged_at", { ascending: false });
 
-      const mapped = ((data ?? []) as unknown as PledgeRow[]).map(toPledgedReward);
+      const mapped = ((data ?? []) as unknown as PledgeRow[]).map(
+        toPledgedReward,
+      );
       if (active) {
         setRewards(mapped.filter((r) => !r.refundStatus));
         setRefunds(mapped.filter((r) => r.refundStatus));

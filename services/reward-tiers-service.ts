@@ -11,6 +11,7 @@ type Row = {
   slots_taken: number;
   sort_order: number | null;
   is_popular: boolean;
+  telegram_link: string | null;
 };
 
 const toTier = (r: Row): RewardTier => ({
@@ -26,6 +27,7 @@ const toTier = (r: Row): RewardTier => ({
       ? Math.max(0, r.quantity_limit - r.slots_taken)
       : undefined,
   isPopular: r.is_popular,
+  telegramLink: r.telegram_link ?? undefined,
 });
 
 /** Campaign's reward tiers (public read), ordered for stable display. */
@@ -36,7 +38,7 @@ export async function getRewardTiers(
   const { data, error } = await supabase
     .from("reward_tiers")
     .select(
-      "id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular",
+      "id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular, telegram_link",
     )
     .eq("campaign_id", campaignId)
     .order("sort_order", { ascending: true, nullsFirst: false })
@@ -104,6 +106,7 @@ export async function saveRewardTiers(
       estimated_delivery: tier.estimatedDelivery,
       quantity_limit: tier.quantityLimit ?? null,
       is_popular: tier.isPopular ?? false,
+      telegram_link: tier.telegramLink ?? null,
       sort_order: i,
     };
     if (dbIds.has(tier.id)) {

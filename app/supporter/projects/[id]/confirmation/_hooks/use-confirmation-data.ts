@@ -12,7 +12,10 @@ import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import { createClient } from "@/utils/supabase/client";
 import { useSupporterCampaign } from "../../_hooks/use-supporter-campaign";
-import type { Project } from "../../../_types/project.types";
+import type {
+  Project,
+  PaymentMethod,
+} from "../../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
 export interface ConfirmationData {
@@ -20,6 +23,7 @@ export interface ConfirmationData {
   amount: number;
   txnId: string;
   matchedTier: RewardTier | null;
+  paymentMethod: PaymentMethod;
   loading: boolean;
 }
 
@@ -40,6 +44,8 @@ export function useConfirmationData(): ConfirmationData {
 
   const amount = Number(searchParams.get("amount"));
   const txnId = searchParams.get("txn") ?? "—";
+  const paymentMethod: PaymentMethod =
+    searchParams.get("method") === "card" ? "card" : "payme";
 
   const { project, loading } = useSupporterCampaign(projectId);
   const [matchedTier, setMatchedTier] = useState<RewardTier | null>(null);
@@ -75,5 +81,5 @@ export function useConfirmationData(): ConfirmationData {
     };
   }, [txnId]);
 
-  return { project, amount, txnId, matchedTier, loading };
+  return { project, amount, txnId, matchedTier, paymentMethod, loading };
 }

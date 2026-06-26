@@ -9,8 +9,9 @@ type Props = {
   /** Spinner diameter in px. */
   size?: number;
   /**
-   * Container sizing/layout classes. Defaults to a centered section block;
-   * pass e.g. "flex-1" to fill a flex parent or "py-8" for a tighter inline area.
+   * Container sizing/layout classes. Defaults to filling most of the viewport
+   * height so a page-level loader sits vertically centered; pass e.g. "py-8"
+   * for a tighter inline area or "flex-1" to fill a flex parent.
    */
   className?: string;
 };
@@ -22,7 +23,7 @@ type Props = {
 export default function LoadingState({
   label,
   size = 30,
-  className = "min-h-[16rem]",
+  className = "min-h-[70vh]",
 }: Props) {
   const t = useTranslations("shared.loader");
   return (

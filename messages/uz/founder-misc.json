@@ -79,23 +79,7 @@
       "startupUpdateFailed": "Startap ma’lumotlarini yangilab boʻlmadi"
     }
   },
-  "messages": {
-    "title": "Xabarlar",
-    "description": "Kampaniyalaringiz haqida homiylar bilan muloqot qiling",
-    "empty": {
-      "title": "Hozircha xabarlar yoʻq",
-      "description": "Homiylar kampaniyalaringizni qoʻllab-quvvatlagach, sizga xabar yoza oladi."
-    },
-    "conversations": "Suhbatlar",
-    "you": "Siz",
-    "yesterday": "Kecha",
-    "inputPlaceholder": "Xabar yozing…",
-    "selectConversation": "Yozishmani boshlash uchun suhbat tanlang",
-    "loading": "Suhbatlar yuklanmoqda…",
-    "send": "Xabar yuborish",
-    "sendError": "Xabaringizni yuborib boʻlmadi. Qaytadan urinib koʻring."
-  },
   "notifications": {
-    "description": "Loyihalaringiz, investitsiyalaringiz va xabarlaringizdan doim xabardor boʻling"
+    "description": "Loyihalaringiz va investitsiyalaringizdan doim xabardor boʻling"
   }
 }

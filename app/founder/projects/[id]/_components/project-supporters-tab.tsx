@@ -7,7 +7,6 @@
 
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import DataEmpty from "@/components/ui/data-empty";
@@ -138,9 +137,6 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
                 <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
                   {t("table.status")}
                 </th>
-                <th className="px-6 py-4 text-left text-xs font-semibold text-muted uppercase tracking-wider">
-                  {t("table.actions")}
-                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border)]">
@@ -186,17 +182,6 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
                         ? t(`status.${STATUS_KEYS[supporter.status]}`)
                         : supporter.status}
                     </span>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <div className="flex items-center gap-2">
-                      <Link
-                        href={`/founder/messages?supporter=${supporter.supporterId}`}
-                        className="p-2 rounded-lg border border-border hover:bg-background transition-colors"
-                        title={t("sendMessage")}
-                      >
-                        <Icon name="message" size={16} />
-                      </Link>
-                    </div>
                   </td>
                 </motion.tr>
               ))}

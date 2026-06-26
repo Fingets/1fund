@@ -16,8 +16,6 @@ export default function SupporterLayout({
     "/supporter/projects",
     "/supporter/rewards",
     "/supporter/history",
-    "/supporter/referrals",
-    "/supporter/messages",
     "/supporter/notifications",
     "/supporter/settings",
     "/supporter/profile",

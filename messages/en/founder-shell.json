@@ -6,7 +6,6 @@
     "nav": {
       "overview": "Overview",
       "myProjects": "My Projects",
-      "messages": "Messages",
       "settings": "Settings"
     },
     "logout": "Logout"

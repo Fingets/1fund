@@ -17,7 +17,6 @@ const iconName = (labelKey: string): string => {
     createProject: "products",
     investors: "users",
     analytics: "activity",
-    messages: "message",
     notifications: "bell",
     profile: "users",
     settings: "settings",

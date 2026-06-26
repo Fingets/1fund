@@ -58,3 +58,6 @@ export interface ProjectDetails {
 }
 
 export type PledgeStatus = "pending" | "processing" | null;
+
+/** How the supporter intends to pay. Presentational until real rails land (E3). */
+export type PaymentMethod = "payme" | "card";

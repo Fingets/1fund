@@ -14,7 +14,10 @@ import { formatCurrency, formatDelivery } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import { ShareMenu } from "@/components/ui/share-menu";
 import { SupportContact } from "@/components/ui/support-contact";
-import type { Project } from "../../../_types/project.types";
+import type {
+  Project,
+  PaymentMethod,
+} from "../../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
 interface ConfirmationCardProps {
@@ -22,6 +25,7 @@ interface ConfirmationCardProps {
   amount: number;
   txnId: string;
   matchedTier: RewardTier | null;
+  paymentMethod: PaymentMethod;
 }
 
 export function ConfirmationCard({
@@ -29,8 +33,11 @@ export function ConfirmationCard({
   amount,
   txnId,
   matchedTier,
+  paymentMethod,
 }: ConfirmationCardProps) {
   const t = useTranslations("supporterProjectDetail.confirmation");
+
+  const paymentLabel = paymentMethod === "card" ? t("bankCard") : "Payme";
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -88,8 +95,14 @@ export function ConfirmationCard({
         )}
 
         {/* Transaction */}
-        <div className="text-xs text-muted">
-          {t("transactionId")} <span className="font-mono">{txnId}</span>
+        <div className="space-y-1 text-xs text-muted">
+          <div>
+            {t("transactionId")} <span className="font-mono">{txnId}</span>
+          </div>
+          <div>
+            {t("paymentMethod")}{" "}
+            <span className="font-medium text-foreground">{paymentLabel}</span>
+          </div>
         </div>
 
         {/* All-or-nothing reminder */}

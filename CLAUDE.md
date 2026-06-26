@@ -48,7 +48,7 @@ Pick the client by execution context:
 
 ### Schema, RLS, and the stored-vs-derived rule
 
-The schema is in **`supabase/migrations/0001_initial_schema.sql`** — 16 tables (identity / campaigns / money / engagement) + enums + `updated_at` triggers + **RLS on every table** + a `campaign_stats` view. `types/database.types.ts` is **generated** (`npm run gen:types`) — never hand-edit it; regenerate after a migration that changes the schema or adds an RPC.
+The schema is in **`supabase/migrations/0001_initial_schema.sql`** — 16 tables (identity / campaigns / money / engagement; the in-app messaging tables `conversations`/`messages` were later dropped in `0010`) + enums + `updated_at` triggers + **RLS on every table** + a `campaign_stats` view. `types/database.types.ts` is **generated** (`npm run gen:types`) — never hand-edit it; regenerate after a migration that changes the schema or adds an RPC.
 
 **Derived values are NEVER stored** — they come from views/queries: `funds_raised` / `backers_count` / `progress` (the `campaign_stats` view), `minimum_contribution` = MIN(tier), `reward_slots_left` = `quantity_limit − slots_taken`, `days_left`, and the `active/successful/ended` display state (only `draft/submitted/cancelled/...` lifecycle is stored).
 
@@ -56,7 +56,7 @@ The schema is in **`supabase/migrations/0001_initial_schema.sql`** — 16 tables
 
 - **`create_pledge`** (`0002`) — atomically matches the highest affordable not-sold-out tier, claims a slot under the not-oversold CHECK, inserts the pledge, returns a server `txn_ref`.
 - **`submit_kyc`** (`0004`) — submit-only KYC upsert (sets `documents_submitted` + `submitted_at`; opens a `pending` request on first submit / re-opens a `rejected` one, never downgrades a verified row); **can never self-verify** (verifier-controlled flags stay untouched).
-- **`0003`** added the messaging write policies (`conv_insert` / `msg_update`) that `0001` omitted.
+- **`0010`** removed the in-app messaging feature — dropped the `conversations`/`messages` tables and their RLS policies (`0001`'s `conv_read`/`msg_*`, `0003`'s `conv_insert`/`msg_update`). Creator↔backer contact now happens in per-reward Telegram groups (`reward_tiers.telegram_link`, added in `0009`).
 
 Migration workflow: write `supabase/migrations/000N_*.sql` → `npx supabase db push` → `npm run gen:types` (if types changed) → `npm run seed` if the change needs reseeding.
 
@@ -64,8 +64,8 @@ Migration workflow: write `supabase/migrations/000N_*.sql` → `npx supabase db 
 
 The codebase concentrates data access so the mock→Supabase swap is one-file-per-feature:
 
-- **`services/*`** — shared, cross-role logic: `auth`, `campaign`, `pledge`, `profile`, `kyc`, `messages`, `notifications`, `project-updates`, `reward-tiers`.
-- **Per-feature `_hooks/use-*-data.ts`** — supporter-only/read-only fetches done inline in the feature hook (e.g. `use-rewards-data.ts`); global hooks `hooks/use-{messages,notifications,kyc,currency,time-ago}.ts`.
+- **`services/*`** — shared, cross-role logic: `auth`, `campaign`, `pledge`, `profile`, `kyc`, `notifications`, `project-updates`, `reward-tiers`.
+- **Per-feature `_hooks/use-*-data.ts`** — supporter-only/read-only fetches done inline in the feature hook (e.g. `use-rewards-data.ts`); global hooks `hooks/use-{notifications,kyc,currency,time-ago}.ts`.
 
 **Still mock-backed** (these import `mock/*.json` directly — verify before assuming a surface is live): the **public landing page** social-proof sections (`projects.json`, `testimonials.json`, `recentlyFunded.json`) + sitemap/structured-data; the standalone **founder analytics** page (`founderAnalytics.json`); the **supporter campaign-detail page's** illustrative growth/market/roadmap sections; and the **supporter support-history _detail_ page** (`pledgeHistory.json` — the history _list_ is on Supabase, only the per-transaction detail stays mock). *(The **founder campaign-detail page** + its supporters/analytics tabs were migrated to Supabase by slug in S2.1 — `use-founder-project.ts` / `use-project-supporters.ts`; the route token is now the campaign slug everywhere, and the slug↔mock-id bridges are gone.)* The supporter detail resolver (`useSupporterCampaign`) is a **hybrid**: seeded campaigns (slug→mock id) keep their hardcoded narratives (not modelled in the schema) while any other campaign renders real DB data.
 
@@ -73,7 +73,7 @@ The `mock/*.json` files therefore now serve as: (1) the **seed source** for `scr
 
 ### Seed + env
 
-`scripts/seed.mjs` (`npm run seed`) is idempotent — it clears the app tables and re-inserts from the mock JSON (real auth users via the admin client, merged campaigns + tiers + milestones + team, slotsLeft→slots_taken, a representative pledge set, conversations/messages, notifications, referrals, KYC rows). **All seeded users share the password `password123`.** Demo accounts: `founder2@example.com` (Sarah Chen, owns EcoTech), `investor@example.com` (Michael Roberts — the one backer with pledges/messages/referrals/verified KYC), `founder@example.com` (Alex Thompson), `investor2@example.com` (Emily Johnson).
+`scripts/seed.mjs` (`npm run seed`) is idempotent — it clears the app tables and re-inserts from the mock JSON (real auth users via the admin client, merged campaigns + tiers + milestones + team, slotsLeft→slots_taken, a representative pledge set, notifications, KYC rows). **All seeded users share the password `password123`.** Demo accounts: `founder2@example.com` (Sarah Chen, owns EcoTech), `investor@example.com` (Michael Roberts — the one backer with pledges/verified KYC), `founder@example.com` (Alex Thompson), `investor2@example.com` (Emily Johnson).
 
 Secrets live in the **gitignored `.env.local`**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (server-only), `SUPABASE_DB_PASSWORD` (for `db push`). The repo is CLI-linked to the Supabase project (`npx supabase`).
 

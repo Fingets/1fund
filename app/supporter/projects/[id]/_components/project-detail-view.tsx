@@ -43,6 +43,8 @@ export function ProjectDetailView({
     pledgeStatus,
     campaignEnded,
     minimumPledge,
+    paymentMethod,
+    setPaymentMethod,
     handlePledge,
     handleSelectTier,
     handleModalOpenChange,
@@ -65,7 +67,6 @@ export function ProjectDetailView({
           project={project}
           tags={content.tags}
           campaignEnded={campaignEnded}
-          isPublic={false}
           onSupportClick={handlePledge}
         />
 
@@ -103,6 +104,8 @@ export function ProjectDetailView({
         onPledgeAmountChange={setPledgeAmount}
         pledgeStatus={pledgeStatus}
         minimumPledge={minimumPledge}
+        paymentMethod={paymentMethod}
+        onPaymentMethodChange={setPaymentMethod}
         onConfirmPledge={handleConfirmPledge}
         onBackToAmountInput={handleBackToAmountInput}
       />

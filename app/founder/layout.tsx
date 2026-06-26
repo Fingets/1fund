@@ -16,7 +16,6 @@ export default function FounderLayout({
     "/founder/projects",
     "/founder/supporters",
     "/founder/analytics",
-    "/founder/messages",
     "/founder/notifications",
     "/founder/settings",
     "/founder/profile",

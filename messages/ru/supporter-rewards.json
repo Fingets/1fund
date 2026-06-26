@@ -30,7 +30,7 @@
     },
     "pledgedLine": "Взнос {amount} · {date}",
     "expectedDelivery": "Ориентировочная дата доставки:",
-    "contactCreator": "Связаться с автором"
+    "joinTelegram": "Вступить в Telegram-группу"
   },
   "refundCard": {
     "status": {

@@ -134,7 +134,10 @@
       "saving": "Saving…",
       "updateTier": "Update Tier",
       "addTier": "Add Tier",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "telegramLabel": "Telegram Group Link",
+      "telegramOptional": "(optional)",
+      "telegramPlaceholder": "https://t.me/+..."
     },
     "deleteModal": {
       "title": "Remove reward tier?",
@@ -183,8 +186,7 @@
     },
     "status": {
       "confirmed": "Confirmed"
-    },
-    "sendMessage": "Send Message"
+    }
   },
   "team": {
     "title": "Team",

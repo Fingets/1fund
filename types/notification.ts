@@ -1,7 +1,4 @@
-export type NotificationType =
-  | "investment_confirmed"
-  | "project_update"
-  | "new_message";
+export type NotificationType = "investment_confirmed" | "project_update";
 
 export interface Notification {
   id: string;

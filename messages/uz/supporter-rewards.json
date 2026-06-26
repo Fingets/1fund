@@ -30,7 +30,7 @@
     },
     "pledgedLine": "Hissa: {amount} · {date}",
     "expectedDelivery": "Taxminiy yetkazib berish sanasi:",
-    "contactCreator": "Muallif bilan bogʻlanish"
+    "joinTelegram": "Telegram guruhiga qoʻshilish"
   },
   "refundCard": {
     "status": {

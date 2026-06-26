@@ -10,17 +10,15 @@ import {
 import { Icon } from "@/utils/icon-mapping";
 import { createClient } from "@/utils/supabase/client";
 
-// browseCampaigns / myRewards / supportHistory intentionally fall through to
-// "default" — the pre-i18n label map only matched older labels ("Browse
-// Projects" / "Investment History"), so those items always rendered the
-// default icon.
+// Each nav item gets a distinct icon so the sidebar stays scannable.
 const iconName = (labelKey: string): string => {
   const iconMap: Record<string, string> = {
     overview: "dashboard",
-    referrals: "users",
-    messages: "message",
+    browseCampaigns: "search",
+    myRewards: "gift",
+    supportHistory: "clock",
     notifications: "bell",
-    profile: "users",
+    profile: "contact",
     settings: "settings",
   };
   return iconMap[labelKey] || "default";

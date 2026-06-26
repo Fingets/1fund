@@ -4,7 +4,6 @@
     "backToProjects": "← Loyihalarga qaytish"
   },
   "header": {
-    "messageCreator": "Muallifga yozish",
     "campaignEnded": "Kampaniya yakunlandi",
     "supportCampaign": "Kampaniyani qoʻllab-quvvatlash"
   },
@@ -71,6 +70,12 @@
       "confirm": "Hissani tasdiqlash",
       "back": "Orqaga"
     },
+    "payment": {
+      "title": "Toʻlov usuli",
+      "paymeHint": "Payme hisobingiz orqali toʻlang",
+      "card": "Bank kartasi",
+      "cardHint": "Uzcard, Humo yoki Visa"
+    },
     "processing": {
       "title": "Hissa qayta ishlanmoqda…",
       "body": "Hissangiz qayta ishlanmoqda, iltimos, kuting.",
@@ -88,6 +93,8 @@
     "noTierFallback": "Hissangiz hali aniq bir mukofot darajasiga biriktirilmagan — kampaniya maqsadiga erishgach, muallif mukofot tafsilotlarini tasdiqlaydi.",
     "estimatedDelivery": "Taxminiy yetkazib berish sanasi:",
     "transactionId": "Tranzaksiya raqami:",
+    "paymentMethod": "Toʻlov usuli:",
+    "bankCard": "Bank kartasi",
     "allOrNothingReminder": "Pulingiz kampaniya yakunlangunga qadar ishonchli saqlanadi. Agar {name} belgilangan muddatgacha maqsadiga erishmasa, pulingiz 100% hajmda dastlabki toʻlov usulingizga avtomatik tarzda qaytariladi.",
     "shareTitle": "Men 1fund platformasida {name} kampaniyasini qoʻllab-quvvatladim — siz ham qoʻshiling!",
     "backToCampaign": "Kampaniyaga qaytish",

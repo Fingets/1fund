@@ -118,7 +118,10 @@
       "saving": "Сохранение…",
       "updateTier": "Обновить уровень",
       "addTier": "Добавить уровень",
-      "cancel": "Отмена"
+      "cancel": "Отмена",
+      "telegramLabel": "Ссылка на Telegram-группу",
+      "telegramOptional": "(необязательно)",
+      "telegramPlaceholder": "https://t.me/+..."
     },
     "deleteModal": {
       "title": "Удалить уровень вознаграждения?",
@@ -167,8 +170,7 @@
     },
     "status": {
       "confirmed": "Подтверждён"
-    },
-    "sendMessage": "Отправить сообщение"
+    }
   },
   "team": {
     "title": "Команда",

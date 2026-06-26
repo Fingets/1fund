@@ -30,7 +30,7 @@
     },
     "pledgedLine": "Pledged {amount} · {date}",
     "expectedDelivery": "Expected delivery:",
-    "contactCreator": "Contact Creator"
+    "joinTelegram": "Join Telegram Group"
   },
   "refundCard": {
     "status": {
