@@ -114,7 +114,7 @@ export function RewardCard({ reward, index }: RewardCardProps) {
 
       <div className="flex items-center justify-between gap-2 mt-auto pt-1">
         <span className="text-xs text-muted">{reward.txnId}</span>
-        {telegramHref && (
+        {telegramHref ? (
           <a
             href={telegramHref}
             target="_blank"
@@ -124,6 +124,15 @@ export function RewardCard({ reward, index }: RewardCardProps) {
             <Icon name="speech" size={14} />
             {t("joinTelegram")}
           </a>
+        ) : (
+          <span
+            aria-disabled="true"
+            title={t("groupComingSoonHint")}
+            className="inline-flex items-center gap-1.5 text-xs font-medium border border-border rounded-lg px-3 py-1.5 text-muted opacity-60 cursor-not-allowed"
+          >
+            <Icon name="speech" size={14} />
+            {t("groupComingSoon")}
+          </span>
         )}
       </div>
     </motion.div>

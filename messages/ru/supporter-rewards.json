@@ -30,7 +30,9 @@
     },
     "pledgedLine": "Взнос {amount} · {date}",
     "expectedDelivery": "Ориентировочная дата доставки:",
-    "joinTelegram": "Вступить в Telegram-группу"
+    "joinTelegram": "Вступить в Telegram-группу",
+    "groupComingSoon": "Ссылка на группу скоро появится",
+    "groupComingSoonHint": "Создатель ещё не создал Telegram-группу для этой награды."
   },
   "refundCard": {
     "status": {

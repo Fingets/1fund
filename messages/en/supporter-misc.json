@@ -29,7 +29,8 @@
       "bioLabel": "Bio",
       "bioPlaceholder": "Tell us about yourself...",
       "saving": "Saving...",
-      "saveChanges": "Save Changes"
+      "saveChanges": "Save Changes",
+      "cancel": "Cancel"
     },
     "infoView": {
       "title": "Personal Information",

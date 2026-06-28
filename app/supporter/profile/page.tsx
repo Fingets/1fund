@@ -14,7 +14,9 @@
 
 "use client";
 
+import { useTranslations } from "next-intl";
 import LoadingState from "@/components/ui/loading-state";
+import Modal from "@/components/ui/modal";
 import {
   ProfileBanner,
   PersonalInfoForm,
@@ -34,6 +36,7 @@ import { useProfileForms } from "./_hooks/use-profile-forms";
  * 3. Handles page layout (mirrors the founder profile layout)
  */
 export default function SupporterProfilePage() {
+  const t = useTranslations("supporterMisc.profile.infoForm");
   const {
     personalInfo,
     setPersonalInfo,
@@ -43,6 +46,7 @@ export default function SupporterProfilePage() {
     activities,
     activityOverview,
     handleEditClick,
+    handleCancelClick,
     handleSaveProfile,
   } = useProfileForms();
 
@@ -55,23 +59,14 @@ export default function SupporterProfilePage() {
       {/* Profile Banner */}
       <ProfileBanner
         personalInfo={personalInfo}
-        onEditClick={isEditing ? undefined : handleEditClick}
+        onEditClick={handleEditClick}
       />
 
       {/* Two Column Layout */}
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Left Column - Personal Information */}
         <div className="lg:col-span-1">
-          {isEditing ? (
-            <PersonalInfoForm
-              personalInfo={personalInfo}
-              onPersonalInfoChange={setPersonalInfo}
-              onSubmit={handleSaveProfile}
-              loading={loading}
-            />
-          ) : (
-            <PersonalInfoView personalInfo={personalInfo} />
-          )}
+          <PersonalInfoView personalInfo={personalInfo} />
         </div>
 
         {/* Right Column - Activity Overview, Recent Activity & KYC */}
@@ -81,6 +76,24 @@ export default function SupporterProfilePage() {
           <KYCStatusSection />
         </div>
       </div>
+
+      {/* Edit Profile Modal */}
+      <Modal
+        open={isEditing}
+        onOpenChange={(open) => {
+          if (!open) handleCancelClick();
+        }}
+        title={t("title")}
+        size="lg"
+      >
+        <PersonalInfoForm
+          personalInfo={personalInfo}
+          onPersonalInfoChange={setPersonalInfo}
+          onSubmit={handleSaveProfile}
+          onCancel={handleCancelClick}
+          loading={loading}
+        />
+      </Modal>
     </div>
   );
 }

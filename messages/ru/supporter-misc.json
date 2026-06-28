@@ -29,7 +29,8 @@
       "bioLabel": "О себе",
       "bioPlaceholder": "Расскажите о себе…",
       "saving": "Сохранение…",
-      "saveChanges": "Сохранить изменения"
+      "saveChanges": "Сохранить изменения",
+      "cancel": "Отмена"
     },
     "infoView": {
       "title": "Личная информация",

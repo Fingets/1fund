@@ -30,7 +30,9 @@
     },
     "pledgedLine": "Hissa: {amount} · {date}",
     "expectedDelivery": "Taxminiy yetkazib berish sanasi:",
-    "joinTelegram": "Telegram guruhiga qoʻshilish"
+    "joinTelegram": "Telegram guruhiga qoʻshilish",
+    "groupComingSoon": "Guruh havolasi tez orada",
+    "groupComingSoonHint": "Muallif hali bu mukofot uchun Telegram guruhini yaratmagan."
   },
   "refundCard": {
     "status": {

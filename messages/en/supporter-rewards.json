@@ -30,7 +30,9 @@
     },
     "pledgedLine": "Pledged {amount} · {date}",
     "expectedDelivery": "Expected delivery:",
-    "joinTelegram": "Join Telegram Group"
+    "joinTelegram": "Join Telegram Group",
+    "groupComingSoon": "Group link coming soon",
+    "groupComingSoonHint": "The creator hasn’t set up a Telegram group for this reward yet."
   },
   "refundCard": {
     "status": {

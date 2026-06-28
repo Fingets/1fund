@@ -29,7 +29,8 @@
       "bioLabel": "Bio",
       "bioPlaceholder": "Oʻzingiz haqingizda yozing…",
       "saving": "Saqlanmoqda…",
-      "saveChanges": "Oʻzgarishlarni saqlash"
+      "saveChanges": "Oʻzgarishlarni saqlash",
+      "cancel": "Bekor qilish"
     },
     "infoView": {
       "title": "Shaxsiy ma’lumotlar",
