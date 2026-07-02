@@ -31,6 +31,17 @@ type DataTableProps<TData> = {
     disabled?: boolean;
     tone?: "default" | "danger";
   }[];
+  /**
+   * Server-side pagination: `data` holds ONE page and the caller owns the page
+   * state (fetching with .range() under the API max_rows cap). All four props
+   * below are required together; without them the table paginates client-side
+   * as before.
+   */
+  manualPagination?: boolean;
+  pageIndex?: number;
+  pageCount?: number;
+  totalRows?: number;
+  onPageIndexChange?: (pageIndex: number) => void;
 };
 
 export default function DataTable<TData>({
@@ -40,6 +51,11 @@ export default function DataTable<TData>({
   showPagination = true,
   selectable = false,
   rowMenu,
+  manualPagination = false,
+  pageIndex = 0,
+  pageCount,
+  totalRows,
+  onPageIndexChange,
 }: DataTableProps<TData>) {
   const t = useTranslations("shared.dataTable");
   const [sorting, setSorting] = useState<SortingState>([]);
@@ -91,18 +107,33 @@ export default function DataTable<TData>({
     data,
     columns: composedColumns,
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: showPagination ? getPaginationRowModel() : undefined,
+    getPaginationRowModel:
+      showPagination && !manualPagination ? getPaginationRowModel() : undefined,
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onGlobalFilterChange: setGlobalFilter,
     onRowSelectionChange: setRowSelection,
+    manualPagination,
+    ...(manualPagination ? { pageCount: pageCount ?? -1 } : {}),
+    ...(manualPagination
+      ? {
+          onPaginationChange: (updater) => {
+            const next =
+              typeof updater === "function"
+                ? updater({ pageIndex, pageSize })
+                : updater;
+            onPageIndexChange?.(next.pageIndex);
+          },
+        }
+      : {}),
     state: {
       sorting,
       columnFilters,
       globalFilter,
       rowSelection,
+      ...(manualPagination ? { pagination: { pageIndex, pageSize } } : {}),
     },
     initialState: {
       pagination: {
@@ -111,6 +142,12 @@ export default function DataTable<TData>({
     },
     enableRowSelection: selectable,
   });
+
+  // In manual mode the caller reports the server-side total; client mode keeps
+  // counting the filtered rows.
+  const totalCount = manualPagination
+    ? (totalRows ?? data.length)
+    : table.getFilteredRowModel().rows.length;
 
   return (
     <div className="space-y-4">
@@ -231,9 +268,9 @@ export default function DataTable<TData>({
               from: table.getState().pagination.pageIndex * pageSize + 1,
               to: Math.min(
                 (table.getState().pagination.pageIndex + 1) * pageSize,
-                table.getFilteredRowModel().rows.length,
+                totalCount,
               ),
-              total: table.getFilteredRowModel().rows.length,
+              total: totalCount,
             })}
           </div>
           <div className="flex items-center gap-2">

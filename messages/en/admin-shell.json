@@ -1,0 +1,22 @@
+{
+  "sidebar": {
+    "adminBadge": "Admin",
+    "groups": {
+      "platform": "Platform",
+      "people": "People"
+    },
+    "nav": {
+      "overview": "Overview",
+      "users": "Users",
+      "kyc": "KYC review"
+    },
+    "logout": "Logout"
+  },
+  "header": {
+    "title": "Admin panel",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar",
+    "openMenu": "Open menu",
+    "navMenu": "Navigation menu"
+  }
+}

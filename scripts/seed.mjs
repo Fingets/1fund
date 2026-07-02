@@ -95,6 +95,7 @@ const RISKS_NOTE =
 async function main() {
   // 1. Clear app tables (FK-safe order; profiles + auth users are reused).
   const clearOrder = [
+    "admin_audit_log",
     "transactions",
     "refunds",
     "pledges",
@@ -138,6 +139,23 @@ async function main() {
     "supporter",
   );
   await getOrCreateUser("investor2@example.com", "Emily Johnson", "supporter");
+
+  // Platform admin. handle_new_user whitelist-maps any metadata role to
+  // founder/supporter, so the profile is born 'supporter' — the service-role
+  // UPDATE below is the only sanctioned promotion path. Re-asserted on every
+  // seed run for idempotency.
+  const adminId = await getOrCreateUser(
+    "admin@example.com",
+    "Platform Admin",
+    "supporter",
+  );
+  {
+    const { error } = await db
+      .from("profiles")
+      .update({ role: "admin", name: "Platform Admin" })
+      .eq("id", adminId);
+    if (error) console.warn(`promote admin: ${error.message}`);
+  }
 
   // 3. Campaigns + children (merge the two datasets).
   const fpById = Object.fromEntries(founderProjects.map((f) => [f.id, f]));

@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
-import { signIn } from "@/services/auth-service";
+import { signIn, SuspendedAccountError } from "@/services/auth-service";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -23,6 +23,18 @@ export default function LoginPage() {
   );
   const router = useRouter();
 
+  // A shell signs a suspended account out and lands here with ?suspended=1.
+  // window.location (not useSearchParams) keeps the page statically
+  // prerenderable without a Suspense boundary; the effect is client-only.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("suspended") === "1") {
+      toast.error(t("suspendedToast"));
+      router.replace("/login");
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useEffect(() => {
     const supabase = createClient();
     supabase.auth.getUser().then(async ({ data: { user } }) => {
@@ -35,6 +47,7 @@ export default function LoginPage() {
       if (profile?.role === "founder") router.replace("/founder/dashboard");
       else if (profile?.role === "supporter")
         router.replace("/supporter/dashboard");
+      else if (profile?.role === "admin") router.replace("/admin/dashboard");
     });
   }, [router]);
 
@@ -80,10 +93,16 @@ export default function LoginPage() {
         router.push("/founder/dashboard");
       } else if (role === "supporter") {
         router.push("/supporter/dashboard");
+      } else if (role === "admin") {
+        router.push("/admin/dashboard");
       } else {
         router.push("/");
       }
     } catch (e) {
+      if (e instanceof SuspendedAccountError) {
+        toast.error(t("suspendedToast"));
+        return;
+      }
       const errorMessage =
         (e instanceof Error && e.message) || t("errorFallback");
       toast.error(errorMessage);

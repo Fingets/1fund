@@ -1,0 +1,42 @@
+{
+  "title": "Platforma umumiy koʻrinishi",
+  "subtitle": "1fund boʻylab boʻlayotgan barcha jarayonlar bir qarashda",
+  "loadError": "Platforma statistikasi yuklanmadi. Qayta urinish uchun sahifani yangilang.",
+  "kpis": {
+    "totalRaised": "Jami yigʻilgan",
+    "pledges": "Hissalar",
+    "users": "Foydalanuvchilar",
+    "activeCampaigns": "Faol kampaniyalar",
+    "kycPending": "KYC kutilmoqda",
+    "raised30d": "Yigʻildi (30 kun)"
+  },
+  "pledgesTrend": {
+    "title": "Hissalar hajmi",
+    "subtitle": "Soʻnggi 14 kundagi kunlik hissalar",
+    "datasetLabel": "Hissa qilingan"
+  },
+  "statusBreakdown": {
+    "title": "Kampaniyalar holati boʻyicha",
+    "subtitle": "{total, plural, =1 {jami # ta kampaniya} other {jami # ta kampaniya}}",
+    "labels": {
+      "draft": "Qoralama",
+      "submitted": "Koʻrib chiqilmoqda",
+      "active": "Faol",
+      "successful": "Muvaffaqiyatli",
+      "ended": "Yakunlangan",
+      "cancelled": "Bekor qilingan"
+    },
+    "founders": "{count, plural, =1 {# ta asoschi} other {# ta asoschi}}",
+    "supporters": "{count, plural, =1 {# ta homiy} other {# ta homiy}}",
+    "newUsers30d": "30 kunda {count} ta yangi",
+    "suspended": "{count} ta bloklangan"
+  },
+  "recentActivity": {
+    "pledgesTitle": "Soʻnggi hissalar",
+    "pledgesEmpty": "Hozircha hissalar yoʻq",
+    "pledgeLine": "{backer} {amount} hissa qildi",
+    "campaignsTitle": "Soʻnggi kampaniyalar",
+    "campaignsEmpty": "Hozircha kampaniyalar yoʻq",
+    "byOwner": "asoschi: {owner}"
+  }
+}

@@ -105,8 +105,15 @@
     },
     "step2": {
       "subtitle": "Loyihangizni namoyish etish uchun rasm va videolar qoʻshing",
-      "videoUrl": {
-        "label": "Video havolasi (YouTube/Vimeo)"
+      "video": {
+        "label": "Loyiha videosi",
+        "modeLink": "Havola orqali",
+        "modeUpload": "Fayl yuklash",
+        "linkHint": "YouTube, Vimeo yoki toʻgʻridan-toʻgʻri video fayl havolasi",
+        "chooseFile": "Video faylni tanlash uchun bosing",
+        "fileHint": "MP4, WebM yoki OGG — {limit} MB gacha",
+        "removeFile": "Olib tashlash",
+        "fileSize": "{size} MB"
       },
       "images": {
         "label": "Loyiha rasmlari",
@@ -239,7 +246,11 @@
       "fillRequiredFields": "Iltimos, barcha majburiy maydonlarni toʻldiring",
       "unsavedTier": "Saqlanmagan mukofot darajasi bor — avval “Mukofot darajasini qoʻshish” tugmasini bosing yoki formani tozalang",
       "addTierBeforeSubmit": "Yuborishdan oldin kamida bitta mukofot darajasini qoʻshing",
-      "createFailed": "Loyihani yaratib boʻlmadi"
+      "createFailed": "Loyihani yaratib boʻlmadi",
+      "videoTooLarge": "Video hajmi juda katta — chegara {limit} MB",
+      "videoUnsupportedType": "Video formati qoʻllab-quvvatlanmaydi — MP4, WebM yoki OGG dan foydalaning",
+      "videoUploadFailed": "Videoni yuklab boʻlmadi. Qaytadan urinib koʻring.",
+      "invalidVideoUrl": "YouTube, Vimeo yoki toʻgʻridan-toʻgʻri video fayl havolasini kiriting"
     }
   }
 }

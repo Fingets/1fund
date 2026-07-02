@@ -20,6 +20,7 @@ type CampaignRow = {
   funding_goal: number;
   deadline: string;
   thumbnail_url: string | null;
+  video_url: string | null;
   tags: unknown;
   owner: { name: string } | null;
   reward_tiers: {
@@ -46,6 +47,7 @@ function toProject(c: CampaignRow, stats?: StatsRow): Project {
     fundsRaised: Number(stats?.funds_raised ?? 0),
     progress: Number(stats?.progress ?? 0),
     thumbnailURL: c.thumbnail_url ?? "",
+    videoURL: c.video_url ?? undefined,
     fundingType: "reward",
     tags: (c.tags as string[] | null) ?? [],
     category: c.category ?? undefined,
@@ -78,7 +80,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
         supabase
           .from("campaigns")
           .select(
-            "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, tags, owner:profiles!campaigns_owner_id_fkey(name), reward_tiers(amount_uzs, quantity_limit, slots_taken)",
+            "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags, owner:profiles!campaigns_owner_id_fkey(name), reward_tiers(amount_uzs, quantity_limit, slots_taken)",
           )
           .order("created_at", { ascending: false }),
         supabase

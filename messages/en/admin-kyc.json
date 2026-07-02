@@ -1,0 +1,77 @@
+{
+  "title": "KYC review queue",
+  "subtitle": "Review identity verification requests across the platform",
+  "tabs": {
+    "pending": "Pending",
+    "verified": "Verified",
+    "rejected": "Rejected"
+  },
+  "table": {
+    "user": "User",
+    "role": "Role",
+    "submitted": "Submitted",
+    "flags": "Checks",
+    "status": "Status",
+    "reason": "Reason"
+  },
+  "flags": {
+    "documents": "Documents",
+    "identity": "Identity",
+    "address": "Address"
+  },
+  "status": {
+    "pending": "Pending",
+    "verified": "Verified",
+    "rejected": "Rejected"
+  },
+  "roles": {
+    "founder": "Founder",
+    "supporter": "Supporter",
+    "admin": "Admin"
+  },
+  "drawer": {
+    "title": "KYC review",
+    "applicant": "Applicant",
+    "memberSince": "Member since {date}",
+    "submission": "Submission",
+    "submittedAt": "Submitted",
+    "checklist": "Verification checklist",
+    "checklistItems": {
+      "documentsSubmitted": "Documents submitted",
+      "identityVerified": "Identity verified",
+      "addressVerified": "Address verified"
+    },
+    "statusHeading": "Current status",
+    "verifiedOn": "Verified on {date}",
+    "reason": "Rejection reason"
+  },
+  "actions": {
+    "review": "Review",
+    "approve": "Approve",
+    "reject": "Reject…"
+  },
+  "approveConfirm": {
+    "title": "Approve verification?",
+    "body": "This marks {name}’s identity and address as verified. They’ll be able to support campaigns right away.",
+    "confirm": "Approve",
+    "cancel": "Cancel"
+  },
+  "rejectModal": {
+    "title": "Reject verification",
+    "label": "Reason",
+    "placeholder": "Explain why this request is being rejected…",
+    "validation": "A rejection reason is required.",
+    "confirm": "Reject",
+    "cancel": "Cancel"
+  },
+  "toasts": {
+    "approvedToast": "KYC request approved",
+    "rejectedToast": "KYC request rejected",
+    "loadFailed": "Couldn’t load the KYC queue. Please refresh."
+  },
+  "empty": {
+    "pending": "No pending requests",
+    "verified": "No verified users yet",
+    "rejected": "No rejected requests"
+  }
+}

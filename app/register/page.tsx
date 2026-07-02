@@ -40,6 +40,7 @@ export default function RegisterPage() {
       if (profile?.role === "founder") router.replace("/founder/dashboard");
       else if (profile?.role === "supporter")
         router.replace("/supporter/dashboard");
+      else if (profile?.role === "admin") router.replace("/admin/dashboard");
     });
   }, [router]);
 

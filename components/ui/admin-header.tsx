@@ -1,0 +1,61 @@
+"use client";
+import { useTranslations } from "next-intl";
+import { Icon } from "@/utils/icon-mapping";
+import { LanguageToggle } from "@/components/ui/language-toggle";
+
+/**
+ * Admin header — the founder/supporter header minus the surfaces that don't
+ * apply to the back office (no notifications feed targets admins yet, no
+ * support menu — the admin IS support, and no placeholder search).
+ */
+export default function AdminHeader({
+  collapsed,
+  onToggleSidebar,
+  onOpenMobileNav,
+  userName,
+}: {
+  collapsed?: boolean;
+  onToggleSidebar?: () => void;
+  onOpenMobileNav?: () => void;
+  userName?: string | null;
+}) {
+  const t = useTranslations("adminShell.header");
+
+  return (
+    <header className="flex h-16 items-center justify-between px-4 md:px-6">
+      <div className="flex items-center gap-3">
+        {/* Mobile: open the navigation drawer */}
+        <button
+          onClick={onOpenMobileNav}
+          className="md:hidden h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
+          aria-label={t("openMenu")}
+        >
+          <Icon name="menu" size={16} />
+        </button>
+        {/* Desktop: collapse / expand the persistent sidebar */}
+        <button
+          onClick={onToggleSidebar}
+          className="hidden md:flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
+          aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
+        >
+          <Icon name="menu" size={16} />
+        </button>
+        <div className="hidden md:block text-sm text-muted">{t("title")}</div>
+      </div>
+      <div className="flex items-center gap-2 sm:gap-3">
+        <div className="hidden md:flex items-center gap-3">
+          <LanguageToggle />
+        </div>
+        {/* Signed-in admin chip */}
+        <div className="flex h-9 items-center gap-2 rounded-full border border-border px-3">
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)]/20 text-[10px] font-medium text-accent">
+            {userName ? userName.charAt(0).toUpperCase() : "A"}
+          </span>
+          <span className="hidden sm:block max-w-32 truncate text-xs font-medium">
+            {userName ?? t("title")}
+          </span>
+        </div>
+      </div>
+    </header>
+  );
+}

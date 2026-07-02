@@ -36,11 +36,18 @@ export default function FounderShell({
       }
       const { data: profile } = await supabase
         .from("profiles")
-        .select("role, name")
+        .select("role, name, status")
         .eq("id", user.id)
         .maybeSingle();
       if (!profile || profile.role !== "founder") {
         router.replace("/login");
+        return;
+      }
+      // Suspended accounts are signed out (writes are already blocked at the
+      // DB — this is the UX half of the A2 suspension enforcement).
+      if (profile.status !== "active") {
+        await supabase.auth.signOut();
+        router.replace("/login?suspended=1");
         return;
       }
       if (active) setAuth({ status: "ok", name: profile.name });

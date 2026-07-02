@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
+import { CampaignCardMedia } from "@/components/ui/campaign-card-media";
 import { getProgressPercentage } from "../_hooks/use-project-progress";
 import type { Project } from "../_types/project.types";
 
@@ -27,6 +28,17 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
   return (
     <div className="group rounded-3xl border border-border bg-[var(--surface)] overflow-hidden shadow-sm hover:border-[var(--accent)] transition-all">
+      {/* Promo video (only when the campaign has one — cards stay compact otherwise) */}
+      {project.videoURL && (
+        <CampaignCardMedia
+          name={project.name}
+          videoUrl={project.videoURL}
+          imageUrl={project.images[0]}
+          seed={project.id}
+          className="aspect-[16/9] w-full"
+        />
+      )}
+
       {/* Project Header */}
       <div className="p-6 space-y-4">
         <div className="flex items-start justify-between">

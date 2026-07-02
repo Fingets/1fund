@@ -8,3 +8,4 @@ export { StatusFilter } from "./status-filter";
 export { ProjectCard } from "./project-card";
 export { ProjectsGrid } from "./projects-grid";
 export { ProjectsEmptyState } from "./projects-empty-state";
+export { VideoInput } from "./video-input";

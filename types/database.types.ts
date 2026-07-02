@@ -39,6 +39,44 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_audit_log: {
+        Row: {
+          action: string
+          admin_id: string
+          created_at: string
+          details: Json
+          id: string
+          target_id: string | null
+          target_table: string | null
+        }
+        Insert: {
+          action: string
+          admin_id: string
+          created_at?: string
+          details?: Json
+          id?: string
+          target_id?: string | null
+          target_table?: string | null
+        }
+        Update: {
+          action?: string
+          admin_id?: string
+          created_at?: string
+          details?: Json
+          id?: string
+          target_id?: string | null
+          target_table?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_audit_log_admin_id_fkey"
+            columns: ["admin_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaign_milestones: {
         Row: {
           campaign_id: string
@@ -393,6 +431,24 @@ export type Database = {
           },
         ]
       }
+      platform_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        Insert: {
+          key: string
+          updated_at?: string
+          value: Json
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: Json
+        }
+        Relationships: []
+      }
       pledges: {
         Row: {
           amount: number
@@ -487,8 +543,6 @@ export type Database = {
           preferred_industries: Json
           preferred_stages: Json
           project_description: string | null
-          referral_code: string | null
-          referral_credit_uzs: number
           role: Database["public"]["Enums"]["user_role"]
           social_links: Json
           status: Database["public"]["Enums"]["account_status"]
@@ -518,8 +572,6 @@ export type Database = {
           preferred_industries?: Json
           preferred_stages?: Json
           project_description?: string | null
-          referral_code?: string | null
-          referral_credit_uzs?: number
           role: Database["public"]["Enums"]["user_role"]
           social_links?: Json
           status?: Database["public"]["Enums"]["account_status"]
@@ -549,8 +601,6 @@ export type Database = {
           preferred_industries?: Json
           preferred_stages?: Json
           project_description?: string | null
-          referral_code?: string | null
-          referral_credit_uzs?: number
           role?: Database["public"]["Enums"]["user_role"]
           social_links?: Json
           status?: Database["public"]["Enums"]["account_status"]
@@ -559,60 +609,6 @@ export type Database = {
           website?: string | null
         }
         Relationships: []
-      }
-      referrals: {
-        Row: {
-          created_at: string
-          credited_amount: number
-          id: string
-          joined_date: string
-          pledged_amount: number
-          referred_name: string | null
-          referred_profile_id: string | null
-          referrer_id: string
-          status: Database["public"]["Enums"]["referral_status"]
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          credited_amount?: number
-          id?: string
-          joined_date: string
-          pledged_amount?: number
-          referred_name?: string | null
-          referred_profile_id?: string | null
-          referrer_id: string
-          status?: Database["public"]["Enums"]["referral_status"]
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          credited_amount?: number
-          id?: string
-          joined_date?: string
-          pledged_amount?: number
-          referred_name?: string | null
-          referred_profile_id?: string | null
-          referrer_id?: string
-          status?: Database["public"]["Enums"]["referral_status"]
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "referrals_referred_profile_id_fkey"
-            columns: ["referred_profile_id"]
-            isOneToOne: true
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "referrals_referrer_id_fkey"
-            columns: ["referrer_id"]
-            isOneToOne: false
-            referencedRelation: "profiles"
-            referencedColumns: ["id"]
-          },
-        ]
       }
       refunds: {
         Row: {
@@ -875,6 +871,146 @@ export type Database = {
       }
     }
     Functions: {
+      _log_admin_action: {
+        Args: {
+          p_action: string
+          p_details?: Json
+          p_target_id: string
+          p_target_table: string
+        }
+        Returns: undefined
+      }
+      admin_delete_campaign_update: {
+        Args: { p_reason: string; p_update_id: string }
+        Returns: undefined
+      }
+      admin_get_overview_stats: { Args: never; Returns: Json }
+      admin_review_kyc: {
+        Args: { p_decision: string; p_profile_id: string; p_reason?: string }
+        Returns: {
+          accredited: boolean
+          address_verified: boolean
+          created_at: string
+          documents_submitted: boolean
+          id: string
+          identity_verified: boolean
+          profile_id: string
+          provider: string | null
+          provider_ref: string | null
+          rejected_reason: string | null
+          status: Database["public"]["Enums"]["kyc_status"]
+          submitted_at: string | null
+          updated_at: string
+          verified_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "kyc_verifications"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_campaign_status: {
+        Args: {
+          p_campaign_id: string
+          p_new_status: Database["public"]["Enums"]["campaign_status"]
+          p_reason?: string
+        }
+        Returns: {
+          category: string | null
+          created_at: string
+          deadline: string
+          full_description: string | null
+          funding_goal: number
+          funding_type: Database["public"]["Enums"]["funding_type"]
+          id: string
+          image_urls: Json
+          market: string | null
+          mission: string | null
+          name: string
+          owner_id: string
+          problem: string | null
+          risks: string | null
+          short_description: string
+          slug: string
+          solution: string | null
+          status: Database["public"]["Enums"]["campaign_status"]
+          tags: Json
+          thumbnail_url: string | null
+          traction: string | null
+          updated_at: string
+          video_url: string | null
+          vision: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "campaigns"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_user_status: {
+        Args: {
+          p_profile_id: string
+          p_status: Database["public"]["Enums"]["account_status"]
+        }
+        Returns: {
+          avatar_url: string | null
+          banner_url: string | null
+          bio: string | null
+          company_name: string | null
+          created_at: string
+          currency: string
+          email_notifications: boolean
+          id: string
+          identity_verified: boolean
+          industry: string | null
+          investment_focus: string | null
+          locale: string
+          location: string | null
+          login_alerts: boolean
+          max_investment: number | null
+          min_investment: number | null
+          name: string
+          phone: string | null
+          preferred_industries: Json
+          preferred_stages: Json
+          project_description: string | null
+          role: Database["public"]["Enums"]["user_role"]
+          social_links: Json
+          status: Database["public"]["Enums"]["account_status"]
+          updated_at: string
+          username: string | null
+          website: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "profiles"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_update_setting: {
+        Args: { p_key: string; p_value: Json }
+        Returns: {
+          key: string
+          updated_at: string
+          value: Json
+        }
+        SetofOptions: {
+          from: "*"
+          to: "platform_settings"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_user_emails: {
+        Args: { p_profile_ids: string[] }
+        Returns: {
+          email: string
+          profile_id: string
+        }[]
+      }
       create_pledge: {
         Args: {
           p_amount: number
@@ -887,6 +1023,9 @@ export type Database = {
           txn_ref: string
         }[]
       }
+      is_active_user: { Args: never; Returns: boolean }
+      is_admin: { Args: never; Returns: boolean }
+      review_gate_enabled: { Args: never; Returns: boolean }
       submit_kyc: {
         Args: never
         Returns: {
@@ -928,6 +1067,9 @@ export type Database = {
         | "investment_confirmed"
         | "project_update"
         | "new_message"
+        | "kyc_update"
+        | "campaign_status"
+        | "announcement"
       payment_gateway: "payme" | "click" | "bank_transfer"
       payout_status: "ended" | "processing" | "sent" | "received"
       pledge_status:
@@ -937,12 +1079,11 @@ export type Database = {
         | "refunded"
         | "failed"
         | "canceled"
-      referral_status: "pending" | "credited"
       refund_status: "initiated" | "completed" | "failed"
       reward_fulfillment: "pending" | "in_production" | "shipped" | "delivered"
       testimonial_role: "Supporter" | "Creator"
       transaction_status: "pending" | "confirmed" | "failed" | "refunded"
-      user_role: "founder" | "supporter"
+      user_role: "founder" | "supporter" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1088,6 +1229,9 @@ export const Constants = {
         "investment_confirmed",
         "project_update",
         "new_message",
+        "kyc_update",
+        "campaign_status",
+        "announcement",
       ],
       payment_gateway: ["payme", "click", "bank_transfer"],
       payout_status: ["ended", "processing", "sent", "received"],
@@ -1099,12 +1243,11 @@ export const Constants = {
         "failed",
         "canceled",
       ],
-      referral_status: ["pending", "credited"],
       refund_status: ["initiated", "completed", "failed"],
       reward_fulfillment: ["pending", "in_production", "shipped", "delivered"],
       testimonial_role: ["Supporter", "Creator"],
       transaction_status: ["pending", "confirmed", "failed", "refunded"],
-      user_role: ["founder", "supporter"],
+      user_role: ["founder", "supporter", "admin"],
     },
   },
 } as const

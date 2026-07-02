@@ -105,8 +105,15 @@
     },
     "step2": {
       "subtitle": "Add visuals and videos to showcase your project",
-      "videoUrl": {
-        "label": "Video URL (YouTube/Vimeo)"
+      "video": {
+        "label": "Project video",
+        "modeLink": "Paste a link",
+        "modeUpload": "Upload a file",
+        "linkHint": "YouTube, Vimeo, or a direct video file link",
+        "chooseFile": "Click to choose a video file",
+        "fileHint": "MP4, WebM or OGG — up to {limit} MB",
+        "removeFile": "Remove",
+        "fileSize": "{size} MB"
       },
       "images": {
         "label": "Project Images",
@@ -239,7 +246,11 @@
       "fillRequiredFields": "Please fill in all required fields",
       "unsavedTier": "You have an unsaved reward tier — click \"Add Reward Tier\" or clear the form first",
       "addTierBeforeSubmit": "Add at least one reward tier before submitting",
-      "createFailed": "Failed to create project"
+      "createFailed": "Failed to create project",
+      "videoTooLarge": "The video is too large — the limit is {limit} MB",
+      "videoUnsupportedType": "Unsupported video format — use MP4, WebM, or OGG",
+      "videoUploadFailed": "Couldn’t upload the video. Please try again.",
+      "invalidVideoUrl": "Enter a valid YouTube, Vimeo, or direct video file link"
     }
   }
 }

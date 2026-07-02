@@ -14,6 +14,7 @@ import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/utils/icon-mapping";
 import { InitialAvatar } from "@/components/ui/initial-avatar";
 import { PROJECT_CATEGORIES } from "../../../_constants/project.constants";
+import { VideoInput } from "../../../_components";
 import { useEditProjectForm } from "../_hooks/use-edit-project-form";
 import type { EditProjectInitial } from "../_hooks/use-edit-project-data";
 
@@ -42,8 +43,10 @@ export function EditProjectForm({
     setNewTeamMember,
     newMilestone,
     setNewMilestone,
+    videoFile,
     saving,
     handleInputChange,
+    handleVideoFileChange,
     addTeamMember,
     removeTeamMember,
     handleTeamMemberImageUpload,
@@ -199,12 +202,12 @@ export function EditProjectForm({
         <section className={cardClass}>
           <h2 className="text-2xl font-semibold mb-6">{t("steps.media")}</h2>
           <div className="space-y-6">
-            <Input
-              label={t("step2.videoUrl.label")}
-              type="url"
-              value={formData.videoURL}
-              onChange={(value) => handleInputChange("videoURL", value)}
-              placeholder="https://www.youtube.com/watch?v=..."
+            <VideoInput
+              url={formData.videoURL}
+              onUrlChange={(value) => handleInputChange("videoURL", value)}
+              file={videoFile}
+              onFileChange={handleVideoFileChange}
+              disabled={saving}
             />
 
             <div>

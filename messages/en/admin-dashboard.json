@@ -1,0 +1,42 @@
+{
+  "title": "Platform overview",
+  "subtitle": "Everything happening across 1fund at a glance",
+  "loadError": "Could not load platform stats. Refresh to try again.",
+  "kpis": {
+    "totalRaised": "Total raised",
+    "pledges": "Pledges",
+    "users": "Users",
+    "activeCampaigns": "Active campaigns",
+    "kycPending": "KYC pending",
+    "raised30d": "Raised (30 days)"
+  },
+  "pledgesTrend": {
+    "title": "Pledge volume",
+    "subtitle": "Daily pledge totals over the last 14 days",
+    "datasetLabel": "Pledged"
+  },
+  "statusBreakdown": {
+    "title": "Campaigns by status",
+    "subtitle": "{total, plural, =1 {# campaign in total} other {# campaigns in total}}",
+    "labels": {
+      "draft": "Draft",
+      "submitted": "In review",
+      "active": "Active",
+      "successful": "Successful",
+      "ended": "Ended",
+      "cancelled": "Cancelled"
+    },
+    "founders": "{count, plural, =1 {# founder} other {# founders}}",
+    "supporters": "{count, plural, =1 {# supporter} other {# supporters}}",
+    "newUsers30d": "{count} new in 30 days",
+    "suspended": "{count} suspended"
+  },
+  "recentActivity": {
+    "pledgesTitle": "Latest pledges",
+    "pledgesEmpty": "No pledges yet",
+    "pledgeLine": "{backer} pledged {amount}",
+    "campaignsTitle": "Latest campaigns",
+    "campaignsEmpty": "No campaigns yet",
+    "byOwner": "by {owner}"
+  }
+}

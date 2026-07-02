@@ -11,6 +11,8 @@ export interface Project {
   fundingGoal: number;
   fundsRaised: number;
   images: string[];
+  /** Promo video (campaigns.video_url) shown on the project card */
+  videoURL?: string;
   category?: string;
   tags?: string[];
   fullDescription?: string;

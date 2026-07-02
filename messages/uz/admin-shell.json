@@ -1,0 +1,22 @@
+{
+  "sidebar": {
+    "adminBadge": "Admin",
+    "groups": {
+      "platform": "Platforma",
+      "people": "Foydalanuvchilar"
+    },
+    "nav": {
+      "overview": "Umumiy koʻrinish",
+      "users": "Foydalanuvchilar",
+      "kyc": "KYC tekshiruvi"
+    },
+    "logout": "Chiqish"
+  },
+  "header": {
+    "title": "Admin paneli",
+    "expandSidebar": "Yon panelni yoyish",
+    "collapseSidebar": "Yon panelni yigʻish",
+    "openMenu": "Menyuni ochish",
+    "navMenu": "Navigatsiya menyusi"
+  }
+}

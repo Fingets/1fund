@@ -25,6 +25,7 @@ import {
   ProgressSteps,
   StepNavigation,
 } from "./_components";
+import { VideoInput } from "../_components";
 import { useCreateProjectForm } from "./_hooks/use-create-project-form";
 import {
   PROJECT_FUNDING_TYPES,
@@ -61,8 +62,10 @@ export default function CreateProjectPage() {
     newTier,
     setNewTier,
     editingTierId,
+    videoFile,
     loading,
     handleInputChange,
+    handleVideoFileChange,
     addTeamMember,
     removeTeamMember,
     addMilestone,
@@ -256,12 +259,12 @@ export default function CreateProjectPage() {
               <p className="text-sm text-muted">{t("step2.subtitle")}</p>
             </div>
 
-            <Input
-              label={t("step2.videoUrl.label")}
-              type="url"
-              value={formData.videoURL}
-              onChange={(value) => handleInputChange("videoURL", value)}
-              placeholder="https://www.youtube.com/watch?v=..."
+            <VideoInput
+              url={formData.videoURL}
+              onUrlChange={(value) => handleInputChange("videoURL", value)}
+              file={videoFile}
+              onFileChange={handleVideoFileChange}
+              disabled={loading}
             />
 
             <div>

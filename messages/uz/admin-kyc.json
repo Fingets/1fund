@@ -1,0 +1,77 @@
+{
+  "title": "KYC koʻrib chiqish navbati",
+  "subtitle": "Platformadagi shaxsni tasdiqlash soʻrovlarini koʻrib chiqing",
+  "tabs": {
+    "pending": "Kutilmoqda",
+    "verified": "Tasdiqlangan",
+    "rejected": "Rad etilgan"
+  },
+  "table": {
+    "user": "Foydalanuvchi",
+    "role": "Rol",
+    "submitted": "Topshirilgan",
+    "flags": "Tekshiruvlar",
+    "status": "Holat",
+    "reason": "Sabab"
+  },
+  "flags": {
+    "documents": "Hujjatlar",
+    "identity": "Shaxs",
+    "address": "Manzil"
+  },
+  "status": {
+    "pending": "Kutilmoqda",
+    "verified": "Tasdiqlangan",
+    "rejected": "Rad etilgan"
+  },
+  "roles": {
+    "founder": "Asoschi",
+    "supporter": "Homiy",
+    "admin": "Admin"
+  },
+  "drawer": {
+    "title": "KYC koʻrib chiqish",
+    "applicant": "Ariza beruvchi",
+    "memberSince": "Platformada {date} dan beri",
+    "submission": "Soʻrov",
+    "submittedAt": "Topshirilgan",
+    "checklist": "Tasdiqlash roʻyxati",
+    "checklistItems": {
+      "documentsSubmitted": "Hujjatlar topshirilgan",
+      "identityVerified": "Shaxs tasdiqlangan",
+      "addressVerified": "Manzil tasdiqlangan"
+    },
+    "statusHeading": "Joriy holat",
+    "verifiedOn": "{date} kuni tasdiqlangan",
+    "reason": "Rad etish sababi"
+  },
+  "actions": {
+    "review": "Koʻrib chiqish",
+    "approve": "Tasdiqlash",
+    "reject": "Rad etish…"
+  },
+  "approveConfirm": {
+    "title": "Tasdiqlansinmi?",
+    "body": "{name} uchun shaxs va manzil tasdiqlangan deb belgilanadi. U darhol kampaniyalarni qoʻllab-quvvatlashi mumkin boʻladi.",
+    "confirm": "Tasdiqlash",
+    "cancel": "Bekor qilish"
+  },
+  "rejectModal": {
+    "title": "Soʻrovni rad etish",
+    "label": "Sabab",
+    "placeholder": "Soʻrov nima uchun rad etilayotganini tushuntiring…",
+    "validation": "Rad etish sababi majburiy.",
+    "confirm": "Rad etish",
+    "cancel": "Bekor qilish"
+  },
+  "toasts": {
+    "approvedToast": "KYC soʻrovi tasdiqlandi",
+    "rejectedToast": "KYC soʻrovi rad etildi",
+    "loadFailed": "KYC navbati yuklanmadi. Sahifani yangilang."
+  },
+  "empty": {
+    "pending": "Kutilayotgan soʻrovlar yoʻq",
+    "verified": "Tasdiqlangan foydalanuvchilar hali yoʻq",
+    "rejected": "Rad etilgan soʻrovlar yoʻq"
+  }
+}

@@ -8,6 +8,7 @@
   "languageToggle": {
     "label": "Язык"
   },
+  "playVideo": "Смотреть видео",
   "currencyToggle": {
     "label": "Валюта отображения",
     "options": {

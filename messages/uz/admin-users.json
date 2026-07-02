@@ -1,0 +1,94 @@
+{
+  "title": "Foydalanuvchilar",
+  "subtitle": "Platformadagi barcha hisoblarni qidiring, koʻrib chiqing va boshqaring",
+  "filters": {
+    "searchPlaceholder": "Ism yoki foydalanuvchi nomi boʻyicha qidirish",
+    "roleLabel": "Rol",
+    "statusLabel": "Holat",
+    "roleOptions": {
+      "all": "Barcha rollar",
+      "founder": "Asoschi",
+      "supporter": "Homiy",
+      "admin": "Administrator"
+    },
+    "statusOptions": {
+      "all": "Barcha holatlar",
+      "active": "Faol",
+      "suspended": "Bloklangan"
+    }
+  },
+  "table": {
+    "headers": {
+      "user": "Foydalanuvchi",
+      "email": "Email",
+      "role": "Rol",
+      "status": "Holat",
+      "verified": "Tasdiqlangan",
+      "joined": "Qoʻshilgan"
+    }
+  },
+  "roles": {
+    "founder": "Asoschi",
+    "supporter": "Homiy",
+    "admin": "Administrator"
+  },
+  "statuses": {
+    "active": "Faol",
+    "suspended": "Bloklangan"
+  },
+  "empty": {
+    "title": "Foydalanuvchilar topilmadi",
+    "description": "Boshqa qidiruvni sinab koʻring yoki filtrlarni tiklang."
+  },
+  "drawer": {
+    "title": "Foydalanuvchi ma’lumotlari",
+    "contactSection": "Aloqa",
+    "aboutSection": "Haqida",
+    "activitySection": "Faollik",
+    "kycSection": "KYC tekshiruvi",
+    "email": "Email",
+    "phone": "Telefon",
+    "location": "Manzil",
+    "website": "Veb-sayt",
+    "joined": "Qoʻshilgan sana",
+    "campaignsOwned": "Yaratilgan kampaniyalar",
+    "pledgesMade": "Qilingan hissalar"
+  },
+  "kyc": {
+    "statusLabel": "Holat",
+    "documentsSubmitted": "Hujjatlar topshirilgan",
+    "submittedAt": "Topshirilgan sana",
+    "verifiedAt": "Tasdiqlangan sana",
+    "rejectedReason": "Rad etish sababi",
+    "yes": "Ha",
+    "no": "Yoʻq",
+    "statuses": {
+      "pending": "Kutilmoqda",
+      "verified": "Tasdiqlangan",
+      "rejected": "Rad etilgan",
+      "notSubmitted": "Topshirilmagan"
+    }
+  },
+  "actions": {
+    "viewDetails": "Batafsil koʻrish",
+    "suspend": "Bloklash",
+    "reactivate": "Qayta faollashtirish",
+    "suspendConfirm": {
+      "title": "Bu hisob bloklansinmi?",
+      "body": "{name} hisob qayta faollashtirilgunga qadar tizimga kira olmaydi va platformadan foydalana olmaydi.",
+      "confirm": "Bloklash",
+      "cancel": "Bekor qilish"
+    },
+    "reactivateConfirm": {
+      "title": "Bu hisob qayta faollashtirilsinmi?",
+      "body": "{name} platformadan toʻliq foydalanish imkoniyatini qaytadan oladi.",
+      "confirm": "Qayta faollashtirish",
+      "cancel": "Bekor qilish"
+    }
+  },
+  "toasts": {
+    "suspended": "Hisob bloklandi",
+    "reactivated": "Hisob qayta faollashtirildi",
+    "loadFailed": "Foydalanuvchilar yuklanmadi. Qayta urinish uchun sahifani yangilang."
+  }
+}

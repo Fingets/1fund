@@ -1,8 +1,23 @@
 import { createClient } from "@/utils/supabase/client";
 
-type Role = "founder" | "supporter";
+/** Roles a session can carry (admin is granted server-side only, never at signup). */
+type Role = "founder" | "supporter" | "admin";
+/** Roles the public signup form may request. */
+type SignupRole = "founder" | "supporter";
 
-/** Sign in with email/password; returns the user's role for post-login routing. */
+/** Thrown by signIn for suspended accounts; login shows a dedicated message. */
+export class SuspendedAccountError extends Error {
+  constructor() {
+    super("account suspended");
+    this.name = "SuspendedAccountError";
+  }
+}
+
+/**
+ * Sign in with email/password; returns the user's role for post-login routing.
+ * Suspended accounts are signed straight back out (their writes are already
+ * blocked at the DB; this keeps them out of the app shell entirely).
+ */
 export async function signIn(email: string, password: string) {
   const supabase = createClient();
   const { data, error } = await supabase.auth.signInWithPassword({
@@ -12,9 +27,13 @@ export async function signIn(email: string, password: string) {
   if (error) throw error;
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role")
+    .select("role, status")
     .eq("id", data.user.id)
     .maybeSingle();
+  if (profile && profile.status !== "active") {
+    await supabase.auth.signOut();
+    throw new SuspendedAccountError();
+  }
   return { role: (profile?.role as Role | undefined) ?? null };
 }
 
@@ -28,7 +47,7 @@ export async function signUpUser(
   name: string,
   email: string,
   password: string,
-  role: Role,
+  role: SignupRole,
 ) {
   const supabase = createClient();
   const { data, error } = await supabase.auth.signUp({

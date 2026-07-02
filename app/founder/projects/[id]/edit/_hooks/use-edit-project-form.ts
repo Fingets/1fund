@@ -16,6 +16,13 @@ import type {
   Milestone,
 } from "../../../_types/project.types";
 import { updateCampaign } from "@/services/campaign-service";
+import {
+  MAX_VIDEO_MB,
+  deleteCampaignVideo,
+  uploadCampaignVideo,
+  validateVideoFile,
+} from "@/services/campaign-video-service";
+import { getVideoEmbedURL } from "@/utils/video-embed";
 import type { EditProjectInitial } from "./use-edit-project-data";
 
 const emptyTeamMember: TeamMember = {
@@ -58,6 +65,7 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
   const [newTeamMember, setNewTeamMember] =
     useState<TeamMember>(emptyTeamMember);
   const [newMilestone, setNewMilestone] = useState<Milestone>(emptyMilestone);
+  const [videoFile, setVideoFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
 
   const handleInputChange = (field: string, value: string | number) => {
@@ -119,6 +127,19 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
     toast.info(t("imageUploadSimulated"));
   };
 
+  const handleVideoFileChange = (file: File | null) => {
+    if (!file) {
+      setVideoFile(null);
+      return;
+    }
+    const error = validateVideoFile(file);
+    if (error) {
+      toast.error(t(error, { limit: MAX_VIDEO_MB }));
+      return;
+    }
+    setVideoFile(file);
+  };
+
   const addTag = (tag: string) => {
     const trimmed = tag.trim();
     if (trimmed && !formData.tags.includes(trimmed)) {
@@ -147,12 +168,37 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
       toast.error(t("fillRequiredFields"));
       return;
     }
+    const linkURL = formData.videoURL.trim();
+    if (!videoFile && linkURL && !getVideoEmbedURL(linkURL)) {
+      toast.error(t("invalidVideoUrl"));
+      return;
+    }
     setSaving(true);
+    let uploadedURL: string | null = null;
     try {
-      await updateCampaign(slug, formData, milestones);
+      // An uploaded file takes precedence over the link field: upload it and
+      // persist its public URL as the campaign's video_url.
+      let videoURL = linkURL;
+      if (videoFile) {
+        try {
+          videoURL = uploadedURL = await uploadCampaignVideo(videoFile);
+        } catch {
+          toast.error(t("videoUploadFailed"));
+          return;
+        }
+      }
+      await updateCampaign(slug, { ...formData, videoURL }, milestones);
+      // The save succeeded — clean up a replaced/removed upload of ours
+      // (no-op for external links or URLs another campaign still references;
+      // never fails the save).
+      if (initial.videoURL && initial.videoURL !== videoURL) {
+        void deleteCampaignVideo(initial.videoURL);
+      }
       toast.success(tEdit("updated"));
       router.push(`/founder/projects/${slug}`);
     } catch {
+      // Don't leave this attempt's upload orphaned in the bucket.
+      if (uploadedURL) void deleteCampaignVideo(uploadedURL);
       toast.error(tEdit("updateFailed"));
     } finally {
       setSaving(false);
@@ -170,8 +216,10 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
     setNewTeamMember,
     newMilestone,
     setNewMilestone,
+    videoFile,
     saving,
     handleInputChange,
+    handleVideoFileChange,
     addTeamMember,
     removeTeamMember,
     handleTeamMemberImageUpload,

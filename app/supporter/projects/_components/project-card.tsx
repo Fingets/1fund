@@ -12,7 +12,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { formatPercentage } from "@/utils/format";
-import { CampaignImage } from "@/components/ui/campaign-image";
+import { CampaignCardMedia } from "@/components/ui/campaign-card-media";
 import type { Project } from "../_types/project.types";
 
 interface ProjectCardProps {
@@ -44,15 +44,16 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       transition={{ duration: 0.5, delay: index * 0.05 }}
       className="group rounded-xl border border-border bg-[var(--surface)] overflow-hidden shadow-sm hover:border-[var(--accent)] transition-colors"
     >
-      {/* Campaign image (branded placeholder until a real photo exists) */}
-      <Link href={`/supporter/projects/${project.id}`} className="block">
-        <CampaignImage
-          name={project.name}
-          imageUrl={project.thumbnailURL}
-          seed={project.id}
-          className="aspect-[16/9] w-full"
-        />
-      </Link>
+      {/* Campaign media: promo video when one exists (play-only — navigation
+          stays on the title/CTA links), else a clickable photo/placeholder */}
+      <CampaignCardMedia
+        name={project.name}
+        videoUrl={project.videoURL}
+        imageUrl={project.thumbnailURL}
+        seed={project.id}
+        href={`/supporter/projects/${project.id}`}
+        className="aspect-[16/9] w-full"
+      />
 
       {/* Project Content - Compact */}
       <div className="p-4 space-y-3">

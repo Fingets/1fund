@@ -1,0 +1,22 @@
+{
+  "sidebar": {
+    "adminBadge": "Админ",
+    "groups": {
+      "platform": "Платформа",
+      "people": "Пользователи"
+    },
+    "nav": {
+      "overview": "Обзор",
+      "users": "Пользователи",
+      "kyc": "Проверка KYC"
+    },
+    "logout": "Выйти"
+  },
+  "header": {
+    "title": "Панель администратора",
+    "expandSidebar": "Развернуть боковую панель",
+    "collapseSidebar": "Свернуть боковую панель",
+    "openMenu": "Открыть меню",
+    "navMenu": "Меню навигации"
+  }
+}

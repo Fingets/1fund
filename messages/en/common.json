@@ -8,6 +8,7 @@
   "languageToggle": {
     "label": "Language"
   },
+  "playVideo": "Play video",
   "currencyToggle": {
     "label": "Display currency",
     "options": {

@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database.types";
 
-const PROTECTED_PREFIXES = ["/founder", "/supporter"];
+const PROTECTED_PREFIXES = ["/founder", "/supporter", "/admin"];
 
 /**
  * Refreshes the Supabase session on each request, re-issues the auth cookies so

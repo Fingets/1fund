@@ -1,0 +1,94 @@
+{
+  "title": "Users",
+  "subtitle": "Search, review and moderate every account on the platform",
+  "filters": {
+    "searchPlaceholder": "Search by name or username",
+    "roleLabel": "Role",
+    "statusLabel": "Status",
+    "roleOptions": {
+      "all": "All roles",
+      "founder": "Founder",
+      "supporter": "Supporter",
+      "admin": "Admin"
+    },
+    "statusOptions": {
+      "all": "All statuses",
+      "active": "Active",
+      "suspended": "Suspended"
+    }
+  },
+  "table": {
+    "headers": {
+      "user": "User",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status",
+      "verified": "Verified",
+      "joined": "Joined"
+    }
+  },
+  "roles": {
+    "founder": "Founder",
+    "supporter": "Supporter",
+    "admin": "Admin"
+  },
+  "statuses": {
+    "active": "Active",
+    "suspended": "Suspended"
+  },
+  "empty": {
+    "title": "No users found",
+    "description": "Try a different search or reset the filters."
+  },
+  "drawer": {
+    "title": "User details",
+    "contactSection": "Contact",
+    "aboutSection": "About",
+    "activitySection": "Activity",
+    "kycSection": "KYC verification",
+    "email": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "website": "Website",
+    "joined": "Joined",
+    "campaignsOwned": "Campaigns owned",
+    "pledgesMade": "Pledges made"
+  },
+  "kyc": {
+    "statusLabel": "Status",
+    "documentsSubmitted": "Documents submitted",
+    "submittedAt": "Submitted",
+    "verifiedAt": "Verified",
+    "rejectedReason": "Rejection reason",
+    "yes": "Yes",
+    "no": "No",
+    "statuses": {
+      "pending": "Pending",
+      "verified": "Verified",
+      "rejected": "Rejected",
+      "notSubmitted": "Not submitted"
+    }
+  },
+  "actions": {
+    "viewDetails": "View details",
+    "suspend": "Suspend",
+    "reactivate": "Reactivate",
+    "suspendConfirm": {
+      "title": "Suspend this account?",
+      "body": "{name} won’t be able to sign in or use the platform until the account is reactivated.",
+      "confirm": "Suspend",
+      "cancel": "Cancel"
+    },
+    "reactivateConfirm": {
+      "title": "Reactivate this account?",
+      "body": "{name} will regain full access to the platform.",
+      "confirm": "Reactivate",
+      "cancel": "Cancel"
+    }
+  },
+  "toasts": {
+    "suspended": "Account suspended",
+    "reactivated": "Account reactivated",
+    "loadFailed": "Could not load users. Refresh to try again."
+  }
+}

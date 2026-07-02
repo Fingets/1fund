@@ -28,6 +28,10 @@ import enSupporterProjectDetail from "./en/supporter-project-detail.json";
 import enSupporterRewards from "./en/supporter-rewards.json";
 import enSupporterMisc from "./en/supporter-misc.json";
 import enPublicCampaign from "./en/public-campaign.json";
+import enAdminShell from "./en/admin-shell.json";
+import enAdminDashboard from "./en/admin-dashboard.json";
+import enAdminUsers from "./en/admin-users.json";
+import enAdminKyc from "./en/admin-kyc.json";
 
 import uzCommon from "./uz/common.json";
 import uzLanding from "./uz/landing.json";
@@ -46,6 +50,10 @@ import uzSupporterProjectDetail from "./uz/supporter-project-detail.json";
 import uzSupporterRewards from "./uz/supporter-rewards.json";
 import uzSupporterMisc from "./uz/supporter-misc.json";
 import uzPublicCampaign from "./uz/public-campaign.json";
+import uzAdminShell from "./uz/admin-shell.json";
+import uzAdminDashboard from "./uz/admin-dashboard.json";
+import uzAdminUsers from "./uz/admin-users.json";
+import uzAdminKyc from "./uz/admin-kyc.json";
 
 import ruCommon from "./ru/common.json";
 import ruLanding from "./ru/landing.json";
@@ -64,6 +72,10 @@ import ruSupporterProjectDetail from "./ru/supporter-project-detail.json";
 import ruSupporterRewards from "./ru/supporter-rewards.json";
 import ruSupporterMisc from "./ru/supporter-misc.json";
 import ruPublicCampaign from "./ru/public-campaign.json";
+import ruAdminShell from "./ru/admin-shell.json";
+import ruAdminDashboard from "./ru/admin-dashboard.json";
+import ruAdminUsers from "./ru/admin-users.json";
+import ruAdminKyc from "./ru/admin-kyc.json";
 
 export const LOCALES = ["en", "uz", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
@@ -100,6 +112,10 @@ function buildCatalog(fragments: {
   supporterRewards: Messages;
   supporterMisc: Messages;
   publicCampaign: Messages;
+  adminShell: Messages;
+  adminDashboard: Messages;
+  adminUsers: Messages;
+  adminKyc: Messages;
 }): Messages {
   return { ...fragments };
 }
@@ -122,6 +138,10 @@ const en = buildCatalog({
   supporterRewards: enSupporterRewards,
   supporterMisc: enSupporterMisc,
   publicCampaign: enPublicCampaign,
+  adminShell: enAdminShell,
+  adminDashboard: enAdminDashboard,
+  adminUsers: enAdminUsers,
+  adminKyc: enAdminKyc,
 });
 
 const uz = buildCatalog({
@@ -142,6 +162,10 @@ const uz = buildCatalog({
   supporterRewards: uzSupporterRewards,
   supporterMisc: uzSupporterMisc,
   publicCampaign: uzPublicCampaign,
+  adminShell: uzAdminShell,
+  adminDashboard: uzAdminDashboard,
+  adminUsers: uzAdminUsers,
+  adminKyc: uzAdminKyc,
 });
 
 const ru = buildCatalog({
@@ -162,6 +186,10 @@ const ru = buildCatalog({
   supporterRewards: ruSupporterRewards,
   supporterMisc: ruSupporterMisc,
   publicCampaign: ruPublicCampaign,
+  adminShell: ruAdminShell,
+  adminDashboard: ruAdminDashboard,
+  adminUsers: ruAdminUsers,
+  adminKyc: ruAdminKyc,
 });
 
 function isPlainObject(value: unknown): value is Messages {

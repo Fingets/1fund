@@ -1,0 +1,42 @@
+{
+  "title": "Обзор платформы",
+  "subtitle": "Всё, что происходит на 1fund, с первого взгляда",
+  "loadError": "Не удалось загрузить статистику платформы. Обновите страницу, чтобы попробовать снова.",
+  "kpis": {
+    "totalRaised": "Всего собрано",
+    "pledges": "Взносы",
+    "users": "Пользователи",
+    "activeCampaigns": "Активные кампании",
+    "kycPending": "KYC в ожидании",
+    "raised30d": "Собрано (30 дней)"
+  },
+  "pledgesTrend": {
+    "title": "Объём взносов",
+    "subtitle": "Суммы взносов по дням за последние 14 дней",
+    "datasetLabel": "Внесено"
+  },
+  "statusBreakdown": {
+    "title": "Кампании по статусам",
+    "subtitle": "{total, plural, =1 {всего # кампания} few {всего # кампании} many {всего # кампаний} other {всего # кампании}}",
+    "labels": {
+      "draft": "Черновик",
+      "submitted": "На проверке",
+      "active": "Активна",
+      "successful": "Успешна",
+      "ended": "Завершена",
+      "cancelled": "Отменена"
+    },
+    "founders": "{count, plural, =1 {# основатель} few {# основателя} many {# основателей} other {# основателя}}",
+    "supporters": "{count, plural, =1 {# сторонник} few {# сторонника} many {# сторонников} other {# сторонника}}",
+    "newUsers30d": "{count} новых за 30 дней",
+    "suspended": "{count} заблокировано"
+  },
+  "recentActivity": {
+    "pledgesTitle": "Последние взносы",
+    "pledgesEmpty": "Взносов пока нет",
+    "pledgeLine": "{backer} внёс {amount}",
+    "campaignsTitle": "Последние кампании",
+    "campaignsEmpty": "Кампаний пока нет",
+    "byOwner": "основатель: {owner}"
+  }
+}

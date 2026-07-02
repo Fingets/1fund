@@ -9,6 +9,12 @@ export function getNotificationIcon(type: NotificationType | string): string {
       return "check";
     case "project_update":
       return "products";
+    case "kyc_update":
+      return "check";
+    case "campaign_status":
+      return "products";
+    case "announcement":
+      return "bell";
     default:
       return "bell";
   }
@@ -22,6 +28,12 @@ export function getNotificationColor(type: NotificationType | string): string {
     case "investment_confirmed":
       return "bg-green-500/10 text-green-600";
     case "project_update":
+      return "bg-[var(--accent)]/10 text-accent";
+    case "kyc_update":
+      return "bg-green-500/10 text-green-600";
+    case "campaign_status":
+      return "bg-[var(--accent)]/10 text-accent";
+    case "announcement":
       return "bg-[var(--accent)]/10 text-accent";
     default:
       return "bg-[var(--accent)]/10 text-accent";

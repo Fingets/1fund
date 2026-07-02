@@ -1,0 +1,77 @@
+{
+  "title": "Очередь проверки KYC",
+  "subtitle": "Проверяйте запросы на подтверждение личности по всей платформе",
+  "tabs": {
+    "pending": "На проверке",
+    "verified": "Подтверждённые",
+    "rejected": "Отклонённые"
+  },
+  "table": {
+    "user": "Пользователь",
+    "role": "Роль",
+    "submitted": "Подано",
+    "flags": "Проверки",
+    "status": "Статус",
+    "reason": "Причина"
+  },
+  "flags": {
+    "documents": "Документы",
+    "identity": "Личность",
+    "address": "Адрес"
+  },
+  "status": {
+    "pending": "На проверке",
+    "verified": "Подтверждено",
+    "rejected": "Отклонено"
+  },
+  "roles": {
+    "founder": "Основатель",
+    "supporter": "Сторонник",
+    "admin": "Админ"
+  },
+  "drawer": {
+    "title": "Проверка KYC",
+    "applicant": "Заявитель",
+    "memberSince": "На платформе с {date}",
+    "submission": "Заявка",
+    "submittedAt": "Подано",
+    "checklist": "Список проверок",
+    "checklistItems": {
+      "documentsSubmitted": "Документы поданы",
+      "identityVerified": "Личность подтверждена",
+      "addressVerified": "Адрес подтверждён"
+    },
+    "statusHeading": "Текущий статус",
+    "verifiedOn": "Подтверждено {date}",
+    "reason": "Причина отклонения"
+  },
+  "actions": {
+    "review": "Просмотреть",
+    "approve": "Одобрить",
+    "reject": "Отклонить…"
+  },
+  "approveConfirm": {
+    "title": "Одобрить верификацию?",
+    "body": "Личность и адрес пользователя {name} будут отмечены как подтверждённые. Он сразу сможет поддерживать кампании.",
+    "confirm": "Одобрить",
+    "cancel": "Отмена"
+  },
+  "rejectModal": {
+    "title": "Отклонить запрос",
+    "label": "Причина",
+    "placeholder": "Объясните, почему запрос отклоняется…",
+    "validation": "Укажите причину отклонения.",
+    "confirm": "Отклонить",
+    "cancel": "Отмена"
+  },
+  "toasts": {
+    "approvedToast": "Запрос KYC одобрен",
+    "rejectedToast": "Запрос KYC отклонён",
+    "loadFailed": "Не удалось загрузить очередь KYC. Обновите страницу."
+  },
+  "empty": {
+    "pending": "Нет запросов на проверке",
+    "verified": "Пока нет подтверждённых пользователей",
+    "rejected": "Нет отклонённых запросов"
+  }
+}

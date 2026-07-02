@@ -22,6 +22,7 @@ type CampaignRow = {
   funding_goal: number;
   deadline: string;
   thumbnail_url: string | null;
+  video_url: string | null;
   tags: unknown;
 };
 
@@ -47,7 +48,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
       const { data: campaignData } = await supabase
         .from("campaigns")
         .select(
-          "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, tags",
+          "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags",
         )
         .eq("owner_id", user.id)
         .order("created_at", { ascending: false });
@@ -78,6 +79,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
           fundingGoal: Number(c.funding_goal),
           fundsRaised: Number(stats?.funds_raised ?? 0),
           images: c.thumbnail_url ? [c.thumbnail_url] : [],
+          videoURL: c.video_url ?? undefined,
           category: c.category ?? undefined,
           tags: Array.isArray(c.tags) ? (c.tags as string[]) : [],
           campaignEndDate: c.deadline,

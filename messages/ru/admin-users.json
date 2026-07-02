@@ -1,0 +1,94 @@
+{
+  "title": "Пользователи",
+  "subtitle": "Ищите, проверяйте и модерируйте все аккаунты платформы",
+  "filters": {
+    "searchPlaceholder": "Поиск по имени или имени пользователя",
+    "roleLabel": "Роль",
+    "statusLabel": "Статус",
+    "roleOptions": {
+      "all": "Все роли",
+      "founder": "Основатель",
+      "supporter": "Сторонник",
+      "admin": "Администратор"
+    },
+    "statusOptions": {
+      "all": "Все статусы",
+      "active": "Активен",
+      "suspended": "Заблокирован"
+    }
+  },
+  "table": {
+    "headers": {
+      "user": "Пользователь",
+      "email": "Email",
+      "role": "Роль",
+      "status": "Статус",
+      "verified": "Подтверждён",
+      "joined": "Регистрация"
+    }
+  },
+  "roles": {
+    "founder": "Основатель",
+    "supporter": "Сторонник",
+    "admin": "Администратор"
+  },
+  "statuses": {
+    "active": "Активен",
+    "suspended": "Заблокирован"
+  },
+  "empty": {
+    "title": "Пользователи не найдены",
+    "description": "Попробуйте другой запрос или сбросьте фильтры."
+  },
+  "drawer": {
+    "title": "Данные пользователя",
+    "contactSection": "Контакты",
+    "aboutSection": "О пользователе",
+    "activitySection": "Активность",
+    "kycSection": "KYC-проверка",
+    "email": "Email",
+    "phone": "Телефон",
+    "location": "Местоположение",
+    "website": "Веб-сайт",
+    "joined": "Дата регистрации",
+    "campaignsOwned": "Создано кампаний",
+    "pledgesMade": "Сделано взносов"
+  },
+  "kyc": {
+    "statusLabel": "Статус",
+    "documentsSubmitted": "Документы поданы",
+    "submittedAt": "Подано",
+    "verifiedAt": "Подтверждено",
+    "rejectedReason": "Причина отказа",
+    "yes": "Да",
+    "no": "Нет",
+    "statuses": {
+      "pending": "В ожидании",
+      "verified": "Подтверждено",
+      "rejected": "Отклонено",
+      "notSubmitted": "Не подано"
+    }
+  },
+  "actions": {
+    "viewDetails": "Подробнее",
+    "suspend": "Заблокировать",
+    "reactivate": "Разблокировать",
+    "suspendConfirm": {
+      "title": "Заблокировать этот аккаунт?",
+      "body": "{name} не сможет входить в систему и пользоваться платформой, пока аккаунт не будет разблокирован.",
+      "confirm": "Заблокировать",
+      "cancel": "Отмена"
+    },
+    "reactivateConfirm": {
+      "title": "Разблокировать этот аккаунт?",
+      "body": "{name} снова получит полный доступ к платформе.",
+      "confirm": "Разблокировать",
+      "cancel": "Отмена"
+    }
+  },
+  "toasts": {
+    "suspended": "Аккаунт заблокирован",
+    "reactivated": "Аккаунт разблокирован",
+    "loadFailed": "Не удалось загрузить пользователей. Обновите страницу, чтобы попробовать снова."
+  }
+}

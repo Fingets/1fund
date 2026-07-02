@@ -14,26 +14,39 @@ const slugify = (s: string) =>
  * Create a campaign (E2.3 — the founder's first real write).
  *
  * Inserts the campaign owned by the logged-in founder plus its reward tiers,
- * milestones, and team members. The MVP auto-publishes (status 'active'), so
- * the campaign is immediately browsable and backable; there is no admin review
- * step yet. RLS (campaigns_write / tiers_write / …) permits these inserts
- * because owner_id = auth.uid().
+ * milestones, and team members. RLS (campaigns_write / tiers_write / …)
+ * permits these inserts because owner_id = auth.uid().
  *
- * Returns the new campaign's slug (used to route to its public page). On a
- * child-row failure the just-created campaign is best-effort deleted so we
- * don't leave a campaign with no reward tiers behind (there is no transaction
- * across the supabase-js calls).
+ * Review gate (A3): when platform_settings.review_gate_enabled is on, the
+ * campaign is created as 'submitted' and only goes live after an admin
+ * approves it from the moderation queue; when off, it publishes immediately
+ * as 'active' (the original MVP behavior). A DB trigger enforces the same
+ * rule server-side, so this read is UX, not security.
+ *
+ * Returns the new campaign's slug + the status it was created with (the
+ * success modal words the two outcomes differently). On a child-row failure
+ * the just-created campaign is best-effort deleted so we don't leave a
+ * campaign with no reward tiers behind (there is no transaction across the
+ * supabase-js calls).
  */
 export async function createCampaign(
   formData: CreateProjectFormData,
   milestones: Milestone[],
-): Promise<{ slug: string }> {
+): Promise<{ slug: string; status: "active" | "submitted" }> {
   const supabase = createClient();
 
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Not authenticated");
+
+  const { data: gateRow } = await supabase
+    .from("platform_settings")
+    .select("value")
+    .eq("key", "review_gate_enabled")
+    .maybeSingle();
+  const status: "active" | "submitted" =
+    gateRow?.value === true ? "submitted" : "active";
 
   // Unique slug: fall back to a short suffix if the base is already taken.
   const base = slugify(formData.name) || "campaign";
@@ -56,7 +69,7 @@ export async function createCampaign(
       funding_type: "reward",
       funding_goal: Number(formData.fundingGoal),
       deadline: `${formData.campaignDeadline}T00:00:00Z`,
-      status: "active",
+      status,
       video_url: formData.videoURL || null,
       image_urls: formData.images,
       tags: formData.tags,

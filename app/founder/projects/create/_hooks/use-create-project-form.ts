@@ -21,6 +21,13 @@ import {
   tierFromDraft,
 } from "../../_utils/reward-tiers";
 import { createCampaign } from "@/services/campaign-service";
+import {
+  MAX_VIDEO_MB,
+  deleteCampaignVideo,
+  uploadCampaignVideo,
+  validateVideoFile,
+} from "@/services/campaign-video-service";
+import { getVideoEmbedURL } from "@/utils/video-embed";
 
 const initialFormData: CreateProjectFormData = {
   name: "",
@@ -72,6 +79,7 @@ export function useCreateProjectForm() {
   });
   const [newTier, setNewTier] = useState<RewardTierDraft>(emptyTierDraft);
   const [editingTierId, setEditingTierId] = useState<string | null>(null);
+  const [videoFile, setVideoFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
 
   const handleInputChange = (field: string, value: string | number) => {
@@ -142,6 +150,25 @@ export function useCreateProjectForm() {
   const handleImageUpload = () => {
     toast.info(t("imageUploadSimulated"));
   };
+
+  const handleVideoFileChange = (file: File | null) => {
+    if (!file) {
+      setVideoFile(null);
+      return;
+    }
+    const error = validateVideoFile(file);
+    if (error) {
+      toast.error(t(error, { limit: MAX_VIDEO_MB }));
+      return;
+    }
+    setVideoFile(file);
+  };
+
+  /** A picked file wins; otherwise a non-empty link must be renderable. */
+  const isVideoLinkValid = () =>
+    videoFile !== null ||
+    !formData.videoURL.trim() ||
+    getVideoEmbedURL(formData.videoURL.trim()) !== null;
 
   const saveTier = () => {
     const result = tierFromDraft(newTier);
@@ -240,6 +267,10 @@ export function useCreateProjectForm() {
   };
 
   const handleNext = () => {
+    if (currentStep === 2 && !isVideoLinkValid()) {
+      toast.error(t("invalidVideoUrl"));
+      return;
+    }
     if (validateStep(currentStep)) {
       setCurrentStep((prev) => Math.min(prev + 1, 6));
     } else {
@@ -261,12 +292,31 @@ export function useCreateProjectForm() {
       return;
     }
 
+    if (!isVideoLinkValid()) {
+      toast.error(t("invalidVideoUrl"));
+      return;
+    }
+
     setLoading(true);
+    let uploadedURL: string | null = null;
     try {
+      // An uploaded file takes precedence over a pasted link: upload it first
+      // and persist its public URL as the campaign's video_url.
+      let videoURL = formData.videoURL.trim();
+      if (videoFile) {
+        try {
+          videoURL = uploadedURL = await uploadCampaignVideo(videoFile);
+        } catch {
+          toast.error(t("videoUploadFailed"));
+          return;
+        }
+      }
       // Real write: insert the campaign + tiers/milestones/team into Supabase.
-      await createCampaign(formData, milestones);
+      await createCampaign({ ...formData, videoURL }, milestones);
       setShowSuccessModal(true);
     } catch {
+      // Don't leave this attempt's upload orphaned in the bucket.
+      if (uploadedURL) void deleteCampaignVideo(uploadedURL);
       toast.error(t("createFailed"));
     } finally {
       setLoading(false);
@@ -295,8 +345,10 @@ export function useCreateProjectForm() {
     newTier,
     setNewTier,
     editingTierId,
+    videoFile,
     loading,
     handleInputChange,
+    handleVideoFileChange,
     addTeamMember,
     removeTeamMember,
     addMilestone,
