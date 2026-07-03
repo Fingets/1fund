@@ -33,6 +33,10 @@ export async function getPublicCampaign(slug: string) {
     .from("campaigns")
     .select(CAMPAIGN_SELECT)
     .eq("slug", slug)
+    // The public, shareable page never renders pre-live states (draft /
+    // submitted under the review gate) or taken-down campaigns. The founder
+    // preview route uses the supporter resolver, not this one.
+    .in("status", ["active", "successful", "ended"])
     .maybeSingle();
   if (!campaign) return null;
 

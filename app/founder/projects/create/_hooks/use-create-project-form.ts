@@ -60,6 +60,9 @@ export function useCreateProjectForm() {
   const tTierValidation = useTranslations("founderProjects.tierValidation");
   const [currentStep, setCurrentStep] = useState(1);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [createdStatus, setCreatedStatus] = useState<
+    "active" | "submitted" | null
+  >(null);
   const [formData, setFormData] =
     useState<CreateProjectFormData>(initialFormData);
   const [newTeamMember, setNewTeamMember] = useState<TeamMember>({
@@ -312,7 +315,13 @@ export function useCreateProjectForm() {
         }
       }
       // Real write: insert the campaign + tiers/milestones/team into Supabase.
-      await createCampaign({ ...formData, videoURL }, milestones);
+      const { status } = await createCampaign(
+        { ...formData, videoURL },
+        milestones,
+      );
+      // 'submitted' when the review gate is on — the success modal words the
+      // in-review outcome differently from instant publish.
+      setCreatedStatus(status);
       setShowSuccessModal(true);
     } catch {
       // Don't leave this attempt's upload orphaned in the bucket.
@@ -335,6 +344,7 @@ export function useCreateProjectForm() {
   return {
     currentStep,
     showSuccessModal,
+    createdStatus,
     formData,
     minCampaignDeadline: getMinCampaignDeadline(),
     newTeamMember,

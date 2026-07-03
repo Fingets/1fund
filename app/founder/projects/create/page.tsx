@@ -52,6 +52,7 @@ export default function CreateProjectPage() {
   const {
     currentStep,
     showSuccessModal,
+    createdStatus,
     formData,
     minCampaignDeadline,
     newTeamMember,
@@ -835,18 +836,38 @@ export default function CreateProjectPage() {
         onConfirm={handleSuccessConfirm}
         title={t("successModal.title")}
         description={
-          <div className="space-y-3">
-            <p>{t("successModal.intro")}</p>
-            <div className="p-3 rounded-lg bg-background border border-border">
-              <p className="text-sm font-medium text-foreground mb-1">
-                {t("successModal.noticeTitle")}
-              </p>
+          // The review gate decides the outcome copy: in-review vs live now.
+          createdStatus === "submitted" ? (
+            <div className="space-y-3">
+              <p>{t("successModal.reviewIntro")}</p>
+              <div className="p-3 rounded-lg bg-background border border-border">
+                <p className="text-sm font-medium text-foreground mb-1">
+                  {t("successModal.reviewNoticeTitle")}
+                </p>
+                <p className="text-sm text-muted">
+                  {t("successModal.reviewNoticeBody")}
+                </p>
+              </div>
               <p className="text-sm text-muted">
-                {t("successModal.noticeBody")}
+                {t("successModal.reviewStatusHint")}
               </p>
             </div>
-            <p className="text-sm text-muted">{t("successModal.statusHint")}</p>
-          </div>
+          ) : (
+            <div className="space-y-3">
+              <p>{t("successModal.intro")}</p>
+              <div className="p-3 rounded-lg bg-background border border-border">
+                <p className="text-sm font-medium text-foreground mb-1">
+                  {t("successModal.noticeTitle")}
+                </p>
+                <p className="text-sm text-muted">
+                  {t("successModal.noticeBody")}
+                </p>
+              </div>
+              <p className="text-sm text-muted">
+                {t("successModal.statusHint")}
+              </p>
+            </div>
+          )
         }
         confirmText={t("successModal.confirm")}
         cancelText={t("successModal.cancel")}

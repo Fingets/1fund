@@ -7,11 +7,14 @@
   "statusFilter": {
     "all": "All",
     "active": "Active",
+    "submitted": "In review",
     "successful": "Successful",
     "ended": "Ended",
     "draft": "Draft"
   },
   "card": {
+    "inReview": "In review",
+    "takenDown": "Taken down",
     "fundingProgress": "Funding Progress",
     "raised": "{amount} raised",
     "goal": "Goal: {amount}",
@@ -237,6 +240,10 @@
       "noticeTitle": "✅ Your campaign is live",
       "noticeBody": "Your campaign is published — it now appears in the supporter browse and on its own public page, ready to collect pledges. You can post updates and edit the details any time from My Projects.",
       "statusHint": "Find it any time in My Projects, and share its public page to start collecting pledges.",
+      "reviewIntro": "Your campaign has been submitted! We’ve saved your campaign details and reward tiers.",
+      "reviewNoticeTitle": "🕒 Your campaign is in review",
+      "reviewNoticeBody": "Our team reviews every new campaign before it goes live. You’ll get a notification as soon as it’s approved — then it appears in the supporter browse, ready to collect pledges.",
+      "reviewStatusHint": "Track its review status any time in My Projects.",
       "confirm": "View Projects",
       "cancel": "Close"
     },

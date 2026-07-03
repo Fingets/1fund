@@ -134,7 +134,7 @@ export async function createCampaign(
     throw childError;
   }
 
-  return { slug: campaign.slug };
+  return { slug: campaign.slug, status };
 }
 
 /**

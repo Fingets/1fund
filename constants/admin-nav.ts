@@ -15,6 +15,15 @@ export const ADMIN_NAV_GROUPS = [
       { labelKey: "kyc", href: "/admin/kyc" },
     ],
   },
+  {
+    titleKey: "content",
+    items: [
+      { labelKey: "campaigns", href: "/admin/campaigns" },
+      { labelKey: "testimonials", href: "/admin/testimonials" },
+    ],
+  },
 ];
 
-export const ADMIN_NAV_SECONDARY: { labelKey: string; href: string }[] = [];
+export const ADMIN_NAV_SECONDARY: { labelKey: string; href: string }[] = [
+  { labelKey: "settings", href: "/admin/settings" },
+];

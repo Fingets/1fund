@@ -47,6 +47,20 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               {project.name}
             </h3>
 
+            {/* Pre-live states are stored, not derived (review gate — A3) */}
+            {project.storedStatus === "submitted" && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-muted">
+                <Icon name="clock" size={12} />
+                {t("inReview")}
+              </span>
+            )}
+            {project.storedStatus === "cancelled" && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-red-600">
+                <Icon name="alert-circle" size={12} />
+                {t("takenDown")}
+              </span>
+            )}
+
             {project.tags && project.tags.length > 0 && (
               <div className="flex items-center gap-2 flex-wrap mt-2">
                 {project.tags.slice(0, 3).map((tag, index) => (

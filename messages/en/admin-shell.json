@@ -3,12 +3,16 @@
     "adminBadge": "Admin",
     "groups": {
       "platform": "Platform",
-      "people": "People"
+      "people": "People",
+      "content": "Content"
     },
     "nav": {
       "overview": "Overview",
       "users": "Users",
-      "kyc": "KYC review"
+      "kyc": "KYC review",
+      "campaigns": "Campaigns",
+      "testimonials": "Testimonials",
+      "settings": "Settings"
     },
     "logout": "Logout"
   },

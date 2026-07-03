@@ -22,6 +22,7 @@ export function StatusFilter({
   const statuses = [
     { value: "all", labelKey: "all" },
     { value: "active", labelKey: "active" },
+    { value: "submitted", labelKey: "submitted" },
     { value: "successful", labelKey: "successful" },
     { value: "ended", labelKey: "ended" },
     { value: "draft", labelKey: "draft" },

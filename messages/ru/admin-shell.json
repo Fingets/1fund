@@ -3,12 +3,16 @@
     "adminBadge": "Админ",
     "groups": {
       "platform": "Платформа",
-      "people": "Пользователи"
+      "people": "Пользователи",
+      "content": "Контент"
     },
     "nav": {
       "overview": "Обзор",
       "users": "Пользователи",
-      "kyc": "Проверка KYC"
+      "kyc": "Проверка KYC",
+      "campaigns": "Кампании",
+      "testimonials": "Отзывы",
+      "settings": "Настройки"
     },
     "logout": "Выйти"
   },

@@ -11,7 +11,14 @@ export default function AdminLayout({
   const pathname = usePathname();
 
   // List of known protected routes that should use the shell
-  const protectedRoutes = ["/admin/dashboard", "/admin/users", "/admin/kyc"];
+  const protectedRoutes = [
+    "/admin/dashboard",
+    "/admin/users",
+    "/admin/kyc",
+    "/admin/campaigns",
+    "/admin/testimonials",
+    "/admin/settings",
+  ];
 
   // Check if current path is a protected route or starts with a protected route
   const isProtectedRoute = protectedRoutes.some(

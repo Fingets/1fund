@@ -12,6 +12,14 @@ function getDaysLeft(endDate?: string): number {
 }
 
 function getCampaignStatus(project: Project): string {
+  // Pre-live lifecycle states are stored, not derived (review gate — A3).
+  if (
+    project.storedStatus === "submitted" ||
+    project.storedStatus === "draft" ||
+    project.storedStatus === "cancelled"
+  ) {
+    return project.storedStatus;
+  }
   const progress =
     project.fundingGoal > 0
       ? (project.fundsRaised / project.fundingGoal) * 100

@@ -24,6 +24,7 @@ type CampaignRow = {
   thumbnail_url: string | null;
   video_url: string | null;
   tags: unknown;
+  status: string;
 };
 
 /**
@@ -48,7 +49,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
       const { data: campaignData } = await supabase
         .from("campaigns")
         .select(
-          "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags",
+          "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags, status",
         )
         .eq("owner_id", user.id)
         .order("created_at", { ascending: false });
@@ -84,6 +85,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
           tags: Array.isArray(c.tags) ? (c.tags as string[]) : [],
           campaignEndDate: c.deadline,
           backersCount: Number(stats?.backers_count ?? 0),
+          storedStatus: c.status,
         };
       });
 

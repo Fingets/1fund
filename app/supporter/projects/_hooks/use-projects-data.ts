@@ -82,6 +82,9 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
           .select(
             "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags, owner:profiles!campaigns_owner_id_fkey(name), reward_tiers(amount_uzs, quantity_limit, slots_taken)",
           )
+          // Pre-live lifecycle states (draft / submitted under the review
+          // gate / cancelled takedowns) must never appear in browse.
+          .in("status", ["active", "successful", "ended"])
           .order("created_at", { ascending: false }),
         supabase
           .from("campaign_stats")

@@ -32,6 +32,12 @@ export interface Project {
   vision?: string;
   problem?: string;
   solution?: string;
+  /**
+   * Stored lifecycle status (campaigns.status). Display state stays derived
+   * (active/successful/ended) — this is only consulted for the pre-live
+   * states the review gate introduced (submitted/draft/cancelled).
+   */
+  storedStatus?: string;
 }
 
 export interface TeamMember {

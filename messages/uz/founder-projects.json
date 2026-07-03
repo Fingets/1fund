@@ -7,11 +7,14 @@
   "statusFilter": {
     "all": "Barchasi",
     "active": "Faol",
+    "submitted": "Koʻrib chiqilmoqda",
     "successful": "Muvaffaqiyatli",
     "ended": "Yakunlangan",
     "draft": "Qoralama"
   },
   "card": {
+    "inReview": "Koʻrib chiqilmoqda",
+    "takenDown": "Olib tashlangan",
     "fundingProgress": "Mablagʻ yigʻish jarayoni",
     "raised": "{amount} yigʻildi",
     "goal": "Maqsad: {amount}",
@@ -237,6 +240,10 @@
       "noticeTitle": "✅ Kampaniyangiz faol",
       "noticeBody": "Kampaniyangiz e’lon qilindi — u endi homiylar katalogida va oʻzining ommaviy sahifasida koʻrinadi hamda homiylik yigʻishga tayyor. Ma’lumotlarni istalgan vaqtda «Mening loyihalarim» boʻlimidan tahrirlashingiz mumkin.",
       "statusHint": "Uni istalgan vaqtda «Mening loyihalarim» boʻlimidan topasiz va homiylik yigʻishni boshlash uchun ommaviy sahifasini ulashing.",
+      "reviewIntro": "Kampaniyangiz yuborildi! Kampaniya ma’lumotlari va mukofot darajalaringizni saqladik.",
+      "reviewNoticeTitle": "🕒 Kampaniyangiz koʻrib chiqilmoqda",
+      "reviewNoticeBody": "Jamoamiz har bir yangi kampaniyani e’lon qilinishidan oldin koʻrib chiqadi. Tasdiqlanishi bilanoq bildirishnoma olasiz — soʻng u homiylar katalogida paydo boʻladi va homiylik yigʻishga tayyor boʻladi.",
+      "reviewStatusHint": "Koʻrib chiqish holatini istalgan vaqtda «Mening loyihalarim» boʻlimidan kuzatishingiz mumkin.",
       "confirm": "Loyihalarni koʻrish",
       "cancel": "Yopish"
     },

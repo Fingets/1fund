@@ -3,12 +3,16 @@
     "adminBadge": "Admin",
     "groups": {
       "platform": "Platforma",
-      "people": "Foydalanuvchilar"
+      "people": "Foydalanuvchilar",
+      "content": "Kontent"
     },
     "nav": {
       "overview": "Umumiy koʻrinish",
       "users": "Foydalanuvchilar",
-      "kyc": "KYC tekshiruvi"
+      "kyc": "KYC tekshiruvi",
+      "campaigns": "Kampaniyalar",
+      "testimonials": "Fikr-mulohazalar",
+      "settings": "Sozlamalar"
     },
     "logout": "Chiqish"
   },
