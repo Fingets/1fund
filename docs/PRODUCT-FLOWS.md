@@ -1,7 +1,7 @@
 # 1fund — How the Product Works (Supporter & Founder Flows)
 
-*A plain-language walkthrough of the whole product, written for a non-technical audience.*
-*Last updated: 15 June 2026*
+_A plain-language walkthrough of the whole product, written for a non-technical audience._
+_Last updated: 15 June 2026_
 
 ---
 
@@ -9,7 +9,7 @@
 
 **1fund is a reward-based crowdfunding platform for Uzbekistan.** Creators ("founders")
 post a project with a funding goal and a deadline. Backers ("supporters") pledge money in
-exchange for **rewards** (e.g. early-bird product, special edition) — *not* shares or equity.
+exchange for **rewards** (e.g. early-bird product, special edition) — _not_ shares or equity.
 It is **all-or-nothing**: if the project reaches its goal by the deadline, the founder gets the
 money (minus a platform fee) and delivers the rewards; if it falls short, **every supporter is
 refunded in full** and nobody is charged. Everything runs in **Uzbek so'm (UZS)**, the app is
@@ -22,15 +22,15 @@ founders and supporters**.
 
 These are the product "laws" that shape every screen and flow.
 
-| Rule | What it means |
-|------|----------------|
-| **All-or-nothing funding** | A pledge only turns into a real payment if the project hits 100% of its goal by the deadline. Miss the goal → automatic 100% refund to everyone. |
-| **Reward-based (no equity)** | Supporters back a project to receive a *reward*, like a pre-order. They never receive ownership, shares, or profit. |
-| **Platform fee: 7%** | When a project succeeds, 1fund keeps **7%** of the money raised; the founder receives the rest. No success, no fee. |
-| **Supporter processing fee: 2%** | Supporters pay a small **2%** payment-processing fee on their pledge. |
-| **Currency: UZS** | All real amounts are in so'm. Supporters can *optionally* flip a toggle to see an approximate USD value (marked "≈") — it's display-only and never changes the actual amount. |
-| **Identity check (KYC)** | Users can submit ID documents to get "verified." Approval is done by the 1fund team — users can never mark themselves verified. |
-| **Three languages** | The entire interface can switch between English, Uzbek, and Russian. Project content (names, descriptions) stays in whatever language the creator wrote it in. |
+| Rule                             | What it means                                                                                                                                                                 |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **All-or-nothing funding**       | A pledge only turns into a real payment if the project hits 100% of its goal by the deadline. Miss the goal → automatic 100% refund to everyone.                              |
+| **Reward-based (no equity)**     | Supporters back a project to receive a _reward_, like a pre-order. They never receive ownership, shares, or profit.                                                           |
+| **Platform fee: 7%**             | When a project succeeds, 1fund keeps **7%** of the money raised; the founder receives the rest. No success, no fee.                                                           |
+| **Supporter processing fee: 2%** | Supporters pay a small **2%** payment-processing fee on their pledge.                                                                                                         |
+| **Currency: UZS**                | All real amounts are in so'm. Supporters can _optionally_ flip a toggle to see an approximate USD value (marked "≈") — it's display-only and never changes the actual amount. |
+| **Identity check (KYC)**         | Users can submit ID documents to get "verified." Approval is done by the 1fund team — users can never mark themselves verified.                                               |
+| **Three languages**              | The entire interface can switch between English, Uzbek, and Russian. Project content (names, descriptions) stays in whatever language the creator wrote it in.                |
 
 > **Heads-up for planning:** the public copy (Terms, landing page, payout screen) all say
 > **7%**. There is one internal database setting still defaulting to 5% — a known cleanup item
@@ -139,22 +139,22 @@ Sign up (as Founder) → Dashboard → "Create Project" wizard (6 steps) → Cam
 
 1. **Signs up as a Founder** (same sign-up screen, "Creator" tab) and lands on the **Founder
    Dashboard**: total projects, total funds raised, active campaigns, total supporters, a
-   funding-over-time chart, and a feed of recent pledges. Big shortcuts to *Create Project*,
-   *Manage Projects*, and *View Analytics*.
+   funding-over-time chart, and a feed of recent pledges. Big shortcuts to _Create Project_,
+   _Manage Projects_, and _View Analytics_.
 
 2. **Creates a project** through a **6-step wizard**:
    1. **Basics** — project name, short description, full description, tags.
    2. **Media** — optional video link and images.
    3. **Team** — optional team members (name, role, photo, social links).
    4. **Funding setup** — funding goal (UZS), deadline, and category. The form reminds them:
-      *"If the goal isn't reached by this date, all supporters are refunded in full."*
+      _"If the goal isn't reached by this date, all supporters are refunded in full."_
    5. **Milestones** — optional roadmap milestones.
    6. **Reward tiers** — **at least one is required**: tier name, pledge amount, what the backer
       gets, estimated delivery, and an optional quantity limit (e.g. "only 50 available").
 
    On submit, a success pop-up confirms the campaign is **live immediately** and appears in the
-   supporter browse list. *(Today there is no separate admin-approval step — projects publish
-   right away. A review gate is planned.)*
+   supporter browse list. _(Today there is no separate admin-approval step — projects publish
+   right away. A review gate is planned.)_
 
 3. **Sees the project in "My Projects."** A grid of all their campaigns, filterable by status
    (All / Active / Successful / Ended / Draft), each with its progress, funds raised, supporter
@@ -163,7 +163,7 @@ Sign up (as Founder) → Dashboard → "Create Project" wizard (6 steps) → Cam
 4. **Manages a live campaign** from its detail page, organized into tabs:
    - **Overview** — the project's problem/solution and a **timeline of updates** they've posted.
    - **Post Update** — a button to publish progress news; it instantly reaches every backer and
-     the public page. *(The creator agreement asks for at least one update per month.)*
+     the public page. _(The creator agreement asks for at least one update per month.)_
    - **Rewards** — add, edit, or remove reward tiers and see how many slots are left. (Safeguard:
      they can't reduce a tier's quantity below what's already been claimed.)
    - **Analytics** — live charts: funding over time, supporters over time, and which reward
@@ -190,23 +190,24 @@ profile, settings (security, verification, payment, preferences), and notificati
 
 ## 6. Features both sides share
 
-| Feature | Supporter use | Founder use |
-|---------|---------------|-------------|
-| **Telegram groups** | Join a reward's group to reach the creator. | Coordinate reward delivery with backers. |
-| **Notifications** | Pledge confirmations and new updates. | New pledges and project events. |
-| **Profile & KYC** | Edit details; submit ID for verification. | Edit public profile; submit ID for verification. |
-| **Settings** | Password, language, currency, email preferences. | Password, security, payment, preferences. |
-| **Languages** | Switch EN / UZ / RU at any time. | Switch EN / UZ / RU at any time. |
+| Feature             | Supporter use                                    | Founder use                                      |
+| ------------------- | ------------------------------------------------ | ------------------------------------------------ |
+| **Telegram groups** | Join a reward's group to reach the creator.      | Coordinate reward delivery with backers.         |
+| **Notifications**   | Pledge confirmations and new updates.            | New pledges and project events.                  |
+| **Profile & KYC**   | Edit details; submit ID for verification.        | Edit public profile; submit ID for verification. |
+| **Settings**        | Password, language, currency, email preferences. | Password, security, payment, preferences.        |
+| **Languages**       | Switch EN / UZ / RU at any time.                 | Switch EN / UZ / RU at any time.                 |
 
 ---
 
 ## 7. What's live today vs. what's still being built
 
-This matters for setting expectations. The full *experience* is built and clickable end-to-end,
+This matters for setting expectations. The full _experience_ is built and clickable end-to-end,
 but a few pieces are intentionally **simulated** until the next phase (the "soft launch" is
 deliberately a **no-real-money** release).
 
 ### ✅ Fully working (real data)
+
 - Sign up, log in, log out, and role-based access (founders and supporters see different apps).
 - Creating campaigns with rewards, milestones, and team members.
 - Browsing projects and viewing live funding progress.
@@ -216,8 +217,9 @@ deliberately a **no-real-money** release).
 - Submitting ID documents for verification (KYC).
 
 ### ⏳ Simulated or coming next (no real money / not yet wired)
+
 - **Real payments.** Payme / Click are described and designed but **not connected** — no money
-  actually moves yet. A pledge today is a recorded *reservation*, not a charge.
+  actually moves yet. A pledge today is a recorded _reservation_, not a charge.
 - **Settlement, payouts, and refunds.** The logic is modeled but the engine that actually moves
   funds is a later phase.
 - **ID verification approval** is manual/back-office; the document-upload step itself is still
@@ -237,14 +239,17 @@ deliberately a **no-real-money** release).
 ## 8. Quick reference — every screen, by role
 
 **Public (no login)**
+
 - Home / landing page · Sign up · Log in · Terms, Privacy, Code of Conduct · Public project pages
 
 **Supporter**
+
 - Dashboard · Browse Projects · Project Detail · Pledge pop-up · Confirmation receipt ·
   History (+ per-pledge detail) · My Rewards · Notifications ·
   Profile (+ KYC) · Settings
 
 **Founder**
+
 - Dashboard · My Projects · Create Project (6-step wizard) · Project Detail
   (Overview · Rewards · Analytics · Supporters · Team · Milestones) · Post Update · Preview ·
   Supporters (all campaigns) · Analytics (all campaigns) · Notifications ·
@@ -252,5 +257,5 @@ deliberately a **no-real-money** release).
 
 ---
 
-*Questions on any part of this flow? The screens above all exist in the app today and can be
-demoed live.*
+_Questions on any part of this flow? The screens above all exist in the app today and can be
+demoed live._

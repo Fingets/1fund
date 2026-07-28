@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm *)",
+      "Bash(git status)",
+      "Bash(git commit *)",
+      "Bash(node *)",
+      "Bash(pnpm *)",
+      "Read(*)",
+      "Edit(*)"
+    ],
+    "deny": ["Bash(rm *)", "Bash(sudo *)"]
+  }
+}

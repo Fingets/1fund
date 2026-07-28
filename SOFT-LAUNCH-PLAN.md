@@ -19,7 +19,7 @@ the doc status claims).
   blocked by it.
 
 **How to use** (same as `PLAN.md`/`E2-PLAN.md`): `[x]` done · `[~]` in progress ·
-`[ ]` todo. Work top-to-bottom *within* a phase. `🔒 GATE` = blocked on an external
+`[ ]` todo. Work top-to-bottom _within_ a phase. `🔒 GATE` = blocked on an external
 dependency. File targets + "done when" on each task. Verify with the existing
 gates: `tsc --noEmit` + `lint` + `check:messages` + `build` + a live click-through
 against the seeded DB.
@@ -63,24 +63,24 @@ count, or hide the money bar). This fully defers the E3.0 lifecycle pivot to
 Track 2 and removes the inflated-totals problem.
 
 - [ ] **D0. Confirm pledge behavior** — Reserve/Notify (recommended) · keep a
-      clearly-labeled demo pledge · disable pledging entirely. *Drives S2.5.*
+      clearly-labeled demo pledge · disable pledging entirely. _Drives S2.5._
 
 ---
 
 # Track 1 — Soft-launch path (engineering, no external blockers)
 
-## Phase S0 — Decisions + unblockers *(days; kick off in parallel)*
+## Phase S0 — Decisions + unblockers _(days; kick off in parallel)_
 
 - [ ] **S0.1 Provision transactional email / SMTP.** Stand up a provider
       (Resend/SES/Postmark) and enter SMTP creds in Supabase Auth → SMTP Settings.
-      *Keystone — gates all of S1.* Today `[auth.email.smtp]` is fully commented out
+      _Keystone — gates all of S1._ Today `[auth.email.smtp]` is fully commented out
       (`supabase/config.toml:237-244`).
       Done when: a test email sends from the project's own sender domain.
 - [ ] **S0.2 Staging/prod separation + seed guard.** Create a separate **staging**
       Supabase project; add a hard guard to `scripts/seed.mjs` so it refuses to run
-      against prod (`if (process.env.NODE_ENV === 'production') throw`). *(Audit: one
+      against prod (`if (process.env.NODE_ENV === 'production') throw`). _(Audit: one
       project for everything + a destructive reseed reading `.env.local` is a
-      data-loss risk; Vercel Preview currently shares prod env.)*
+      data-loss risk; Vercel Preview currently shares prod env.)_
       Done when: `npm run seed` cannot touch prod; preview/staging point at the
       staging project.
 - [ ] **S0.3 Fee-copy reconciliation.** Pick ONE creator-fee number and make copy
@@ -92,8 +92,8 @@ Track 2 and removes the inflated-totals problem.
       `supabase/migrations/0001_initial_schema.sql:254`.
 - [ ] **S0.4 Cheap product decisions** (record in this doc):
       **default language** (EN now; market is UZ/RU); **demo build-vs-hide** list
-      (saved-campaigns, header search, 2FA). *(These were `LAUNCH-PLAN.md` open
-      decisions — now lighter without money.)*
+      (saved-campaigns, header search, 2FA). _(These were `LAUNCH-PLAN.md` open
+      decisions — now lighter without money.)_
 
 ## Phase S1 — Accounts completeness + email 🔒 GATE: S0.1 (SMTP)
 
@@ -104,15 +104,15 @@ Track 2 and removes the inflated-totals problem.
       to `services/auth-service.ts`; i18n the new strings (en/uz/ru).
       Done when: a user can reset and log in with the new password end-to-end.
 - [ ] **S1.2 Email confirmation.** Flip `enable_confirmations` **on** in the remote
-      project *after* S0.1, add `app/auth/confirm/route.ts` to exchange the code +
+      project _after_ S0.1, add `app/auth/confirm/route.ts` to exchange the code +
       role-route, and wire the already-present `needsConfirmation` flag
       (`services/auth-service.ts:40`, `app/register/page.tsx:106-110`) into a "check
       your email" register state.
 - [ ] **S1.3 Notification emission layer.** Notifications are currently only ever
       created by the seed (`scripts/seed.mjs:394`) — no app path or trigger emits
       one. Add `SECURITY DEFINER` RPCs or DB triggers that insert a `notifications`
-      row on real events (new message, project update, reserve/pledge). *(RLS has no
-      client insert policy by design — creation must come from a trusted path.)*
+      row on real events (new message, project update, reserve/pledge). _(RLS has no
+      client insert policy by design — creation must come from a trusted path.)_
       Done when: acting on a real event produces a real notification for the recipient.
 - [ ] **S1.4 Auth hardening.**
   - [ ] Add **server-side role** enforcement (currently `proxy.ts` only checks
@@ -125,12 +125,12 @@ Track 2 and removes the inflated-totals problem.
         `app/founder/settings/_hooks/use-settings-forms.ts:46`) — don't imply
         security that doesn't exist.
 
-## Phase S2 — Finish the Supabase migration + honesty pass *(core of a no-money launch)*
+## Phase S2 — Finish the Supabase migration + honesty pass _(core of a no-money launch)_
 
 Ordered by leverage.
 
-- [ ] **S2.1 Founder project-detail page → real campaign by slug.** *(Highest
-      leverage.)* `useProjectData` is `founderProjects.find(...)`
+- [ ] **S2.1 Founder project-detail page → real campaign by slug.** _(Highest
+      leverage.)_ `useProjectData` is `founderProjects.find(...)`
       (`app/founder/projects/_hooks/use-projects-data.ts:125-131`), so a real
       wizard-created campaign renders **not-found** at
       `app/founder/projects/[id]/page.tsx:53`. Fetch the founder's real campaign by
@@ -159,19 +159,19 @@ Ordered by leverage.
       from mock JSON, but the public page resolves by **slug** → every emitted URL
       404s. Repoint both at live slugs (`listCampaignSlugs` already exists at
       `app/campaigns/[id]/_data/get-campaign.ts:82`).
-- [ ] **S2.5 Funds-raised honesty** *(implements D0).* If Reserve/Notify: convert
+- [ ] **S2.5 Funds-raised honesty** _(implements D0)._ If Reserve/Notify: convert
       the pledge CTA + modal to no-charge reserve, and **stop rendering `funds_raised`
       as money** (interest/backer count, or hide the money bar). Update the "mock
       pledge simulation" copy (`messages/en/supporter-project-detail.json:68`).
 - [ ] **S2.6 Delete remaining fake-data surfaces.**
   - [ ] **Fake US saved cards** — `app/supporter/settings/_components/payment-methods-section.tsx:33-53`
         (setTimeout + "Visa •••• 4242"). The chosen hosted-checkout model stores **no
-        cards** (`E3-PLAN.md:27`), so remove this surface. *(Verify whether it's even
-        rendered before prioritizing — may be dead.)*
+        cards** (`E3-PLAN.md:27`), so remove this surface. _(Verify whether it's even
+        rendered before prioritizing — may be dead.)_
   - [ ] **Fake founder-settings "Verified" KYC badge** —
         `app/founder/settings/_components/verification-tab-content.tsx:35-69` (setTimeout
         → local "verified", contradicts the real profile status). Wire to the real
-        `useKyc` hook (as the founder *profile* already does) or hide.
+        `useKyc` hook (as the founder _profile_ already does) or hide.
   - [ ] **Fabricated supporter trend deltas** — hardcoded `12.5% up` / `+2` /
         `campaignsSaved:0` in `app/supporter/dashboard/_components/summary-cards.tsx:27-35`.
   - [ ] **Landing social-proof** — decide per section: live query or keep the
@@ -202,7 +202,7 @@ Ordered by leverage.
       (the wizard only has `handleSubmit`; `createCampaign` hardcodes `status:'active'`
       at `campaign-service.ts:59`). Submit→review wiring depends on S4.1.
 
-## Phase S4 — Minimum moderation + safety *(needed once campaigns are public, even with no money)*
+## Phase S4 — Minimum moderation + safety _(needed once campaigns are public, even with no money)_
 
 - [ ] **S4.1 Campaign approval gate.** Today campaigns auto-publish to `active`;
       **Terms §5.3 explicitly promise review** (`terms-conditions/page.tsx:209-217`).
@@ -219,7 +219,7 @@ Ordered by leverage.
       (`0002:35-39`); add `raise if backer = campaigns.owner_id` (+ basic velocity
       limits). Self-pledging is banned in the Code of Conduct but unenforced.
 
-## Phase S5 — Hardening, observability, polish, i18n *(soft-launch gate)*
+## Phase S5 — Hardening, observability, polish, i18n _(soft-launch gate)_
 
 - [ ] **S5.1 Security.** Rate-limit/bot-protect auth + reserve + KYC-submit; add
       **security headers / CSP / HSTS / frame-ancestors** (next.config is empty);
@@ -259,7 +259,7 @@ Ordered by leverage.
 
 ---
 
-# Track 2 — Money + identity engine *(parallel; build now, no credentials needed)*
+# Track 2 — Money + identity engine _(parallel; build now, no credentials needed)_
 
 Since the legal/merchant track is in motion, pre-build the credential-free ~80% so
 the **real-money launch** is a fast follow, not a fresh project. Full slice detail +
@@ -269,7 +269,7 @@ gotchas live in **`E3-PLAN.md`**; this is the ordering relative to the soft laun
 
 - [ ] **T2.1** E3.0 pledge-lifecycle pivot — `create_pledge` inserts `pending` +
       writes a `transactions` row; `campaign_stats.funds_raised` counts only paid.
-      *(Overlaps S2.5; if Reserve/Notify ships in S2, this is the swap-back point.)*
+      _(Overlaps S2.5; if Reserve/Notify ships in S2, this is the swap-back point.)_
 - [ ] **T2.2** E3.1/E3.2 all-or-nothing settlement engine — `settle_due_campaigns()`
       RPC (success → payout + 5% fee; fail → full refunds) + `pg_cron`; idempotent.
 - [ ] **T2.3** E3.6 provider-agnostic capture abstraction + **mock adapter** (drives
@@ -278,8 +278,8 @@ gotchas live in **`E3-PLAN.md`**; this is the ordering relative to the soft laun
       `payouts`/`transactions`/`refunds` rows (replaces the days-since-end mock +
       the history-detail payment block).
 - [ ] **T2.5** KYC depth — document upload + private Storage + a **verifier review
-      queue**; gate payouts on verified KYC. *(The identity-provider integration —
-      MyID/biometric — waits on legal's data-residency answer.)*
+      queue**; gate payouts on verified KYC. _(The identity-provider integration —
+      MyID/biometric — waits on legal's data-residency answer.)_
 
 **Gated on the legal/merchant track (→ real-money launch, a later gate):**
 
@@ -328,9 +328,9 @@ Launch the no-money soft launch when **all** are true:
 - [ ] Mobile/a11y/perf follow-ups closed; chart `$`→UZS fixed; dates locale-aware. → S5.5–S5.7
 - [ ] (Parallel) legal pages finalized → native UZ/RU review done. → S5.8
 
-*Real-money launch is a later gate: Track 2 complete + Payme/Click live + the
-fund-holding legal answer + OFD/AML — see `E3-PLAN.md`.*
+_Real-money launch is a later gate: Track 2 complete + Payme/Click live + the
+fund-holding legal answer + OFD/AML — see `E3-PLAN.md`._
 
-*Sequenced from the verified 14 Jun 2026 audit. Background: `LAUNCH-READINESS.md`
+_Sequenced from the verified 14 Jun 2026 audit. Background: `LAUNCH-READINESS.md`
 (legal/business context, partly stale), `E2-PLAN.md` (migration log), `E3-PLAN.md`
-(money engine), `PLAN.md` (frontend MVP, done).*
+(money engine), `PLAN.md` (frontend MVP, done)._

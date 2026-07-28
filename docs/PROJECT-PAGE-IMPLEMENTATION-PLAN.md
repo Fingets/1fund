@@ -4,8 +4,9 @@
 > from equity/investment framing to reward-based). Companion: `docs/PRODUCT-FLOWS.md`.
 >
 > **Scope decisions (locked):**
+>
 > 1. **Both pages** — `app/supporter/projects/[id]` (logged-in) **and** `app/campaigns/[id]` (public, indexable). They share 3 components, so edits leak across; extract shared reward-tier/hero pieces.
-> 2. **Drop the hybrid mock** — remove the `STARTUP_GROWTH_DATA` seeded branch so the supporter page renders real Supabase data for *every* campaign (like the public page already does).
+> 2. **Drop the hybrid mock** — remove the `STARTUP_GROWTH_DATA` seeded branch so the supporter page renders real Supabase data for _every_ campaign (like the public page already does).
 > 3. **Full backend** — add migrations for MyID badge, popular tier, exact-tier pledge, and risks.
 
 ---
@@ -21,12 +22,12 @@
 
 Next migration number is **0005**. Then `npm run gen:types` + reseed once (Phase 7).
 
-| File | Change | Why |
-|------|--------|-----|
-| `0005_creator_verification.sql` | Add `profiles.identity_verified boolean not null default false`. Trigger on `kyc_verifications` mirrors `identity_verified` → the owner's `profiles` row. | `profiles_read` is `using(true)` so the boolean is publicly readable; the raw `kyc_verifications` row is **not** (RLS `kyc_read` is self-only). Only legal data path for the **MyID badge** (item 5). |
-| `0006_reward_tier_popular.sql` | Add `reward_tiers.is_popular boolean not null default false` + partial unique index (≤1 popular per campaign). | Backs the **«Самый популярный»** badge (item 2). |
-| `0007_create_pledge_tier.sql` | Replace `create_pledge` RPC to accept optional `p_reward_tier_id uuid default null`; when set, claim *that* tier (validate `p_amount >= tier.amount_uzs` + free slot), else keep existing highest-affordable auto-match. Backward compatible. | Makes **«Выбрать»** claim the exact tier clicked. |
-| `0008_campaign_risks.sql` | Add `campaigns.risks text` (nullable). | Backs the honest **«Риски и сложности»** section (item 9). |
+| File                            | Change                                                                                                                                                                                                                                        | Why                                                                                                                                                                                                   |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `0005_creator_verification.sql` | Add `profiles.identity_verified boolean not null default false`. Trigger on `kyc_verifications` mirrors `identity_verified` → the owner's `profiles` row.                                                                                     | `profiles_read` is `using(true)` so the boolean is publicly readable; the raw `kyc_verifications` row is **not** (RLS `kyc_read` is self-only). Only legal data path for the **MyID badge** (item 5). |
+| `0006_reward_tier_popular.sql`  | Add `reward_tiers.is_popular boolean not null default false` + partial unique index (≤1 popular per campaign).                                                                                                                                | Backs the **«Самый популярный»** badge (item 2).                                                                                                                                                      |
+| `0007_create_pledge_tier.sql`   | Replace `create_pledge` RPC to accept optional `p_reward_tier_id uuid default null`; when set, claim _that_ tier (validate `p_amount >= tier.amount_uzs` + free slot), else keep existing highest-affordable auto-match. Backward compatible. | Makes **«Выбрать»** claim the exact tier clicked.                                                                                                                                                     |
+| `0008_campaign_risks.sql`       | Add `campaigns.risks text` (nullable).                                                                                                                                                                                                        | Backs the honest **«Риски и сложности»** section (item 9).                                                                                                                                            |
 
 Then: `npx supabase db push` → `npm run gen:types` → reseed in Phase 7.
 
@@ -57,6 +58,7 @@ Under `app/supporter/projects/[id]/_components/` (imported by the public view to
 ## Phase 3 — Supporter page composition
 
 **`app/supporter/projects/[id]/_components/project-detail-view.tsx`** — reorder to spec:
+
 1. Hero media → 2. title + tags → 3. Support + **MyID** + Safety badge → 4. 5-stat bar → 5. progress bar → 6. **⭐ REWARD TIERS ⭐** → 7. О проекте → 8. Проблема/Решение → 9. Достижения (trimmed) → 10. Команда (photos) → 11. **Обновления** → 12. **Риски**.
 
 - **New hero media component**: prefer `videoURL` (play overlay; reuse `project-video-section.tsx`'s `getVideoEmbedURL`), else gallery from `imageURLs`, else `thumbnailURL`; gradient last resort.
@@ -104,6 +106,6 @@ Under `app/supporter/projects/[id]/_components/` (imported by the public view to
 ## Sequencing & risks
 
 - **Order**: 0 → 1 → 2 → (3 ∥ 4 ∥ 5) → 6 → 7. Phases 3/4/5 parallelize once Phase 2 lands.
-- **Biggest blast radius**: the three shared components — verify on *both* pages (`useCurrency()` is supporter-only by design but the public page already calls it; confirm acceptable).
+- **Biggest blast radius**: the three shared components — verify on _both_ pages (`useCurrency()` is supporter-only by design but the public page already calls it; confirm acceptable).
 - **Legal**: removing equity sections (item 4) is the compliance-critical change and now low-effort (they only rendered for mock campaigns).
 - **"Выбрать" exact-tier**: prefill the amount even with the RPC param so the review screen reads correctly.

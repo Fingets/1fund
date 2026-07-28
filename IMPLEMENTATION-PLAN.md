@@ -14,15 +14,16 @@ Based on `1fund-all-changes.docx` (59 items) cross-referenced against the codeba
 
 ## Phase 0 — Foundations (do first; everything depends on it)
 
-| # | Task | Files |
-|---|------|-------|
+| #   | Task                                                                                                                                                                                                                                         | Files                                                                                                                                                                                                                                                                         |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 0.1 | **Mock data model pivot.** `fundingType: "equity" → "reward"`; remove `equityForSale/Sold/Remaining`; add `rewardTiers[]` (name, amountUZS, description, delivery, quantityLimit, slotsLeft), `supportersCount`, `daysLeft`. Amounts in UZS. | `mock/projects.json`, `mock/founderProjects.json`, `mock/projectInvestors.json` → supporters shape, `mock/investmentHistory.json`, `mock/founderDashboard.json`, `mock/investorDashboard.json`, `mock/investorPortfolio.json`, `mock/messages.json`, `mock/testimonials.json` |
-| 0.2 | **Route rename `/investor/*` → `/supporter/*`.** Folder rename + role value `investor → supporter` in `mock/users.json`, login/register redirects, shell role check, nav constants. | `app/investor/` → `app/supporter/`, `components/ui/client-shell.tsx`, `constants/investor-nav.ts` → `supporter-nav.ts`, `services/*`, login/register pages |
-| 0.3 | **UZS currency formatter** (`formatUZS()`), used everywhere amounts render. | new `utils/currency.ts` |
+| 0.2 | **Route rename `/investor/*` → `/supporter/*`.** Folder rename + role value `investor → supporter` in `mock/users.json`, login/register redirects, shell role check, nav constants.                                                          | `app/investor/` → `app/supporter/`, `components/ui/client-shell.tsx`, `constants/investor-nav.ts` → `supporter-nav.ts`, `services/*`, login/register pages                                                                                                                    |
+| 0.3 | **UZS currency formatter** (`formatUZS()`), used everywhere amounts render.                                                                                                                                                                  | new `utils/currency.ts`                                                                                                                                                                                                                                                       |
 
 ## Phase 1 — Critical (legal risk; 18 items) ✅ started this session
 
 **Landing** (`components/landing/`, `app/page.tsx`, `app/layout.tsx`)
+
 - 1.1 Hero: headline → "Back local ideas. Get rewarded.", new subtext, buttons → "Browse Campaigns" + "Start a Campaign" — `hero-section.tsx`
 - 1.2 Who We Are: title → "Connecting creators with supporters", reward body, remove Sadaqah Jariyah — `who-we-are.tsx`
 - 1.3 Why Choose Us title → "Why support a project on 1Fund?" — `why-choose-us.tsx`
@@ -32,6 +33,7 @@ Based on `1fund-all-changes.docx` (59 items) cross-referenced against the codeba
 - Bonus: SEO metadata still says "investing in startups" — `app/layout.tsx`
 
 **Founder dashboard** (`app/founder/`)
+
 - 1.1 Overview stats: drop Total Equity Sold → Active Campaigns; Active Investors → Total Supporters — `dashboard/_components/summary-cards.tsx`
 - 1.2 Activity feed + search copy: Investment → Support, Investor → Supporter — `dashboard/_components/recent-activity.tsx`, `_hooks/use-activity-helpers.ts`, shell search
 - 1.3 Project detail: remove Equity Sold/Remaining → Total Supporters + Reward Tiers Claimed — `projects/[id]/_components/project-stats-cards.tsx`, `project-card.tsx`
@@ -39,6 +41,7 @@ Based on `1fund-all-changes.docx` (59 items) cross-referenced against the codeba
 - 1.5 Analytics: remove Equity Distribution chart → Supporters Over Time + Reward Tier Breakdown — `analytics/_components/equity-distribution-chart.tsx`, `projects/[id]/_components/project-analytics-tab.tsx`
 
 **Supporter dashboard** (`app/supporter/` after rename)
+
 - 1.1 Stats: Total Pledged / Campaigns Supported / Rewards Pending / Campaigns Saved — `dashboard/_components/summary-cards.tsx`
 - 1.2 **"Invest Now" → "Support This Campaign"** (highest-risk single fix); "Message Now" → "Message Creator" — `projects/[id]/_components/project-header.tsx`, `investment-calculator.tsx`
 - 1.3 Project detail stats: Equity Available → Reward Tiers Available; Minimum Investment → "Starting from" — `project-stats-cards.tsx`
@@ -79,14 +82,14 @@ UZS/USD toggle for international users; Featured Campaign on homepage; Recently 
 
 ## Sequencing & estimates
 
-| Phase | Scope | Est. effort |
-|-------|-------|-------------|
-| 0 | Data model, routes, currency | 1–2 days |
-| 1 | 18 critical legal fixes | 2–3 days |
-| 2 | 13 important copy/UX | 1–2 days |
-| 3 | 20 new features | 5–8 days |
-| 4 | Full i18n ×3 languages | 4–6 days |
-| 5 | Nice-to-have | 3–4 days |
+| Phase | Scope                        | Est. effort |
+| ----- | ---------------------------- | ----------- |
+| 0     | Data model, routes, currency | 1–2 days    |
+| 1     | 18 critical legal fixes      | 2–3 days    |
+| 2     | 13 important copy/UX         | 1–2 days    |
+| 3     | 20 new features              | 5–8 days    |
+| 4     | Full i18n ×3 languages       | 4–6 days    |
+| 5     | Nice-to-have                 | 3–4 days    |
 
 **Total ≈ 3–4 weeks** for one developer; Phases 0–2 (launch-blocking) ≈ 1 week.
 

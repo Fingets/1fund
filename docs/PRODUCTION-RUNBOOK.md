@@ -1,0 +1,154 @@
+# Production Runbook
+
+Operator checklist for running 1fund beyond the dev project. Companion to
+`.env.example` (the full environment contract). Keep this short and current.
+
+## 1. Environments
+
+| Env            | Database                                                                  | Frontend            | Notes                                                      |
+| -------------- | ------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------- |
+| **local/dev**  | Hosted Supabase project `jgyxwxdazihmmlgvjhxh` (eu-central-1, CLI-linked) | `npm run dev`       | Seedable (`npm run seed`); demo accounts, `password123`    |
+| **staging**    | Separate Supabase project (hosted is fine)                                | Vercel preview      | Mirrors production settings; restore-drill target          |
+| **production** | **Self-hosted Supabase-compatible stack in Uzbekistan**                   | Vercel (production) | Personal data must be localized in UZ — Lex.uz act 4831939 |
+
+Next.js stays on Vercel in all environments; only the Supabase backend moves
+in-country for production.
+
+**What must differ per environment** (never share values):
+
+- `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_PASSWORD`
+- `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_ADMIN_URL`
+- `NEXT_PUBLIC_PAYMENTS_ENABLED` (**false everywhere** until E3 payment rails ship)
+- `RESEND_API_KEY`, `RESEND_FROM` (separate Resend domain/key per env)
+- `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`
+- `MYID_*` (production credentials only ever in production)
+- `SEED_ALLOW_DESTRUCTIVE` — **unset everywhere, always** (see §5)
+
+## 2. Migration + deploy order
+
+1. `npx supabase db push` against the **target** project (CLI link / connection
+   string decides the target — verify it first).
+2. `npm run gen:types` if the migration changed the schema or RPCs; commit
+   `types/database.types.ts`.
+3. `npm run build` locally (plus `npm run lint`, `npm run check:messages`).
+4. Deploy to Vercel (merge to `main` auto-deploys production).
+5. Env-var changes on Vercel require a **redeploy** to take effect.
+
+Order matters: push migrations **before** deploying code that depends on them
+(old code + new schema is safe; new code + old schema is not).
+
+## 3. Supabase auth checklist (production)
+
+Dashboard settings — not in-repo, must be set per project:
+
+- [ ] **Enable "Confirm email"** (dev auto-confirms; production must not).
+- [ ] **SMTP via Resend** (Auth → SMTP): sender = `RESEND_FROM` domain, so
+      confirmation/reset mail comes from our domain, not Supabase's.
+- [ ] **Minimum password length: 8** (matches the client-side register rule).
+- [ ] **CAPTCHA on auth endpoints** — Cloudflare Turnstile: enable captcha
+      protection here with the Turnstile **secret** key AND set
+      `NEXT_PUBLIC_TURNSTILE_SITE_KEY` (site key) in the app env. The widget on
+      login/register/forgot-password is wired but dormant until both are set —
+      enable them together (Supabase-side alone would reject all sign-ins).
+- [ ] **Enable MFA**; enforce it for all admin accounts before granting
+      `role='admin'`.
+- [ ] **Site URL** = `NEXT_PUBLIC_APP_URL`; **redirect URLs** allowlist =
+      `NEXT_PUBLIC_APP_URL/auth/*` (confirmation + password-recovery landing).
+- [ ] No demo/seed accounts exist (production is never seeded — §5).
+
+## 4. Backups
+
+- **Nightly `pg_dump`** of the production database, shipped to separate
+  storage (not on the DB host). Retention: 7 daily, 4 weekly, 12 monthly.
+- **Nightly storage sync** of the buckets (`campaign-videos`, `kyc-documents`)
+  to the same backup store. `kyc-documents` holds identity documents — the
+  backup store must be private and access-logged.
+- **Restore drill (quarterly, on staging):** restore the latest `pg_dump` into
+  the staging project, sync a bucket sample, then verify: login works, a
+  campaign page renders, admin KYC queue lists documents. A backup that has
+  never been restored is not a backup.
+
+## 5. Seed safety
+
+`scripts/seed.mjs` **wipes all app tables** of whatever
+`NEXT_PUBLIC_SUPABASE_URL` points at. The built-in guard:
+
+- Runs freely only against the dev project ref `jgyxwxdazihmmlgvjhxh` with
+  `NODE_ENV !== 'production'`.
+- Any other target refuses with an error that prints the target ref, unless
+  `SEED_ALLOW_DESTRUCTIVE=I_UNDERSTAND_THIS_WIPES_<that-ref>` is set — the
+  token embeds the target, so it cannot be copy-pasted between environments.
+- Never set `SEED_ALLOW_DESTRUCTIVE` in Vercel or any deployed environment.
+  Production is **never** seeded; real data only.
+
+## 6. MyID activation (later)
+
+Manual document review is the launch KYC path
+(`services/verification-provider.ts`). To activate MyID after access is
+granted (NDA → test → commercial, https://myid.uz/en/connect-myid/):
+
+1. Obtain credentials; set `MYID_BASE_URL`, `MYID_CLIENT_ID`,
+   `MYID_CLIENT_SECRET`, `MYID_CALLBACK_SECRET` (production values only in
+   production).
+2. Implement `MyIdVerificationProvider.startVerification` + the signed
+   callback handler (verify `MYID_CALLBACK_SECRET`; on success set
+   `profiles.identity_verified` and append a `myid` row to
+   `verification_provider_events` — same trail as manual review).
+3. Test the full flow on **staging** with MyID test access.
+4. Flip `MYID_ENABLED=true` in production + redeploy.
+   `getActiveVerificationProvider()` switches to MyID automatically; manual
+   review stays available as fallback.
+5. Rotate `MYID_CALLBACK_SECRET` on a schedule (and immediately on staff
+   change or suspected leak); rotation = update env + redeploy.
+
+## 7. Admin MFA (TOTP)
+
+The admin back office requires a second factor (authenticator-app TOTP,
+session AAL2) via the shell gate (`components/ui/admin-mfa-gate.tsx`),
+controlled by `NEXT_PUBLIC_ADMIN_MFA_REQUIRED`.
+
+1. **Supabase dashboard** → Authentication → Multi-Factor: enable **TOTP**
+   (per project — staging and production both; this is the §3 "Enable MFA"
+   checklist item).
+2. Set `NEXT_PUBLIC_ADMIN_MFA_REQUIRED=true` on Vercel (production +
+   staging) and **redeploy** — it is a build-time `NEXT_PUBLIC_*` flag.
+   Keep it `false`/unset locally so dev is never locked out.
+3. **Enrollment is self-serve on first login:** an admin signing in without
+   a TOTP factor sees a QR code (+ manual secret fallback) before any admin
+   content renders; entering one 6-digit code verifies the factor and
+   upgrades the session to AAL2. Subsequent logins just prompt for the code.
+4. **Recovery (lost authenticator):** delete the user's factor so they
+   re-enroll on next login — Supabase dashboard → Authentication → Users →
+   the user's factors, or the service-role API
+   (`supabase.auth.admin.mfa.deleteFactor({ id, userId })`). Never flip the
+   env flag off globally to unblock a single admin.
+5. **Scope note:** the gate is client-side UX like the shell role check; the
+   DB backstop remains `is_admin()` RLS on the anon key. A future hardening
+   can additionally require `aal2` inside RLS/RPCs
+   (`auth.jwt()->>'aal' = 'aal2'`) for admin reads and the `admin_*`
+   functions.
+
+## 8. Observability (Sentry + PostHog)
+
+Both are env-gated no-ops until keys are set; no code change needed to enable.
+
+- **Sentry** (error monitoring, legitimate interest — not consent-gated):
+  create the project, then set `SENTRY_DSN` (server/edge) and
+  `NEXT_PUBLIC_SENTRY_DSN` (client) + redeploy. Init lives in
+  `instrumentation.ts` / `instrumentation-client.ts` /
+  `sentry.{server,edge}.config.ts`; both error boundaries capture.
+  **Verify in staging:** throw a test error and confirm it arrives.
+  Source-map upload (`withSentryConfig` + `SENTRY_AUTH_TOKEN`) is deliberately
+  not wired yet — add it once the Sentry org exists (stack traces work
+  without it, just unminified less nicely).
+- **PostHog** (product analytics, **consent-gated**): set
+  `NEXT_PUBLIC_POSTHOG_KEY` + `NEXT_PUBLIC_POSTHOG_HOST`
+  (default `https://eu.i.posthog.com` — EU residency) + redeploy. The cookie
+  banner (`components/layout/analytics-consent.tsx`) appears only when the
+  key is set; PostHog initializes **only after Accept** (choice persists in
+  localStorage `analytics-consent`). Events: SPA pageviews +
+  `reservation_created`. **Verify in staging:** accept the banner, reserve
+  interest on a campaign, confirm the funnel event arrives.
+- Accounts for both go under khusniddin.akhmadjanov@gmail.com (same as all
+  infra accounts).
