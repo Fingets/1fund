@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
 import { signIn, SuspendedAccountError } from "@/services/auth-service";
+import { Turnstile, TURNSTILE_ENABLED } from "@/components/ui/turnstile";
 import { createClient } from "@/utils/supabase/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -21,15 +22,28 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
     {},
   );
+  // Turnstile (dormant unless NEXT_PUBLIC_TURNSTILE_SITE_KEY is set): the
+  // token gates submit; bumping captchaKey remounts the widget for a fresh
+  // challenge, since tokens are single-use per attempt.
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+  const [captchaKey, setCaptchaKey] = useState(0);
   const router = useRouter();
 
-  // A shell signs a suspended account out and lands here with ?suspended=1.
+  // A shell signs a suspended account out and lands here with ?suspended=1;
+  // /auth/confirm lands here with ?confirmed=1 (email confirmed) or
+  // ?error=confirm_failed (invalid/expired confirmation link).
   // window.location (not useSearchParams) keeps the page statically
   // prerenderable without a Suspense boundary; the effect is client-only.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("suspended") === "1") {
       toast.error(t("suspendedToast"));
+      router.replace("/login");
+    } else if (params.get("confirmed") === "1") {
+      toast.success(t("confirmedToast"));
+      router.replace("/login");
+    } else if (params.get("error") === "confirm_failed") {
+      toast.error(t("confirmErrorToast"));
       router.replace("/login");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -79,7 +93,7 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      const { role } = await signIn(email, password);
+      const { role } = await signIn(email, password, captchaToken ?? undefined);
 
       if (rememberMe) {
         localStorage.setItem("rememberEmail", email);
@@ -119,9 +133,16 @@ export default function LoginPage() {
         setErrors({ password: errorMessage });
       }
     } finally {
+      if (TURNSTILE_ENABLED) {
+        // The token was consumed by this attempt — get a fresh challenge.
+        setCaptchaToken(null);
+        setCaptchaKey((k) => k + 1);
+      }
       setLoading(false);
     }
   };
+
+  const submitDisabled = loading || (TURNSTILE_ENABLED && !captchaToken);
 
   useEffect(() => {
     const rememberedEmail = localStorage.getItem("rememberEmail");
@@ -246,14 +267,23 @@ export default function LoginPage() {
                     {t("rememberMe")}
                   </span>
                 </label>
-                <button
-                  type="button"
-                  onClick={() => toast.info(t("forgotPasswordToast"))}
+                <Link
+                  href="/forgot-password"
                   className="text-sm text-foreground hover:underline"
                 >
                   {t("forgotPassword")}
-                </button>
+                </Link>
               </motion.div>
+
+              {TURNSTILE_ENABLED && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.35 }}
+                >
+                  <Turnstile key={captchaKey} onToken={setCaptchaToken} />
+                </motion.div>
+              )}
 
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
@@ -262,9 +292,9 @@ export default function LoginPage() {
               >
                 <motion.button
                   type="submit"
-                  disabled={loading}
-                  whileHover={{ scale: loading ? 1 : 1.02 }}
-                  whileTap={{ scale: loading ? 1 : 0.98 }}
+                  disabled={submitDisabled}
+                  whileHover={{ scale: submitDisabled ? 1 : 1.02 }}
+                  whileTap={{ scale: submitDisabled ? 1 : 0.98 }}
                   className="relative w-full border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <span className="relative z-10">
