@@ -1,0 +1,77 @@
+{
+  "title": "Взносы",
+  "subtitle": "Просматривайте взносы, запускайте возвраты и отслеживайте доставку вознаграждений",
+  "export": "Экспорт CSV",
+  "filters": {
+    "searchPlaceholder": "Поиск по номеру транзакции…",
+    "statusLabel": "Статус",
+    "fulfillmentLabel": "Доставка",
+    "all": "Все"
+  },
+  "statusLabels": {
+    "pending": "Ожидает",
+    "authorized": "Авторизован",
+    "captured": "Списан",
+    "refunded": "Возвращён",
+    "failed": "Неуспешен",
+    "canceled": "Отменён"
+  },
+  "fulfillmentLabels": {
+    "pending": "Ожидает",
+    "in_production": "В производстве",
+    "shipped": "Отправлено",
+    "delivered": "Доставлено"
+  },
+  "table": {
+    "headers": {
+      "txnRef": "Транзакция",
+      "backer": "Сторонник",
+      "campaign": "Кампания",
+      "tier": "Уровень",
+      "amount": "Сумма",
+      "status": "Статус",
+      "fulfillment": "Доставка",
+      "pledged": "Дата взноса"
+    }
+  },
+  "actions": {
+    "details": "Подробнее",
+    "refund": "Возврат…"
+  },
+  "refundModal": {
+    "title": "Запустить возврат",
+    "label": "Причина",
+    "placeholder": "Объясните, почему этот взнос возвращается…",
+    "validation": "Укажите причину.",
+    "confirm": "Запустить возврат",
+    "cancel": "Отмена"
+  },
+  "drawer": {
+    "title": "Детали взноса",
+    "pledge": "Взнос",
+    "backer": "Сторонник",
+    "campaign": "Кампания",
+    "tier": "Уровень",
+    "amount": "Сумма",
+    "status": "Статус",
+    "pledgedAt": "Дата взноса",
+    "transaction": "Транзакция",
+    "gateway": "Платёжная система",
+    "paidAt": "Оплачено",
+    "noTransaction": "Транзакция не зафиксирована.",
+    "refund": "Возврат",
+    "expectedAt": "Ожидается",
+    "completedAt": "Завершён",
+    "noRefund": "Возврат не зафиксирован.",
+    "fulfillment": "Доставка вознаграждения",
+    "apply": "Применить"
+  },
+  "toasts": {
+    "loadFailed": "Не удалось загрузить взносы. Обновите страницу.",
+    "refundInitiated": "Возврат запущен",
+    "fulfillmentSaved": "Статус доставки сохранён",
+    "exported": "CSV экспортирован",
+    "exportFailed": "Не удалось экспортировать взносы. Попробуйте ещё раз."
+  },
+  "empty": "Нет взносов, соответствующих фильтрам."
+}

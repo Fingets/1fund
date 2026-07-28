@@ -1,0 +1,47 @@
+{
+  "title": "Audit log",
+  "subtitle": "A chronological record of every admin action",
+  "filters": {
+    "actionLabel": "Action",
+    "all": "All actions",
+    "fromLabel": "From",
+    "toLabel": "To"
+  },
+  "actionLabels": {
+    "review_kyc": "KYC reviewed",
+    "set_user_status": "User status changed",
+    "set_campaign_status": "Campaign status changed",
+    "update_setting": "Setting updated",
+    "delete_campaign_update": "Update deleted",
+    "settle_campaign": "Campaign settled",
+    "advance_payout": "Payout advanced",
+    "initiate_refund": "Refund initiated",
+    "complete_refund": "Refund completed",
+    "set_pledge_fulfillment": "Fulfillment updated",
+    "broadcast_notification": "Broadcast sent"
+  },
+  "table": {
+    "headers": {
+      "when": "When",
+      "admin": "Admin",
+      "action": "Action",
+      "target": "Target",
+      "summary": "Summary"
+    },
+    "empty": "No audit entries match the current filters."
+  },
+  "actions": {
+    "details": "Details"
+  },
+  "drawer": {
+    "title": "Audit entry",
+    "when": "When",
+    "admin": "Admin",
+    "action": "Action",
+    "target": "Target",
+    "details": "Details"
+  },
+  "toasts": {
+    "loadFailed": "Couldn’t load the audit log. Please refresh."
+  }
+}

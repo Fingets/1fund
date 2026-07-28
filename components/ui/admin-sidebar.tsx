@@ -135,7 +135,9 @@ export default function AdminSidebar({ collapsed }: { collapsed?: boolean }) {
                   <Icon name={iconName(item.labelKey)} size={20} />
                 </span>
                 {!collapsed && (
-                  <span className="text-[15px]">{t(`nav.${item.labelKey}`)}</span>
+                  <span className="text-[15px]">
+                    {t(`nav.${item.labelKey}`)}
+                  </span>
                 )}
               </Link>
             );

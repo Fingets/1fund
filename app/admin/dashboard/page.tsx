@@ -14,6 +14,7 @@ import {
 } from "chart.js";
 import PageHeader from "@/components/ui/page-header";
 import LoadingState from "@/components/ui/loading-state";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import { useAdminOverviewData } from "./_hooks/use-admin-overview-data";
 import {
   KpiCards,
@@ -49,10 +50,15 @@ export default function AdminDashboardPage() {
       ) : (
         <>
           <KpiCards stats={stats} />
-          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <PledgesTrendChart data={stats.pledgesDaily} />
+          {/* Pledge-money trend is flag-gated for the no-payment launch */}
+          {PAYMENTS_ENABLED ? (
+            <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+              <PledgesTrendChart data={stats.pledgesDaily} />
+              <StatusBreakdown stats={stats} />
+            </div>
+          ) : (
             <StatusBreakdown stats={stats} />
-          </div>
+          )}
           <RecentActivity
             pledges={stats.recentPledges}
             campaigns={stats.recentCampaigns}

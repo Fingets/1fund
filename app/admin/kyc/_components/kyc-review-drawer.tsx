@@ -19,6 +19,7 @@ import {
   KYC_STATUS_BADGE_CLASSES,
   type KycQueueRow,
 } from "../_types/admin-kyc.types";
+import { KycDocumentsSection } from "./kyc-documents-section";
 
 // Display-only translation keys for canonical data values (raw fallback).
 const ROLE_KEYS: Record<string, string> = {
@@ -127,6 +128,12 @@ export function KycReviewDrawer({
             </div>
           </section>
 
+          {/* Submitted documents */}
+          <section className="space-y-3">
+            <SectionHeading>{t("drawer.documents")}</SectionHeading>
+            <KycDocumentsSection profileId={row.profile_id} />
+          </section>
+
           {/* Verification checklist */}
           <section className="space-y-3">
             <SectionHeading>{t("drawer.checklist")}</SectionHeading>
@@ -152,7 +159,9 @@ export function KycReviewDrawer({
                   KYC_STATUS_BADGE_CLASSES[row.status],
                 )}
               >
-                {STATUS_KEYS[row.status] ? t(STATUS_KEYS[row.status]) : row.status}
+                {STATUS_KEYS[row.status]
+                  ? t(STATUS_KEYS[row.status])
+                  : row.status}
               </span>
               {row.status === "verified" && row.verified_at && (
                 <p className="text-sm text-muted">

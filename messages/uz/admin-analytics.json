@@ -1,0 +1,64 @@
+{
+  "title": "Platforma tahlili",
+  "subtitle": "1fund boʻylab moliyalashtirish, oʻsish va kampaniyalar natijalari",
+  "controls": {
+    "rangeLabel": "Davr",
+    "bucketLabel": "Guruhlash",
+    "ranges": {
+      "last30d": "Soʻnggi 30 kun",
+      "last90d": "Soʻnggi 90 kun",
+      "thisYear": "Shu yil",
+      "allTime": "Butun davr"
+    },
+    "buckets": {
+      "day": "Kun",
+      "week": "Hafta",
+      "month": "Oy"
+    }
+  },
+  "charts": {
+    "fundingTitle": "Vaqt boʻyicha moliyalashtirish",
+    "fundingSubtitle": "Tanlangan davrdagi har bir oraliqda hissa qilingan summa",
+    "fundingDataset": "Hissa qilingan",
+    "signupsTitle": "Rollar boʻyicha roʻyxatdan oʻtishlar",
+    "signupsSubtitle": "Tanlangan davrdagi yangi asoschilar va homiylar",
+    "foundersDataset": "Asoschilar",
+    "supportersDataset": "Homiylar",
+    "categoryTitle": "Kategoriyalar boʻyicha hissalar",
+    "categorySubtitle": "Mablagʻ kampaniya kategoriyalari boʻyicha qanday taqsimlangan",
+    "uncategorized": "Kategoriyasiz"
+  },
+  "cards": {
+    "successRate": "Muvaffaqiyat darajasi",
+    "settled": "Yakunlangan kampaniyalar",
+    "successful": "Muvaffaqiyatli kampaniyalar",
+    "active": "Faol kampaniyalar"
+  },
+  "funnel": {
+    "title": "KYC voronkasi",
+    "subtitle": "Roʻyxatdan oʻtgan foydalanuvchilardan tekshiruv qaroriga qadar",
+    "users": "Roʻyxatdan oʻtgan foydalanuvchilar",
+    "submitted": "Hujjat topshirganlar",
+    "pending": "Koʻrib chiqilmoqda",
+    "verified": "Tasdiqlangan",
+    "rejected": "Rad etilgan"
+  },
+  "tables": {
+    "campaignsTitle": "Yetakchi kampaniyalar",
+    "backersTitle": "Yetakchi homiylar",
+    "headers": {
+      "campaign": "Kampaniya",
+      "status": "Holat",
+      "raised": "Yigʻilgan",
+      "backers": "Homiylar",
+      "progress": "Jarayon",
+      "backer": "Homiy",
+      "total": "Jami hissa",
+      "pledges": "Hissalar"
+    }
+  },
+  "toasts": {
+    "loadFailed": "Tahlil yuklanmadi. Qayta urinish uchun sahifani yangilang."
+  },
+  "empty": "Tanlangan davr uchun ma’lumot yoʻq"
+}

@@ -1,0 +1,41 @@
+{
+  "title": "E’lonlar",
+  "subtitle": "Platforma foydalanuvchilariga bildirishnoma yuborish",
+  "form": {
+    "title": "Yangi e’lon",
+    "titleLabel": "Sarlavha",
+    "titlePlaceholder": "Masalan: Juma kuni texnik ishlar oʻtkaziladi",
+    "messageLabel": "Xabar",
+    "messagePlaceholder": "Foydalanuvchilar bildirishnomalarida koʻradigan matnni yozing",
+    "audienceLabel": "Auditoriya",
+    "audiences": {
+      "all": "Barcha foydalanuvchilar ({count})",
+      "founders": "Asoschilar ({count})",
+      "supporters": "Homiylar ({count})"
+    },
+    "previewTitle": "Oldindan koʻrish",
+    "send": "E’lonni yuborish",
+    "validation": "Sarlavha va xabarning ikkalasini ham kiriting"
+  },
+  "confirm": {
+    "title": "E’lon yuborilsinmi?",
+    "body": "Bildirishnoma «{audience}» auditoriyasiga yetkaziladi — taxminan {count} kishi. Yuborilganini qaytarib boʻlmaydi.",
+    "confirm": "Yuborish",
+    "cancel": "Bekor qilish"
+  },
+  "history": {
+    "title": "Yuborilgan e’lonlar",
+    "empty": "Hozircha e’lonlar yuborilmagan.",
+    "recipients": "{count} qabul qiluvchi"
+  },
+  "audienceLabels": {
+    "all": "Barcha foydalanuvchilar",
+    "founders": "Asoschilar",
+    "supporters": "Homiylar"
+  },
+  "toasts": {
+    "sent": "E’lon {count} foydalanuvchiga yuborildi",
+    "loadFailed": "E’lonlar yuklanmadi. Qayta urinish uchun sahifani yangilang.",
+    "sendFailed": "E’lon yuborilmadi. Qayta urinib koʻring."
+  }
+}

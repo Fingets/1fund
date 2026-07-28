@@ -1,8 +1,8 @@
 /**
  * User Detail Drawer Component
  * Full view of a selected user: profile facts from the table row, plus lazily
- * fetched extras (bio/contact fields, KYC summary, campaign/pledge counts —
- * admin-readable under RLS). Footer: confirmed suspend/reactivate via the
+ * fetched extras (bio/contact fields, KYC summary, campaign/reservation
+ * counts — admin-readable under RLS). Footer: confirmed suspend/reactivate via the
  * admin_set_user_status RPC (hidden for admin-role users).
  */
 
@@ -85,28 +85,31 @@ export function UserDetailDrawer({
     const supabase = createClient();
     let active = true;
     (async () => {
-      const [profileRes, kycRes, campaignsRes, pledgesRes] = await Promise.all([
-        supabase
-          .from("profiles")
-          .select("bio, location, phone, website")
-          .eq("id", user.id)
-          .maybeSingle(),
-        supabase
-          .from("kyc_verifications")
-          .select(
-            "status, documents_submitted, submitted_at, verified_at, rejected_reason",
-          )
-          .eq("profile_id", user.id)
-          .maybeSingle(),
-        supabase
-          .from("campaigns")
-          .select("id", { count: "exact", head: true })
-          .eq("owner_id", user.id),
-        supabase
-          .from("pledges")
-          .select("id", { count: "exact", head: true })
-          .eq("backer_id", user.id),
-      ]);
+      const [profileRes, kycRes, campaignsRes, reservationsRes] =
+        await Promise.all([
+          supabase
+            .from("profiles")
+            .select("bio, location, phone, website")
+            .eq("id", user.id)
+            .maybeSingle(),
+          supabase
+            .from("kyc_verifications")
+            .select(
+              "status, documents_submitted, submitted_at, verified_at, rejected_reason",
+            )
+            .eq("profile_id", user.id)
+            .maybeSingle(),
+          supabase
+            .from("campaigns")
+            .select("id", { count: "exact", head: true })
+            .eq("owner_id", user.id),
+          // No-payment launch: activity = reservations (reservations_admin_read),
+          // not pledges (which stay permanently empty).
+          supabase
+            .from("campaign_reservations")
+            .select("id", { count: "exact", head: true })
+            .eq("supporter_id", user.id),
+        ]);
       if (!active) return;
       setExtras({
         bio: profileRes.data?.bio ?? null,
@@ -123,7 +126,7 @@ export function UserDetailDrawer({
             }
           : null,
         campaignsCount: campaignsRes.count ?? 0,
-        pledgesCount: pledgesRes.count ?? 0,
+        reservationsCount: reservationsRes.count ?? 0,
       });
     })();
     return () => {
@@ -277,10 +280,10 @@ export function UserDetailDrawer({
                   </div>
                   <div className="rounded-2xl border border-border bg-[var(--surface)] p-4">
                     <div className="text-xs text-muted">
-                      {t("drawer.pledgesMade")}
+                      {t("drawer.reservationsMade")}
                     </div>
                     <div className="mt-1 text-lg font-semibold">
-                      {formatNumber(extras.pledgesCount)}
+                      {formatNumber(extras.reservationsCount)}
                     </div>
                   </div>
                 </div>

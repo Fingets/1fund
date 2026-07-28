@@ -1,0 +1,64 @@
+{
+  "title": "Platform analytics",
+  "subtitle": "Funding, growth and campaign performance across 1fund",
+  "controls": {
+    "rangeLabel": "Date range",
+    "bucketLabel": "Group by",
+    "ranges": {
+      "last30d": "Last 30 days",
+      "last90d": "Last 90 days",
+      "thisYear": "This year",
+      "allTime": "All time"
+    },
+    "buckets": {
+      "day": "Day",
+      "week": "Week",
+      "month": "Month"
+    }
+  },
+  "charts": {
+    "fundingTitle": "Funding over time",
+    "fundingSubtitle": "Pledged amount per bucket in the selected range",
+    "fundingDataset": "Pledged",
+    "signupsTitle": "Signups by role",
+    "signupsSubtitle": "New founders and supporters in the selected range",
+    "foundersDataset": "Founders",
+    "supportersDataset": "Supporters",
+    "categoryTitle": "Pledged by category",
+    "categorySubtitle": "How funding is distributed across campaign categories",
+    "uncategorized": "Uncategorized"
+  },
+  "cards": {
+    "successRate": "Success rate",
+    "settled": "Settled campaigns",
+    "successful": "Successful campaigns",
+    "active": "Active campaigns"
+  },
+  "funnel": {
+    "title": "KYC funnel",
+    "subtitle": "From registered users to a verification decision",
+    "users": "Registered users",
+    "submitted": "Documents submitted",
+    "pending": "Pending review",
+    "verified": "Verified",
+    "rejected": "Rejected"
+  },
+  "tables": {
+    "campaignsTitle": "Top campaigns",
+    "backersTitle": "Top backers",
+    "headers": {
+      "campaign": "Campaign",
+      "status": "Status",
+      "raised": "Raised",
+      "backers": "Backers",
+      "progress": "Progress",
+      "backer": "Backer",
+      "total": "Total pledged",
+      "pledges": "Pledges"
+    }
+  },
+  "toasts": {
+    "loadFailed": "Could not load analytics. Refresh to try again."
+  },
+  "empty": "No data for the selected range"
+}

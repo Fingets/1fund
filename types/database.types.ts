@@ -110,6 +110,13 @@ export type Database = {
             foreignKeyName: "campaign_milestones_campaign_id_fkey"
             columns: ["campaign_id"]
             isOneToOne: false
+            referencedRelation: "campaign_interest_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "campaign_milestones_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
             referencedRelation: "campaign_stats"
             referencedColumns: ["campaign_id"]
           },
@@ -118,6 +125,84 @@ export type Database = {
             columns: ["campaign_id"]
             isOneToOne: false
             referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      campaign_reservations: {
+        Row: {
+          campaign_id: string
+          cancelled_at: string | null
+          created_at: string
+          id: string
+          intended_amount: number
+          note: string | null
+          reservation_ref: string
+          reward_tier_id: string | null
+          status: Database["public"]["Enums"]["reservation_status"]
+          supporter_id: string
+          updated_at: string
+        }
+        Insert: {
+          campaign_id: string
+          cancelled_at?: string | null
+          created_at?: string
+          id?: string
+          intended_amount: number
+          note?: string | null
+          reservation_ref: string
+          reward_tier_id?: string | null
+          status?: Database["public"]["Enums"]["reservation_status"]
+          supporter_id: string
+          updated_at?: string
+        }
+        Update: {
+          campaign_id?: string
+          cancelled_at?: string | null
+          created_at?: string
+          id?: string
+          intended_amount?: number
+          note?: string | null
+          reservation_ref?: string
+          reward_tier_id?: string | null
+          status?: Database["public"]["Enums"]["reservation_status"]
+          supporter_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_reservations_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_interest_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "campaign_reservations_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "campaign_reservations_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_reservations_reward_tier_id_fkey"
+            columns: ["reward_tier_id"]
+            isOneToOne: false
+            referencedRelation: "reward_tiers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_reservations_supporter_id_fkey"
+            columns: ["supporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -145,6 +230,13 @@ export type Database = {
           title?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "campaign_updates_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_interest_stats"
+            referencedColumns: ["campaign_id"]
+          },
           {
             foreignKeyName: "campaign_updates_campaign_id_fkey"
             columns: ["campaign_id"]
@@ -250,6 +342,66 @@ export type Database = {
           },
         ]
       }
+      kyc_documents: {
+        Row: {
+          created_at: string
+          document_type: string
+          id: string
+          mime_type: string
+          original_name: string | null
+          profile_id: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          size_bytes: number
+          status: Database["public"]["Enums"]["kyc_status"]
+          storage_bucket: string
+          storage_path: string
+        }
+        Insert: {
+          created_at?: string
+          document_type: string
+          id?: string
+          mime_type: string
+          original_name?: string | null
+          profile_id: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          size_bytes: number
+          status?: Database["public"]["Enums"]["kyc_status"]
+          storage_bucket?: string
+          storage_path: string
+        }
+        Update: {
+          created_at?: string
+          document_type?: string
+          id?: string
+          mime_type?: string
+          original_name?: string | null
+          profile_id?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          size_bytes?: number
+          status?: Database["public"]["Enums"]["kyc_status"]
+          storage_bucket?: string
+          storage_path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "kyc_documents_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "kyc_documents_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       kyc_verifications: {
         Row: {
           accredited: boolean
@@ -345,6 +497,13 @@ export type Database = {
             foreignKeyName: "notifications_project_id_fkey"
             columns: ["project_id"]
             isOneToOne: false
+            referencedRelation: "campaign_interest_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "notifications_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
             referencedRelation: "campaign_stats"
             referencedColumns: ["campaign_id"]
           },
@@ -408,6 +567,13 @@ export type Database = {
           status?: Database["public"]["Enums"]["payout_status"]
         }
         Relationships: [
+          {
+            foreignKeyName: "payouts_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: true
+            referencedRelation: "campaign_interest_stats"
+            referencedColumns: ["campaign_id"]
+          },
           {
             foreignKeyName: "payouts_campaign_id_fkey"
             columns: ["campaign_id"]
@@ -496,6 +662,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pledges_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_interest_stats"
+            referencedColumns: ["campaign_id"]
           },
           {
             foreignKeyName: "pledges_campaign_id_fkey"
@@ -706,6 +879,13 @@ export type Database = {
             foreignKeyName: "reward_tiers_campaign_id_fkey"
             columns: ["campaign_id"]
             isOneToOne: false
+            referencedRelation: "campaign_interest_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "reward_tiers_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
             referencedRelation: "campaign_stats"
             referencedColumns: ["campaign_id"]
           },
@@ -753,6 +933,13 @@ export type Database = {
           twitter_url?: string | null
         }
         Relationships: [
+          {
+            foreignKeyName: "team_members_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_interest_stats"
+            referencedColumns: ["campaign_id"]
+          },
           {
             foreignKeyName: "team_members_campaign_id_fkey"
             columns: ["campaign_id"]
@@ -858,8 +1045,54 @@ export type Database = {
           },
         ]
       }
+      verification_provider_events: {
+        Row: {
+          created_at: string
+          details: Json
+          id: string
+          profile_id: string
+          provider: Database["public"]["Enums"]["verification_provider"]
+          provider_ref: string | null
+          status: Database["public"]["Enums"]["verification_provider_status"]
+        }
+        Insert: {
+          created_at?: string
+          details?: Json
+          id?: string
+          profile_id: string
+          provider: Database["public"]["Enums"]["verification_provider"]
+          provider_ref?: string | null
+          status: Database["public"]["Enums"]["verification_provider_status"]
+        }
+        Update: {
+          created_at?: string
+          details?: Json
+          id?: string
+          profile_id?: string
+          provider?: Database["public"]["Enums"]["verification_provider"]
+          provider_ref?: string | null
+          status?: Database["public"]["Enums"]["verification_provider_status"]
+        }
+        Relationships: [
+          {
+            foreignKeyName: "verification_provider_events_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
+      campaign_interest_stats: {
+        Row: {
+          campaign_id: string | null
+          reserved_interest_amount: number | null
+          reservers_count: number | null
+        }
+        Relationships: []
+      }
       campaign_stats: {
         Row: {
           backers_count: number | null
@@ -880,11 +1113,127 @@ export type Database = {
         }
         Returns: undefined
       }
+      admin_advance_payout: {
+        Args: { p_payout_id: string }
+        Returns: {
+          campaign_id: string
+          created_at: string
+          creator_id: string
+          gross_amount: number
+          id: string
+          net_amount: number
+          platform_fee_amount: number
+          platform_fee_rate: number
+          received_at: string | null
+          sent_at: string | null
+          settled_at: string | null
+          status: Database["public"]["Enums"]["payout_status"]
+        }
+        SetofOptions: {
+          from: "*"
+          to: "payouts"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_analytics_campaign_success: { Args: never; Returns: Json }
+      admin_analytics_category_breakdown: {
+        Args: never
+        Returns: {
+          campaigns: number
+          category: string
+          pledged: number
+        }[]
+      }
+      admin_analytics_kyc_funnel: { Args: never; Returns: Json }
+      admin_analytics_signups_by_role: {
+        Args: { p_bucket?: string; p_from: string; p_to: string }
+        Returns: {
+          bucket_start: string
+          founders: number
+          supporters: number
+        }[]
+      }
+      admin_analytics_timeseries: {
+        Args: {
+          p_bucket?: string
+          p_from: string
+          p_metric: string
+          p_to: string
+        }
+        Returns: {
+          bucket_start: string
+          value: number
+        }[]
+      }
+      admin_analytics_top_backers: {
+        Args: { p_limit?: number }
+        Returns: {
+          backer_id: string
+          name: string
+          pledge_count: number
+          total_pledged: number
+        }[]
+      }
+      admin_analytics_top_campaigns: {
+        Args: { p_limit?: number }
+        Returns: {
+          backers_count: number
+          campaign_id: string
+          funds_raised: number
+          name: string
+          progress: number
+          slug: string
+          status: string
+        }[]
+      }
+      admin_broadcast_notification: {
+        Args: { p_audience?: string; p_message: string; p_title: string }
+        Returns: number
+      }
+      admin_complete_refund: {
+        Args: { p_refund_id: string }
+        Returns: {
+          amount: number
+          completed_at: string | null
+          created_at: string
+          expected_at: string | null
+          id: string
+          pledge_id: string
+          status: Database["public"]["Enums"]["refund_status"]
+          transaction_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "refunds"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       admin_delete_campaign_update: {
         Args: { p_reason: string; p_update_id: string }
         Returns: undefined
       }
       admin_get_overview_stats: { Args: never; Returns: Json }
+      admin_initiate_refund: {
+        Args: { p_pledge_id: string; p_reason: string }
+        Returns: {
+          amount: number
+          completed_at: string | null
+          created_at: string
+          expected_at: string | null
+          id: string
+          pledge_id: string
+          status: Database["public"]["Enums"]["refund_status"]
+          transaction_id: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "refunds"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       admin_review_kyc: {
         Args: { p_decision: string; p_profile_id: string; p_reason?: string }
         Returns: {
@@ -949,6 +1298,31 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_set_pledge_fulfillment: {
+        Args: {
+          p_pledge_id: string
+          p_status: Database["public"]["Enums"]["reward_fulfillment"]
+        }
+        Returns: {
+          amount: number
+          backer_id: string
+          campaign_id: string
+          created_at: string
+          id: string
+          pledged_at: string
+          reward_fulfillment_status: Database["public"]["Enums"]["reward_fulfillment"]
+          reward_tier_id: string | null
+          status: Database["public"]["Enums"]["pledge_status"]
+          txn_ref: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "pledges"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       admin_set_user_status: {
         Args: {
           p_profile_id: string
@@ -990,6 +1364,7 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      admin_settle_campaign: { Args: { p_campaign_id: string }; Returns: Json }
       admin_update_setting: {
         Args: { p_key: string; p_value: Json }
         Returns: {
@@ -1011,6 +1386,28 @@ export type Database = {
           profile_id: string
         }[]
       }
+      cancel_reservation: {
+        Args: { p_reservation_id: string }
+        Returns: {
+          campaign_id: string
+          cancelled_at: string | null
+          created_at: string
+          id: string
+          intended_amount: number
+          note: string | null
+          reservation_ref: string
+          reward_tier_id: string | null
+          status: Database["public"]["Enums"]["reservation_status"]
+          supporter_id: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "campaign_reservations"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       create_pledge: {
         Args: {
           p_amount: number
@@ -1021,6 +1418,19 @@ export type Database = {
           pledge_id: string
           reward_tier_id: string
           txn_ref: string
+        }[]
+      }
+      create_reservation: {
+        Args: {
+          p_campaign_id: string
+          p_intended_amount: number
+          p_note?: string
+          p_reward_tier_id?: string
+        }
+        Returns: {
+          reservation_id: string
+          reservation_ref: string
+          reward_tier_id: string
         }[]
       }
       is_active_user: { Args: never; Returns: boolean }
@@ -1080,10 +1490,17 @@ export type Database = {
         | "failed"
         | "canceled"
       refund_status: "initiated" | "completed" | "failed"
+      reservation_status: "active" | "cancelled"
       reward_fulfillment: "pending" | "in_production" | "shipped" | "delivered"
       testimonial_role: "Supporter" | "Creator"
       transaction_status: "pending" | "confirmed" | "failed" | "refunded"
       user_role: "founder" | "supporter" | "admin"
+      verification_provider: "manual" | "myid"
+      verification_provider_status:
+        | "disabled"
+        | "started"
+        | "completed"
+        | "failed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1244,10 +1661,18 @@ export const Constants = {
         "canceled",
       ],
       refund_status: ["initiated", "completed", "failed"],
+      reservation_status: ["active", "cancelled"],
       reward_fulfillment: ["pending", "in_production", "shipped", "delivered"],
       testimonial_role: ["Supporter", "Creator"],
       transaction_status: ["pending", "confirmed", "failed", "refunded"],
       user_role: ["founder", "supporter", "admin"],
+      verification_provider: ["manual", "myid"],
+      verification_provider_status: [
+        "disabled",
+        "started",
+        "completed",
+        "failed",
+      ],
     },
   },
 } as const

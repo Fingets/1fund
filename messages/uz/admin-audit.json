@@ -1,0 +1,47 @@
+{
+  "title": "Audit jurnali",
+  "subtitle": "Barcha administrator amallarining xronologik yozuvi",
+  "filters": {
+    "actionLabel": "Amal",
+    "all": "Barcha amallar",
+    "fromLabel": "Boshlanish sanasi",
+    "toLabel": "Tugash sanasi"
+  },
+  "actionLabels": {
+    "review_kyc": "KYC koʻrib chiqildi",
+    "set_user_status": "Foydalanuvchi holati oʻzgartirildi",
+    "set_campaign_status": "Kampaniya holati oʻzgartirildi",
+    "update_setting": "Sozlama yangilandi",
+    "delete_campaign_update": "Yangilik oʻchirildi",
+    "settle_campaign": "Kampaniya hisob-kitob qilindi",
+    "advance_payout": "Toʻlov bosqichi oʻtkazildi",
+    "initiate_refund": "Qaytarish boshlandi",
+    "complete_refund": "Qaytarish yakunlandi",
+    "set_pledge_fulfillment": "Bajarilish holati yangilandi",
+    "broadcast_notification": "Ommaviy bildirishnoma yuborildi"
+  },
+  "table": {
+    "headers": {
+      "when": "Vaqt",
+      "admin": "Administrator",
+      "action": "Amal",
+      "target": "Obyekt",
+      "summary": "Izoh"
+    },
+    "empty": "Joriy filtrlarga mos yozuvlar yoʻq."
+  },
+  "actions": {
+    "details": "Batafsil"
+  },
+  "drawer": {
+    "title": "Audit yozuvi",
+    "when": "Vaqt",
+    "admin": "Administrator",
+    "action": "Amal",
+    "target": "Obyekt",
+    "details": "Tafsilotlar"
+  },
+  "toasts": {
+    "loadFailed": "Audit jurnali yuklanmadi. Sahifani yangilang."
+  }
+}

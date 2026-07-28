@@ -1,0 +1,36 @@
+{
+  "title": "Platform settings",
+  "subtitle": "Operational switches and platform numbers",
+  "lastUpdated": "Last updated {date}",
+  "gate": {
+    "title": "Campaign review gate",
+    "description": "When the gate is on, new campaigns are created as submitted and wait for approval in the campaigns review queue before going live. When off, campaigns publish instantly.",
+    "stateOn": "Review required",
+    "stateOff": "Instant publish",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "confirmEnable": {
+      "title": "Turn the review gate on?",
+      "body": "New campaigns will wait for an admin approval before appearing to supporters. Campaigns that are already live are not affected."
+    },
+    "confirmDisable": {
+      "title": "Turn the review gate off?",
+      "body": "New campaigns will go live instantly without review. Campaigns currently waiting in the review queue stay there until approved."
+    }
+  },
+  "fee": {
+    "title": "Platform fee",
+    "description": "The percentage 1fund keeps from a successful campaign at settlement. Applied by the settle action when a campaign reaches its goal.",
+    "inputLabel": "Fee percentage",
+    "save": "Save",
+    "currentLabel": "Current: {value}",
+    "validation": "Enter a percentage between 0 and 50 (up to 2 decimals)",
+    "warningTitle": "Public copy is not updated automatically",
+    "warningBody": "The landing page, FAQ, and Terms state the fee in prose and are the source of truth for product numbers. If you change the fee here, that copy must be updated manually to match."
+  },
+  "toasts": {
+    "loadFailed": "Could not load platform settings. Refresh to try again.",
+    "gateSaved": "Review gate setting saved",
+    "feeSaved": "Platform fee saved"
+  }
+}

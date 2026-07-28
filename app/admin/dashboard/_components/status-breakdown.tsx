@@ -60,12 +60,8 @@ export function StatusBreakdown({ stats }: { stats: OverviewStats }) {
         })}
       </div>
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-border pt-3 text-xs text-muted">
-        <span>
-          {t("founders", { count: stats.users.founders })}
-        </span>
-        <span>
-          {t("supporters", { count: stats.users.supporters })}
-        </span>
+        <span>{t("founders", { count: stats.users.founders })}</span>
+        <span>{t("supporters", { count: stats.users.supporters })}</span>
         <span>{t("newUsers30d", { count: stats.users.new30d })}</span>
         {stats.users.suspended > 0 && (
           <span className="text-red-600">

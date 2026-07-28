@@ -1,0 +1,39 @@
+{
+  "title": "Qaytarimlar",
+  "subtitle": "Boshlangan qaytarimlarni kuzating va mablagʻ homiyga qaytgach ularni yakunlangan deb belgilang",
+  "filters": {
+    "statusLabel": "Holat",
+    "all": "Barcha holatlar"
+  },
+  "statusLabels": {
+    "initiated": "Boshlangan",
+    "completed": "Yakunlangan",
+    "failed": "Muvaffaqiyatsiz"
+  },
+  "table": {
+    "headers": {
+      "backer": "Homiy",
+      "campaign": "Kampaniya",
+      "pledge": "Hissa",
+      "amount": "Summa",
+      "status": "Holat",
+      "expected": "Kutilgan sana",
+      "completed": "Yakunlangan",
+      "created": "Yaratilgan"
+    },
+    "empty": "Joriy filtrga mos qaytarimlar yoʻq."
+  },
+  "actions": {
+    "markCompleted": "Yakunlangan deb belgilash"
+  },
+  "confirm": {
+    "title": "Qaytarim yakunlangan deb belgilansinmi?",
+    "body": "{backer} uchun {amount} qaytarim toʻlangan deb qayd etiladi va hissa qaytarilgan holatiga oʻtadi.",
+    "confirm": "Yakunlangan deb belgilash",
+    "cancel": "Bekor qilish"
+  },
+  "toasts": {
+    "loadFailed": "Qaytarimlar yuklanmadi. Sahifani yangilang.",
+    "completed": "Qaytarim yakunlangan deb belgilandi"
+  }
+}

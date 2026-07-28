@@ -1,0 +1,77 @@
+{
+  "title": "Hissalar",
+  "subtitle": "Hissalarni koʻrib chiqing, qaytarimlarni boshlang va mukofotlar yetkazilishini kuzating",
+  "export": "CSV yuklab olish",
+  "filters": {
+    "searchPlaceholder": "Tranzaksiya raqami boʻyicha qidirish…",
+    "statusLabel": "Holat",
+    "fulfillmentLabel": "Yetkazilish",
+    "all": "Barchasi"
+  },
+  "statusLabels": {
+    "pending": "Kutilmoqda",
+    "authorized": "Tasdiqlangan",
+    "captured": "Yechib olingan",
+    "refunded": "Qaytarilgan",
+    "failed": "Muvaffaqiyatsiz",
+    "canceled": "Bekor qilingan"
+  },
+  "fulfillmentLabels": {
+    "pending": "Kutilmoqda",
+    "in_production": "Ishlab chiqarilmoqda",
+    "shipped": "Joʻnatilgan",
+    "delivered": "Yetkazilgan"
+  },
+  "table": {
+    "headers": {
+      "txnRef": "Tranzaksiya",
+      "backer": "Homiy",
+      "campaign": "Kampaniya",
+      "tier": "Daraja",
+      "amount": "Summa",
+      "status": "Holat",
+      "fulfillment": "Yetkazilish",
+      "pledged": "Hissa sanasi"
+    }
+  },
+  "actions": {
+    "details": "Tafsilotlar",
+    "refund": "Qaytarish…"
+  },
+  "refundModal": {
+    "title": "Qaytarimni boshlash",
+    "label": "Sabab",
+    "placeholder": "Bu hissa nima uchun qaytarilayotganini tushuntiring…",
+    "validation": "Sabab majburiy.",
+    "confirm": "Qaytarimni boshlash",
+    "cancel": "Bekor qilish"
+  },
+  "drawer": {
+    "title": "Hissa tafsilotlari",
+    "pledge": "Hissa",
+    "backer": "Homiy",
+    "campaign": "Kampaniya",
+    "tier": "Daraja",
+    "amount": "Summa",
+    "status": "Holat",
+    "pledgedAt": "Hissa sanasi",
+    "transaction": "Tranzaksiya",
+    "gateway": "Toʻlov tizimi",
+    "paidAt": "Toʻlangan",
+    "noTransaction": "Tranzaksiya qayd etilmagan.",
+    "refund": "Qaytarim",
+    "expectedAt": "Kutilayotgan sana",
+    "completedAt": "Yakunlangan",
+    "noRefund": "Qaytarim qayd etilmagan.",
+    "fulfillment": "Mukofot yetkazilishi",
+    "apply": "Qoʻllash"
+  },
+  "toasts": {
+    "loadFailed": "Hissalar yuklanmadi. Sahifani yangilang.",
+    "refundInitiated": "Qaytarim boshlandi",
+    "fulfillmentSaved": "Yetkazilish holati saqlandi",
+    "exported": "CSV yuklab olindi",
+    "exportFailed": "Hissalar eksport qilinmadi. Qayta urinib koʻring."
+  },
+  "empty": "Joriy filtrlarga mos hissalar yoʻq."
+}

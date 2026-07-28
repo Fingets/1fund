@@ -1,0 +1,36 @@
+{
+  "title": "Platforma sozlamalari",
+  "subtitle": "Operatsion sozlamalar va platforma koʻrsatkichlari",
+  "lastUpdated": "Oxirgi yangilanish: {date}",
+  "gate": {
+    "title": "Kampaniyalarni koʻrib chiqish darvozasi",
+    "description": "Yoqilganda yangi kampaniyalar «yuborilgan» holatida yaratiladi va jonli efirga chiqishdan oldin koʻrib chiqish navbatida tasdiqlashni kutadi. Oʻchirilganda kampaniyalar darhol e’lon qilinadi.",
+    "stateOn": "Koʻrib chiqish talab qilinadi",
+    "stateOff": "Darhol e’lon qilinadi",
+    "confirm": "Tasdiqlash",
+    "cancel": "Bekor qilish",
+    "confirmEnable": {
+      "title": "Koʻrib chiqish darvozasi yoqilsinmi?",
+      "body": "Yangi kampaniyalar homiylarga koʻrinishidan oldin admin tasdigʻini kutadi. Allaqachon faol kampaniyalarga ta’sir qilmaydi."
+    },
+    "confirmDisable": {
+      "title": "Koʻrib chiqish darvozasi oʻchirilsinmi?",
+      "body": "Yangi kampaniyalar koʻrib chiqilmasdan darhol jonli efirga chiqadi. Hozir navbatda turgan kampaniyalar tasdiqlanmaguncha navbatda qoladi."
+    }
+  },
+  "fee": {
+    "title": "Platforma toʻlovi",
+    "description": "Muvaffaqiyatli kampaniya hisob-kitobida 1fund oladigan foiz. Kampaniya maqsadiga erishganda hisob-kitob amalida qoʻllanadi.",
+    "inputLabel": "Toʻlov foizi",
+    "save": "Saqlash",
+    "currentLabel": "Joriy: {value}",
+    "validation": "0 dan 50 gacha foiz kiriting (koʻpi bilan 2 xona)",
+    "warningTitle": "Ommaviy matn avtomatik yangilanmaydi",
+    "warningBody": "Bosh sahifa, FAQ va Shartlar toʻlovni matnda koʻrsatadi va mahsulot raqamlari uchun asosiy manba hisoblanadi. Bu yerda toʻlovni oʻzgartirsangiz, oʻsha matnni qoʻlda moslashtirish kerak."
+  },
+  "toasts": {
+    "loadFailed": "Platforma sozlamalari yuklanmadi. Qayta urinish uchun sahifani yangilang.",
+    "gateSaved": "Koʻrib chiqish darvozasi sozlamasi saqlandi",
+    "feeSaved": "Platforma toʻlovi saqlandi"
+  }
+}

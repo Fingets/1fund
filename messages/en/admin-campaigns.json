@@ -1,0 +1,118 @@
+{
+  "title": "Campaign moderation",
+  "subtitle": "Review submissions and moderate live campaigns",
+  "tabs": {
+    "all": "All",
+    "queue": "Review queue"
+  },
+  "filters": {
+    "searchPlaceholder": "Search by campaign name…",
+    "statusLabel": "Status",
+    "categoryLabel": "Category",
+    "allStatuses": "All statuses",
+    "allCategories": "All categories"
+  },
+  "statusLabels": {
+    "draft": "Draft",
+    "submitted": "In review",
+    "active": "Active",
+    "successful": "Successful",
+    "ended": "Ended",
+    "cancelled": "Cancelled"
+  },
+  "table": {
+    "headers": {
+      "campaign": "Campaign",
+      "owner": "Owner",
+      "status": "Status",
+      "category": "Category",
+      "raised": "Raised",
+      "goal": "Goal",
+      "deadline": "Deadline",
+      "created": "Created"
+    },
+    "empty": "No campaigns match the current filters."
+  },
+  "actions": {
+    "open": "Open",
+    "viewPublic": "View public page",
+    "approve": "Approve",
+    "sendBack": "Send back…",
+    "takedown": "Take down…",
+    "reinstate": "Reinstate",
+    "deleteUpdate": "Delete…"
+  },
+  "confirmApprove": {
+    "title": "Approve this campaign?",
+    "body": "“{name}” goes live immediately and supporters can start pledging.",
+    "confirm": "Approve",
+    "cancel": "Cancel"
+  },
+  "confirmReinstate": {
+    "title": "Reinstate this campaign?",
+    "body": "“{name}” returns to active and becomes publicly visible again.",
+    "confirm": "Reinstate",
+    "cancel": "Cancel"
+  },
+  "reasonSendBack": {
+    "title": "Send back to draft",
+    "label": "Reason",
+    "placeholder": "Tell the founder what needs to change…",
+    "validation": "A reason is required.",
+    "confirm": "Send back",
+    "cancel": "Cancel"
+  },
+  "reasonTakedown": {
+    "title": "Take down campaign",
+    "label": "Reason",
+    "placeholder": "Explain why this campaign is being taken down…",
+    "validation": "A reason is required.",
+    "confirm": "Take down",
+    "cancel": "Cancel"
+  },
+  "reasonDeleteUpdate": {
+    "title": "Delete update",
+    "label": "Reason",
+    "placeholder": "Explain why this update is being removed…",
+    "validation": "A reason is required.",
+    "confirm": "Delete",
+    "cancel": "Cancel"
+  },
+  "toasts": {
+    "approved": "Campaign approved",
+    "sentBack": "Campaign sent back to draft",
+    "takenDown": "Campaign taken down",
+    "reinstated": "Campaign reinstated",
+    "updateDeleted": "Update deleted",
+    "loadFailed": "Couldn’t load campaigns. Please refresh."
+  },
+  "detail": {
+    "back": "Back to campaigns",
+    "goal": "Goal",
+    "raised": "Reserved",
+    "backers": "Interested supporters",
+    "deadline": "Deadline",
+    "daysLeft": "{count} days left",
+    "category": "Category",
+    "tags": "Tags",
+    "created": "Created",
+    "shortDescription": "Short description",
+    "fullDescription": "Full description",
+    "tiers": "Reward tiers",
+    "tierSlots": "{taken}/{total} slots",
+    "updates": "Updates",
+    "updatesEmpty": "No updates posted yet.",
+    "owner": "Owner",
+    "memberSince": "Member since {date}",
+    "kycStatus": "KYC status",
+    "viewInUsers": "View in users",
+    "moderation": "Moderation",
+    "currentStatus": "Current status"
+  },
+  "kycLabels": {
+    "pending": "Pending",
+    "verified": "Verified",
+    "rejected": "Rejected",
+    "none": "Not submitted"
+  }
+}

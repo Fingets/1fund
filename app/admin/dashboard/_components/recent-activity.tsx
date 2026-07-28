@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import { formatCurrency, formatDate } from "@/utils/format";
 import type { RecentCampaign, RecentPledge } from "../_types/overview.types";
 
@@ -15,42 +16,49 @@ export function RecentActivity({
   const t = useTranslations("adminDashboard.recentActivity");
 
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-      {/* Latest pledges across the whole platform */}
-      <div className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm">
-        <h3 className="mb-3 text-lg font-bold text-foreground">
-          {t("pledgesTitle")}
-        </h3>
-        {pledges.length === 0 ? (
-          <p className="py-6 text-center text-sm text-muted">
-            {t("pledgesEmpty")}
-          </p>
-        ) : (
-          <ul className="divide-y divide-[var(--border)]">
-            {pledges.map((p) => (
-              <li key={p.id} className="flex items-center gap-3 py-3">
-                <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-medium text-foreground">
-                    {t("pledgeLine", {
-                      backer: p.backerName,
-                      amount: formatCurrency(p.amount),
-                    })}
+    <div
+      className={`grid grid-cols-1 gap-4${
+        PAYMENTS_ENABLED ? " lg:grid-cols-2" : ""
+      }`}
+    >
+      {/* Latest pledges across the whole platform — flag-gated for the
+          no-payment launch */}
+      {PAYMENTS_ENABLED && (
+        <div className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm">
+          <h3 className="mb-3 text-lg font-bold text-foreground">
+            {t("pledgesTitle")}
+          </h3>
+          {pledges.length === 0 ? (
+            <p className="py-6 text-center text-sm text-muted">
+              {t("pledgesEmpty")}
+            </p>
+          ) : (
+            <ul className="divide-y divide-[var(--border)]">
+              {pledges.map((p) => (
+                <li key={p.id} className="flex items-center gap-3 py-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="truncate text-sm font-medium text-foreground">
+                      {t("pledgeLine", {
+                        backer: p.backerName,
+                        amount: formatCurrency(p.amount),
+                      })}
+                    </div>
+                    <Link
+                      href={`/campaigns/${p.campaignSlug}`}
+                      className="truncate text-xs text-muted hover:underline"
+                    >
+                      {p.campaignName}
+                    </Link>
                   </div>
-                  <Link
-                    href={`/campaigns/${p.campaignSlug}`}
-                    className="truncate text-xs text-muted hover:underline"
-                  >
-                    {p.campaignName}
-                  </Link>
-                </div>
-                <div className="shrink-0 text-xs text-muted">
-                  {formatDate(p.pledgedAt)}
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+                  <div className="shrink-0 text-xs text-muted">
+                    {formatDate(p.pledgedAt)}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {/* Latest campaigns */}
       <div className="rounded-2xl border border-border bg-[var(--surface)] p-5 shadow-sm">

@@ -43,7 +43,22 @@
     },
     "statusHeading": "Current status",
     "verifiedOn": "Verified on {date}",
-    "reason": "Rejection reason"
+    "reason": "Rejection reason",
+    "documents": "Submitted documents",
+    "documentsLoading": "Loading documents…",
+    "noDocuments": "No documents uploaded",
+    "uploadedOn": "Uploaded {date}",
+    "openDocument": "Open in a new tab"
+  },
+  "documentTypes": {
+    "passport": "Passport / ID",
+    "address": "Proof of address",
+    "selfie": "Selfie",
+    "other": "Other"
+  },
+  "fileSize": {
+    "kb": "{size} KB",
+    "mb": "{size} MB"
   },
   "actions": {
     "review": "Review",
@@ -52,7 +67,7 @@
   },
   "approveConfirm": {
     "title": "Approve verification?",
-    "body": "This marks {name}’s identity and address as verified. They’ll be able to support campaigns right away.",
+    "body": "This marks {name}’s identity and address as verified. For creators, this unlocks campaign approval.",
     "confirm": "Approve",
     "cancel": "Cancel"
   },
@@ -67,7 +82,9 @@
   "toasts": {
     "approvedToast": "KYC request approved",
     "rejectedToast": "KYC request rejected",
-    "loadFailed": "Couldn’t load the KYC queue. Please refresh."
+    "loadFailed": "Couldn’t load the KYC queue. Please refresh.",
+    "documentsLoadFailed": "Couldn’t load the submitted documents.",
+    "documentOpenFailed": "Couldn’t open the document. Please try again."
   },
   "empty": {
     "pending": "No pending requests",

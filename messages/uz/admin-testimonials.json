@@ -1,0 +1,69 @@
+{
+  "title": "Fikr-mulohazalar",
+  "subtitle": "Bosh sahifada koʻrsatiladigan ijtimoiy dalil hikoyalarini boshqaring",
+  "newButton": "Yangi fikr-mulohaza",
+  "table": {
+    "headers": {
+      "name": "Ism",
+      "role": "Rol",
+      "project": "Loyiha",
+      "feedback": "Fikr",
+      "pledge": "Hissa",
+      "sortOrder": "Tartib",
+      "published": "Koʻrinish"
+    }
+  },
+  "roles": {
+    "supporter": "Homiy",
+    "creator": "Asoschi"
+  },
+  "status": {
+    "published": "E’lon qilingan",
+    "hidden": "Yashirilgan"
+  },
+  "actions": {
+    "edit": "Tahrirlash…",
+    "publish": "E’lon qilish",
+    "unpublish": "Yashirish",
+    "delete": "Oʻchirish…",
+    "deleteConfirm": {
+      "title": "Bu fikr-mulohaza oʻchirilsinmi?",
+      "body": "{name} tomonidan qoldirilgan fikr-mulohaza butunlay oʻchiriladi.",
+      "confirm": "Oʻchirish",
+      "cancel": "Bekor qilish"
+    }
+  },
+  "form": {
+    "titleCreate": "Yangi fikr-mulohaza",
+    "titleEdit": "Fikr-mulohazani tahrirlash",
+    "name": "Ism",
+    "role": "Rol",
+    "roleSupporter": "Homiy",
+    "roleCreator": "Asoschi",
+    "project": "Qoʻllab-quvvatlangan loyiha",
+    "location": "Joylashuv",
+    "feedback": "Fikr",
+    "pledgeAmount": "Hissa summasi",
+    "rewardTier": "Mukofot darajasi",
+    "fundsRaised": "Yigʻilgan mablagʻ",
+    "sortOrder": "Tartib raqami",
+    "published": "Bosh sahifada e’lon qilingan",
+    "optionalUzs": "Ixtiyoriy, soʻmda",
+    "validation": "Bu maydon toʻldirilishi shart",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish"
+  },
+  "empty": {
+    "title": "Hozircha fikr-mulohazalar yoʻq",
+    "description": "Bosh sahifada koʻrsatish uchun birinchi fikr-mulohazani yarating."
+  },
+  "toasts": {
+    "loadFailed": "Fikr-mulohazalar yuklanmadi. Qayta urinish uchun sahifani yangilang.",
+    "created": "Fikr-mulohaza yaratildi",
+    "updated": "Fikr-mulohaza yangilandi",
+    "deleted": "Fikr-mulohaza oʻchirildi",
+    "published": "Fikr-mulohaza e’lon qilindi",
+    "unpublished": "Fikr-mulohaza yashirildi",
+    "saveFailed": "Fikr-mulohaza saqlanmadi. Qayta urinib koʻring."
+  }
+}

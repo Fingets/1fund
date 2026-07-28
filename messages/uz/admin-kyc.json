@@ -43,7 +43,22 @@
     },
     "statusHeading": "Joriy holat",
     "verifiedOn": "{date} kuni tasdiqlangan",
-    "reason": "Rad etish sababi"
+    "reason": "Rad etish sababi",
+    "documents": "Topshirilgan hujjatlar",
+    "documentsLoading": "Hujjatlar yuklanmoqda…",
+    "noDocuments": "Hujjat yuklanmagan",
+    "uploadedOn": "{date} kuni yuklangan",
+    "openDocument": "Yangi oynada ochish"
+  },
+  "documentTypes": {
+    "passport": "Pasport / ID",
+    "address": "Manzil hujjati",
+    "selfie": "Selfi",
+    "other": "Boshqa"
+  },
+  "fileSize": {
+    "kb": "{size} KB",
+    "mb": "{size} MB"
   },
   "actions": {
     "review": "Koʻrib chiqish",
@@ -52,7 +67,7 @@
   },
   "approveConfirm": {
     "title": "Tasdiqlansinmi?",
-    "body": "{name} uchun shaxs va manzil tasdiqlangan deb belgilanadi. U darhol kampaniyalarni qoʻllab-quvvatlashi mumkin boʻladi.",
+    "body": "{name} uchun shaxs va manzil tasdiqlangan deb belgilanadi. Asoschilar uchun bu loyihalarini tasdiqlash imkonini ochadi.",
     "confirm": "Tasdiqlash",
     "cancel": "Bekor qilish"
   },
@@ -67,7 +82,9 @@
   "toasts": {
     "approvedToast": "KYC soʻrovi tasdiqlandi",
     "rejectedToast": "KYC soʻrovi rad etildi",
-    "loadFailed": "KYC navbati yuklanmadi. Sahifani yangilang."
+    "loadFailed": "KYC navbati yuklanmadi. Sahifani yangilang.",
+    "documentsLoadFailed": "Topshirilgan hujjatlarni yuklab boʻlmadi.",
+    "documentOpenFailed": "Hujjatni ochib boʻlmadi. Qaytadan urinib koʻring."
   },
   "empty": {
     "pending": "Kutilayotgan soʻrovlar yoʻq",

@@ -1,0 +1,69 @@
+{
+  "title": "Testimonials",
+  "subtitle": "Curate the social-proof stories shown on the landing page",
+  "newButton": "New testimonial",
+  "table": {
+    "headers": {
+      "name": "Name",
+      "role": "Role",
+      "project": "Project",
+      "feedback": "Feedback",
+      "pledge": "Pledge",
+      "sortOrder": "Order",
+      "published": "Visibility"
+    }
+  },
+  "roles": {
+    "supporter": "Supporter",
+    "creator": "Creator"
+  },
+  "status": {
+    "published": "Published",
+    "hidden": "Hidden"
+  },
+  "actions": {
+    "edit": "Edit…",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "delete": "Delete…",
+    "deleteConfirm": {
+      "title": "Delete this testimonial?",
+      "body": "The testimonial by {name} will be permanently removed.",
+      "confirm": "Delete",
+      "cancel": "Cancel"
+    }
+  },
+  "form": {
+    "titleCreate": "New testimonial",
+    "titleEdit": "Edit testimonial",
+    "name": "Name",
+    "role": "Role",
+    "roleSupporter": "Supporter",
+    "roleCreator": "Creator",
+    "project": "Project supported",
+    "location": "Location",
+    "feedback": "Feedback",
+    "pledgeAmount": "Pledge amount",
+    "rewardTier": "Reward tier",
+    "fundsRaised": "Funds raised",
+    "sortOrder": "Sort order",
+    "published": "Published on the landing page",
+    "optionalUzs": "Optional, in UZS",
+    "validation": "This field is required",
+    "save": "Save",
+    "cancel": "Cancel"
+  },
+  "empty": {
+    "title": "No testimonials yet",
+    "description": "Create the first testimonial to feature on the landing page."
+  },
+  "toasts": {
+    "loadFailed": "Could not load testimonials. Refresh to try again.",
+    "created": "Testimonial created",
+    "updated": "Testimonial updated",
+    "deleted": "Testimonial deleted",
+    "published": "Testimonial published",
+    "unpublished": "Testimonial hidden",
+    "saveFailed": "Could not save the testimonial. Try again."
+  }
+}

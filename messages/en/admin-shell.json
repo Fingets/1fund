@@ -4,7 +4,10 @@
     "groups": {
       "platform": "Platform",
       "people": "People",
-      "content": "Content"
+      "content": "Content",
+      "money": "Money",
+      "insights": "Insights",
+      "operations": "Operations"
     },
     "nav": {
       "overview": "Overview",
@@ -12,7 +15,13 @@
       "kyc": "KYC review",
       "campaigns": "Campaigns",
       "testimonials": "Testimonials",
-      "settings": "Settings"
+      "settings": "Settings",
+      "pledges": "Pledges",
+      "payouts": "Payouts",
+      "refunds": "Refunds",
+      "analytics": "Analytics",
+      "announcements": "Announcements",
+      "audit": "Audit log"
     },
     "logout": "Logout"
   },
@@ -22,5 +31,22 @@
     "collapseSidebar": "Collapse sidebar",
     "openMenu": "Open menu",
     "navMenu": "Navigation menu"
+  },
+  "mfa": {
+    "title": "Set up two-factor authentication",
+    "whyEnroll": "Admin accounts require a second factor. Scan the QR code with an authenticator app (Google Authenticator, 1Password, Authy…), then enter the 6-digit code it shows to finish setup.",
+    "scanQr": "Scan this QR code with your authenticator app",
+    "manualSecret": "Can’t scan? Enter this secret in your app manually:",
+    "codeLabel": "6-digit code",
+    "codePlaceholder": "000000",
+    "verify": "Verify",
+    "verifying": "Verifying…",
+    "challengeTitle": "Verify it’s you",
+    "challengeBody": "Enter the 6-digit code from your authenticator app to open the admin panel.",
+    "invalidCode": "That code didn’t work. Check your authenticator app and try again.",
+    "loadFailed": "Couldn’t check the security status of your session. Try again or sign out.",
+    "retry": "Try again",
+    "signOut": "Sign out",
+    "qrAlt": "QR code for your authenticator app"
   }
 }

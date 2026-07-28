@@ -10,10 +10,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
-import {
-  EMPTY_OVERVIEW,
-  type OverviewStats,
-} from "../_types/overview.types";
+import { EMPTY_OVERVIEW, type OverviewStats } from "../_types/overview.types";
 
 export function useAdminOverviewData(): {
   stats: OverviewStats;

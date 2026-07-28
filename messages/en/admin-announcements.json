@@ -1,0 +1,41 @@
+{
+  "title": "Announcements",
+  "subtitle": "Broadcast a notification to platform users",
+  "form": {
+    "title": "New announcement",
+    "titleLabel": "Title",
+    "titlePlaceholder": "e.g. Scheduled maintenance on Friday",
+    "messageLabel": "Message",
+    "messagePlaceholder": "Write the announcement users will see in their notifications",
+    "audienceLabel": "Audience",
+    "audiences": {
+      "all": "All users ({count})",
+      "founders": "Founders ({count})",
+      "supporters": "Supporters ({count})"
+    },
+    "previewTitle": "Preview",
+    "send": "Send announcement",
+    "validation": "Enter both a title and a message"
+  },
+  "confirm": {
+    "title": "Send this announcement?",
+    "body": "The notification will be delivered to {audience} — about {count} people. It cannot be unsent.",
+    "confirm": "Send",
+    "cancel": "Cancel"
+  },
+  "history": {
+    "title": "Past announcements",
+    "empty": "No announcements have been sent yet.",
+    "recipients": "{count} recipients"
+  },
+  "audienceLabels": {
+    "all": "All users",
+    "founders": "Founders",
+    "supporters": "Supporters"
+  },
+  "toasts": {
+    "sent": "Announcement sent to {count} users",
+    "loadFailed": "Could not load announcements. Refresh to try again.",
+    "sendFailed": "Could not send the announcement. Try again."
+  }
+}

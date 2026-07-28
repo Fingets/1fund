@@ -1,6 +1,7 @@
 /**
  * Icon mapping utility to map old icon names to lucide-react icons
  */
+import { createElement } from "react";
 import {
   Activity,
   ArrowLeft,
@@ -13,7 +14,6 @@ import {
   Download,
   Edit,
   Eye,
-  EyeOff,
   File,
   Gift,
   Globe,
@@ -40,12 +40,12 @@ import {
   BarChart3,
   MessageCircle,
   AlertCircle,
-  CheckCircle2,
   Heart,
   Clock,
   Link,
   MapPin,
   LucideIcon,
+  LucideProps,
 } from "lucide-react";
 
 export const iconMap: Record<string, LucideIcon> = {
@@ -103,21 +103,18 @@ export function getIcon(name: string): LucideIcon {
   return iconMap[name] || iconMap.default;
 }
 
+type IconProps = Omit<LucideProps, "name" | "ref"> & {
+  name: string;
+};
+
 /**
  * Icon component wrapper for backward compatibility
- * This will be removed after all usages are migrated
+ * This will be removed after all usages are migrated.
+ *
+ * Rendered via createElement: getIcon() only SELECTS a component from the
+ * static map above (it never creates one), so no component is defined during
+ * render.
  */
-export function Icon({
-  name,
-  size = 16,
-  className,
-  ...props
-}: {
-  name: string;
-  size?: number;
-  className?: string;
-  [key: string]: any;
-}) {
-  const IconComponent = getIcon(name);
-  return <IconComponent size={size} className={className} {...props} />;
+export function Icon({ name, size = 16, className, ...props }: IconProps) {
+  return createElement(getIcon(name), { size, className, ...props });
 }

@@ -1,0 +1,77 @@
+{
+  "title": "Pledges",
+  "subtitle": "Explore pledges, initiate refunds, and track reward fulfillment",
+  "export": "Export CSV",
+  "filters": {
+    "searchPlaceholder": "Search by transaction reference…",
+    "statusLabel": "Status",
+    "fulfillmentLabel": "Fulfillment",
+    "all": "All"
+  },
+  "statusLabels": {
+    "pending": "Pending",
+    "authorized": "Authorized",
+    "captured": "Captured",
+    "refunded": "Refunded",
+    "failed": "Failed",
+    "canceled": "Canceled"
+  },
+  "fulfillmentLabels": {
+    "pending": "Pending",
+    "in_production": "In production",
+    "shipped": "Shipped",
+    "delivered": "Delivered"
+  },
+  "table": {
+    "headers": {
+      "txnRef": "Transaction",
+      "backer": "Backer",
+      "campaign": "Campaign",
+      "tier": "Tier",
+      "amount": "Amount",
+      "status": "Status",
+      "fulfillment": "Fulfillment",
+      "pledged": "Pledged"
+    }
+  },
+  "actions": {
+    "details": "Details",
+    "refund": "Refund…"
+  },
+  "refundModal": {
+    "title": "Initiate refund",
+    "label": "Reason",
+    "placeholder": "Explain why this pledge is being refunded…",
+    "validation": "A reason is required.",
+    "confirm": "Initiate refund",
+    "cancel": "Cancel"
+  },
+  "drawer": {
+    "title": "Pledge details",
+    "pledge": "Pledge",
+    "backer": "Backer",
+    "campaign": "Campaign",
+    "tier": "Tier",
+    "amount": "Amount",
+    "status": "Status",
+    "pledgedAt": "Pledged",
+    "transaction": "Transaction",
+    "gateway": "Gateway",
+    "paidAt": "Paid",
+    "noTransaction": "No transaction recorded.",
+    "refund": "Refund",
+    "expectedAt": "Expected",
+    "completedAt": "Completed",
+    "noRefund": "No refund recorded.",
+    "fulfillment": "Reward fulfillment",
+    "apply": "Apply"
+  },
+  "toasts": {
+    "loadFailed": "Couldn’t load pledges. Please refresh.",
+    "refundInitiated": "Refund initiated",
+    "fulfillmentSaved": "Fulfillment status saved",
+    "exported": "CSV exported",
+    "exportFailed": "Couldn’t export pledges. Please try again."
+  },
+  "empty": "No pledges match the current filters."
+}

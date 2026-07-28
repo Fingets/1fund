@@ -52,7 +52,7 @@
     "website": "Website",
     "joined": "Joined",
     "campaignsOwned": "Campaigns owned",
-    "pledgesMade": "Pledges made"
+    "reservationsMade": "Reservations made"
   },
   "kyc": {
     "statusLabel": "Status",

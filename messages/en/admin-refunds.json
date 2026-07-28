@@ -1,0 +1,39 @@
+{
+  "title": "Refunds",
+  "subtitle": "Track initiated refunds and mark them completed once the money is back with the backer",
+  "filters": {
+    "statusLabel": "Status",
+    "all": "All statuses"
+  },
+  "statusLabels": {
+    "initiated": "Initiated",
+    "completed": "Completed",
+    "failed": "Failed"
+  },
+  "table": {
+    "headers": {
+      "backer": "Backer",
+      "campaign": "Campaign",
+      "pledge": "Pledge",
+      "amount": "Amount",
+      "status": "Status",
+      "expected": "Expected",
+      "completed": "Completed",
+      "created": "Created"
+    },
+    "empty": "No refunds match the current filter."
+  },
+  "actions": {
+    "markCompleted": "Mark completed"
+  },
+  "confirm": {
+    "title": "Mark this refund as completed?",
+    "body": "The {amount} refund to {backer} is recorded as paid out and the pledge flips to refunded.",
+    "confirm": "Mark completed",
+    "cancel": "Cancel"
+  },
+  "toasts": {
+    "loadFailed": "Couldn’t load refunds. Please refresh.",
+    "completed": "Refund marked completed"
+  }
+}

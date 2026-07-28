@@ -32,6 +32,15 @@ import enAdminShell from "./en/admin-shell.json";
 import enAdminDashboard from "./en/admin-dashboard.json";
 import enAdminUsers from "./en/admin-users.json";
 import enAdminKyc from "./en/admin-kyc.json";
+import enAdminCampaigns from "./en/admin-campaigns.json";
+import enAdminTestimonials from "./en/admin-testimonials.json";
+import enAdminSettings from "./en/admin-settings.json";
+import enAdminPledges from "./en/admin-pledges.json";
+import enAdminPayouts from "./en/admin-payouts.json";
+import enAdminRefunds from "./en/admin-refunds.json";
+import enAdminAnalytics from "./en/admin-analytics.json";
+import enAdminAnnouncements from "./en/admin-announcements.json";
+import enAdminAudit from "./en/admin-audit.json";
 
 import uzCommon from "./uz/common.json";
 import uzLanding from "./uz/landing.json";
@@ -54,6 +63,15 @@ import uzAdminShell from "./uz/admin-shell.json";
 import uzAdminDashboard from "./uz/admin-dashboard.json";
 import uzAdminUsers from "./uz/admin-users.json";
 import uzAdminKyc from "./uz/admin-kyc.json";
+import uzAdminCampaigns from "./uz/admin-campaigns.json";
+import uzAdminTestimonials from "./uz/admin-testimonials.json";
+import uzAdminSettings from "./uz/admin-settings.json";
+import uzAdminPledges from "./uz/admin-pledges.json";
+import uzAdminPayouts from "./uz/admin-payouts.json";
+import uzAdminRefunds from "./uz/admin-refunds.json";
+import uzAdminAnalytics from "./uz/admin-analytics.json";
+import uzAdminAnnouncements from "./uz/admin-announcements.json";
+import uzAdminAudit from "./uz/admin-audit.json";
 
 import ruCommon from "./ru/common.json";
 import ruLanding from "./ru/landing.json";
@@ -76,10 +94,22 @@ import ruAdminShell from "./ru/admin-shell.json";
 import ruAdminDashboard from "./ru/admin-dashboard.json";
 import ruAdminUsers from "./ru/admin-users.json";
 import ruAdminKyc from "./ru/admin-kyc.json";
+import ruAdminCampaigns from "./ru/admin-campaigns.json";
+import ruAdminTestimonials from "./ru/admin-testimonials.json";
+import ruAdminSettings from "./ru/admin-settings.json";
+import ruAdminPledges from "./ru/admin-pledges.json";
+import ruAdminPayouts from "./ru/admin-payouts.json";
+import ruAdminRefunds from "./ru/admin-refunds.json";
+import ruAdminAnalytics from "./ru/admin-analytics.json";
+import ruAdminAnnouncements from "./ru/admin-announcements.json";
+import ruAdminAudit from "./ru/admin-audit.json";
 
 export const LOCALES = ["en", "uz", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
-export const DEFAULT_LOCALE: Locale = "en";
+// Production default is Uzbek (business decision for the UZ launch); static
+// HTML renders UZ and a stored EN/RU choice applies on hydration. EN stays
+// the catalog's source-of-truth locale (deep-merge fallback target).
+export const DEFAULT_LOCALE: Locale = "uz";
 
 /** Display names shown in the language toggle (always in their own language) */
 export const LOCALE_LABELS: Record<Locale, string> = {
@@ -89,7 +119,9 @@ export const LOCALE_LABELS: Record<Locale, string> = {
 };
 
 export function isLocale(value: unknown): value is Locale {
-  return typeof value === "string" && (LOCALES as readonly string[]).includes(value);
+  return (
+    typeof value === "string" && (LOCALES as readonly string[]).includes(value)
+  );
 }
 
 type Messages = Record<string, unknown>;
@@ -116,6 +148,15 @@ function buildCatalog(fragments: {
   adminDashboard: Messages;
   adminUsers: Messages;
   adminKyc: Messages;
+  adminCampaigns: Messages;
+  adminTestimonials: Messages;
+  adminSettings: Messages;
+  adminPledges: Messages;
+  adminPayouts: Messages;
+  adminRefunds: Messages;
+  adminAnalytics: Messages;
+  adminAnnouncements: Messages;
+  adminAudit: Messages;
 }): Messages {
   return { ...fragments };
 }
@@ -142,6 +183,15 @@ const en = buildCatalog({
   adminDashboard: enAdminDashboard,
   adminUsers: enAdminUsers,
   adminKyc: enAdminKyc,
+  adminCampaigns: enAdminCampaigns,
+  adminTestimonials: enAdminTestimonials,
+  adminSettings: enAdminSettings,
+  adminPledges: enAdminPledges,
+  adminPayouts: enAdminPayouts,
+  adminRefunds: enAdminRefunds,
+  adminAnalytics: enAdminAnalytics,
+  adminAnnouncements: enAdminAnnouncements,
+  adminAudit: enAdminAudit,
 });
 
 const uz = buildCatalog({
@@ -166,6 +216,15 @@ const uz = buildCatalog({
   adminDashboard: uzAdminDashboard,
   adminUsers: uzAdminUsers,
   adminKyc: uzAdminKyc,
+  adminCampaigns: uzAdminCampaigns,
+  adminTestimonials: uzAdminTestimonials,
+  adminSettings: uzAdminSettings,
+  adminPledges: uzAdminPledges,
+  adminPayouts: uzAdminPayouts,
+  adminRefunds: uzAdminRefunds,
+  adminAnalytics: uzAdminAnalytics,
+  adminAnnouncements: uzAdminAnnouncements,
+  adminAudit: uzAdminAudit,
 });
 
 const ru = buildCatalog({
@@ -190,6 +249,15 @@ const ru = buildCatalog({
   adminDashboard: ruAdminDashboard,
   adminUsers: ruAdminUsers,
   adminKyc: ruAdminKyc,
+  adminCampaigns: ruAdminCampaigns,
+  adminTestimonials: ruAdminTestimonials,
+  adminSettings: ruAdminSettings,
+  adminPledges: ruAdminPledges,
+  adminPayouts: ruAdminPayouts,
+  adminRefunds: ruAdminRefunds,
+  adminAnalytics: ruAdminAnalytics,
+  adminAnnouncements: ruAdminAnnouncements,
+  adminAudit: ruAdminAudit,
 });
 
 function isPlainObject(value: unknown): value is Messages {

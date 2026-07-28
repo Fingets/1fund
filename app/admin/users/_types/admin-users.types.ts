@@ -54,5 +54,6 @@ export interface UserDetailExtras {
   /** null = the user never opened a KYC request. */
   kyc: KycSummary | null;
   campaignsCount: number;
-  pledgesCount: number;
+  /** Count of the user's campaign_reservations (reserved interest; no-payment launch). */
+  reservationsCount: number;
 }

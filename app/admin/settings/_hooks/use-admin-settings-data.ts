@@ -45,7 +45,8 @@ export function useAdminSettingsData() {
   // renders (see app/admin/users/_hooks/use-admin-users-data.ts).
   const tRef = useRef(t);
   tRef.current = t;
-  const [settings, setSettings] = useState<AdminSettingsState>(DEFAULT_SETTINGS);
+  const [settings, setSettings] =
+    useState<AdminSettingsState>(DEFAULT_SETTINGS);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {

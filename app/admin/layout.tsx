@@ -18,6 +18,12 @@ export default function AdminLayout({
     "/admin/campaigns",
     "/admin/testimonials",
     "/admin/settings",
+    "/admin/pledges",
+    "/admin/payouts",
+    "/admin/refunds",
+    "/admin/analytics",
+    "/admin/announcements",
+    "/admin/audit",
   ];
 
   // Check if current path is a protected route or starts with a protected route

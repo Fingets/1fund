@@ -1,0 +1,53 @@
+{
+  "title": "Payouts & settlement",
+  "subtitle": "Settle finished campaigns and track creator payouts",
+  "queue": {
+    "title": "Ready to settle",
+    "empty": "Nothing waiting for settlement.",
+    "headers": {
+      "campaign": "Campaign",
+      "owner": "Owner",
+      "goal": "Goal",
+      "raised": "Raised",
+      "backers": "Backers",
+      "deadline": "Deadline"
+    },
+    "willSucceed": "Will succeed",
+    "willRefund": "Will refund",
+    "settleAction": "Settle…",
+    "confirm": {
+      "title": "Settle this campaign?",
+      "body": "“{name}” raised {raised} of its {goal} goal. Settlement is final: if the goal is met, the platform fee is deducted at settlement and a payout is created; otherwise every pledge is refunded.",
+      "confirm": "Settle",
+      "cancel": "Cancel"
+    }
+  },
+  "pipeline": {
+    "title": "Payout pipeline",
+    "empty": "No payouts yet.",
+    "headers": {
+      "campaign": "Campaign",
+      "creator": "Creator",
+      "gross": "Gross",
+      "fee": "Fee",
+      "net": "Net",
+      "status": "Status",
+      "settled": "Settled",
+      "sent": "Sent",
+      "received": "Received"
+    },
+    "statusLabels": {
+      "processing": "Processing",
+      "sent": "Sent",
+      "received": "Received"
+    },
+    "markSent": "Mark sent",
+    "markReceived": "Mark received"
+  },
+  "toasts": {
+    "loadFailed": "Couldn’t load payouts. Please refresh.",
+    "settledSuccess": "Campaign settled — payout of {net} created",
+    "settledRefunds": "Campaign settled — {count} refunds created",
+    "advanced": "Payout updated"
+  }
+}

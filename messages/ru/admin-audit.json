@@ -1,0 +1,47 @@
+{
+  "title": "Журнал действий",
+  "subtitle": "Хронологическая запись всех действий администраторов",
+  "filters": {
+    "actionLabel": "Действие",
+    "all": "Все действия",
+    "fromLabel": "Дата с",
+    "toLabel": "Дата по"
+  },
+  "actionLabels": {
+    "review_kyc": "KYC проверен",
+    "set_user_status": "Статус пользователя изменён",
+    "set_campaign_status": "Статус кампании изменён",
+    "update_setting": "Настройка обновлена",
+    "delete_campaign_update": "Обновление удалено",
+    "settle_campaign": "Кампания рассчитана",
+    "advance_payout": "Выплата продвинута",
+    "initiate_refund": "Возврат инициирован",
+    "complete_refund": "Возврат завершён",
+    "set_pledge_fulfillment": "Статус выполнения обновлён",
+    "broadcast_notification": "Рассылка отправлена"
+  },
+  "table": {
+    "headers": {
+      "when": "Время",
+      "admin": "Администратор",
+      "action": "Действие",
+      "target": "Объект",
+      "summary": "Описание"
+    },
+    "empty": "Нет записей, соответствующих текущим фильтрам."
+  },
+  "actions": {
+    "details": "Подробности"
+  },
+  "drawer": {
+    "title": "Запись журнала",
+    "when": "Время",
+    "admin": "Администратор",
+    "action": "Действие",
+    "target": "Объект",
+    "details": "Детали"
+  },
+  "toasts": {
+    "loadFailed": "Не удалось загрузить журнал действий. Обновите страницу."
+  }
+}

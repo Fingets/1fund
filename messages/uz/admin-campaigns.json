@@ -1,0 +1,118 @@
+{
+  "title": "Kampaniyalarni moderatsiya qilish",
+  "subtitle": "Yuborilgan kampaniyalarni koʻrib chiqing va faol kampaniyalarni moderatsiya qiling",
+  "tabs": {
+    "all": "Barchasi",
+    "queue": "Koʻrib chiqish navbati"
+  },
+  "filters": {
+    "searchPlaceholder": "Kampaniya nomi boʻyicha qidirish…",
+    "statusLabel": "Holat",
+    "categoryLabel": "Kategoriya",
+    "allStatuses": "Barcha holatlar",
+    "allCategories": "Barcha kategoriyalar"
+  },
+  "statusLabels": {
+    "draft": "Qoralama",
+    "submitted": "Koʻrib chiqilmoqda",
+    "active": "Faol",
+    "successful": "Muvaffaqiyatli",
+    "ended": "Yakunlangan",
+    "cancelled": "Bekor qilingan"
+  },
+  "table": {
+    "headers": {
+      "campaign": "Kampaniya",
+      "owner": "Egasi",
+      "status": "Holat",
+      "category": "Kategoriya",
+      "raised": "Yigʻildi",
+      "goal": "Maqsad",
+      "deadline": "Muddat",
+      "created": "Yaratilgan"
+    },
+    "empty": "Joriy filtrlarga mos kampaniyalar yoʻq."
+  },
+  "actions": {
+    "open": "Ochish",
+    "viewPublic": "Ochiq sahifani koʻrish",
+    "approve": "Tasdiqlash",
+    "sendBack": "Qaytarish…",
+    "takedown": "Olib tashlash…",
+    "reinstate": "Qayta tiklash",
+    "deleteUpdate": "Oʻchirish…"
+  },
+  "confirmApprove": {
+    "title": "Kampaniya tasdiqlansinmi?",
+    "body": "“{name}” darhol faollashadi va homiylar mablagʻ ajratishni boshlashi mumkin boʻladi.",
+    "confirm": "Tasdiqlash",
+    "cancel": "Bekor qilish"
+  },
+  "confirmReinstate": {
+    "title": "Kampaniya qayta tiklansinmi?",
+    "body": "“{name}” yana faol holatga qaytadi va ochiq koʻrinadigan boʻladi.",
+    "confirm": "Qayta tiklash",
+    "cancel": "Bekor qilish"
+  },
+  "reasonSendBack": {
+    "title": "Qoralamaga qaytarish",
+    "label": "Sabab",
+    "placeholder": "Asoschiga nimani oʻzgartirish kerakligini tushuntiring…",
+    "validation": "Sabab majburiy.",
+    "confirm": "Qaytarish",
+    "cancel": "Bekor qilish"
+  },
+  "reasonTakedown": {
+    "title": "Kampaniyani olib tashlash",
+    "label": "Sabab",
+    "placeholder": "Kampaniya nima uchun olib tashlanayotganini tushuntiring…",
+    "validation": "Sabab majburiy.",
+    "confirm": "Olib tashlash",
+    "cancel": "Bekor qilish"
+  },
+  "reasonDeleteUpdate": {
+    "title": "Yangilikni oʻchirish",
+    "label": "Sabab",
+    "placeholder": "Yangilik nima uchun oʻchirilayotganini tushuntiring…",
+    "validation": "Sabab majburiy.",
+    "confirm": "Oʻchirish",
+    "cancel": "Bekor qilish"
+  },
+  "toasts": {
+    "approved": "Kampaniya tasdiqlandi",
+    "sentBack": "Kampaniya qoralamaga qaytarildi",
+    "takenDown": "Kampaniya olib tashlandi",
+    "reinstated": "Kampaniya qayta tiklandi",
+    "updateDeleted": "Yangilik oʻchirildi",
+    "loadFailed": "Kampaniyalar yuklanmadi. Sahifani yangilang."
+  },
+  "detail": {
+    "back": "Kampaniyalarga qaytish",
+    "goal": "Maqsad",
+    "raised": "Bron qilingan",
+    "backers": "Qiziqish bildirgan homiylar",
+    "deadline": "Muddat",
+    "daysLeft": "{count} kun qoldi",
+    "category": "Kategoriya",
+    "tags": "Teglar",
+    "created": "Yaratilgan",
+    "shortDescription": "Qisqa tavsif",
+    "fullDescription": "Toʻliq tavsif",
+    "tiers": "Mukofot darajalari",
+    "tierSlots": "{taken}/{total} oʻrin",
+    "updates": "Yangiliklar",
+    "updatesEmpty": "Hali yangiliklar yoʻq.",
+    "owner": "Egasi",
+    "memberSince": "Platformada {date} dan beri",
+    "kycStatus": "KYC holati",
+    "viewInUsers": "Foydalanuvchilarda koʻrish",
+    "moderation": "Moderatsiya",
+    "currentStatus": "Joriy holat"
+  },
+  "kycLabels": {
+    "pending": "Kutilmoqda",
+    "verified": "Tasdiqlangan",
+    "rejected": "Rad etilgan",
+    "none": "Topshirilmagan"
+  }
+}

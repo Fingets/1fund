@@ -4,7 +4,10 @@
     "groups": {
       "platform": "Platforma",
       "people": "Foydalanuvchilar",
-      "content": "Kontent"
+      "content": "Kontent",
+      "money": "Moliya",
+      "insights": "Tahlillar",
+      "operations": "Amaliyotlar"
     },
     "nav": {
       "overview": "Umumiy koʻrinish",
@@ -12,7 +15,13 @@
       "kyc": "KYC tekshiruvi",
       "campaigns": "Kampaniyalar",
       "testimonials": "Fikr-mulohazalar",
-      "settings": "Sozlamalar"
+      "settings": "Sozlamalar",
+      "pledges": "Hissalar",
+      "payouts": "Toʻlovlar",
+      "refunds": "Qaytarimlar",
+      "analytics": "Tahlillar",
+      "announcements": "E’lonlar",
+      "audit": "Audit jurnali"
     },
     "logout": "Chiqish"
   },
@@ -22,5 +31,22 @@
     "collapseSidebar": "Yon panelni yigʻish",
     "openMenu": "Menyuni ochish",
     "navMenu": "Navigatsiya menyusi"
+  },
+  "mfa": {
+    "title": "Ikki bosqichli autentifikatsiyani sozlash",
+    "whyEnroll": "Admin hisoblari uchun ikkinchi bosqich talab qilinadi. QR kodni autentifikator ilovasi (Google Authenticator, 1Password, Authy…) bilan skanerlang, soʻng sozlashni yakunlash uchun ilova koʻrsatgan 6 xonali kodni kiriting.",
+    "scanQr": "Ushbu QR kodni autentifikator ilovangiz bilan skanerlang",
+    "manualSecret": "Skanerlab boʻlmayaptimi? Ushbu maxfiy kalitni ilovaga qoʻlda kiriting:",
+    "codeLabel": "6 xonali kod",
+    "codePlaceholder": "000000",
+    "verify": "Tasdiqlash",
+    "verifying": "Tekshirilmoqda…",
+    "challengeTitle": "Shaxsingizni tasdiqlang",
+    "challengeBody": "Admin panelini ochish uchun autentifikator ilovasidagi 6 xonali kodni kiriting.",
+    "invalidCode": "Kod toʻgʻri kelmadi. Autentifikator ilovasini tekshirib, qayta urinib koʻring.",
+    "loadFailed": "Seansingizning xavfsizlik holatini tekshirib boʻlmadi. Qayta urinib koʻring yoki chiqing.",
+    "retry": "Qayta urinish",
+    "signOut": "Chiqish",
+    "qrAlt": "Autentifikator ilovasi uchun QR kod"
   }
 }

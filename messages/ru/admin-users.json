@@ -51,8 +51,8 @@
     "location": "Местоположение",
     "website": "Веб-сайт",
     "joined": "Дата регистрации",
-    "campaignsOwned": "Создано кампаний",
-    "pledgesMade": "Сделано взносов"
+    "campaignsOwned": "Создано проектов",
+    "reservationsMade": "Сделано броней"
   },
   "kyc": {
     "statusLabel": "Статус",
