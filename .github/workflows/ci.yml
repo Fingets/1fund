@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Enable Corepack (yarn)
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check i18n message catalogs
+        run: npm run check:messages
+
+      - name: Unit tests
+        # Pure-logic vitest suite (tests/unit) — no env or network needed.
+        run: npm test
+
+      - name: Build
+        # The public Supabase env vars only need to be PRESENT for the build:
+        # utils/supabase/{client,server,public}.ts read process.env inside
+        # functions (never at module scope), and the two build-time public
+        # reads (app/_data/landing.ts, app/campaigns/[id]/_data/get-campaign.ts)
+        # tolerate an unreachable endpoint — supabase-js resolves fetch
+        # failures as `{ data: null, error }`, and both modules null-coalesce,
+        # so the pages prerender with empty data instead of failing the build.
+        # (They even short-circuit entirely when the env is absent.)
+        #
+        # To prerender against the real project instead (e.g. to bake real
+        # campaign slugs into generateStaticParams), configure repo secrets
+        # and swap in:
+        #   NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+        #   NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy
+        run: npm run build
+
+  e2e-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Same dummy public env as the build job — set at job level because
+    # Playwright's webServer runs `npm run start`, which re-reads env at
+    # runtime. With no session cookies the middleware never calls out to the
+    # dummy URL, and DB-backed sections render their empty states (the smoke
+    # assertions deliberately avoid campaign data).
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+
+      - name: Enable Corepack (yarn)
+        run: corepack enable
+
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build
+        run: npm run build
+
+      - name: Smoke tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7

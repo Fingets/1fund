@@ -15,12 +15,20 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse, TYPE } from "@formatjs/icu-messageformat-parser";
 
-const MESSAGES_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "messages");
+const MESSAGES_DIR = join(
+  dirname(fileURLToPath(import.meta.url)),
+  "..",
+  "messages",
+);
 const REFERENCE_LOCALE = "en";
 const LOCALES = ["uz", "ru"];
 
 /** keys whose values are intentionally identical across locales */
-const PARITY_EXEMPT_VALUES = new Set(["common:languages.en", "common:languages.uz", "common:languages.ru"]);
+const PARITY_EXEMPT_VALUES = new Set([
+  "common:languages.en",
+  "common:languages.uz",
+  "common:languages.ru",
+]);
 
 function leaves(obj, prefix = "") {
   const out = new Map();
@@ -46,7 +54,8 @@ function collectIcuNames(ast, args = new Set(), tags = new Set()) {
       case TYPE.plural:
       case TYPE.select:
         args.add(el.value);
-        for (const opt of Object.values(el.options)) collectIcuNames(opt.value, args, tags);
+        for (const opt of Object.values(el.options))
+          collectIcuNames(opt.value, args, tags);
         break;
       case TYPE.tag:
         tags.add(el.value);
@@ -65,7 +74,8 @@ function loadLocale(locale) {
   for (const file of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
     const fragment = file.replace(/\.json$/, "");
     const content = JSON.parse(readFileSync(join(dir, file), "utf8"));
-    for (const [path, value] of leaves(content)) catalog.set(`${fragment}:${path}`, value);
+    for (const [path, value] of leaves(content))
+      catalog.set(`${fragment}:${path}`, value);
   }
   return catalog;
 }
@@ -89,14 +99,17 @@ for (const locale of LOCALES) {
     if (!catalog.has(key)) problems.push(`[${locale}] missing key: ${key}`);
   }
   for (const key of catalog.keys()) {
-    if (!reference.has(key)) problems.push(`[${locale}] extra key (not in en): ${key}`);
+    if (!reference.has(key))
+      problems.push(`[${locale}] extra key (not in en): ${key}`);
   }
 
   for (const [key, message] of catalog) {
     if (!reference.has(key)) continue;
 
     if (/'[{}]/.test(message)) {
-      problems.push(`[${locale}] ${key}: straight apostrophe before { or } (ICU escape hazard)`);
+      problems.push(
+        `[${locale}] ${key}: straight apostrophe before { or } (ICU escape hazard)`,
+      );
     }
 
     let ast;
@@ -110,26 +123,35 @@ for (const locale of LOCALES) {
     const ours = collectIcuNames(ast);
     const theirs = collectIcuNames(parse(reference.get(key)));
     for (const arg of theirs.args) {
-      if (!ours.args.has(arg)) problems.push(`[${locale}] ${key}: missing ICU argument {${arg}}`);
+      if (!ours.args.has(arg))
+        problems.push(`[${locale}] ${key}: missing ICU argument {${arg}}`);
     }
     for (const arg of ours.args) {
-      if (!theirs.args.has(arg)) problems.push(`[${locale}] ${key}: unknown ICU argument {${arg}} (not in en)`);
+      if (!theirs.args.has(arg))
+        problems.push(
+          `[${locale}] ${key}: unknown ICU argument {${arg}} (not in en)`,
+        );
     }
     for (const tag of theirs.tags) {
-      if (!ours.tags.has(tag)) problems.push(`[${locale}] ${key}: missing rich-text tag <${tag}>`);
+      if (!ours.tags.has(tag))
+        problems.push(`[${locale}] ${key}: missing rich-text tag <${tag}>`);
     }
   }
 
   // language names render in their own language — must match EN values exactly
   for (const key of PARITY_EXEMPT_VALUES) {
     if (catalog.has(key) && catalog.get(key) !== reference.get(key)) {
-      problems.push(`[${locale}] ${key}: language names must be identical to en ("${reference.get(key)}")`);
+      problems.push(
+        `[${locale}] ${key}: language names must be identical to en ("${reference.get(key)}")`,
+      );
     }
   }
 }
 
 if (problems.length > 0) {
-  console.error(`Message catalog check FAILED — ${problems.length} problem(s):\n`);
+  console.error(
+    `Message catalog check FAILED — ${problems.length} problem(s):\n`,
+  );
   for (const problem of problems) console.error(`  ${problem}`);
   process.exit(1);
 }
