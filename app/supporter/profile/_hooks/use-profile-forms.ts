@@ -3,18 +3,20 @@
  *
  * Loads the logged-in supporter's account fields from the profiles table and
  * persists edits back to it (E2.8). KYC now reads from Supabase via its own
- * hook (useKyc, E2.13); the activity feed stays mock — not a basic profile field.
+ * hook (useKyc, E2.13).
  */
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useTranslations } from "next-intl";
 import { getMyProfile, updateMyProfile } from "@/services/profile-service";
-import type {
-  PersonalInfo,
-  ActivityItem,
-  ActivityOverview,
-} from "../_types/profile.types";
+import {
+  MAX_AVATAR_MB,
+  deleteAvatar,
+  uploadAvatar,
+  validateImageFile,
+} from "@/services/image-upload-service";
+import type { PersonalInfo } from "../_types/profile.types";
 
 const emptyPersonalInfo: PersonalInfo = {
   name: "",
@@ -33,48 +35,16 @@ const emptyPersonalInfo: PersonalInfo = {
   linkedin: "",
 };
 
-const mockActivities: ActivityItem[] = [
-  {
-    id: "1",
-    type: "pledge",
-    title: "Supported EcoTech Solutions",
-    timestamp: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "2",
-    type: "project",
-    title: "Added HealthAI Diagnostics to portfolio",
-    timestamp: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "3",
-    type: "update",
-    title: "Updated pledge preferences",
-    timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "4",
-    type: "milestone",
-    title: "Portfolio milestone reached",
-    timestamp: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-];
-
-const mockActivityOverview: ActivityOverview = {
-  // Matches the canonical 10 pledges (supporterDashboard / supporterPledges)
-  campaignsSupported: 10,
-  activeProjects: 5,
-  recentActivity: 3,
-};
-
 export function useProfileForms() {
   const t = useTranslations("supporterMisc.profile.toasts");
+  const tAvatar = useTranslations("common.avatarUpload");
   const [personalInfo, setPersonalInfo] =
     useState<PersonalInfo>(emptyPersonalInfo);
   const [originalPersonalInfo, setOriginalPersonalInfo] =
     useState<PersonalInfo>(emptyPersonalInfo);
   const [initialLoading, setInitialLoading] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [avatarUploading, setAvatarUploading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
@@ -115,8 +85,36 @@ export function useProfileForms() {
   };
 
   const handleCancelClick = () => {
+    // Don't leave an uploaded-but-unsaved avatar orphaned in the bucket.
+    if (
+      personalInfo.profilePicture &&
+      personalInfo.profilePicture !== originalPersonalInfo.profilePicture
+    ) {
+      void deleteAvatar(personalInfo.profilePicture);
+    }
     setPersonalInfo({ ...originalPersonalInfo });
     setIsEditing(false);
+  };
+
+  const handleAvatarSelected = async (file: File) => {
+    const error = validateImageFile(file, MAX_AVATAR_MB);
+    if (error) {
+      toast.error(
+        tAvatar(error === "imageTooLarge" ? "tooLarge" : "unsupportedType", {
+          limit: MAX_AVATAR_MB,
+        }),
+      );
+      return;
+    }
+    setAvatarUploading(true);
+    try {
+      const url = await uploadAvatar(file);
+      setPersonalInfo((prev) => ({ ...prev, profilePicture: url }));
+    } catch {
+      toast.error(tAvatar("uploadFailed"));
+    } finally {
+      setAvatarUploading(false);
+    }
   };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -136,6 +134,11 @@ export function useProfileForms() {
         twitter: personalInfo.twitter,
         linkedin: personalInfo.linkedin,
       });
+      // Best-effort cleanup of the replaced avatar object.
+      const previous = originalPersonalInfo.profilePicture;
+      if (previous && previous !== personalInfo.profilePicture) {
+        void deleteAvatar(previous);
+      }
       setOriginalPersonalInfo({ ...personalInfo });
       setIsEditing(false);
       toast.success(t("updated"));
@@ -151,11 +154,11 @@ export function useProfileForms() {
     setPersonalInfo,
     initialLoading,
     loading,
+    avatarUploading,
     isEditing,
-    activities: mockActivities,
-    activityOverview: mockActivityOverview,
     handleEditClick,
     handleCancelClick,
+    handleAvatarSelected,
     handleSaveProfile,
   };
 }

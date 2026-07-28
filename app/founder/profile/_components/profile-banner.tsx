@@ -29,6 +29,7 @@ export function ProfileBanner({
       {/* Banner Image */}
       <div className="relative h-48 bg-gradient-to-br from-[var(--accent)]/10 via-[var(--accent)]/5 to-[var(--background)]">
         {personalInfo.bannerImage ? (
+          // eslint-disable-next-line @next/next/no-img-element -- arbitrary user-provided banner URL; next/image needs a host allowlist
           <img
             src={personalInfo.bannerImage}
             alt={t("bannerAlt")}
@@ -45,6 +46,7 @@ export function ProfileBanner({
           <div className="flex items-end gap-4">
             <div className="h-32 w-32 rounded-full bg-[var(--surface)] border-4 border-[var(--surface)] flex items-center justify-center overflow-hidden shadow-lg">
               {personalInfo.profilePicture ? (
+                // eslint-disable-next-line @next/next/no-img-element -- arbitrary user-provided avatar URL; next/image needs a host allowlist
                 <img
                   src={personalInfo.profilePicture}
                   alt={t("profileAlt")}

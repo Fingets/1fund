@@ -1,7 +1,11 @@
 /**
  * KYC Status Section Component
- * Displays the supporter's real KYC verification status + checklist (E2.13),
- * and lets them submit (or re-submit) a verification request via useKyc.
+ * Displays the supporter's real KYC verification status + checklist (E2.13).
+ * Informational only for the no-payment launch: reserving interest requires
+ * no KYC, verification currently gates only creator campaign approval, and
+ * the document-upload flow lives on the founder side — so the old bare
+ * submit actions (which submit_kyc would now refuse without documents) are
+ * gone.
  */
 
 "use client";
@@ -43,8 +47,7 @@ function formatVerificationDate(dateString: string | null): string {
 
 export function KYCStatusSection() {
   const t = useTranslations("supporterMisc.profile.kyc");
-  const tShared = useTranslations("shared.kyc");
-  const { kyc, loading, submitting, submit } = useKyc();
+  const { kyc, loading } = useKyc();
 
   return (
     <motion.div
@@ -82,11 +85,6 @@ export function KYCStatusSection() {
             <VerificationChecklistItem
               label={t("checklist.documentsSubmitted")}
               completed={kyc.documentsSubmitted}
-              actionLabel={
-                submitting ? tShared("submitting") : t("checklist.submit")
-              }
-              onActionClick={submit}
-              showAction={!kyc.documentsSubmitted}
             />
 
             <VerificationChecklistItem
@@ -108,15 +106,7 @@ export function KYCStatusSection() {
 
           {kyc.status !== "verified" && (
             <div className="pt-4 border-t border-border">
-              <p className="text-sm text-muted mb-4">{t("note")}</p>
-              <button
-                type="button"
-                onClick={submit}
-                disabled={submitting}
-                className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {submitting ? tShared("submitting") : t("startVerification")}
-              </button>
+              <p className="text-sm text-muted">{t("note")}</p>
             </div>
           )}
         </div>

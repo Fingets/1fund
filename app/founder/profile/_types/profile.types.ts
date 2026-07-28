@@ -29,7 +29,14 @@ export interface StartupInfo {
 
 export interface ActivityItem {
   id: string;
-  type: "download" | "wishlist" | "update" | "upload" | "feedback" | "testing" | "presentation";
+  type:
+    | "download"
+    | "wishlist"
+    | "update"
+    | "upload"
+    | "feedback"
+    | "testing"
+    | "presentation";
   title: string;
   timestamp: string;
 }

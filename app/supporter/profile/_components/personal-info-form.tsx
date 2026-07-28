@@ -9,7 +9,7 @@
 
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
-import { ProfilePictureUpload } from "./profile-picture-upload";
+import { AvatarUpload } from "@/components/ui/avatar-upload";
 import type { PersonalInfo } from "../_types/profile.types";
 
 interface PersonalInfoFormProps {
@@ -18,6 +18,8 @@ interface PersonalInfoFormProps {
   onSubmit: (e: React.FormEvent) => void;
   onCancel: () => void;
   loading: boolean;
+  avatarUploading: boolean;
+  onAvatarSelected: (file: File) => void;
 }
 
 export function PersonalInfoForm({
@@ -26,13 +28,20 @@ export function PersonalInfoForm({
   onSubmit,
   onCancel,
   loading,
+  avatarUploading,
+  onAvatarSelected,
 }: PersonalInfoFormProps) {
   const t = useTranslations("supporterMisc.profile.infoForm");
 
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {/* Profile Picture */}
-      <ProfilePictureUpload profilePicture={personalInfo.profilePicture} />
+      <AvatarUpload
+        avatarUrl={personalInfo.profilePicture}
+        uploading={avatarUploading}
+        disabled={loading}
+        onFileSelected={onAvatarSelected}
+      />
 
       <div className="grid md:grid-cols-2 gap-6">
         <Input
@@ -90,14 +99,14 @@ export function PersonalInfoForm({
           type="button"
           onClick={onCancel}
           disabled={loading}
-          className="rounded-xl border border-border bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-foreground hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {t("cancel")}
         </button>
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+          className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-accent-contrast shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
         >
           {loading ? t("saving") : t("saveChanges")}
         </button>

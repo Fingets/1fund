@@ -1,11 +1,14 @@
 /**
  * Verification Status Component
- * Shows the founder's real KYC status (E2.13) and lets them submit a
- * verification request. Reads + writes go through the shared useKyc hook.
+ * Shows the founder's real KYC status (E2.13). Submitting now requires real
+ * document uploads, which live in Settings → Verification — this widget links
+ * there instead of firing submit_kyc directly (the RPC refuses without
+ * uploaded documents since migration 0021).
  */
 
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useKyc } from "@/hooks/use-kyc";
@@ -18,7 +21,7 @@ export function VerificationStatus({ delay = 0.2 }: VerificationStatusProps) {
   const t = useTranslations("founderMisc.profile.verification");
   const tShared = useTranslations("shared.kyc");
   const tLoader = useTranslations("shared.loader");
-  const { kyc, loading, submitting, submit } = useKyc();
+  const { kyc, loading } = useKyc();
 
   // Badge: verified > submitted-and-pending > not started.
   const badge = !kyc
@@ -74,14 +77,12 @@ export function VerificationStatus({ delay = 0.2 }: VerificationStatusProps) {
 
       {showSubmit && (
         <div className="mt-4 flex justify-end">
-          <button
-            type="button"
-            onClick={submit}
-            disabled={submitting}
-            className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
+          <Link
+            href="/founder/settings#verification"
+            className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
           >
-            {submitting ? tShared("submitting") : tShared("startVerification")}
-          </button>
+            {tShared("startVerification")}
+          </Link>
         </div>
       )}
     </motion.div>

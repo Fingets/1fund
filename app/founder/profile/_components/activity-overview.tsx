@@ -47,7 +47,7 @@ export function ActivityOverview({
     >
       <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
       <div className="grid grid-cols-3 gap-4">
-        {stats.map((stat, index) => (
+        {stats.map((stat) => (
           <div
             key={stat.label}
             className="flex flex-col items-center justify-center p-4 rounded-xl bg-background border border-border"

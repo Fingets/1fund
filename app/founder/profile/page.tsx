@@ -20,8 +20,6 @@ import {
   ProfileBanner,
   PersonalInfoForm,
   PersonalInfoView,
-  ActivityOverview,
-  RecentActivity,
   VerificationStatus,
 } from "./_components";
 import { useProfileForms } from "./_hooks/use-profile-forms";
@@ -41,11 +39,11 @@ export default function FounderProfilePage() {
     setPersonalInfo,
     initialLoading,
     loading,
+    avatarUploading,
     isEditing,
-    activities,
-    activityOverview,
     handleEditClick,
     handleCancelClick,
+    handleAvatarSelected,
     handleSaveProfile,
   } = useProfileForms();
 
@@ -68,10 +66,10 @@ export default function FounderProfilePage() {
           <PersonalInfoView personalInfo={personalInfo} />
         </div>
 
-        {/* Right Column - Activity Overview & Recent Activity */}
+        {/* Right Column - Verification Status
+            (ActivityOverview/RecentActivity removed pre-launch: they rendered
+            hardcoded mock data from use-profile-forms.ts for every user) */}
         <div className="lg:col-span-2 space-y-6">
-          <ActivityOverview overview={activityOverview} />
-          <RecentActivity activities={activities} />
           <VerificationStatus />
         </div>
       </div>
@@ -91,6 +89,8 @@ export default function FounderProfilePage() {
           onSubmit={handleSaveProfile}
           onCancel={handleCancelClick}
           loading={loading}
+          avatarUploading={avatarUploading}
+          onAvatarSelected={handleAvatarSelected}
         />
       </Modal>
     </div>

@@ -21,8 +21,6 @@ import {
   ProfileBanner,
   PersonalInfoForm,
   PersonalInfoView,
-  ActivityOverview,
-  RecentActivity,
   KYCStatusSection,
 } from "./_components";
 import { useProfileForms } from "./_hooks/use-profile-forms";
@@ -42,11 +40,11 @@ export default function SupporterProfilePage() {
     setPersonalInfo,
     initialLoading,
     loading,
+    avatarUploading,
     isEditing,
-    activities,
-    activityOverview,
     handleEditClick,
     handleCancelClick,
+    handleAvatarSelected,
     handleSaveProfile,
   } = useProfileForms();
 
@@ -69,10 +67,10 @@ export default function SupporterProfilePage() {
           <PersonalInfoView personalInfo={personalInfo} />
         </div>
 
-        {/* Right Column - Activity Overview, Recent Activity & KYC */}
+        {/* Right Column - KYC status
+            (ActivityOverview/RecentActivity removed pre-launch: they rendered
+            hardcoded mock data from use-profile-forms.ts for every user) */}
         <div className="lg:col-span-2 space-y-6">
-          <ActivityOverview overview={activityOverview} />
-          <RecentActivity activities={activities} />
           <KYCStatusSection />
         </div>
       </div>
@@ -92,6 +90,8 @@ export default function SupporterProfilePage() {
           onSubmit={handleSaveProfile}
           onCancel={handleCancelClick}
           loading={loading}
+          avatarUploading={avatarUploading}
+          onAvatarSelected={handleAvatarSelected}
         />
       </Modal>
     </div>

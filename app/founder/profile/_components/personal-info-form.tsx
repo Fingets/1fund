@@ -9,7 +9,7 @@
 
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
-import { Icon } from "@/utils/icon-mapping";
+import { AvatarUpload } from "@/components/ui/avatar-upload";
 import type { PersonalInfo } from "../_types/profile.types";
 
 interface PersonalInfoFormProps {
@@ -18,6 +18,8 @@ interface PersonalInfoFormProps {
   onSubmit: (e: React.FormEvent) => void;
   onCancel: () => void;
   loading: boolean;
+  avatarUploading: boolean;
+  onAvatarSelected: (file: File) => void;
 }
 
 export function PersonalInfoForm({
@@ -26,33 +28,19 @@ export function PersonalInfoForm({
   onSubmit,
   onCancel,
   loading,
+  avatarUploading,
+  onAvatarSelected,
 }: PersonalInfoFormProps) {
   const t = useTranslations("founderMisc.profile.infoForm");
   return (
     <form onSubmit={onSubmit} className="space-y-6">
       {/* Profile Picture */}
-      <div className="flex items-center gap-6">
-        <div className="h-24 w-24 rounded-full bg-[var(--accent)]/20 flex items-center justify-center border-2 border-border">
-          {personalInfo.profilePicture ? (
-            <img
-              src={personalInfo.profilePicture}
-              alt={t("profileAlt")}
-              className="h-full w-full rounded-full object-cover"
-            />
-          ) : (
-            <Icon name="users" size={32} className="text-accent" />
-          )}
-        </div>
-        <div>
-          <button
-            type="button"
-            className="border border-[var(--foreground)] bg-transparent text-foreground px-4 py-2 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
-          >
-            {t("changePhoto")}
-          </button>
-          <p className="text-xs text-muted mt-2">{t("photoHint")}</p>
-        </div>
-      </div>
+      <AvatarUpload
+        avatarUrl={personalInfo.profilePicture}
+        uploading={avatarUploading}
+        disabled={loading}
+        onFileSelected={onAvatarSelected}
+      />
 
       <div className="grid md:grid-cols-2 gap-6">
         <Input
@@ -100,7 +88,7 @@ export function PersonalInfoForm({
             onPersonalInfoChange({ ...personalInfo, bio: e.target.value })
           }
           rows={4}
-          className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-[var(--accent)] focus:outline-none resize-none"
+          className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm focus:border-accent focus:outline-none resize-none"
           placeholder={t("bioPlaceholder")}
         />
       </div>
@@ -110,14 +98,14 @@ export function PersonalInfoForm({
           type="button"
           onClick={onCancel}
           disabled={loading}
-          className="rounded-xl border border-border bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-foreground hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-xl border border-border bg-surface px-5 py-2.5 text-sm font-medium text-foreground hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {t("cancel")}
         </button>
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
+          className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-accent-contrast shadow-sm hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed transition-opacity"
         >
           {loading ? t("saving") : t("saveChanges")}
         </button>

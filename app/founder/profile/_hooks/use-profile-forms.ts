@@ -2,19 +2,20 @@
  * Hook for managing founder profile form state.
  *
  * Loads the logged-in founder's account fields from the profiles table and
- * persists edits back to it (E2.8). Activity feed + overview stay mock — they
- * are not profile fields.
+ * persists edits back to it (E2.8).
  */
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { getMyProfile, updateMyProfile } from "@/services/profile-service";
-import type {
-  PersonalInfo,
-  ActivityItem,
-  ActivityOverview,
-} from "../_types/profile.types";
+import {
+  MAX_AVATAR_MB,
+  deleteAvatar,
+  uploadAvatar,
+  validateImageFile,
+} from "@/services/image-upload-service";
+import type { PersonalInfo } from "../_types/profile.types";
 
 const emptyPersonalInfo: PersonalInfo = {
   name: "",
@@ -33,53 +34,16 @@ const emptyPersonalInfo: PersonalInfo = {
   linkedin: "",
 };
 
-const mockActivities: ActivityItem[] = [
-  {
-    id: "1",
-    type: "upload",
-    title: "Uploaded new project sketches",
-    timestamp: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "2",
-    type: "update",
-    title: "Updated profile picture",
-    timestamp: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "3",
-    type: "feedback",
-    title: "Received feedback on design proposal",
-    timestamp: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "4",
-    type: "testing",
-    title: "Completed user testing for mobile app",
-    timestamp: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: "5",
-    type: "presentation",
-    title: "Presented design concepts to stakeholders",
-    timestamp: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-];
-
-const mockActivityOverview: ActivityOverview = {
-  totalProjects: 4,
-  totalSupporters: 12,
-  recentActivity: 3,
-};
-
 export function useProfileForms() {
   const t = useTranslations("founderMisc.profile.toasts");
+  const tAvatar = useTranslations("common.avatarUpload");
   const [personalInfo, setPersonalInfo] =
     useState<PersonalInfo>(emptyPersonalInfo);
   const [originalPersonalInfo, setOriginalPersonalInfo] =
     useState<PersonalInfo>(emptyPersonalInfo);
   const [initialLoading, setInitialLoading] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [avatarUploading, setAvatarUploading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
 
   useEffect(() => {
@@ -120,8 +84,36 @@ export function useProfileForms() {
   };
 
   const handleCancelClick = () => {
+    // Don't leave an uploaded-but-unsaved avatar orphaned in the bucket.
+    if (
+      personalInfo.profilePicture &&
+      personalInfo.profilePicture !== originalPersonalInfo.profilePicture
+    ) {
+      void deleteAvatar(personalInfo.profilePicture);
+    }
     setPersonalInfo({ ...originalPersonalInfo });
     setIsEditing(false);
+  };
+
+  const handleAvatarSelected = async (file: File) => {
+    const error = validateImageFile(file, MAX_AVATAR_MB);
+    if (error) {
+      toast.error(
+        tAvatar(error === "imageTooLarge" ? "tooLarge" : "unsupportedType", {
+          limit: MAX_AVATAR_MB,
+        }),
+      );
+      return;
+    }
+    setAvatarUploading(true);
+    try {
+      const url = await uploadAvatar(file);
+      setPersonalInfo((prev) => ({ ...prev, profilePicture: url }));
+    } catch {
+      toast.error(tAvatar("uploadFailed"));
+    } finally {
+      setAvatarUploading(false);
+    }
   };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
@@ -141,6 +133,11 @@ export function useProfileForms() {
         twitter: personalInfo.twitter,
         linkedin: personalInfo.linkedin,
       });
+      // Best-effort cleanup of the replaced avatar object.
+      const previous = originalPersonalInfo.profilePicture;
+      if (previous && previous !== personalInfo.profilePicture) {
+        void deleteAvatar(previous);
+      }
       setOriginalPersonalInfo({ ...personalInfo });
       setIsEditing(false);
       toast.success(t("profileUpdated"));
@@ -156,11 +153,11 @@ export function useProfileForms() {
     setPersonalInfo,
     initialLoading,
     loading,
+    avatarUploading,
     isEditing,
-    activities: mockActivities,
-    activityOverview: mockActivityOverview,
     handleEditClick,
     handleCancelClick,
+    handleAvatarSelected,
     handleSaveProfile,
   };
 }
