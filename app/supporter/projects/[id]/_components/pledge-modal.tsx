@@ -1,22 +1,17 @@
 /**
- * Pledge Modal Component
- * Modal for confirming pledge
+ * Reserve-Interest Modal Component
+ * Modal for reserving interest in a campaign — no payment is collected.
  */
 
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Wallet, CreditCard } from "lucide-react";
 import Modal from "@/components/ui/modal";
 import Loader from "@/components/ui/loader";
 import { formatCurrency } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import { parsePledgeAmount } from "../_utils/parse-pledge-amount";
-import type {
-  Project,
-  PledgeStatus,
-  PaymentMethod,
-} from "../../_types/project.types";
+import type { Project, PledgeStatus } from "../../_types/project.types";
 
 interface PledgeModalProps {
   open: boolean;
@@ -27,8 +22,6 @@ interface PledgeModalProps {
   pledgeStatus: PledgeStatus;
   /** Lowest valid amount — the chosen tier's price, else the cheapest tier */
   minimumPledge: number;
-  paymentMethod: PaymentMethod;
-  onPaymentMethodChange: (method: PaymentMethod) => void;
   onConfirmPledge: () => void;
   onBackToAmountInput: () => void;
 }
@@ -41,8 +34,6 @@ export function PledgeModal({
   onPledgeAmountChange,
   pledgeStatus,
   minimumPledge,
-  paymentMethod,
-  onPaymentMethodChange,
   onConfirmPledge,
   onBackToAmountInput,
 }: PledgeModalProps) {
@@ -50,26 +41,6 @@ export function PledgeModal({
 
   const parsedAmount = parsePledgeAmount(pledgeAmount);
   const isValidAmount = parsedAmount !== null && parsedAmount >= minimumPledge;
-
-  const paymentOptions: {
-    value: PaymentMethod;
-    label: string;
-    hint: string;
-    icon: typeof Wallet;
-  }[] = [
-    {
-      value: "payme",
-      label: "Payme",
-      hint: t("payment.paymeHint"),
-      icon: Wallet,
-    },
-    {
-      value: "card",
-      label: t("payment.card"),
-      hint: t("payment.cardHint"),
-      icon: CreditCard,
-    },
-  ];
 
   return (
     <Modal
@@ -152,52 +123,8 @@ export function PledgeModal({
                 </div>
               </div>
 
-              {/* Payment method — Payme or a bank card */}
-              <div className="space-y-2">
-                <p className="text-sm font-medium text-foreground">
-                  {t("payment.title")}
-                </p>
-                <div
-                  role="radiogroup"
-                  aria-label={t("payment.title")}
-                  className="grid grid-cols-1 gap-3 sm:grid-cols-2"
-                >
-                  {paymentOptions.map((option) => {
-                    const selected = paymentMethod === option.value;
-                    const OptionIcon = option.icon;
-                    return (
-                      <button
-                        key={option.value}
-                        type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        onClick={() => onPaymentMethodChange(option.value)}
-                        className={
-                          "flex items-start gap-3 rounded-xl border p-3 text-left transition-colors " +
-                          (selected
-                            ? "border-[var(--foreground)] bg-background"
-                            : "border-border hover:bg-background/60")
-                        }
-                      >
-                        <OptionIcon
-                          size={20}
-                          className="mt-0.5 shrink-0 text-foreground"
-                        />
-                        <span className="min-w-0">
-                          <span className="block text-sm font-semibold text-foreground">
-                            {option.label}
-                          </span>
-                          <span className="block text-xs text-muted">
-                            {option.hint}
-                          </span>
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <p className="text-sm text-muted">{t("review.mockNote")}</p>
+              {/* No money is collected — reservation-only launch */}
+              <p className="text-sm text-muted">{t("review.noPaymentNote")}</p>
             </div>
 
             <div className="flex gap-4 pt-4">

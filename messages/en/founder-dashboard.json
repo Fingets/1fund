@@ -6,7 +6,7 @@
     },
     "summaryCards": {
       "totalProjects": "Total Projects",
-      "totalFundsRaised": "Total Funds Raised",
+      "totalFundsRaised": "Total Reserved",
       "activeCampaigns": "Active Campaigns",
       "totalSupporters": "Total Supporters"
     },
@@ -32,7 +32,7 @@
         },
         "conversionRate": {
           "label": "Conversion Rate",
-          "description": "Supporters who viewed vs pledged"
+          "description": "Supporters who viewed vs reserved"
         },
         "engagementRate": {
           "label": "Engagement Rate",
@@ -41,9 +41,9 @@
       }
     },
     "fundingProgressChart": {
-      "title": "Funding Progress Overview",
-      "subtitle": "Track your total funding across all projects over time",
-      "datasetLabel": "Funds Raised"
+      "title": "Reservations Overview",
+      "subtitle": "Track total reserved support across all projects over time",
+      "datasetLabel": "Reserved Amount"
     },
     "recentActivity": {
       "title": "Recent Activity",
@@ -51,20 +51,20 @@
       "viewAll": "View all →",
       "viewProject": "View {projectName} →",
       "newSupporterTitle": "New supporter",
-      "newSupporterDescription": "{name} pledged {amount}"
+      "newSupporterDescription": "{name} reserved {amount}"
     },
     "quickActions": {
       "createProject": {
         "title": "Create New Project",
-        "description": "Launch your next startup project and start raising funds"
+        "description": "Launch your next startup project and start gathering supporters"
       },
       "manageProjects": {
         "title": "Manage Projects",
         "description": "View and edit your existing projects"
       },
-      "viewAnalytics": {
-        "title": "View Analytics",
-        "description": "Detailed insights and performance metrics"
+      "viewSupporters": {
+        "title": "View Supporters",
+        "description": "See who has reserved interest across your projects"
       }
     }
   },
@@ -74,9 +74,9 @@
       "description": "Comprehensive insights into your projects’ performance, funding progress, and supporter engagement."
     },
     "fundingOverTime": {
-      "title": "Funding Over Time",
-      "subtitle": "Track total funding raised across all projects",
-      "datasetLabel": "Funds Raised"
+      "title": "Reservations Over Time",
+      "subtitle": "Track total reserved support across all projects",
+      "datasetLabel": "Reserved Amount"
     },
     "rewardTierBreakdown": {
       "title": "Reward Tier Breakdown"
@@ -99,7 +99,7 @@
         "project": "Project",
         "fundingProgress": "Funding Progress",
         "supporters": "Supporters",
-        "avgPledge": "Avg. Pledge",
+        "avgPledge": "Avg. Reservation",
         "engagementScore": "Engagement Score"
       }
     }
@@ -107,11 +107,11 @@
   "supporters": {
     "header": {
       "title": "Supporters",
-      "description": "Manage your supporters and track ownership distribution across all projects."
+      "description": "Manage your supporters and track their support across all projects."
     },
     "summaryCards": {
       "totalSupporters": "Total Supporters",
-      "totalPledged": "Total Pledged",
+      "totalPledged": "Total Reserved",
       "tiersClaimed": "Reward Tiers Claimed"
     },
     "engagement": {
@@ -124,9 +124,9 @@
         "needsWork": "Needs work"
       },
       "factors": {
-        "loyalty": "Repeat backers",
+        "loyalty": "Repeat supporters",
         "highValue": "High-value tiers",
-        "depth": "Average pledge depth"
+        "depth": "Average reservation depth"
       }
     },
     "filter": {
@@ -136,15 +136,15 @@
     "table": {
       "empty": {
         "title": "No supporters found",
-        "descriptionAll": "Supporters will appear here once they invest in your projects",
+        "descriptionAll": "Supporters will appear here once they support your projects",
         "descriptionProject": "No supporters found for {projectName}"
       },
       "headers": {
         "supporter": "Supporter",
         "project": "Project",
-        "pledgeAmount": "Pledge Amount",
+        "pledgeAmount": "Reserved Amount",
         "rewardTier": "Reward Tier",
-        "pledgeDate": "Pledge Date",
+        "pledgeDate": "Reservation Date",
         "status": "Status",
         "actions": "Actions"
       },

@@ -52,7 +52,11 @@ export function useLocaleSelection(): {
   locale: Locale;
   setLocale: (locale: Locale) => void;
 } {
-  const locale = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const locale = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
   return { locale, setLocale: setStoredLocale };
 }
 

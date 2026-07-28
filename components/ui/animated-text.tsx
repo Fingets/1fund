@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
 
 type AnimatedTextProps = {
   text: string;
@@ -24,40 +23,22 @@ export default function AnimatedText({
   useScroll = false,
   animateKey,
 }: AnimatedTextProps) {
-  const [isVisible, setIsVisible] = useState(false);
   const splitText = splitBy === "words" ? text.split(" ") : text.split("");
 
-  useEffect(() => {
-    setIsVisible(false);
-    // Small delay to reset animation
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 50);
-    return () => clearTimeout(timer);
-  }, [animateKey, text]);
-
-  useEffect(() => {
-    if (!useScroll && !animateKey) {
-      setIsVisible(true);
-    }
-  }, [useScroll, animateKey]);
-
+  // No visibility state: the spans are keyed on `animateKey` + `text`, so any
+  // change remounts them and framer-motion replays initial -> animate.
   return (
     <span className={className}>
       {splitText.map((item, index) => {
         const isSpace = splitBy === "words" && index < splitText.length - 1;
         return (
-          <span key={`${animateKey || ""}-${index}`} className="inline-block">
+          <span
+            key={`${animateKey ?? ""}-${text}-${index}`}
+            className="inline-block"
+          >
             <motion.span
-              key={`${animateKey || ""}-motion-${index}`}
               initial={{ opacity: 0, y: 20 }}
-              animate={
-                useScroll
-                  ? undefined
-                  : isVisible
-                    ? { opacity: 1, y: 0 }
-                    : { opacity: 0, y: 20 }
-              }
+              animate={useScroll ? undefined : { opacity: 1, y: 0 }}
               whileInView={useScroll ? { opacity: 1, y: 0 } : undefined}
               viewport={useScroll ? { once: true, margin: "-50px" } : undefined}
               transition={{

@@ -4,7 +4,7 @@
     "backToProjects": "← Loyihalarga qaytish"
   },
   "preview": {
-    "banner": "Oldindan koʻrish — homiylar kampaniyangizni shunday koʻradi. Bu yerda qoʻshilgan hissalar haqiqiy emas, faqat namoyish uchun.",
+    "banner": "Oldindan koʻrish — homiylar kampaniyangizni shunday koʻradi. Bu yerda qilingan bronlar haqiqiy emas, faqat namoyish uchun.",
     "backToDashboard": "Boshqaruv paneliga qaytish"
   },
   "header": {
@@ -24,16 +24,16 @@
     "daysValue": "{count, plural, one {# kun} other {# kun}}"
   },
   "fundingProgress": {
-    "title": "Mablagʻ yigʻish jarayoni",
-    "raised": "{amount} yigʻildi",
+    "title": "Bronlar jarayoni",
+    "raised": "{amount} bron qilindi",
     "goal": "Maqsad: {amount}"
   },
   "payout": {
     "failedTitle": "Kampaniya yakunlandi — maqsadga erishilmadi",
-    "failedBody": "Kampaniyangiz {date} kuni yakunlandi: {goal} maqsaddan {raised} yigʻildi. “Hammasi yoki hech narsa” tamoyiliga koʻra, har bir homiyga pul avtomatik tarzda toʻliq qaytariladi va hech qanday komissiya olinmaydi. Gʻoyangizni takomillashtirib, istalgan vaqtda yangi kampaniya boshlashingiz mumkin.",
+    "failedBody": "Kampaniyangiz {date} kuni yakunlandi: {goal} maqsaddan {raised} bron qilindi. “Hammasi yoki hech narsa” tamoyiliga koʻra, kampaniya davom etmaydi va hech qanday komissiya olinmaydi. Gʻoyangizni takomillashtirib, istalgan vaqtda yangi kampaniya boshlashingiz mumkin.",
     "title": "Mablagʻ toʻlovi holati",
-    "subtitle": "Kampaniya {date} kuni yakunlandi — {percent}% yigʻildi",
-    "feeBreakdown": "{gross} yigʻildi − 7% platforma komissiyasi ({fee})",
+    "subtitle": "Kampaniya {date} kuni yakunlandi — maqsadning {percent}% ga erishildi",
+    "feeBreakdown": "{gross} bron qilindi − 7% platforma komissiyasi ({fee})",
     "currentBadge": "Joriy",
     "steps": {
       "ended": {
@@ -42,15 +42,15 @@
       },
       "processing": {
         "title": "Mablagʻ toʻlovi tayyorlanmoqda",
-        "description": "Mablagʻlar joʻnatishga tayyorlanmoqda (3–5 ish kuni)"
+        "description": "Mablagʻlar oʻtkazishga tayyorlanadi (3–5 ish kuni)"
       },
       "sent": {
         "title": "Mablagʻ toʻlovi joʻnatildi",
-        "description": "Bank oʻtkazmasi hisobingizga yoʻlda"
+        "description": "Bank oʻtkazmasi hisobingizga joʻnatiladi"
       },
       "received": {
         "title": "Qabul qilindi",
-        "description": "Mablagʻlar hisobingizda mavjud"
+        "description": "Mablagʻlar hisobingizga tushadi"
       }
     }
   },
@@ -93,7 +93,7 @@
     "title": "Mukofot darajalari",
     "tierCount": "{count, plural, one {# ta daraja} other {# ta daraja}}",
     "loading": "Mukofot darajalari yuklanmoqda…",
-    "empty": "Hozircha mukofot darajalari yoʻq — homiylar hissa qoʻshishi uchun kamida bitta daraja kerak. Birinchi darajani quyida qoʻshing.",
+    "empty": "Hozircha mukofot darajalari yoʻq — homiylar bron qilishi uchun kamida bitta daraja kerak. Birinchi darajani quyida qoʻshing.",
     "slotsUnlimited": "Cheklanmagan",
     "slotsLeft": "{limit} tadan {left} tasi qoldi",
     "estimatedDelivery": "Taxminiy yetkazib berish sanasi: {date}",
@@ -106,7 +106,7 @@
       "subtitle": "Oʻzgarishlar kampaniyangizda darhol saqlanadi.",
       "nameLabel": "Daraja nomi",
       "namePlaceholder": "Masalan: Ilk homiylar",
-      "amountLabel": "Hissa summasi (soʻm)",
+      "amountLabel": "Bron summasi (soʻm)",
       "amountPlaceholder": "150000",
       "descriptionLabel": "Mukofot tavsifi",
       "descriptionPlaceholder": "Bu darajadagi homiy nima oladi?",
@@ -127,7 +127,7 @@
       "title": "Mukofot darajasi olib tashlansinmi?",
       "confirm": "Darajani olib tashlash",
       "claimedWarning": "Homiylar <strong>{name}</strong> darajasidan allaqachon <strong>{count}</strong> {count, plural, one {ta joy} other {ta joy}} band qilgan — uni olib tashlash bu yozuvni oʻchirib yuboradi.",
-      "onlyTierWarning": "Bu sizning yagona darajangiz; usiz homiylar hissa qoʻshadigan hech narsa qolmaydi.",
+      "onlyTierWarning": "Bu sizning yagona darajangiz; usiz homiylar bron qiladigan hech narsa qolmaydi.",
       "cannotUndo": "Bu amalni ortga qaytarib boʻlmaydi."
     },
     "toast": {
@@ -140,9 +140,9 @@
   },
   "analytics": {
     "fundingOverTime": {
-      "title": "Mablagʻ yigʻish dinamikasi",
-      "subtitle": "Ushbu kampaniya boʻyicha mablagʻ yigʻish jarayonini kuzating",
-      "datasetLabel": "Yigʻilgan mablagʻ"
+      "title": "Bronlar dinamikasi",
+      "subtitle": "Ushbu kampaniya boʻyicha bron qilingan summani kuzating",
+      "datasetLabel": "Bron qilingan summa"
     },
     "supportersOverTime": {
       "title": "Homiylar soni dinamikasi",
@@ -158,13 +158,13 @@
     "emptyTitle": "Homiylar topilmadi",
     "emptyDescription": "Hozircha {name} kampaniyasini hech kim qoʻllab-quvvatlamagan. Homiylar kampaniyangizga hissa qoʻshgach, shu yerda paydo boʻladi.",
     "totalSupporters": "Jami homiylar",
-    "totalPledged": "Jami hissalar",
+    "totalPledged": "Jami bron qilingan",
     "rewardTiersClaimed": "Band qilingan mukofot darajalari",
     "table": {
       "supporter": "Homiy",
-      "pledgeAmount": "Hissa summasi",
+      "pledgeAmount": "Bron summasi",
       "rewardTier": "Mukofot darajasi",
-      "pledgeDate": "Hissa sanasi",
+      "pledgeDate": "Bron sanasi",
       "status": "Holat",
       "actions": "Amallar"
     },
@@ -184,7 +184,7 @@
   },
   "performance": {
     "title": "Kampaniya samaradorligi balli",
-    "subtitle": "Ushbu kampaniya mablagʻ yigʻish, homiylar, muloqot va mukofotlar boʻyicha qanday natija koʻrsatgani.",
+    "subtitle": "Ushbu kampaniya maqsadga erishish, homiylar, muloqot va mukofotlar boʻyicha qanday natija koʻrsatgani.",
     "grades": {
       "excellent": "Aʼlo",
       "good": "Yaxshi",

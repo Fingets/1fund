@@ -41,9 +41,7 @@ export function CampaignUpdatesFeed({
       className="lg:col-span-4 rounded-3xl border border-border bg-[var(--surface)] p-5 shadow-sm"
     >
       <div className="mb-4">
-        <h3 className="text-lg font-bold text-foreground mb-1">
-          {t("title")}
-        </h3>
+        <h3 className="text-lg font-bold text-foreground mb-1">{t("title")}</h3>
         <p className="text-xs text-muted">{t("subtitle")}</p>
       </div>
 

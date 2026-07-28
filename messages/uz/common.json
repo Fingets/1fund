@@ -24,5 +24,19 @@
     "weeks": "{count, plural, one {# hafta oldin} other {# hafta oldin}}",
     "months": "{count, plural, one {# oy oldin} other {# oy oldin}}",
     "years": "{count, plural, one {# yil oldin} other {# yil oldin}}"
+  },
+  "consent": {
+    "message": "1fund qanday ishlatilishini tushunish va uni yaxshilash uchun analitik cookie-fayllardan foydalanamiz. Roziligingizsiz hech narsa kuzatilmaydi.",
+    "accept": "Roziman",
+    "decline": "Rad etish"
+  },
+  "avatarUpload": {
+    "profileAlt": "Profil surati",
+    "changePhoto": "Suratni oʻzgartirish",
+    "uploading": "Yuklanmoqda…",
+    "photoHint": "JPG, PNG yoki WebP. Maksimal hajm — {limit} MB.",
+    "uploadFailed": "Suratni yuklab boʻlmadi. Qaytadan urinib koʻring.",
+    "unsupportedType": "Rasm formati qoʻllab-quvvatlanmaydi — JPG, PNG yoki WebP dan foydalaning",
+    "tooLarge": "Rasm hajmi juda katta — chegara {limit} MB"
   }
 }

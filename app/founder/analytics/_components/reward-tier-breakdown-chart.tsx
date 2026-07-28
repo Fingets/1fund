@@ -51,7 +51,7 @@ export function RewardTierBreakdownChart({
       <h3 className="text-lg font-bold text-foreground mb-3">{t("title")}</h3>
       <div className="flex items-center justify-center flex-1">
         <div className="h-56 w-56">
-          <Doughnut data={chartData} options={chartOptions as any} />
+          <Doughnut data={chartData} options={chartOptions} />
         </div>
       </div>
       <div className="mt-4 space-y-2">

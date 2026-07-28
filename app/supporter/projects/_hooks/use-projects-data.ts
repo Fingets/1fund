@@ -2,7 +2,7 @@
  * Campaign data hook for the supporter browse grid.
  *
  * `useProjectsData` reads real campaigns from Supabase (campaigns +
- * campaign_stats + reward_tiers), addressed by `slug`. The detail page resolves
+ * campaign_interest_stats + reward_tiers), addressed by `slug`. The detail page resolves
  * its campaign via `useSupporterCampaign` (the hybrid Supabase resolver), so
  * this file no longer owns the detail lookup.
  */
@@ -29,37 +29,41 @@ type CampaignRow = {
     slots_taken: number;
   }[];
 };
+// No-payment launch: campaign_interest_stats (reservations) is the numbers
+// source — fundsRaised/backersCount/progress carry reserved interest, not money.
 type StatsRow = {
-  campaign_id: string;
-  funds_raised: number;
-  backers_count: number;
-  progress: number;
+  campaign_id: string | null;
+  reserved_interest_amount: number | null;
+  reservers_count: number | null;
 };
 
 function toProject(c: CampaignRow, stats?: StatsRow): Project {
   const tiers = c.reward_tiers ?? [];
   const limited = tiers.filter((t) => t.quantity_limit != null);
+  const reserved = Number(stats?.reserved_interest_amount ?? 0);
+  const goal = Number(c.funding_goal);
   return {
     id: c.slug,
     name: c.name,
     shortDescription: c.short_description,
-    fundingGoal: Number(c.funding_goal),
-    fundsRaised: Number(stats?.funds_raised ?? 0),
-    progress: Number(stats?.progress ?? 0),
+    fundingGoal: goal,
+    fundsRaised: reserved,
+    progress: goal > 0 ? Math.round((reserved / goal) * 100) : 0,
     thumbnailURL: c.thumbnail_url ?? "",
     videoURL: c.video_url ?? undefined,
     fundingType: "reward",
     tags: (c.tags as string[] | null) ?? [],
     category: c.category ?? undefined,
     founder: c.owner?.name ?? "—",
-    backersCount: Number(stats?.backers_count ?? 0),
+    backersCount: Number(stats?.reservers_count ?? 0),
     minimumContribution: tiers.length
       ? Math.min(...tiers.map((t) => Number(t.amount_uzs)))
       : undefined,
     rewardsAvailable: tiers.length,
     rewardSlotsLeft: limited.length
       ? limited.reduce(
-          (sum, t) => sum + Math.max(0, (t.quantity_limit ?? 0) - t.slots_taken),
+          (sum, t) =>
+            sum + Math.max(0, (t.quantity_limit ?? 0) - t.slots_taken),
           0,
         )
       : undefined,
@@ -87,8 +91,8 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
           .in("status", ["active", "successful", "ended"])
           .order("created_at", { ascending: false }),
         supabase
-          .from("campaign_stats")
-          .select("campaign_id, funds_raised, backers_count, progress"),
+          .from("campaign_interest_stats")
+          .select("campaign_id, reserved_interest_amount, reservers_count"),
       ]);
 
       const statsById = new Map(

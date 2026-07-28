@@ -1,10 +1,10 @@
 {
   "header": {
     "title": "Welcome back!",
-    "description": "Here’s a comprehensive view of your pledges, rewards, and the campaigns you support."
+    "description": "Here’s a comprehensive view of your reservations, rewards, and the campaigns you support."
   },
   "summaryCards": {
-    "totalPledged": "Total Pledged",
+    "totalPledged": "Total Reserved",
     "campaignsSupported": "Campaigns Supported",
     "campaignsSupportedChange": "{count, plural, one {# new} other {# new}}",
     "rewardsPending": "Rewards Pending",
@@ -28,7 +28,7 @@
   },
   "supportedCampaigns": {
     "title": "Campaigns I’m Supporting",
-    "subtitle": "Your latest pledges and their progress",
+    "subtitle": "Your latest reservations and their progress",
     "newUpdate": "New update",
     "progress": "Progress"
   },

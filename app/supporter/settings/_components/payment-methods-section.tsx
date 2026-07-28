@@ -26,10 +26,6 @@ export interface PaymentMethod {
   isDefault: boolean;
 }
 
-interface PaymentMethodsSectionProps {
-  loading?: boolean;
-}
-
 const mockPaymentMethods: PaymentMethod[] = [
   {
     id: "1",
@@ -58,14 +54,11 @@ const ACCOUNT_TYPE_KEYS: Record<string, string> = {
   savings: "savings",
 };
 
-export function PaymentMethodsSection({
-  loading: externalLoading,
-}: PaymentMethodsSectionProps) {
+export function PaymentMethodsSection() {
   const t = useTranslations("supporterMisc.settings.payment.methods");
   const [paymentMethods, setPaymentMethods] =
     useState<PaymentMethod[]>(mockPaymentMethods);
   const [showAddForm, setShowAddForm] = useState(false);
-  const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     type: "card" as "card" | "bank",
@@ -149,7 +142,7 @@ export function PaymentMethodsSection({
         routingNumber: "",
         accountType: "checking",
       });
-    } catch (error) {
+    } catch {
       toast.error(t("toasts.addFailed"));
     } finally {
       setLoading(false);
@@ -167,7 +160,7 @@ export function PaymentMethodsSection({
         })),
       );
       toast.success(t("toasts.defaultUpdated"));
-    } catch (error) {
+    } catch {
       toast.error(t("toasts.defaultUpdateFailed"));
     } finally {
       setLoading(false);
@@ -184,7 +177,7 @@ export function PaymentMethodsSection({
       await new Promise((resolve) => setTimeout(resolve, 500));
       setPaymentMethods(paymentMethods.filter((method) => method.id !== id));
       toast.success(t("toasts.removed"));
-    } catch (error) {
+    } catch {
       toast.error(t("toasts.removeFailed"));
     } finally {
       setLoading(false);

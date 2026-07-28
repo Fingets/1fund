@@ -43,43 +43,69 @@
   },
   "verification": {
     "status": {
-      "pending": "Kutilmoqda",
+      "notStarted": "Boshlanmagan",
+      "pending": "Koʻrib chiqilmoqda",
       "verified": "Tasdiqlangan",
       "rejected": "Rad etilgan"
     },
     "identity": {
-      "title": "Shaxs identifikatsiyasi (KYC)",
-      "description": "Davlat tomonidan berilgan hujjat bilan shaxsingizni tasdiqlang",
-      "idTypeLabel": "Hujjat turi",
-      "idTypeOptions": {
-        "passport": "Pasport",
-        "driversLicense": "Haydovchilik guvohnomasi",
-        "nationalId": "ID-karta"
-      },
-      "idNumberLabel": "Hujjat raqami",
-      "idNumberPlaceholder": "Hujjat raqamini kiriting",
-      "infoTitle": "Bu nima uchun kerak",
-      "infoBody": "Identifikatsiya qonunchilik talablari va xavfsizlik maqsadida talab qilinadi. Ma’lumotlaringiz shifrlanadi va xavfsiz saqlanadi.",
+      "title": "Asoschi sifatida tasdiqlanish",
+      "description": "Shaxsingizni tasdiqlovchi hujjatlarni yuklang — 1fund jamoasi ularni qoʻlda koʻrib chiqadi",
+      "infoTitle": "Qoʻlda tekshiruv qanday ishlaydi",
+      "infoBody": "Jamoamiz har bir hujjatni qoʻlda, odatda bir necha ish kuni ichida koʻrib chiqadi. Fayllaringiz maxfiy saqlanadi va faqat sizga hamda tekshiruv jamoasiga koʻrinadi.",
+      "verifiedOn": "{date} kuni tasdiqlangan",
+      "underReview": "Hujjatlaringiz topshirildi va qoʻlda koʻrib chiqilishini kutmoqda. Qaror qabul qilingach sizga xabar beramiz.",
+      "rejectionHeading": "Rad etish sababi",
       "submit": "Tekshiruvga yuborish",
-      "submitting": "Yuborilmoqda…"
+      "resubmit": "Qayta tekshiruvga yuborish",
+      "submitting": "Yuborilmoqda…",
+      "submitHint": "Tekshiruvga yuborish uchun pasport yoki ID-karta nusxasini yuklang."
     },
-    "phone": {
-      "title": "Telefon raqamini tasdiqlash",
-      "description": "Muhim xabarlarni olish uchun telefon raqamingizni tasdiqlang",
-      "label": "Telefon raqami",
-      "placeholder": "+998 90 123 45 67",
-      "infoTitle": "Tasdiqlash jarayoni",
-      "infoBody": "Telefon raqamingizga SMS orqali tasdiqlash kodini yuboramiz. Tasdiqlashni yakunlash uchun kodni kiriting.",
-      "submit": "Tasdiqlash kodini yuborish",
-      "submitting": "Yuborilmoqda…"
+    "upload": {
+      "required": "Majburiy",
+      "optional": "Ixtiyoriy",
+      "types": {
+        "passport": {
+          "label": "Pasport yoki ID-karta",
+          "description": "Davlat tomonidan berilgan hujjatning aniq surati yoki skan nusxasi"
+        },
+        "address": {
+          "label": "Manzilni tasdiqlovchi hujjat",
+          "description": "Ismingiz va manzilingiz koʻrsatilgan kommunal toʻlov kvitansiyasi yoki bank koʻchirmasi"
+        },
+        "selfie": {
+          "label": "Hujjat bilan selfi",
+          "description": "Hujjatni yuzingiz yonida ushlab turgan holatdagi suratingiz"
+        }
+      },
+      "button": "Yuklash",
+      "uploading": "Yuklanmoqda…",
+      "fileHint": "JPEG, PNG yoki PDF, koʻpi bilan {limit} MB"
+    },
+    "documents": {
+      "title": "Yuklangan hujjatlar",
+      "empty": "Hali hujjat yuklanmagan",
+      "uploadedOn": "{date} kuni yuklangan",
+      "sizeKb": "{size} KB",
+      "sizeMb": "{size} MB",
+      "types": {
+        "passport": "Pasport / ID",
+        "address": "Manzil hujjati",
+        "selfie": "Selfi",
+        "other": "Boshqa"
+      },
+      "status": {
+        "pending": "Kutilmoqda",
+        "verified": "Tasdiqlangan",
+        "rejected": "Rad etilgan"
+      }
     },
     "toasts": {
-      "idNumberRequired": "Iltimos, hujjat raqamini kiriting",
-      "idSubmitSuccess": "Identifikatsiya soʻrovi muvaffaqiyatli yuborildi",
-      "idSubmitError": "Identifikatsiya soʻrovini yuborib boʻlmadi",
-      "phoneRequired": "Iltimos, telefon raqamingizni kiriting",
-      "phoneCodeSent": "Tasdiqlash kodi yuborildi",
-      "phoneCodeError": "Tasdiqlash kodini yuborib boʻlmadi"
+      "documentsLoadFailed": "Yuklangan hujjatlarni olib boʻlmadi. Sahifani yangilang.",
+      "uploadSuccess": "Hujjat yuklandi",
+      "uploadFailed": "Hujjatni yuklab boʻlmadi. Qaytadan urinib koʻring.",
+      "docUnsupportedType": "Faqat JPEG, PNG yoki PDF fayllar qabul qilinadi",
+      "docTooLarge": "Fayl hajmi {limit} MB dan katta"
     }
   },
   "payment": {

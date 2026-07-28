@@ -10,7 +10,7 @@
     },
     "refunds": {
       "title": "Refunds",
-      "subtitle": "Campaigns that didn’t reach their goal — every pledge is refunded in full, automatically."
+      "subtitle": "Campaigns that didn’t reach their goal. When payments launch, every payment to an unsuccessful campaign will be refunded in full."
     }
   },
   "rewardCard": {
@@ -28,7 +28,7 @@
       "socialImpact": "Social Impact",
       "creative": "Creative"
     },
-    "pledgedLine": "Pledged {amount} · {date}",
+    "pledgedLine": "Reserved {amount} · {date}",
     "expectedDelivery": "Expected delivery:",
     "joinTelegram": "Join Telegram Group",
     "groupComingSoon": "Group link coming soon",
@@ -39,29 +39,29 @@
       "refundInitiated": "Refund Initiated",
       "refundCompleted": "Refund Completed"
     },
-    "tierPledgedLine": "{tier} · pledged {amount}",
+    "tierPledgedLine": "{tier} · reserved {amount}",
     "steps": {
       "goalNotReached": "Goal not reached",
       "refundInitiated": "Refund initiated",
       "refundCompleted": "Refund completed"
     },
-    "completedNote": "refunded in full to your original payment method on {date}.",
-    "pendingNote": "will be refunded in full to your original payment method. No fees are charged.",
-    "pendingNoteWithDate": "will be refunded in full to your original payment method by {date}. No fees are charged."
+    "completedNote": "refunded in full on {date}.",
+    "pendingNote": "will be refunded in full. No fees are charged.",
+    "pendingNoteWithDate": "will be refunded in full by {date}. No fees are charged."
   },
   "history": {
     "header": {
       "title": "Support History",
-      "description": "View all your campaign pledges",
+      "description": "View all your campaign reservations",
       "exportCsv": "Export CSV"
     },
     "empty": {
-      "title": "No transactions found",
-      "description": "No pledges yet. Support a campaign to see it here."
+      "title": "No reservations found",
+      "description": "No reservations yet. Support a campaign to see it here."
     },
-    "searchPlaceholder": "Search transactions...",
+    "searchPlaceholder": "Search reservations...",
     "columns": {
-      "transactionId": "Transaction ID",
+      "transactionId": "Reservation ID",
       "campaign": "Campaign",
       "type": "Type",
       "date": "Date",
@@ -71,19 +71,29 @@
       "actions": "Actions"
     },
     "viewDetails": "View Details",
+    "cancel": {
+      "action": "Cancel",
+      "confirmTitle": "Cancel this reservation?",
+      "confirmBody": "You’re about to cancel reservation {ref} for {campaign}. No payment was taken — cancelling simply withdraws your reserved interest.",
+      "confirmCta": "Yes, cancel",
+      "keep": "Keep reservation",
+      "success": "Reservation cancelled"
+    },
     "fundingType": {
       "reward": "Reward",
       "crowdfunding": "Crowdfunding",
       "rewardBased": "Reward-Based"
     },
     "status": {
+      "active": "Active",
+      "cancelled": "Cancelled",
       "confirmed": "Confirmed",
       "pending": "Pending",
       "failed": "Failed",
       "refunded": "Refunded"
     },
     "csv": {
-      "transactionId": "Transaction ID",
+      "transactionId": "Reservation ID",
       "projectName": "Project Name",
       "fundingType": "Funding Type",
       "date": "Date",
@@ -94,7 +104,7 @@
   },
   "detail": {
     "header": {
-      "pledgeAmount": "Pledge Amount",
+      "pledgeAmount": "Reserved Amount",
       "date": "Date",
       "rewardTier": "Reward Tier"
     },
@@ -139,9 +149,9 @@
       "includedRewards": "Included Rewards"
     },
     "notFound": {
-      "title": "Pledge Not Found",
-      "description": "The pledge you’re looking for doesn’t exist or has been removed.",
-      "backToHistory": "Back to Pledge History"
+      "title": "Reservation Not Found",
+      "description": "The reservation you’re looking for doesn’t exist or has been removed.",
+      "backToHistory": "Back to Support History"
     }
   }
 }

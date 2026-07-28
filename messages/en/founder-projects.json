@@ -15,8 +15,8 @@
   "card": {
     "inReview": "In review",
     "takenDown": "Taken down",
-    "fundingProgress": "Funding Progress",
-    "raised": "{amount} raised",
+    "fundingProgress": "Reservation Progress",
+    "raised": "{amount} reserved",
     "goal": "Goal: {amount}",
     "supporters": "Supporters",
     "daysLeft": "Days Left",
@@ -36,7 +36,7 @@
   },
   "tierValidation": {
     "nameRequired": "Tier name is required",
-    "amountInvalid": "Pledge amount must be a whole number of UZS greater than 0",
+    "amountInvalid": "Reservation amount must be a whole number of UZS greater than 0",
     "descriptionRequired": "Reward description is required",
     "deliveryRequired": "Estimated delivery date is required",
     "quantityInvalid": "Quantity limit must be a positive whole number"
@@ -60,7 +60,7 @@
   "create": {
     "header": {
       "title": "Create New Project",
-      "subtitle": "Share your idea and start raising funds from supporters."
+      "subtitle": "Share your idea and start gathering support from the community."
     },
     "steps": {
       "basicInformation": "Basic Information",
@@ -120,8 +120,12 @@
       },
       "images": {
         "label": "Project Images",
-        "uploadButton": "Click to upload images (Mock upload)",
-        "formatHint": "PNG, JPG up to 10MB each"
+        "uploadButton": "Click to upload images",
+        "formatHint": "JPG, PNG, or WebP — up to {limit} MB each, max {count} images",
+        "uploading": "Uploading…",
+        "removeImage": "Remove image",
+        "previewAlt": "Project image {index}",
+        "limitReachedHint": "Image limit reached ({limit})"
       }
     },
     "step3": {
@@ -145,7 +149,8 @@
         "previewAlt": "Team member preview",
         "changePhoto": "Change photo",
         "uploadPhoto": "Click to upload photo",
-        "formatHint": "PNG, JPG up to 5MB"
+        "formatHint": "JPG, PNG, or WebP up to 5 MB",
+        "uploading": "Uploading…"
       },
       "addButton": "Add Team Member",
       "list": {
@@ -161,7 +166,7 @@
       },
       "campaignDeadline": {
         "label": "Campaign Deadline",
-        "helper": "If the goal isn’t reached by this date, all supporters are refunded in full."
+        "helper": "If the goal isn’t reached by this date, the campaign doesn’t go ahead — reservations simply lapse and no money changes hands."
       },
       "category": {
         "label": "Category",
@@ -195,13 +200,13 @@
       }
     },
     "step6": {
-      "subtitle": "Define what supporters receive for their pledge. Add at least one tier — each tier needs a pledge amount and a reward you can deliver if your campaign succeeds.",
+      "subtitle": "Define what supporters receive for their reservation. Add at least one tier — each tier needs a reservation amount and a reward you can deliver if your campaign succeeds.",
       "tierName": {
         "label": "Tier Name",
         "placeholder": "e.g., Early Bird"
       },
       "pledgeAmount": {
-        "label": "Pledge Amount (UZS)",
+        "label": "Reservation Amount (UZS)",
         "placeholder": "150000"
       },
       "rewardDescription": {
@@ -228,7 +233,7 @@
         "removeAria": "Remove tier {name}",
         "popular": "Most popular"
       },
-      "empty": "No reward tiers yet. Add at least one tier supporters can pledge for.",
+      "empty": "No reward tiers yet. Add at least one tier supporters can reserve.",
       "telegramLink": {
         "label": "Telegram Group Link (optional)",
         "placeholder": "https://t.me/+..."
@@ -238,18 +243,17 @@
       "title": "Project Published Successfully",
       "intro": "Your campaign is now live! We’ve saved your campaign details and reward tiers.",
       "noticeTitle": "✅ Your campaign is live",
-      "noticeBody": "Your campaign is published — it now appears in the supporter browse and on its own public page, ready to collect pledges. You can post updates and edit the details any time from My Projects.",
-      "statusHint": "Find it any time in My Projects, and share its public page to start collecting pledges.",
+      "noticeBody": "Your campaign is published — it now appears in the supporter browse and on its own public page, ready to gather reservations. You can post updates and edit the details any time from My Projects.",
+      "statusHint": "Find it any time in My Projects, and share its public page to start gathering reservations.",
       "reviewIntro": "Your campaign has been submitted! We’ve saved your campaign details and reward tiers.",
       "reviewNoticeTitle": "🕒 Your campaign is in review",
-      "reviewNoticeBody": "Our team reviews every new campaign before it goes live. You’ll get a notification as soon as it’s approved — then it appears in the supporter browse, ready to collect pledges.",
+      "reviewNoticeBody": "Our team reviews every new campaign before it goes live. You’ll get a notification as soon as it’s approved — then it appears in the supporter browse, ready to gather reservations.",
       "reviewStatusHint": "Track its review status any time in My Projects.",
       "confirm": "View Projects",
       "cancel": "Close"
     },
     "toasts": {
-      "teamImageUploaded": "Team member image uploaded (Mock)",
-      "imageUploadSimulated": "Image upload is simulated. In a real app, this would upload to cloud storage.",
+      "teamImageUploaded": "Team member photo uploaded",
       "fillRequiredFields": "Please fill in all required fields",
       "unsavedTier": "You have an unsaved reward tier — click \"Add Reward Tier\" or clear the form first",
       "addTierBeforeSubmit": "Add at least one reward tier before submitting",
@@ -257,7 +261,11 @@
       "videoTooLarge": "The video is too large — the limit is {limit} MB",
       "videoUnsupportedType": "Unsupported video format — use MP4, WebM, or OGG",
       "videoUploadFailed": "Couldn’t upload the video. Please try again.",
-      "invalidVideoUrl": "Enter a valid YouTube, Vimeo, or direct video file link"
+      "invalidVideoUrl": "Enter a valid YouTube, Vimeo, or direct video file link",
+      "imageUploadFailed": "Couldn’t upload the image. Please try again.",
+      "imageTooLarge": "The image is too large — the limit is {limit} MB",
+      "imageUnsupportedType": "Unsupported image format — use JPG, PNG, or WebP",
+      "imageLimitReached": "You can add up to {limit} images"
     }
   }
 }

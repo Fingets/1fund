@@ -1,11 +1,13 @@
 /**
  * Founder dashboard — derived from the logged-in founder's own campaigns.
  *
- * One pass (campaigns owned by me + their campaign_stats rollups + the pledges
- * to them) powers every surface: the summary totals, the funding-progress line
- * (cumulative monthly), and the recent-activity feed. Replaces the static
- * founderDashboard.json. The activity copy is translated at render via
- * useTranslations; raw pledge facts live in state.
+ * No-payment launch: every number comes from reservations. One pass (campaigns
+ * owned by me + their campaign_interest_stats rollups + the active
+ * reservations on them, readable via reservations_owner_read) powers every
+ * surface: the summary totals (totalFundsRaised now carries reserved
+ * interest), the funding-progress line (cumulative monthly reserved amounts),
+ * and the recent-activity feed. The activity copy is translated at render via
+ * useTranslations; raw reservation facts live in state.
  */
 
 import { useEffect, useState } from "react";
@@ -22,12 +24,12 @@ import type {
 const RECENT_ACTIVITY_LIMIT = 6;
 
 type CampaignRow = { id: string; status: string };
-type PledgeRow = {
+type ReservationRow = {
   id: string;
-  amount: number;
-  pledged_at: string;
-  backer_id: string;
-  backer: { name: string } | null;
+  intended_amount: number;
+  created_at: string;
+  supporter_id: string;
+  supporter: { name: string } | null;
   campaign: { slug: string; name: string } | null;
 };
 
@@ -67,7 +69,9 @@ const ZERO_ANALYTICS = {
 /**
  * Hook to get the founder's dashboard data from Supabase.
  */
-export function useDashboardData(): FounderDashboardData & { loading: boolean } {
+export function useDashboardData(): FounderDashboardData & {
+  loading: boolean;
+} {
   const t = useTranslations("founderDashboard.dashboard.recentActivity");
   const [state, setState] = useState<DashboardState>({
     summary: EMPTY_SUMMARY,
@@ -95,51 +99,60 @@ export function useDashboardData(): FounderDashboardData & { loading: boolean } 
       const campaigns = (campaignData ?? []) as unknown as CampaignRow[];
       const campaignIds = campaigns.map((c) => c.id);
 
-      const [{ data: statsData }, { data: pledgeData }] = await Promise.all([
-        campaignIds.length
-          ? supabase
-              .from("campaign_stats")
-              .select("campaign_id, funds_raised, backers_count")
-              .in("campaign_id", campaignIds)
-          : Promise.resolve({ data: [] as { funds_raised: number }[] }),
-        campaignIds.length
-          ? supabase
-              .from("pledges")
-              .select(
-                "id, amount, pledged_at, backer_id, backer:profiles(name), campaign:campaigns(slug, name)",
-              )
-              .in("campaign_id", campaignIds)
-              .order("pledged_at", { ascending: true })
-          : Promise.resolve({ data: [] as unknown[] }),
-      ]);
+      const [{ data: statsData }, { data: reservationData }] =
+        await Promise.all([
+          campaignIds.length
+            ? supabase
+                .from("campaign_interest_stats")
+                .select("campaign_id, reserved_interest_amount")
+                .in("campaign_id", campaignIds)
+            : Promise.resolve({
+                data: [] as { reserved_interest_amount: number | null }[],
+              }),
+          campaignIds.length
+            ? supabase
+                .from("campaign_reservations")
+                .select(
+                  "id, intended_amount, created_at, supporter_id, supporter:profiles(name), campaign:campaigns(slug, name)",
+                )
+                .in("campaign_id", campaignIds)
+                .eq("status", "active")
+                .order("created_at", { ascending: true })
+            : Promise.resolve({ data: [] as unknown[] }),
+        ]);
 
       const stats = (statsData ?? []) as {
-        funds_raised: number;
-        backers_count: number;
+        reserved_interest_amount: number | null;
       }[];
-      const pledges = (pledgeData ?? []) as unknown as PledgeRow[];
+      const reservations = (reservationData ??
+        []) as unknown as ReservationRow[];
 
       const summary: DashboardSummary = {
         totalProjects: campaigns.length,
-        totalFundsRaised: stats.reduce((s, r) => s + Number(r.funds_raised), 0),
+        // Carries reserved interest (no money moves pre-payments).
+        totalFundsRaised: stats.reduce(
+          (s, r) => s + Number(r.reserved_interest_amount ?? 0),
+          0,
+        ),
         activeCampaigns: campaigns.filter((c) => c.status === "active").length,
-        totalSupporters: new Set(pledges.map((p) => p.backer_id)).size,
+        totalSupporters: new Set(reservations.map((r) => r.supporter_id)).size,
       };
 
-      // Funding progress — cumulative running total, one point per month.
+      // Funding progress — cumulative running total of reserved interest,
+      // one point per month (bucketed by reservation created_at).
       const monthly = new Map<
         string,
         { month: string; amount: number; sort: number }
       >();
-      for (const p of pledges) {
-        const d = new Date(p.pledged_at);
+      for (const r of reservations) {
+        const d = new Date(r.created_at);
         const key = `${d.getFullYear()}-${d.getMonth()}`;
         const entry = monthly.get(key) ?? {
           month: d.toLocaleDateString("en-US", { month: "short" }),
           amount: 0,
           sort: d.getFullYear() * 12 + d.getMonth(),
         };
-        entry.amount += Number(p.amount);
+        entry.amount += Number(r.intended_amount);
         monthly.set(key, entry);
       }
       let running = 0;
@@ -150,17 +163,17 @@ export function useDashboardData(): FounderDashboardData & { loading: boolean } 
           return { month, raised: running };
         });
 
-      // Recent activity — newest pledges first.
-      const activity: ActivityFact[] = [...pledges]
+      // Recent activity — newest reservations first.
+      const activity: ActivityFact[] = [...reservations]
         .reverse()
         .slice(0, RECENT_ACTIVITY_LIMIT)
-        .map((p) => ({
-          id: p.id,
-          backerName: p.backer?.name ?? "—",
-          amountUZS: Number(p.amount),
-          campaignSlug: p.campaign?.slug ?? "",
-          campaignName: p.campaign?.name ?? "—",
-          pledgedAt: p.pledged_at,
+        .map((r) => ({
+          id: r.id,
+          backerName: r.supporter?.name ?? "—",
+          amountUZS: Number(r.intended_amount),
+          campaignSlug: r.campaign?.slug ?? "",
+          campaignName: r.campaign?.name ?? "—",
+          pledgedAt: r.created_at,
         }));
 
       if (active) {

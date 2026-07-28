@@ -12,7 +12,8 @@
 
 "use client";
 
-import { useParams } from "next/navigation";
+import { notFound, useParams } from "next/navigation";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import {
   PledgeHeader,
   PaymentSection,
@@ -32,6 +33,12 @@ import { useTransactionDetails } from "./_hooks/use-transaction-details";
  * 3. Composes UI components to display all pledge information
  */
 export default function PledgeDetailPage() {
+  // 100% mock payment content (receipt, payment method, contract) — the
+  // whole page is hidden for the no-payment launch.
+  if (!PAYMENTS_ENABLED) {
+    notFound();
+  }
+
   const params = useParams();
   const transactionId = params?.id as string;
 

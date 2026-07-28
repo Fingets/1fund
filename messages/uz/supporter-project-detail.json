@@ -9,14 +9,14 @@
   },
   "stats": {
     "fundingGoal": "Maqsadli summa",
-    "raised": "Yigʻilgan",
+    "raised": "Bron qilingan",
     "supporters": "Qoʻllab-quvvatlovchilar",
     "daysLeft": "Qolgan kunlar",
     "creator": "Muallif"
   },
   "fundingProgress": {
-    "title": "Mablagʻ yigʻish jarayoni",
-    "raisedOfGoal": "{goal} dan {raised} yigʻildi"
+    "title": "Bronlar jarayoni",
+    "raisedOfGoal": "{goal} dan {raised} bron qilindi"
   },
   "rewards": {
     "title": "Mukofotni tanlang",
@@ -26,7 +26,7 @@
     "slotsLeft": "{limit} tadan {left} ta qoldi",
     "soldOut": "Sotib boʻlindi",
     "unlimited": "Cheksiz",
-    "chargedOnlyIfGoalMet": "Mablagʻ faqat maqsadga erishilgandagina yechib olinadi"
+    "chargedOnlyIfGoalMet": "Hozir toʻlov olinmaydi — siz faqat qiziqishingizni bron qilasiz"
   },
   "video": {
     "title": "Loyiha tanishtiruv videosi",
@@ -55,31 +55,25 @@
     "title": "Xavf-xatarlar va qiyinchiliklar"
   },
   "pledgeModal": {
-    "title": "Loyihani qoʻllab-quvvatlash",
-    "amountLabel": "Hissa summasi (soʻm)",
+    "title": "Qoʻllab-quvvatlashni bron qilish",
+    "amountLabel": "Bron summasi (soʻm)",
     "amountPlaceholder": "Summani kiriting",
-    "minimumPledge": "Eng kam hissa:",
-    "invalidAmount": "Iltimos, 0 dan katta hissa summasini kiriting.",
-    "belowMinimum": "Bu kampaniya uchun eng kam hissa — {amount}.",
+    "minimumPledge": "Eng kam summa:",
+    "invalidAmount": "Iltimos, 0 dan katta summa kiriting.",
+    "belowMinimum": "Bu kampaniya uchun eng kam summa — {amount}.",
     "continue": "Davom etish",
     "cancel": "Bekor qilish",
     "review": {
-      "pledgeAmount": "Hissa summasi",
+      "pledgeAmount": "Bron summasi",
       "project": "Loyiha",
-      "mockNote": "Bu — hissa qoʻshishning sinov simulyatsiyasi. Haqiqiy versiyada toʻlov amalga oshirilib, portfelingiz yangilanadi.",
-      "confirm": "Hissani tasdiqlash",
+      "noPaymentNote": "Hozir toʻlov olinmaydi. Siz qiziqishingizni bron qilyapsiz — loyiha moliyalashtirish bosqichiga oʻtsa, biror toʻlovdan oldin siz bilan bogʻlanamiz.",
+      "confirm": "Qiziqishni bron qilish",
       "back": "Orqaga"
     },
-    "payment": {
-      "title": "Toʻlov usuli",
-      "paymeHint": "Payme hisobingiz orqali toʻlang",
-      "card": "Bank kartasi",
-      "cardHint": "Uzcard, Humo yoki Visa"
-    },
     "processing": {
-      "title": "Hissa qayta ishlanmoqda…",
-      "body": "Hissangiz qayta ishlanmoqda, iltimos, kuting.",
-      "error": "Hissangizni yakunlab boʻlmadi. Qaytadan urinib koʻring."
+      "title": "Broningiz saqlanmoqda…",
+      "body": "Broningiz saqlanmoqda, iltimos, kuting.",
+      "error": "Broningizni yakunlab boʻlmadi. Qaytadan urinib koʻring."
     }
   },
   "confirmation": {
@@ -88,14 +82,12 @@
       "backToBrowse": "← Kampaniyalarga qaytish"
     },
     "thankYou": "{name} kampaniyasini qoʻllab-quvvatlaganingiz uchun rahmat!",
-    "pledgeReceived": "<highlight>{amount}</highlight> miqdoridagi hissangiz qabul qilindi.",
+    "reservationReceived": "Siz ushbu loyihaga <highlight>{amount}</highlight> miqdorida qiziqish bildirib bron qildingiz. Toʻlov olinmadi.",
     "yourReward": "Sizning mukofotingiz",
-    "noTierFallback": "Hissangiz hali aniq bir mukofot darajasiga biriktirilmagan — kampaniya maqsadiga erishgach, muallif mukofot tafsilotlarini tasdiqlaydi.",
+    "noTierFallback": "Broningiz hali aniq bir mukofot darajasiga biriktirilmagan — loyiha moliyalashtirish bosqichiga oʻtsa, muallif mukofot tafsilotlarini tasdiqlaydi.",
     "estimatedDelivery": "Taxminiy yetkazib berish sanasi:",
-    "transactionId": "Tranzaksiya raqami:",
-    "paymentMethod": "Toʻlov usuli:",
-    "bankCard": "Bank kartasi",
-    "allOrNothingReminder": "Pulingiz kampaniya yakunlangunga qadar ishonchli saqlanadi. Agar {name} belgilangan muddatgacha maqsadiga erishmasa, pulingiz 100% hajmda dastlabki toʻlov usulingizga avtomatik tarzda qaytariladi.",
+    "reservationRef": "Bron kodi:",
+    "noPaymentNote": "Bu bosqichda 1fund pul qabul qilmaydi. Agar {name} moliyalashtirish bosqichiga oʻtsa, avval siz bilan bogʻlanamiz — aniq roziligingizsiz hech qanday toʻlov olinmaydi.",
     "shareTitle": "Men 1fund platformasida {name} kampaniyasini qoʻllab-quvvatladim — siz ham qoʻshiling!",
     "backToCampaign": "Kampaniyaga qaytish",
     "browseMore": "Boshqa kampaniyalarni koʻrish"

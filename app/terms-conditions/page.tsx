@@ -70,13 +70,14 @@ export default function TermsConditionsPage() {
                   goal and deadline
                 </li>
                 <li>
-                  Processing pledges through licensed third-party payment
-                  providers (such as Payme, Uzcard, and Humo)
+                  Collecting reservations of supporter interest in campaigns. No
+                  payment is collected at this stage; when payments launch,
+                  pledges will be processed through licensed third-party payment
+                  providers
                 </li>
                 <li>
-                  Operating an all-or-nothing funding model: if a campaign does
-                  not reach its goal by its deadline, all pledges are refunded
-                  in full
+                  Operating an all-or-nothing funding model: a campaign only
+                  proceeds toward funding if it reaches its goal by its deadline
                 </li>
                 <li>
                   Providing campaign discovery, analytics, and progress-tracking
@@ -157,16 +158,25 @@ export default function TermsConditionsPage() {
 
             <section className="space-y-4">
               <h2 className="text-2xl font-bold text-foreground">
-                5. Pledges, Rewards, and Refunds
+                5. Reservations, Pledges, and Rewards
               </h2>
               <div className="space-y-3">
                 <h3 className="text-xl font-semibold text-foreground">
-                  5.1 Nature of a Pledge
+                  5.1 Nature of a Reservation and a Pledge
                 </h3>
                 <p className="text-base text-foreground leading-relaxed">
-                  A pledge is a contribution to a creator&apos;s campaign in
-                  exchange for a promised reward. It is not an investment and
-                  not a retail purchase from 1fund. You acknowledge that:
+                  At the current stage of the platform, supporting a campaign
+                  means reserving your interest: no money is collected, no
+                  payment details are required, and a reservation is not a
+                  binding payment obligation. You may cancel a reservation at
+                  any time, and no payment will ever be taken without your
+                  explicit confirmation.
+                </p>
+                <p className="text-base text-foreground leading-relaxed">
+                  When payments launch, a pledge will be a contribution to a
+                  creator&apos;s campaign in exchange for a promised reward. It
+                  is not an investment and not a retail purchase from 1fund. You
+                  acknowledge that:
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                   <li>
@@ -193,12 +203,15 @@ export default function TermsConditionsPage() {
                   5.2 All-or-Nothing Funding
                 </h3>
                 <p className="text-base text-foreground leading-relaxed">
-                  Every campaign sets a funding goal and a deadline. If the goal
-                  is reached by the deadline, the creator receives the funds
-                  raised (less the platform fee) and becomes obligated to
-                  fulfill the promised rewards. If the goal is not reached, the
-                  campaign fails and all pledges are refunded to supporters in
-                  full.
+                  Every campaign sets a funding goal and a deadline. At the
+                  current reservation stage, no funds are collected, so no
+                  refunds are necessary — if a campaign does not gather enough
+                  support by its deadline, reservations simply lapse. When
+                  payments launch: if the goal is reached by the deadline, the
+                  creator will receive the funds raised (less the platform fee)
+                  and become obligated to fulfill the promised rewards; if the
+                  goal is not reached, the campaign fails and all pledges will
+                  be refunded to supporters in full.
                 </p>
               </div>
 
@@ -212,7 +225,7 @@ export default function TermsConditionsPage() {
                   reviewed before going live, this review does not guarantee the
                   accuracy of campaign information or the delivery of rewards.
                   You are responsible for evaluating a campaign and its creator
-                  before pledging.
+                  before reserving your interest or pledging.
                 </p>
               </div>
             </section>
@@ -260,18 +273,20 @@ export default function TermsConditionsPage() {
                 7. Fees and Payments
               </h2>
               <p className="text-base text-foreground leading-relaxed">
-                If a campaign reaches its funding goal, 1fund deducts a 7%
-                platform fee from the total amount raised before transferring
-                funds to the creator. Supporters pay a 2% payment processing fee
-                on top of their pledge. If a campaign does not reach its goal,
-                no fees are charged and all pledges are refunded in full.
-                Payment processing is handled by third-party payment processors,
-                and you agree to their terms and conditions.
+                Using the platform is currently free of charge: reserving
+                interest in a campaign involves no payment, and no fees are
+                collected from supporters or creators at this stage.
               </p>
               <p className="text-base text-foreground leading-relaxed">
-                Fees are disclosed before you complete a transaction. Fees on
-                successful campaigns are non-refundable unless otherwise stated
-                or required by law.
+                When payments launch: if a campaign reaches its funding goal,
+                1fund will deduct a 7% platform fee from the total amount raised
+                before transferring funds to the creator, and supporters will
+                pay a 2% payment processing fee on top of their pledge. If a
+                campaign does not reach its goal, no fees will be charged and
+                all pledges will be refunded in full. Payment processing will be
+                handled by licensed third-party payment processors, and you will
+                agree to their terms and conditions. Fees will be disclosed
+                before you complete any transaction.
               </p>
             </section>
 

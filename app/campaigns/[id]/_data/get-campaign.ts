@@ -40,9 +40,12 @@ export async function getPublicCampaign(slug: string) {
     .maybeSingle();
   if (!campaign) return null;
 
+  // No-payment launch: numbers come from campaign_interest_stats
+  // (reservations) — fundsRaised/backersCount/progress carry reserved
+  // interest, not money.
   const { data: stats } = await supabase
-    .from("campaign_stats")
-    .select("funds_raised, backers_count, progress")
+    .from("campaign_interest_stats")
+    .select("reserved_interest_amount, reservers_count")
     .eq("campaign_id", campaign.id)
     .maybeSingle();
 
@@ -68,9 +71,16 @@ export async function getPublicCampaign(slug: string) {
     ),
     founderName: campaign.owner?.name ?? "—",
     founderVerified: campaign.owner?.identity_verified ?? false,
-    fundsRaised: Number(stats?.funds_raised ?? 0),
-    backersCount: Number(stats?.backers_count ?? 0),
-    progress: Number(stats?.progress ?? 0),
+    fundsRaised: Number(stats?.reserved_interest_amount ?? 0),
+    backersCount: Number(stats?.reservers_count ?? 0),
+    progress:
+      Number(campaign.funding_goal) > 0
+        ? Math.round(
+            (Number(stats?.reserved_interest_amount ?? 0) /
+              Number(campaign.funding_goal)) *
+              100,
+          )
+        : 0,
     minimumContribution: tiers.length
       ? Math.min(...tiers.map((t) => Number(t.amount_uzs)))
       : 0,
@@ -87,6 +97,11 @@ export type PublicCampaign = NonNullable<
 export async function listCampaignSlugs(): Promise<string[]> {
   if (!hasSupabaseEnv()) return [];
   const supabase = createPublicClient();
-  const { data } = await supabase.from("campaigns").select("slug");
+  // Same visibility filter as getPublicCampaign — pre-live/taken-down
+  // campaigns must not be prerendered or leak into sitemaps.
+  const { data } = await supabase
+    .from("campaigns")
+    .select("slug")
+    .in("status", ["active", "successful", "ended"]);
   return (data ?? []).map((r) => r.slug);
 }

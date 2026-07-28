@@ -3,32 +3,30 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useTranslations } from "next-intl";
-import testimonialsData from "@/mock/testimonials.json";
 import { useRouter } from "next/navigation";
+import type { LandingTestimonial } from "@/app/_data/landing";
 
-type Testimonial = {
-  id: string;
-  name: string;
-  role: "Supporter" | "Creator";
-  projectSupported: string;
-  feedback: string;
-  location?: string;
-  avatarURL: string;
-  pledgeAmount?: number;
-  rewardTier?: string;
-  fundsRaised?: number;
-};
+/**
+ * Testimonials — live rows from the `testimonials` table (published only,
+ * admin-curated at /admin/testimonials), fetched server-side in
+ * app/_data/landing.ts. Quote text is data content and renders as stored
+ * (never translated). The "Sample" badge stays until the seeded illustrative
+ * quotes are replaced with real ones. Hidden when there are no rows.
+ */
 
 // Display-only translation keys for the role data values
-const ROLE_KEYS: Record<Testimonial["role"], string> = {
+const ROLE_KEYS: Record<LandingTestimonial["role"], string> = {
   Supporter: "roles.supporter",
   Creator: "roles.creator",
 };
 
-export default function Testimonials() {
+export default function Testimonials({
+  testimonials,
+}: {
+  testimonials: LandingTestimonial[];
+}) {
   const t = useTranslations("landing.testimonials");
   const router = useRouter();
-  const testimonials = testimonialsData as Testimonial[];
   const sectionRef = useRef<HTMLElement>(null);
 
   const { scrollYProgress } = useScroll({
@@ -44,20 +42,14 @@ export default function Testimonials() {
   );
   const headerY = useTransform(scrollYProgress, [0, 0.3], [30, 0]);
 
+  if (testimonials.length === 0) return null;
+
   // Duplicate testimonials for seamless infinite scroll
   const duplicatedTestimonials = [
     ...testimonials,
     ...testimonials,
     ...testimonials,
   ];
-
-  // Testimonial copy is translated per id; unknown ids fall back to the
-  // mock value so new entries still render.
-  const localized = (
-    id: string,
-    field: "name" | "feedback",
-    fallback: string,
-  ) => (t.has(`items.${id}.${field}`) ? t(`items.${id}.${field}`) : fallback);
 
   return (
     <>
@@ -117,15 +109,11 @@ export default function Testimonials() {
                 >
                   <div className="flex items-start gap-4 mb-4">
                     <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-foreground font-bold text-sm flex-shrink-0">
-                      {localized(
-                        testimonial.id,
-                        "name",
-                        testimonial.name,
-                      ).charAt(0)}
+                      {testimonial.name.charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="font-semibold text-foreground text-sm mb-1">
-                        {localized(testimonial.id, "name", testimonial.name)}
+                        {testimonial.name}
                       </div>
                       <div className="text-xs text-muted">
                         {t(ROLE_KEYS[testimonial.role])}
@@ -133,13 +121,7 @@ export default function Testimonials() {
                     </div>
                   </div>
                   <p className="text-sm text-foreground leading-relaxed line-clamp-3">
-                    &quot;
-                    {localized(
-                      testimonial.id,
-                      "feedback",
-                      testimonial.feedback,
-                    )}
-                    &quot;
+                    &quot;{testimonial.feedback}&quot;
                   </p>
                   <div className="mt-4 pt-4 border-t border-border">
                     <span className="text-xs text-foreground">
@@ -164,15 +146,11 @@ export default function Testimonials() {
                 >
                   <div className="flex items-start gap-4 mb-4">
                     <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-foreground font-bold text-sm flex-shrink-0">
-                      {localized(
-                        testimonial.id,
-                        "name",
-                        testimonial.name,
-                      ).charAt(0)}
+                      {testimonial.name.charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="font-semibold text-foreground text-sm mb-1">
-                        {localized(testimonial.id, "name", testimonial.name)}
+                        {testimonial.name}
                       </div>
                       <div className="text-xs text-muted">
                         {t(ROLE_KEYS[testimonial.role])}
@@ -180,13 +158,7 @@ export default function Testimonials() {
                     </div>
                   </div>
                   <p className="text-sm text-foreground leading-relaxed line-clamp-3">
-                    &quot;
-                    {localized(
-                      testimonial.id,
-                      "feedback",
-                      testimonial.feedback,
-                    )}
-                    &quot;
+                    &quot;{testimonial.feedback}&quot;
                   </p>
                   <div className="mt-4 pt-4 border-t border-border">
                     <span className="text-xs text-foreground">

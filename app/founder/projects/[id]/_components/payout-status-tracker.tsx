@@ -2,19 +2,23 @@
  * Payout Status Tracker Component
  * Shown on the project detail page once a campaign has ended.
  * Successful campaigns see the payout pipeline (ended → processing →
- * sent → received) with the net amount (raised − 7% platform fee);
+ * sent → received) with the net amount (raised − platform fee);
  * failed campaigns see the all-or-nothing refund notice instead.
  *
- * The current stage is mocked from days elapsed since the campaign end —
- * the real payment integration will drive this from backend state.
+ * When the campaign has been settled (A4), the founder's own payouts row
+ * (payouts_read RLS) drives the stage and the exact gross/fee/net; until
+ * then the stage falls back to the original days-elapsed estimate with the
+ * public 7% fee.
  */
 
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
+import { createClient } from "@/utils/supabase/client";
 import type { Project } from "../../_types/project.types";
 
 const PLATFORM_FEE_RATE = 0.07;
@@ -27,12 +31,51 @@ function daysSince(dateIso: string): number {
   return Math.floor(ms / (1000 * 60 * 60 * 24));
 }
 
-/** Mocked stage: 0 ended, 1 processing (days 1–5), 2 sent (6–8), 3 received */
+/** Estimate: 0 ended, 1 processing (days 1–5), 2 sent (6–8), 3 received */
 function currentStepIndex(daysSinceEnd: number): number {
   if (daysSinceEnd < 1) return 0;
   if (daysSinceEnd <= 5) return 1;
   if (daysSinceEnd <= 8) return 2;
   return 3;
+}
+
+interface PayoutRow {
+  status: "ended" | "processing" | "sent" | "received";
+  gross_amount: number;
+  platform_fee_amount: number;
+  net_amount: number;
+}
+
+const PAYOUT_STATUS_STEP: Record<PayoutRow["status"], number> = {
+  ended: 0,
+  processing: 1,
+  sent: 2,
+  received: 3,
+};
+
+/** The founder's own payout row for this campaign (by slug), if settled. */
+function usePayoutRow(slug: string): PayoutRow | null {
+  const [row, setRow] = useState<PayoutRow | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+    let active = true;
+    (async () => {
+      const { data } = await supabase
+        .from("payouts")
+        .select(
+          "status, gross_amount, platform_fee_amount, net_amount, campaign:campaigns!inner(slug)",
+        )
+        .eq("campaign.slug", slug)
+        .maybeSingle();
+      if (active && data) setRow(data as unknown as PayoutRow);
+    })();
+    return () => {
+      active = false;
+    };
+  }, [slug]);
+
+  return row;
 }
 
 interface PayoutStatusTrackerProps {
@@ -42,6 +85,8 @@ interface PayoutStatusTrackerProps {
 export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
   const t = useTranslations("founderProjectDetail.payout");
   const { campaignEndDate, fundsRaised, fundingGoal } = project;
+  // project.id carries the campaign slug (the route token everywhere)
+  const payout = usePayoutRow(project.id);
 
   // Only for ended campaigns
   if (!campaignEndDate || new Date(campaignEndDate) > new Date()) {
@@ -76,10 +121,17 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
     );
   }
 
-  const grossAmount = fundsRaised;
-  const platformFee = Math.round(grossAmount * PLATFORM_FEE_RATE);
-  const netAmount = grossAmount - platformFee;
-  const activeStep = currentStepIndex(daysSince(campaignEndDate));
+  // Real settlement row when present; days-elapsed estimate until then.
+  const grossAmount = payout ? Number(payout.gross_amount) : fundsRaised;
+  const platformFee = payout
+    ? Number(payout.platform_fee_amount)
+    : Math.round(fundsRaised * PLATFORM_FEE_RATE);
+  const netAmount = payout
+    ? Number(payout.net_amount)
+    : grossAmount - platformFee;
+  const activeStep = payout
+    ? PAYOUT_STATUS_STEP[payout.status]
+    : currentStepIndex(daysSince(campaignEndDate));
 
   return (
     <motion.div
@@ -132,7 +184,9 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
                   <span
                     aria-hidden="true"
                     className={`hidden md:block h-px flex-1 ${
-                      isCompleted ? "bg-[var(--foreground)]" : "bg-[var(--border)]"
+                      isCompleted
+                        ? "bg-[var(--foreground)]"
+                        : "bg-[var(--border)]"
                     }`}
                   />
                 )}

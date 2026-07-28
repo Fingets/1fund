@@ -9,14 +9,14 @@
   },
   "stats": {
     "fundingGoal": "Funding Goal",
-    "raised": "Raised",
+    "raised": "Reserved",
     "supporters": "Supporters",
     "daysLeft": "Days Left",
     "creator": "Creator"
   },
   "fundingProgress": {
-    "title": "Funding Progress",
-    "raisedOfGoal": "{raised} of {goal} raised"
+    "title": "Reservation Progress",
+    "raisedOfGoal": "{raised} of {goal} reserved"
   },
   "rewards": {
     "title": "Choose your reward",
@@ -26,7 +26,7 @@
     "slotsLeft": "{left} of {limit} left",
     "soldOut": "Sold out",
     "unlimited": "Unlimited",
-    "chargedOnlyIfGoalMet": "Funds are charged only if the goal is reached"
+    "chargedOnlyIfGoalMet": "No payment now — you’re only reserving your interest"
   },
   "video": {
     "title": "Project Introduction Video",
@@ -55,31 +55,25 @@
     "title": "Risks & Challenges"
   },
   "pledgeModal": {
-    "title": "Support Project",
-    "amountLabel": "Pledge Amount (UZS)",
+    "title": "Reserve Your Support",
+    "amountLabel": "Amount to Reserve (UZS)",
     "amountPlaceholder": "Enter amount",
-    "minimumPledge": "Minimum pledge:",
-    "invalidAmount": "Please enter a valid pledge amount greater than 0.",
-    "belowMinimum": "The minimum pledge for this campaign is {amount}.",
+    "minimumPledge": "Minimum amount:",
+    "invalidAmount": "Please enter a valid amount greater than 0.",
+    "belowMinimum": "The minimum amount for this campaign is {amount}.",
     "continue": "Continue",
     "cancel": "Cancel",
     "review": {
-      "pledgeAmount": "Pledge Amount",
+      "pledgeAmount": "Reserved Amount",
       "project": "Project",
-      "mockNote": "This is a mock pledge simulation. In production, this would process a real payment and update your portfolio.",
-      "confirm": "Confirm Pledge",
+      "noPaymentNote": "No payment is taken now. You are reserving your interest — if the project moves to funding, we’ll contact you before anything is charged.",
+      "confirm": "Reserve Interest",
       "back": "Back"
     },
-    "payment": {
-      "title": "Payment method",
-      "paymeHint": "Pay via your Payme account",
-      "card": "Bank card",
-      "cardHint": "Uzcard, Humo, or Visa"
-    },
     "processing": {
-      "title": "Processing Pledge...",
-      "body": "Please wait while we process your pledge.",
-      "error": "We couldn’t complete your pledge. Please try again."
+      "title": "Saving Your Reservation...",
+      "body": "Please wait while we save your reservation.",
+      "error": "We couldn’t complete your reservation. Please try again."
     }
   },
   "confirmation": {
@@ -87,16 +81,14 @@
       "title": "Campaign Not Found",
       "backToBrowse": "← Back to Browse"
     },
-    "thankYou": "Thank you for backing {name}!",
-    "pledgeReceived": "Your pledge of <highlight>{amount}</highlight> has been received.",
+    "thankYou": "Thank you for supporting {name}!",
+    "reservationReceived": "You’ve reserved <highlight>{amount}</highlight> of interest in this project. No payment has been taken.",
     "yourReward": "Your reward",
-    "noTierFallback": "Your pledge isn’t matched to a specific reward tier yet — the creator will confirm reward details after the campaign reaches its goal.",
+    "noTierFallback": "Your reservation isn’t matched to a specific reward tier yet — the creator will confirm reward details if the project moves to funding.",
     "estimatedDelivery": "Estimated delivery:",
-    "transactionId": "Transaction ID:",
-    "paymentMethod": "Payment method:",
-    "bankCard": "Bank card",
-    "allOrNothingReminder": "Your money is held securely until the campaign ends. If {name} doesn’t reach its goal by the deadline, you get a 100% refund to your original payment method — automatically.",
-    "shareTitle": "I just backed {name} on 1fund — join me!",
+    "reservationRef": "Reservation reference:",
+    "noPaymentNote": "1fund does not collect any money at this stage. If {name} moves to funding, we’ll contact you first — nothing is charged without your explicit confirmation.",
+    "shareTitle": "I just reserved my support for {name} on 1fund — join me!",
     "backToCampaign": "Back to Campaign",
     "browseMore": "Browse More Campaigns"
   }

@@ -12,11 +12,14 @@ import {
   updateMyPreferences,
 } from "@/services/profile-service";
 import { changePassword } from "@/services/auth-service";
+import { validatePassword, PASSWORD_POLICY_ERROR_KEYS } from "@/utils/password";
 import { useKyc } from "@/hooks/use-kyc";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import { PaymentTabContent } from "./_components";
 
 export default function SupporterSettingsPage() {
   const t = useTranslations("supporterMisc.settings");
+  const tPolicy = useTranslations("auth.passwordPolicy");
   const [activeTab, setActiveTab] = useState<
     "security" | "verification" | "payment" | "preferences"
   >("security");
@@ -54,8 +57,10 @@ export default function SupporterSettingsPage() {
       return;
     }
 
-    if (newPassword.length < 8) {
-      toast.error(t("security.toasts.passwordTooShort"));
+    // Shared password policy (utils/password.ts): min 8, upper, lower, digit.
+    const { failed } = validatePassword(newPassword);
+    if (failed.length > 0) {
+      toast.error(tPolicy(PASSWORD_POLICY_ERROR_KEYS[failed[0]]));
       return;
     }
 
@@ -149,16 +154,19 @@ export default function SupporterSettingsPage() {
         >
           {t("tabs.verification")}
         </button>
-        <button
-          onClick={() => setActiveTab("payment")}
-          className={`px-4 py-2 text-sm font-medium transition-colors ${
-            activeTab === "payment"
-              ? "border-b-2 border-[var(--accent)] text-accent"
-              : "text-foreground/60 hover:text-foreground"
-          }`}
-        >
-          {t("tabs.payment")}
-        </button>
+        {/* Payment methods are mock-only — hidden for the no-payment launch */}
+        {PAYMENTS_ENABLED && (
+          <button
+            onClick={() => setActiveTab("payment")}
+            className={`px-4 py-2 text-sm font-medium transition-colors ${
+              activeTab === "payment"
+                ? "border-b-2 border-[var(--accent)] text-accent"
+                : "text-foreground/60 hover:text-foreground"
+            }`}
+          >
+            {t("tabs.payment")}
+          </button>
+        )}
         <button
           onClick={() => setActiveTab("preferences")}
           className={`px-4 py-2 text-sm font-medium transition-colors ${
@@ -259,7 +267,9 @@ export default function SupporterSettingsPage() {
       )}
 
       {/* Payment */}
-      {activeTab === "payment" && <PaymentTabContent loading={loading} />}
+      {PAYMENTS_ENABLED && activeTab === "payment" && (
+        <PaymentTabContent loading={loading} />
+      )}
 
       {/* Preferences */}
       {activeTab === "preferences" && (

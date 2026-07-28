@@ -159,13 +159,20 @@ export default function CodeOfConductPage() {
                   3.2 For Supporters
                 </h3>
                 <p className="text-base text-foreground leading-relaxed">
-                  If you&apos;re pledging to campaigns, you must:
+                  If you&apos;re supporting campaigns, you must:
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
-                  <li>Evaluate a campaign and its creator before pledging</li>
+                  <li>
+                    Evaluate a campaign and its creator before reserving your
+                    interest
+                  </li>
                   <li>Respect confidentiality when requested</li>
                   <li>Provide constructive feedback when appropriate</li>
-                  <li>Honor your pledge commitments</li>
+                  <li>
+                    Only reserve interest you genuinely intend to follow through
+                    on (reservations are free and never charged, but they signal
+                    real demand to creators)
+                  </li>
                   <li>Respect the autonomy of campaign creators</li>
                   <li>Understand that rewards may be delayed or changed</li>
                 </ul>
@@ -221,7 +228,8 @@ export default function CodeOfConductPage() {
                 <li>Fraud, misrepresentation, or deception</li>
                 <li>Money laundering or financing illegal activities</li>
                 <li>
-                  Pledging to your own campaign to inflate its funding total
+                  Reserving interest in (or, when payments launch, pledging to)
+                  your own campaign to inflate its support total
                 </li>
                 <li>Spam, phishing, or unauthorized solicitation</li>
                 <li>Creating fake accounts or impersonating others</li>

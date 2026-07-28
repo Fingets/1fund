@@ -34,6 +34,7 @@ import {
   type ProjectTab,
 } from "./_components";
 import LoadingState from "@/components/ui/loading-state";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import { useFounderProject } from "./_hooks/use-founder-project";
 import { getProgressPercentage } from "../_hooks/use-project-progress";
 import { useProjectUpdates } from "./_hooks/use-project-updates";
@@ -93,8 +94,9 @@ export default function ProjectDetailPage() {
       {/* Funding Progress */}
       <ProjectFundingProgress project={project} progress={progress} />
 
-      {/* Payout Status (ended campaigns only) */}
-      <PayoutStatusTracker project={project} />
+      {/* Payout Status (ended campaigns only) — payouts do not exist under
+          the no-payment launch, so the tracker is flag-gated */}
+      {PAYMENTS_ENABLED && <PayoutStatusTracker project={project} />}
 
       {/* Performance Score (ended campaigns only) */}
       <PerformanceScoreCard project={project} updatesCount={updates.length} />

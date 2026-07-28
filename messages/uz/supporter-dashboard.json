@@ -1,10 +1,10 @@
 {
   "header": {
     "title": "Xush kelibsiz!",
-    "description": "Bu yerda hissalaringiz, mukofotlaringiz va siz qoʻllab-quvvatlayotgan kampaniyalar haqida toʻliq ma’lumot."
+    "description": "Bu yerda bronlaringiz, mukofotlaringiz va siz qoʻllab-quvvatlayotgan kampaniyalar haqida toʻliq ma’lumot."
   },
   "summaryCards": {
-    "totalPledged": "Jami hissalar",
+    "totalPledged": "Jami bron qilingan",
     "campaignsSupported": "Qoʻllab-quvvatlangan kampaniyalar",
     "campaignsSupportedChange": "{count, plural, one {# ta yangi} other {# ta yangi}}",
     "rewardsPending": "Kutilayotgan mukofotlar",
@@ -28,7 +28,7 @@
   },
   "supportedCampaigns": {
     "title": "Men qoʻllab-quvvatlayotgan kampaniyalar",
-    "subtitle": "Soʻnggi hissalaringiz va ularning jarayoni",
+    "subtitle": "Soʻnggi bronlaringiz va ularning jarayoni",
     "newUpdate": "Yangilik bor",
     "progress": "Jarayon"
   },

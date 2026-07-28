@@ -51,7 +51,10 @@ export function SupporterEngagementCard({
             {t("title")}
           </h3>
           <p className="text-sm text-muted">
-            {t("repeatSummary", { repeat: repeatBackers, total: uniqueSupporters })}
+            {t("repeatSummary", {
+              repeat: repeatBackers,
+              total: uniqueSupporters,
+            })}
           </p>
         </div>
         <div className="flex items-center gap-3">

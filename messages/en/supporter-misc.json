@@ -1,6 +1,6 @@
 {
   "notifications": {
-    "description": "Stay updated on your pledges"
+    "description": "Stay updated on your reservations"
   },
   "profile": {
     "header": {
@@ -43,21 +43,6 @@
       "notProvided": "Not provided",
       "connectTwitter": "Connect with Twitter"
     },
-    "pictureUpload": {
-      "profileAlt": "Profile",
-      "changePhoto": "Change Photo",
-      "photoHint": "JPG, PNG or GIF. Max size 2MB."
-    },
-    "activityOverview": {
-      "title": "Activity Overview",
-      "campaignsSupported": "Campaigns Supported",
-      "activeProjects": "Active Projects",
-      "recentActivity": "Recent Activity"
-    },
-    "recentActivity": {
-      "title": "Recent Activity",
-      "empty": "No recent activity"
-    },
     "kyc": {
       "title": "KYC Verification Status",
       "verifiedOn": "Verified on {date}",
@@ -70,11 +55,9 @@
         "documentsSubmitted": "Documents Submitted",
         "identityVerified": "Identity Verified",
         "addressVerified": "Address Verified",
-        "submit": "Submit",
         "accredited": "Accredited Supporter"
       },
-      "note": "Complete your KYC verification to support campaigns. Submitting opens a verification request — document upload isn’t available yet.",
-      "startVerification": "Start Verification"
+      "note": "Identity verification is currently required only for project creators — reserving your interest in a project needs no verification. If your account ever needs it, we’ll let you know here."
     },
     "verificationChecklist": {
       "complete": "Complete",
@@ -108,14 +91,13 @@
       "toasts": {
         "fillAllFields": "Please fill in all password fields",
         "passwordsDoNotMatch": "New passwords do not match",
-        "passwordTooShort": "Password must be at least 8 characters long",
         "changed": "Password changed successfully",
         "changeFailed": "Failed to change password"
       }
     },
     "verification": {
       "title": "Identity Verification (KYC)",
-      "description": "For pledges above certain amounts, identity verification is required by law (AML compliance). Verifying your identity also unlocks higher pledge limits and faster refunds.",
+      "description": "Verifying your identity helps keep 1fund a trusted community. When payments launch, verification will be required by law for contributions above certain amounts (AML compliance).",
       "statusLabel": "Verification status",
       "notVerified": "Not verified",
       "verified": "Verified",

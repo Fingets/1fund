@@ -72,7 +72,7 @@ export function CampaignsByCategoryChart({
       <h3 className="text-lg font-bold text-foreground mb-3">{t("title")}</h3>
       <div className="flex items-center justify-center">
         <div className="h-44 w-44">
-          <Doughnut data={chartData} options={chartOptions as any} />
+          <Doughnut data={chartData} options={chartOptions} />
         </div>
       </div>
     </motion.div>

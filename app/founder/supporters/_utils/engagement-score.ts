@@ -64,8 +64,7 @@ export function computeEngagementScore(
 
   const amounts = supporters.map((s) => s.pledgeAmount);
   const maxPledge = Math.max(...amounts);
-  const avgPledge =
-    amounts.reduce((sum, a) => sum + a, 0) / amounts.length;
+  const avgPledge = amounts.reduce((sum, a) => sum + a, 0) / amounts.length;
   const highValueShare =
     maxPledge > 0
       ? amounts.filter((a) => a >= maxPledge * HIGH_VALUE_THRESHOLD).length /

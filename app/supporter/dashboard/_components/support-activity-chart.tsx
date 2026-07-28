@@ -59,7 +59,7 @@ export function SupportActivityChart({
     >
       <h3 className="text-lg font-bold text-foreground mb-3">{t("title")}</h3>
       <div className="h-56">
-        <Line data={chartData} options={chartOptions as any} />
+        <Line data={chartData} options={chartOptions} />
       </div>
     </motion.div>
   );

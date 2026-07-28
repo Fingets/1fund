@@ -1,13 +1,14 @@
 /**
  * Change Password Form Component
- * Form for changing user password
+ * Form for changing user password (policy-enforced client-side)
  */
 
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
+import { validatePassword, PASSWORD_POLICY_ERROR_KEYS } from "@/utils/password";
 
 interface ChangePasswordFormProps {
   currentPassword: string;
@@ -31,11 +32,28 @@ export function ChangePasswordForm({
   loading,
 }: ChangePasswordFormProps) {
   const t = useTranslations("founderSettings.changePassword");
+  const tPolicy = useTranslations("auth.passwordPolicy");
+  const [policyError, setPolicyError] = useState<string | undefined>(undefined);
+
+  // Enforce the shared password policy (utils/password.ts) before handing off
+  // to the parent submit handler (which does the remaining checks + the call).
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPassword) {
+      const { failed } = validatePassword(newPassword);
+      if (failed.length > 0) {
+        setPolicyError(tPolicy(PASSWORD_POLICY_ERROR_KEYS[failed[0]]));
+        return;
+      }
+    }
+    setPolicyError(undefined);
+    onSubmit(e);
+  };
 
   return (
     <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
       <h2 className="text-xl font-bold text-foreground mb-6">{t("title")}</h2>
-      <form onSubmit={onSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <Input
           label={t("currentPasswordLabel")}
           type="password"
@@ -47,7 +65,12 @@ export function ChangePasswordForm({
           label={t("newPasswordLabel")}
           type="password"
           value={newPassword}
-          onChange={onNewPasswordChange}
+          onChange={(value) => {
+            onNewPasswordChange(value);
+            if (policyError) setPolicyError(undefined);
+          }}
+          error={policyError}
+          helperText={tPolicy("summary")}
           required
         />
         <Input

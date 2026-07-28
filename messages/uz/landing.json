@@ -23,12 +23,12 @@
     "videoTitle": "1fund taqdimot videosi",
     "heading": "Mualliflarni homiylar bilan bogʻlaymiz",
     "paragraph1": "Biz ijodiy loyihalarni ularning roʻyobga chiqishini istagan insonlar bilan bogʻlaymiz. Mualliflar maqsadli summa va mukofotlar bilan kampaniyalar e’lon qiladi; homiylar oʻzlari ishongan gʻoyalarni qoʻllab-quvvatlaydi va kampaniya muvaffaqiyatga erishganda eksklyuziv mukofotlar oladi — Oʻzbekiston boʻylab.",
-    "paragraph2": "Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: maqsadga erishilsa, muallif mablagʻni oladi va mukofotlarni yetkazib beradi. Erishilmasa, har bir homiyga puli toʻliq qaytariladi. Ikkala tomon uchun ham oddiy, shaffof va xavfsiz.",
+    "paragraph2": "Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: loyiha faqat unga yetarlicha homiy ishonganda oldinga siljiydi. Hozircha kampaniyani qoʻllab-quvvatlash — qiziqishingizni band qilish demak: bu bepul, hech qanday toʻlov olinmaydi. Toʻlovlar ishga tushgach, har qanday toʻlovdan oldin homiylar bilan bogʻlanamiz.",
     "aboutUs": "Biz haqimizda"
   },
   "howItWorks": {
     "label": "Qanday ishlaydi",
-    "heading": "Gʻoyadan mablagʻgacha — yoki pulingiz qaytariladi.",
+    "heading": "Gʻoyadan yoʻlga chiqishgacha — sizga oʻxshagan insonlar yordamida.",
     "supportersTitle": "Homiylar uchun",
     "creatorsTitle": "Mualliflar uchun",
     "supporters": {
@@ -37,16 +37,16 @@
         "description": "Mahalliy mualliflarning gʻoyalarini kashf eting — texnologiya, oziq-ovqat, moda, ta’lim va boshqalar."
       },
       "step2": {
-        "title": "Mukofot uchun hissa qoʻshing",
-        "description": "Oʻzingizga yoqqan mukofot darajasini tanlang va Payme, Humo yoki Uzcard orqali hissa qoʻshing. Pulingiz kampaniya yakunlangunga qadar xavfsiz saqlanadi."
+        "title": "Mukofotni band qiling",
+        "description": "Oʻzingizga yoqqan mukofot darajasini tanlang va qiziqishingizni band qiling — bepul, toʻlovsiz va karta ma’lumotlarisiz."
       },
       "step3": {
-        "title": "Kampaniya muvaffaqiyatga erishadi — siz mukofot olasiz",
-        "description": "Muddat tugagunga qadar maqsadga erishilsa, muallif mablagʻni oladi va mukofotingizni yetkazib beradi."
+        "title": "Loyiha qoʻllab-quvvatlov toʻplaydi",
+        "description": "Band qilingan qiziqish muallifga gʻoyasiga haqiqiy talab borligini koʻrsatadi. Kampaniya moliyalashtirish bosqichiga oʻtsa, har qanday toʻlovdan oldin siz bilan bogʻlanamiz."
       },
       "step4": {
-        "title": "Maqsadga erishilmadi — pul toʻliq qaytariladi",
-        "description": "Kampaniya maqsadiga erishmasa, pulingiz dastlabki toʻlov usulingizga 100% qaytariladi. Avtomatik tarzda."
+        "title": "Nazorat sizda",
+        "description": "Band qilish — bu toʻlov emas. Uni istalgan vaqtda bekor qilishingiz mumkin, sizning aniq tasdigʻingizsiz esa hech narsa yechib olinmaydi."
       }
     },
     "creators": {
@@ -59,26 +59,26 @@
         "description": "Maqsadli summani belgilang, mukofot darajalarini tuzing va muddatni tanlang."
       },
       "step3": {
-        "title": "Muvaffaqiyatdan soʻng mablagʻ oling",
-        "description": "Maqsadga erishing va mablagʻni 7% platforma komissiyasi chegirilgan holda oling. Erisha olmasangiz, hech kim hech narsa toʻlamaydi."
+        "title": "Haqiqiy talabni isbotlang",
+        "description": "Homiylar gʻoyangizga qiziqishini band qilishini kuzating. Toʻlovlar ishga tushgach, muvaffaqiyatli kampaniyalar mablagʻni 7% platforma komissiyasi chegirilgan holda oladi."
       },
       "step4": {
         "title": "Mukofotlarni yetkazib bering",
-        "description": "Mukofotlarni tayyorlab yetkazib bering va homiylaringiz uchun muntazam yangiliklar e’lon qiling."
+        "description": "Loyihangiz moliyalashtirilgach, mukofotlarni tayyorlab yetkazib bering va homiylaringiz uchun muntazam yangiliklar e’lon qiling."
       }
     },
     "strip": {
       "prefix": "Har bir kampaniya",
       "highlight": "“hammasi yoki hech narsa”",
-      "suffix": ": muallif faqat maqsadga erishilgandagina mablagʻ oladi — aks holda har bir homiyga puli toʻliq qaytariladi."
+      "suffix": ": loyiha faqat yetarlicha qoʻllab-quvvatlov toʻplasagina moliyalashtirish tomon harakatlanadi — qiziqishni band qilish esa doim bepul."
     }
   },
   "stats": {
     "ariaLabel": "Platforma statistikasi",
-    "campaignsFunded": "moliyalashtirilgan kampaniyalar",
-    "raisedForLocalIdeas": "mahalliy gʻoyalar uchun yigʻildi",
-    "supporters": "homiylar",
-    "illustrative": "Namunaviy raqamlar — haqiqiy ma’lumotlar ishga tushgach koʻrsatiladi"
+    "projectsLive": "faol kampaniyalar",
+    "supporters": "roʻyxatdan oʻtgan homiylar",
+    "reservedInterest": "homiylar qiziqishi sifatida band qilingan",
+    "live": "Platformaning jonli koʻrsatkichlari — bu bosqichda pul yigʻilmaydi"
   },
   "whyChooseUs": {
     "label": "Nega aynan biz",
@@ -86,11 +86,11 @@
     "features": {
       "secure": {
         "title": "Xavfsiz va tasdiqlangan",
-        "description": "Mablagʻlaringiz eskrou hisobvaragʻida xavfsiz saqlanadi, kampaniyalar va mualliflar esa ishonsa boʻladigan tekshiruvdan oʻtgan."
+        "description": "Har bir muallif shaxsini tasdiqlashdan oʻtadi, har bir kampaniya esa e’lon qilinishidan oldin jamoamiz tomonidan koʻrib chiqiladi."
       },
       "payments": {
-        "title": "Mahalliy toʻlovlar",
-        "description": "Payme, Uzcard va Humo orqali oson toʻlang."
+        "title": "Qoʻllab-quvvatlash bepul",
+        "description": "Qiziqishni band qilish hech qanday xarajat talab qilmaydi — toʻlovlar ishga tushgach esa, biror narsa yechib olinishidan oldin siz bilan bogʻlanamiz."
       },
       "language": {
         "title": "Koʻp tilli",
@@ -104,36 +104,33 @@
   },
   "partners": {
     "label": "Hamkorlar",
-    "heading": "Oʻzbekistonning ishonchli toʻlov hamkorlari bilan ishlaymiz."
+    "heading": "Toʻlovlar Oʻzbekistonning ishonchli toʻlov hamkorlari bilan birga ishga tushadi."
+  },
+  "recentlyLaunched": {
+    "label": "Yaqinda boshlangan",
+    "ariaLabel": "Yaqinda boshlangan kampaniyalar",
+    "goal": "Maqsad: {goal}",
+    "daysLeft": "{count, plural, one {# kun qoldi} other {# kun qoldi}}",
+    "interested": "{count, plural, one {# ta homiy qiziqish bildirdi} other {# ta homiy qiziqish bildirdi}}"
+  },
+  "featuredCampaign": {
+    "label": "Kampaniya tavsiyasi",
+    "liveNow": "Hozir faol",
+    "percentReserved": "maqsadning {progress}% band qilindi",
+    "daysLeft": "{count, plural, one {# kun qoldi} other {# kun qoldi}}",
+    "interestOfGoal": "{goal} maqsaddan {reserved} homiylar qiziqishi sifatida band qilindi",
+    "interestedCount": "{count, plural, one {# ta homiy qiziqish bildirdi} other {# ta homiy qiziqish bildirdi}}",
+    "supportThisCampaign": "Bu kampaniyani qoʻllab-quvvatlash",
+    "browseAll": "Barcha kampaniyalarni koʻrish"
   },
   "featured": {
     "label": "Tanlangan kampaniyalar",
     "heading": "Sizga oʻxshagan insonlar qoʻllab-quvvatlagan mahalliy gʻoyalar.",
-    "fundingType": {
-      "reward": "mukofot"
-    },
-    "percentFunded": "{progress}% yigʻildi",
+    "percentReserved": "maqsadning {progress}% band qilindi",
     "daysLeft": "{count, plural, one {# kun qoldi} other {# kun qoldi}}",
     "goal": "Maqsad: {goal}",
-    "supportersCount": "{count, plural, one {# ta homiy} other {# ta homiy}}",
+    "interestedCount": "{count, plural, one {# ta homiy qiziqish bildirdi} other {# ta homiy qiziqish bildirdi}}",
     "seeAll": "Barcha kampaniyalarni koʻrish"
-  },
-  "recentlyFunded": {
-    "label": "Yaqinda moliyalashtirildi",
-    "sample": "Namuna",
-    "ariaLabel": "Yaqinda moliyalashtirilgan kampaniyalar",
-    "percentFunded": "{percent}% yigʻildi",
-    "raisedFromBackers": "{count, plural, one {# ta homiydan} other {# ta homiydan}} {raised}"
-  },
-  "featuredCampaign": {
-    "label": "Kampaniya tavsiyasi",
-    "almostThere": "Maqsadga oz qoldi",
-    "percentFunded": "{progress}% yigʻildi",
-    "daysLeft": "{count, plural, one {# kun qoldi} other {# kun qoldi}}",
-    "raisedOfGoal": "{goal} maqsaddan {raised} yigʻildi",
-    "supportersCount": "{count, plural, one {# ta homiy} other {# ta homiy}}",
-    "backThisCampaign": "Bu kampaniyani qoʻllab-quvvatlash",
-    "browseAll": "Barcha kampaniyalarni koʻrish"
   },
   "categories": {
     "label": "Kategoriyalar",
@@ -156,34 +153,12 @@
     "roles": {
       "supporter": "Homiy",
       "creator": "Muallif"
-    },
-    "items": {
-      "1": {
-        "name": "Jasur T.",
-        "feedback": "Mahalliy texnologik startapni 150 000 soʻmga qoʻllab-quvvatladim va mahsulotini sotuvga chiqishidan 2 oy oldin qoʻlga kiritdim. Pulni toʻliq qaytarish kafolati menga kraudfandingni ilk bor sinab koʻrishga ishonch berdi."
-      },
-      "2": {
-        "name": "Nodira K.",
-        "feedback": "FoodWaste Zero kampaniyasini qoʻllab-quvvatlash juda oson boʻldi — Payme orqali bir daqiqadan kamroq vaqtda toʻladim. Kampaniya maqsadiga erishgach, mukofotimni aynan va’da qilingan vaqtda oldim, muallif esa har hafta yangiliklar e’lon qilib bordi."
-      },
-      "3": {
-        "name": "Alisher M.",
-        "feedback": "Qariyb 900 ta homiydan 10 000 000 soʻm yigʻdik. Toʻlovlar va identifikatsiyani platforma oʻz zimmasiga oldi, biz esa mahsulot ustida ishlashga e’tibor qaratdik. Komissiyani faqat kampaniyamiz muvaffaqiyatga erishgandan soʻng toʻladik."
-      },
-      "4": {
-        "name": "Zarina U.",
-        "feedback": "Hissam evaziga farzandlarim uchun 6 oylik VR darslarini oldim. Kampaniyaning maqsadga erishishini kuzatish katta bir ishning qismi boʻlishdek tuyuldi — “hammasi yoki hech narsa” modeli esa hech qanday xavf yoʻqligini anglatadi."
-      },
-      "5": {
-        "name": "Bekzod R.",
-        "feedback": "1fund bizga ishlab chiqarishni boshlashdan oldin talabni sinab koʻrish imkonini berdi. Homiylarimiz safar daqiqalarini oldindan buyurtma qilishdi, kampaniya sahifasi esa hammasini Telegram orqali ulashishni osonlashtirdi."
-      }
     }
   },
   "cta": {
     "label": "Mualliflar uchun",
-    "heading": "Mahsulot gʻoyangiz bormi? Uni 1fund orqali moliyalashtiring.",
-    "body": "Maqsadli summani belgilang, mukofot darajalarini tuzing va muddatni tanlang. Jamiyatingiz sizni qoʻllab-quvvatlasa, mablagʻ olasiz — kreditsiz va ulush bermasdan. Maqsadga erishilmasa, hech kim hech narsa toʻlamaydi.",
+    "heading": "Mahsulot gʻoyangiz bormi? Uni 1fund orqali ishga tushiring.",
+    "body": "Maqsadli summani belgilang, mukofot darajalarini tuzing va muddatni tanlang. Homiylar qiziqishini bepul band qiladi — toʻlovlar ishga tushgach esa, jamiyatingiz sizni kreditsiz va ulush bermasdan qoʻllab-quvvatlaydi.",
     "startCampaign": "Kampaniya boshlash"
   },
   "faq": {
@@ -192,15 +167,15 @@
     "items": {
       "howItWorks": {
         "question": "Platforma qanday ishlaydi?",
-        "answer": "Mualliflar maqsadli summa, muddat va mukofot darajalari bilan kampaniyalar e’lon qiladi. Siz kampaniyalarni koʻrib chiqasiz, oʻzingizga yoqqan mukofot darajasini tanlaysiz va Payme, Humo yoki Uzcard orqali hissa qoʻshasiz. Kampaniya maqsadiga erishsa, muallif mablagʻni oladi va mukofotingizni yetkazib beradi. Erishmasa, pulingiz toʻliq qaytariladi — avtomatik tarzda."
+        "answer": "Mualliflar maqsadli summa, muddat va mukofot darajalari bilan kampaniyalar e’lon qiladi. Siz kampaniyalarni koʻrib chiqasiz, oʻzingizga yoqqan mukofot darajasini tanlaysiz va qiziqishingizni band qilasiz — bepul, hech qanday toʻlovsiz. Kampaniya moliyalashtirish bosqichiga oʻtsa, har qanday toʻlovdan oldin siz bilan bogʻlanamiz."
       },
       "pledgeSafety": {
-        "question": "Hissam xavfsizmi?",
-        "answer": "Ha. Pulingiz kampaniya yakunlangunga qadar xavfsiz saqlanadi. Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: mablagʻ muallifga faqat maqsadga erishilgandagina oʻtkaziladi. Bundan tashqari, kampaniya e’lon qilinishidan oldin har bir muallifning shaxsini tekshiramiz."
+        "question": "Kampaniyani qoʻllab-quvvatlaganimda biror narsa toʻlaymanmi?",
+        "answer": "Yoʻq. Qiziqishni band qilish mutlaqo bepul — pul yechib olinmaydi, karta ma’lumotlari soʻralmaydi. Siz band qilgan loyiha moliyalashtirish bosqichiga oʻtsa, avval siz bilan bogʻlanamiz va tasdigʻingizsiz hech narsa yechib olinmaydi. Bundan tashqari, kampaniya e’lon qilinishidan oldin har bir muallifning shaxsini tekshiramiz."
       },
       "missedGoal": {
         "question": "Kampaniya maqsadiga erishmasa nima boʻladi?",
-        "answer": "Pulingiz 100% qaytariladi. “Hammasi yoki hech narsa” modelida kampaniya muddat tugagunga qadar maqsadiga toʻliq erishmasa, muallif hech narsa olmaydi — shu sababli va’dasini bajara olmaydigan, chala moliyalashtirilgan loyiha xavfi yoʻq. Pul dastlabki toʻlov usulingizga avtomatik tarzda qaytariladi."
+        "answer": "Siz hech narsa yoʻqotmaysiz — sizdan pul olinmagan. Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: loyiha muddatgacha yetarlicha qoʻllab-quvvatlov toʻplasagina moliyalashtirish tomon harakatlanadi. Aks holda band qilganingiz shunchaki bekor boʻladi va boshqa loyihalarni qoʻllab-quvvatlashingiz mumkin."
       },
       "verification": {
         "question": "Mualliflar qanday tekshiriladi?",

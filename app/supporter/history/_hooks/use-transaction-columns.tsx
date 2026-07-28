@@ -8,6 +8,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { formatDate } from "@/utils/date";
 import { useCurrency } from "@/hooks/use-currency";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import type { ColumnDef } from "@/components/ui/data-table";
 import type { Transaction } from "../_types/history.types";
 
@@ -19,23 +20,37 @@ function getFundingTypeBadgeColor(): string {
 }
 
 // Display-only translation keys for canonical data values. The underlying
-// values are data and stay as-is.
+// values are data and stay as-is. Active/Cancelled are the reservation-era
+// statuses; the rest survive for the PAYMENTS_ENABLED-gated mock detail rows.
 const STATUS_KEYS: Record<string, string> = {
+  Active: "active",
+  Cancelled: "cancelled",
   Confirmed: "confirmed",
   Pending: "pending",
   Failed: "failed",
   Refunded: "refunded",
 };
 
+const STATUS_STYLES: Record<string, string> = {
+  Cancelled: "border-border bg-background text-muted",
+};
+
+interface UseTransactionColumnsOptions {
+  /** Fired when the user asks to cancel an active reservation (opens the confirm). */
+  onCancelRequest?: (transaction: Transaction) => void;
+}
+
 /**
  * Hook to get transaction table column definitions
  */
-export function useTransactionColumns(): ColumnDef<Transaction>[] {
+export function useTransactionColumns({
+  onCancelRequest,
+}: UseTransactionColumnsOptions = {}): ColumnDef<Transaction>[] {
   const t = useTranslations("supporterRewards.history");
   const { format } = useCurrency();
 
-  return useMemo(
-    () => [
+  return useMemo(() => {
+    const columns: ColumnDef<Transaction>[] = [
       {
         accessorKey: "transactionId",
         header: t("columns.transactionId"),
@@ -98,7 +113,12 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         accessorKey: "status",
         header: t("columns.status"),
         cell: ({ row }) => (
-          <span className="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">
+          <span
+            className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border ${
+              STATUS_STYLES[row.original.status] ??
+              "border-[var(--accent)] bg-[var(--accent)]/10 text-accent"
+            }`}
+          >
             {STATUS_KEYS[row.original.status]
               ? t(`status.${STATUS_KEYS[row.original.status]}`)
               : row.original.status}
@@ -109,18 +129,36 @@ export function useTransactionColumns(): ColumnDef<Transaction>[] {
         id: "actions",
         header: t("columns.actions"),
         cell: ({ row }) => {
+          const transaction = row.original;
           return (
-            <div className="flex items-center gap-2">
-              <Link href={`/supporter/history/${row.original.transactionId}`}>
-                <span className="text-sm text-accent hover:underline cursor-pointer">
-                  {t("viewDetails")}
-                </span>
-              </Link>
+            <div className="flex items-center gap-3">
+              {/* Cancel is only offered for active reservations — no money
+                  moved, so cancelling simply releases the reserved interest. */}
+              {transaction.status === "Active" && onCancelRequest && (
+                <button
+                  type="button"
+                  onClick={() => onCancelRequest(transaction)}
+                  className="text-sm text-red-600 hover:underline cursor-pointer"
+                >
+                  {t("cancel.action")}
+                </button>
+              )}
+              {/* "View Details" links to the mock transaction-receipt detail
+                  page (/supporter/history/[ref]) — hidden for the no-payment
+                  launch together with the detail page itself. */}
+              {PAYMENTS_ENABLED && (
+                <Link href={`/supporter/history/${transaction.transactionId}`}>
+                  <span className="text-sm text-accent hover:underline cursor-pointer">
+                    {t("viewDetails")}
+                  </span>
+                </Link>
+              )}
             </div>
           );
         },
       },
-    ],
-    [t, format],
-  );
+    ];
+
+    return columns;
+  }, [t, format, onCancelRequest]);
 }

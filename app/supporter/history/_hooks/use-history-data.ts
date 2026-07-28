@@ -1,40 +1,42 @@
 /**
- * Support History list — the logged-in supporter's real pledges from Supabase
- * (RLS-scoped to the backer), mapped onto the Transaction shape the table uses.
+ * Support History list — the logged-in supporter's reservations from Supabase
+ * (campaign_reservations, RLS-scoped via reservations_supporter_read), mapped
+ * onto the Transaction shape the table uses. No-payment launch: rows are
+ * reserved interest, not money movements.
  *
- * The list covers the table fields (txn ref, campaign, date, amount, tier,
- * status); the detail page (/supporter/history/[txn]) still serves the rich
- * mock payment/documents/contract content, resolved by the same txn_ref.
+ * Exposes `refresh` so the cancel-reservation row action can re-fetch the list.
  */
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { Transaction, TransactionStatus } from "../_types/history.types";
 
+// Display-only mapping of the reservation_status data values.
 const STATUS_DISPLAY: Record<string, TransactionStatus> = {
-  authorized: "Confirmed",
-  captured: "Confirmed",
-  refunded: "Refunded",
-  failed: "Failed",
-  canceled: "Failed",
-  pending: "Pending",
+  active: "Active",
+  cancelled: "Cancelled",
 };
 
 type Row = {
-  txn_ref: string;
-  amount: number;
-  pledged_at: string;
+  id: string;
+  reservation_ref: string;
+  intended_amount: number;
+  created_at: string;
   status: string;
-  campaign: { name: string } | null;
+  campaign: { name: string; slug: string } | null;
   reward_tier: { name: string } | null;
 };
 
 export function useHistoryData(): {
   transactions: Transaction[];
   loading: boolean;
+  refresh: () => void;
 } {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
+  const [fetchIndex, setFetchIndex] = useState(0);
+
+  const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
     const supabase = createClient();
@@ -48,31 +50,40 @@ export function useHistoryData(): {
         return;
       }
       const { data } = await supabase
-        .from("pledges")
+        .from("campaign_reservations")
         .select(
-          "txn_ref, amount, pledged_at, status, campaign:campaigns(name), reward_tier:reward_tiers(name)",
+          "id, reservation_ref, intended_amount, created_at, status, campaign:campaigns(name, slug), reward_tier:reward_tiers(name)",
         )
-        .eq("backer_id", user.id)
-        .order("pledged_at", { ascending: false });
+        .eq("supporter_id", user.id)
+        .order("created_at", { ascending: false });
 
-      const txns: Transaction[] = ((data ?? []) as unknown as Row[]).map((p) => ({
-        transactionId: p.txn_ref,
-        projectName: p.campaign?.name ?? "—",
-        date: (p.pledged_at ?? "").slice(0, 10),
-        amount: Number(p.amount),
-        fundingType: "reward",
-        rewardTier: p.reward_tier?.name ?? undefined,
-        status: STATUS_DISPLAY[p.status] ?? "Confirmed",
-        // Detail-only fields (rendered on /supporter/history/[txn], still mock):
-        payment: {
-          method: "",
-          transactionRef: null,
-          paidAt: null,
-          receiptUrl: null,
-        },
-        documents: [],
-        contract: { contractId: "", signedAt: null, status: "draft", url: null },
-      }));
+      const txns: Transaction[] = ((data ?? []) as unknown as Row[]).map(
+        (r) => ({
+          reservationId: r.id,
+          transactionId: r.reservation_ref,
+          projectName: r.campaign?.name ?? "—",
+          projectSlug: r.campaign?.slug,
+          date: (r.created_at ?? "").slice(0, 10),
+          amount: Number(r.intended_amount),
+          fundingType: "reward",
+          rewardTier: r.reward_tier?.name ?? undefined,
+          status: STATUS_DISPLAY[r.status] ?? "Active",
+          // Detail-only fields (the PAYMENTS_ENABLED-gated mock detail page):
+          payment: {
+            method: "",
+            transactionRef: null,
+            paidAt: null,
+            receiptUrl: null,
+          },
+          documents: [],
+          contract: {
+            contractId: "",
+            signedAt: null,
+            status: "draft",
+            url: null,
+          },
+        }),
+      );
 
       if (active) {
         setTransactions(txns);
@@ -82,7 +93,7 @@ export function useHistoryData(): {
     return () => {
       active = false;
     };
-  }, []);
+  }, [fetchIndex]);
 
-  return { transactions, loading };
+  return { transactions, loading, refresh };
 }

@@ -30,6 +30,48 @@ if (!url || !serviceKey) {
   );
   process.exit(1);
 }
+
+// ── destructive-run guard ─────────────────────────────────────────────────────
+// This script WIPES the app tables of whatever project the env points at.
+// It runs freely only against the known dev project. Any other target (or
+// NODE_ENV=production) requires an explicit, ref-specific override so the
+// override value can never be cargo-culted from one environment to another.
+const DEV_PROJECT_REF = "jgyxwxdazihmmlgvjhxh";
+let projectRef;
+try {
+  const host = new URL(url).hostname;
+  // Hosted Supabase: <ref>.supabase.co — otherwise (self-hosted) use the host.
+  projectRef = host.endsWith(".supabase.co") ? host.split(".")[0] : host;
+} catch {
+  projectRef = url;
+}
+const overrideToken = `I_UNDERSTAND_THIS_WIPES_${projectRef}`;
+const isDevTarget =
+  projectRef === DEV_PROJECT_REF && process.env.NODE_ENV !== "production";
+if (!isDevTarget && process.env.SEED_ALLOW_DESTRUCTIVE !== overrideToken) {
+  console.error(
+    [
+      "",
+      "!!! SEED REFUSED — DESTRUCTIVE OPERATION BLOCKED !!!",
+      "",
+      `Target Supabase project ref: ${projectRef}`,
+      `Known dev project ref:       ${DEV_PROJECT_REF}`,
+      process.env.NODE_ENV === "production"
+        ? "NODE_ENV is 'production'."
+        : "The target does not match the known dev project.",
+      "",
+      "This script CLEARS ALL APP TABLES on the target project before",
+      "re-inserting demo data. If you really intend to wipe this project, run",
+      "again with:",
+      "",
+      `  SEED_ALLOW_DESTRUCTIVE=${overrideToken}`,
+      "",
+    ].join("\n"),
+  );
+  process.exit(1);
+}
+console.log(`Seeding Supabase project: ${projectRef} (${url})`);
+
 const db = createClient(url, serviceKey, {
   auth: { autoRefreshToken: false, persistSession: false },
 });

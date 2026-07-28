@@ -13,7 +13,9 @@
 
 "use client";
 
+import { useEffect } from "react";
 import LoadingState from "@/components/ui/loading-state";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import {
   SettingsHeader,
   SettingsTabs,
@@ -53,6 +55,13 @@ export default function FounderSettingsPage() {
     handleSavePreferences,
   } = useSettingsForms();
 
+  // Deep link from the profile verification widget (/founder/settings#verification)
+  useEffect(() => {
+    if (window.location.hash === "#verification") {
+      setActiveTab("verification");
+    }
+  }, [setActiveTab]);
+
   if (initialLoading) {
     return <LoadingState />;
   }
@@ -86,7 +95,10 @@ export default function FounderSettingsPage() {
         <VerificationTabContent loading={loading} />
       )}
 
-      {activeTab === "payment" && <PaymentTabContent loading={loading} />}
+      {/* Payment methods are mock-only — hidden for the no-payment launch */}
+      {PAYMENTS_ENABLED && activeTab === "payment" && (
+        <PaymentTabContent loading={loading} />
+      )}
 
       {activeTab === "preferences" && (
         <PreferencesTabContent

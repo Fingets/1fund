@@ -3,7 +3,13 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { LocaleProvider } from "@/components/layout/locale-provider";
-import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, OG_IMAGE } from "@/constants/site";
+import { AnalyticsConsent } from "@/components/layout/analytics-consent";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_DESCRIPTION,
+  OG_IMAGE,
+} from "@/constants/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,10 +36,10 @@ export const metadata: Metadata = {
     "crowdfunding",
     "Uzbekistan",
     "reward crowdfunding",
-    "all-or-nothing",
-    "Payme",
-    "Uzcard",
-    "Humo",
+    "local projects",
+    "creators",
+    "supporters",
+    "startups",
   ],
   openGraph: {
     type: "website",
@@ -57,13 +63,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    // Default locale is UZ; LocaleProvider syncs <html lang> to a stored
+    // EN/RU choice after hydration.
+    <html lang="uz">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <LocaleProvider>
           {children}
           <Toaster richColors position="top-right" />
+          <AnalyticsConsent />
         </LocaleProvider>
       </body>
     </html>

@@ -6,7 +6,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatDate } from "@/utils/date";
@@ -26,10 +25,6 @@ interface PaymentHistoryItem {
     uploadedAt: string;
   };
   transactionId?: string;
-}
-
-interface PaymentHistorySectionProps {
-  loading?: boolean;
 }
 
 const mockPaymentHistory: PaymentHistoryItem[] = [
@@ -85,9 +80,7 @@ const mockPaymentHistory: PaymentHistoryItem[] = [
   },
 ];
 
-export function PaymentHistorySection({
-  loading: externalLoading,
-}: PaymentHistorySectionProps) {
+export function PaymentHistorySection() {
   const t = useTranslations("supporterMisc.settings.payment.history");
   const { format } = useCurrency();
   const [paymentHistory] = useState<PaymentHistoryItem[]>(mockPaymentHistory);
@@ -157,9 +150,7 @@ export function PaymentHistorySection({
   return (
     <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
       <div className="mb-6">
-        <h2 className="text-xl font-bold text-foreground mb-1">
-          {t("title")}
-        </h2>
+        <h2 className="text-xl font-bold text-foreground mb-1">{t("title")}</h2>
         <p className="text-sm text-muted mb-4">{t("description")}</p>
 
         {/* Filter */}

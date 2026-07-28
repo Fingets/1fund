@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import { RewardsHeader, RewardCard, RefundCard } from "./_components";
 import { SupportContact } from "@/components/ui/support-contact";
 import LoadingState from "@/components/ui/loading-state";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import { useRewardsData } from "./_hooks/use-rewards-data";
 
 export default function MyRewardsPage() {
@@ -49,8 +50,9 @@ export default function MyRewardsPage() {
         </div>
       )}
 
-      {/* Refunds from failed campaigns */}
-      {refunds.length > 0 && (
+      {/* Refunds from failed campaigns — no money moves under the
+          no-payment launch, so the refund pipeline is flag-gated */}
+      {PAYMENTS_ENABLED && refunds.length > 0 && (
         <section className="space-y-4 pt-2">
           <div>
             <h2 className="text-xl font-bold text-foreground mb-1">

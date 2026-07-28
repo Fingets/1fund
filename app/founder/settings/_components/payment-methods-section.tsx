@@ -23,10 +23,6 @@ export interface PaymentMethod {
   isDefault: boolean;
 }
 
-interface PaymentMethodsSectionProps {
-  loading?: boolean;
-}
-
 const mockPaymentMethods: PaymentMethod[] = [
   {
     id: "1",
@@ -48,9 +44,7 @@ const mockPaymentMethods: PaymentMethod[] = [
   },
 ];
 
-export function PaymentMethodsSection({
-  loading: externalLoading,
-}: PaymentMethodsSectionProps) {
+export function PaymentMethodsSection() {
   const t = useTranslations("founderSettings.paymentMethods");
   const [paymentMethods, setPaymentMethods] =
     useState<PaymentMethod[]>(mockPaymentMethods);
@@ -100,7 +94,7 @@ export function PaymentMethodsSection({
         routingNumber: "",
         accountType: "checking",
       });
-    } catch (error) {
+    } catch {
       toast.error(t("toasts.addError"));
     } finally {
       setLoading(false);
@@ -118,7 +112,7 @@ export function PaymentMethodsSection({
         })),
       );
       toast.success(t("toasts.defaultUpdated"));
-    } catch (error) {
+    } catch {
       toast.error(t("toasts.defaultUpdateError"));
     } finally {
       setLoading(false);
@@ -135,7 +129,7 @@ export function PaymentMethodsSection({
       await new Promise((resolve) => setTimeout(resolve, 500));
       setPaymentMethods(paymentMethods.filter((method) => method.id !== id));
       toast.success(t("toasts.removeSuccess"));
-    } catch (error) {
+    } catch {
       toast.error(t("toasts.removeError"));
     } finally {
       setLoading(false);

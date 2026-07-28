@@ -12,7 +12,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import projectsData from "@/mock/projects.json";
 import {
   PROJECT_CATEGORIES,
   type ProjectCategory,
@@ -70,19 +69,16 @@ const itemVariants = {
   },
 };
 
-export default function CategoriesGrid() {
+/**
+ * Category tiles with live active-campaign counts, computed server-side in
+ * app/_data/landing.ts. Tiles with no campaigns fall back to "Explore".
+ */
+export default function CategoriesGrid({
+  counts,
+}: {
+  counts: Record<string, number>;
+}) {
   const t = useTranslations("landing.categories");
-
-  // Live campaign counts from the same mock data the browse page uses
-  const campaignCounts = (projectsData as { category?: string }[]).reduce(
-    (counts, project) => {
-      if (project.category) {
-        counts[project.category] = (counts[project.category] || 0) + 1;
-      }
-      return counts;
-    },
-    {} as Record<string, number>,
-  );
 
   return (
     <section className="py-20 md:py-32 bg-background">
@@ -123,7 +119,7 @@ export default function CategoriesGrid() {
         >
           {PROJECT_CATEGORIES.map((category) => {
             const { icon: CategoryIcon, color } = categoryMeta[category];
-            const count = campaignCounts[category] || 0;
+            const count = counts[category] || 0;
 
             return (
               <motion.div key={category} variants={itemVariants}>

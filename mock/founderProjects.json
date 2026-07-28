@@ -14,9 +14,7 @@
     "fundingGoal": 8000000,
     "fundsRaised": 5360000,
     "videoURL": "https://www.youtube.com/watch?v=YE7VzlLtp-4",
-    "images": [
-      "/images/startups/ecotech.jpg"
-    ],
+    "images": ["/images/startups/ecotech.jpg"],
     "team": [
       {
         "name": "Sarah Chen",
@@ -129,18 +127,11 @@
     "description": "AI-powered medical diagnostics platform for early disease detection using machine learning algorithms.",
     "fullDescription": "HealthAI Diagnostics leverages cutting-edge artificial intelligence to revolutionize early disease detection and diagnosis. Our platform analyzes medical images, patient records, and laboratory results using deep learning algorithms trained on millions of validated cases. We can identify patterns and anomalies that might be missed by human practitioners, enabling faster diagnosis and more accurate treatment decisions. Our system has achieved 94% accuracy in detecting early-stage cancers and cardiovascular conditions. We're currently working with five major hospital networks and have processed over 50,000 patient cases. Our goal is to make advanced diagnostic capabilities accessible to healthcare facilities worldwide, ultimately saving lives and reducing healthcare costs.",
     "fundingType": "reward",
-    "tags": [
-      "Healthcare",
-      "AI",
-      "Machine Learning",
-      "Medical Diagnostics"
-    ],
+    "tags": ["Healthcare", "AI", "Machine Learning", "Medical Diagnostics"],
     "fundingGoal": 12000000,
     "fundsRaised": 5040000,
     "videoURL": "https://www.youtube.com/watch?v=eRsGyueVLvQ",
-    "images": [
-      "/images/startups/healthai.jpg"
-    ],
+    "images": ["/images/startups/healthai.jpg"],
     "team": [
       {
         "name": "Dr. Michael Rodriguez",
@@ -231,12 +222,7 @@
     "description": "Mobile app connecting restaurants with food banks to reduce waste and fight hunger simultaneously.",
     "fullDescription": "FoodWaste Zero addresses two critical social and environmental challenges: food waste and hunger. Our mobile platform connects restaurants, cafes, and catering companies with local food banks, shelters, and community organizations in real-time. When restaurants have surplus food, they can instantly notify nearby organizations through our app. Our smart matching algorithm considers location, food type, quantity, and pickup requirements to ensure efficient food redistribution. Since our launch, we've facilitated the donation of over 500,000 meals, reducing food waste by 40% for participating restaurants. We're currently active in 50 cities across the US and are expanding rapidly. Our platform helps businesses reduce waste disposal costs, gain tax benefits, and contribute to their communities while addressing the growing problem of food insecurity.",
     "fundingType": "reward",
-    "tags": [
-      "Social Impact",
-      "Food Waste",
-      "Mobile App",
-      "Sustainability"
-    ],
+    "tags": ["Social Impact", "Food Waste", "Mobile App", "Sustainability"],
     "fundingGoal": 5000000,
     "fundsRaised": 4400000,
     "backersCount": 1247,
@@ -269,9 +255,7 @@
       }
     ],
     "videoURL": "https://www.youtube.com/watch?v=R6MlUcmOul8",
-    "images": [
-      "/images/startups/foodwaste.jpg"
-    ],
+    "images": ["/images/startups/foodwaste.jpg"],
     "team": [
       {
         "name": "Emma Thompson",
@@ -333,9 +317,7 @@
     "fundingGoal": 15000000,
     "fundsRaised": 5250000,
     "videoURL": "https://www.youtube.com/watch?v=Y-rmzh0PI3c",
-    "images": [
-      "/images/startups/quantum.jpg"
-    ],
+    "images": ["/images/startups/quantum.jpg"],
     "team": [
       {
         "name": "James Park",
@@ -428,17 +410,11 @@
     "fullDescription": "Samarkand Ceramics Studio brings together five master potters to revive the region's centuries-old glazing techniques in a contemporary tableware collection. Our successful campaign funds a larger kiln, a small showroom, and the first production run of our signature plates, bowls, and tea sets. Every piece is hand-thrown and hand-glazed in our Samarkand workshop using locally sourced clay.",
     "fundingType": "reward",
     "category": "Creative",
-    "tags": [
-      "Handcraft",
-      "Ceramics",
-      "Local Heritage"
-    ],
+    "tags": ["Handcraft", "Ceramics", "Local Heritage"],
     "fundingGoal": 6000000,
     "fundsRaised": 7200000,
     "videoURL": "https://www.youtube.com/watch?v=WhWc3b3KhnY",
-    "images": [
-      "/images/startups/ceramics.jpg"
-    ],
+    "images": ["/images/startups/ceramics.jpg"],
     "team": [
       {
         "name": "Dilnoza Rakhimova",

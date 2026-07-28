@@ -1,37 +1,19 @@
 "use client";
 
-import projectsData from "@/mock/projects.json";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRouter } from "next/navigation";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
+import { formatCurrency, daysLeftUntil } from "@/utils/format";
+import type { LandingCampaign } from "@/app/_data/landing";
 
-type Project = {
-  id: string;
-  name: string;
-  shortDescription: string;
-  fundingGoal: number;
-  fundsRaised?: number;
-  progress: number;
-  thumbnailURL: string;
-  fundingType: string;
-  tags?: string[];
-  founder: string;
-  // Reward-based
-  backersCount?: number;
-  minimumContribution?: number;
-  rewardsAvailable?: number;
-  rewardPreview?: string;
-  campaignEndDate?: string;
-};
-
-// Days remaining until campaign deadline (never negative)
-const getDaysLeft = (endDate?: string): number => {
-  if (!endDate) return 0;
-  const diff = new Date(endDate).getTime() - Date.now();
-  return Math.max(0, Math.ceil(diff / (1000 * 60 * 60 * 24)));
-};
+/**
+ * Featured campaigns — live active campaigns with the most reserved supporter
+ * interest, fetched server-side in app/_data/landing.ts. All numbers shown are
+ * reserved INTEREST, not money raised (no payment is collected in the
+ * reservation era). Hidden entirely when there are no live campaigns.
+ */
 
 // Pastel colors for cards
 const cardColors = [
@@ -208,39 +190,28 @@ const getCardIllustration = (index: number) => {
   return illustrations[index % illustrations.length];
 };
 
-// Get multiple tags for each project
-const getProjectTags = (project: Project): string[] => {
-  return project.tags || [];
+// Display-only translation keys (under landing.categories.names) for the
+// canonical category data values; unknown values fall back to the raw value.
+const CATEGORY_KEYS: Record<string, string> = {
+  Tech: "tech",
+  "Food & Drink": "foodDrink",
+  Fashion: "fashion",
+  Education: "education",
+  "Social Impact": "socialImpact",
+  Creative: "creative",
 };
 
-// Display-only translation keys for fundingType data values (the underlying
-// value stays untouched); unknown values fall back to the raw transform.
-const FUNDING_TYPE_KEYS: Record<string, string> = {
-  reward: "fundingType.reward",
-};
-
-// Extended descriptions for projects
-const getExtendedDescription = (project: Project): string => {
-  const descriptions: Record<string, string> = {
-    "1": "EcoTech Solutions is revolutionizing the renewable energy sector with breakthrough solar panel technology that increases efficiency by 40% compared to traditional panels. Our innovative design uses advanced materials and smart tracking systems to maximize energy capture throughout the day. With a proven prototype and strong market demand, we're positioned to become a leader in sustainable energy solutions. Our team combines decades of engineering expertise with a passion for environmental impact, making clean energy more accessible and affordable for businesses and homeowners worldwide.",
-    "2": "HealthAI Diagnostics leverages cutting-edge artificial intelligence to transform early disease detection and medical diagnostics. Our platform analyzes medical imaging, lab results, and patient data with unprecedented accuracy, helping healthcare providers identify conditions at their earliest stages when treatment is most effective. By combining machine learning algorithms with clinical expertise, we're making advanced diagnostic capabilities available to healthcare facilities of all sizes. Our technology has already shown promising results in pilot programs, demonstrating significant improvements in detection rates and patient outcomes.",
-    "3": "FoodWaste Zero addresses the critical issue of food waste by creating a seamless connection between restaurants, grocery stores, and food banks. Our mobile platform enables businesses to quickly donate surplus food while helping food banks efficiently distribute resources to those in need. With real-time inventory tracking and automated matching algorithms, we're reducing food waste while fighting hunger in communities across the country. Our impact-driven approach has already diverted thousands of pounds of food from landfills, creating both environmental and social value.",
-    "4": "EduStream is transforming online education through an interactive learning platform that makes complex subjects accessible and engaging. Our adaptive learning technology personalizes content delivery based on each student's learning style and pace, resulting in improved comprehension and retention rates. With comprehensive course libraries spanning STEM, business, and creative fields, we're democratizing access to quality education. Our platform serves students, professionals, and lifelong learners, providing flexible learning paths that fit modern lifestyles.",
-    "5": "FitTrack Pro combines wearable technology with AI-powered analytics to deliver personalized fitness and health insights. Our smart devices track activity, sleep, and vital signs, while our platform provides actionable recommendations tailored to individual goals and health profiles. By integrating seamlessly with healthcare providers, we're bridging the gap between fitness tracking and medical care. Our comprehensive approach to wellness has helped thousands of users achieve their health objectives through data-driven insights and personalized coaching.",
-    "6": "GreenLogistics is revolutionizing supply chain management with sustainable transportation solutions that reduce carbon emissions while improving efficiency. Our platform optimizes routes, consolidates shipments, and promotes the use of electric and hybrid vehicles across logistics networks. By connecting shippers with eco-friendly carriers, we're making sustainable shipping accessible and cost-effective. Our technology has already helped partners reduce their carbon footprint by over 30% while maintaining competitive delivery times and costs.",
-  };
-  return (
-    descriptions[project.id] ||
-    project.shortDescription +
-      " This innovative solution addresses critical market needs through cutting-edge technology and strategic partnerships, positioning itself as a leader in its industry with strong growth potential and scalable business model."
-  );
-};
-
-export default function FeaturedStartups() {
+export default function FeaturedStartups({
+  projects,
+}: {
+  projects: LandingCampaign[];
+}) {
   const t = useTranslations("landing.featured");
+  const tCategories = useTranslations("landing.categories");
   const router = useRouter();
-  const projects = projectsData as Project[];
   const sectionRef = useRef<HTMLElement>(null);
+  // Captured once on mount so render stays pure (react-hooks/purity)
+  const [now] = useState(() => Date.now());
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,
@@ -255,17 +226,7 @@ export default function FeaturedStartups() {
     [0, 1, 1, 0.9],
   );
 
-  // Show featured projects (max 4)
-  const visibleProjects = projects.slice(0, 4);
-
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat("uz-UZ", {
-      style: "currency",
-      currency: "UZS",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(amount);
-  };
+  if (projects.length === 0) return null;
 
   return (
     <>
@@ -311,9 +272,13 @@ export default function FeaturedStartups() {
           >
             {/* Projects List */}
             <div className="space-y-16 md:space-y-20 lg:space-y-24">
-              {visibleProjects.map((project, index) => {
+              {projects.map((project, index) => {
                 const isEven = index % 2 === 0; // Even index: image left, content right
-                const extendedDescription = getExtendedDescription(project);
+                const categoryLabel = project.category
+                  ? CATEGORY_KEYS[project.category]
+                    ? tCategories(`names.${CATEGORY_KEYS[project.category]}`)
+                    : project.category
+                  : null;
 
                 return (
                   <motion.div
@@ -330,7 +295,9 @@ export default function FeaturedStartups() {
                     >
                       {/* Image Panel */}
                       <motion.button
-                        onClick={() => router.push("/register")}
+                        onClick={() =>
+                          router.push(`/campaigns/${project.slug}`)
+                        }
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         className={`relative text-left ${
@@ -354,40 +321,42 @@ export default function FeaturedStartups() {
                           isEven ? "" : "md:col-start-1 md:row-start-1"
                         }`}
                       >
-                        {/* Project Type */}
-                        <div className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-                          <span className="text-sm font-normal text-foreground capitalize">
-                            {FUNDING_TYPE_KEYS[project.fundingType]
-                              ? t(FUNDING_TYPE_KEYS[project.fundingType])
-                              : project.fundingType.replace("-", " ")}
-                          </span>
-                        </div>
+                        {/* Category */}
+                        {categoryLabel && (
+                          <div className="flex items-center gap-2">
+                            <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
+                            <span className="text-sm font-normal text-foreground">
+                              {categoryLabel}
+                            </span>
+                          </div>
+                        )}
 
                         {/* Project Name */}
                         <motion.button
-                          onClick={() => router.push("/register")}
+                          onClick={() =>
+                            router.push(`/campaigns/${project.slug}`)
+                          }
                           className="text-4xl md:text-5xl font-bold text-foreground underline decoration-2 underline-offset-8 text-left cursor-pointer hover:opacity-80 transition-opacity"
                         >
                           {project.name}
                         </motion.button>
 
-                        {/* Extended Description */}
+                        {/* Description */}
                         <p className="text-base md:text-lg text-foreground leading-relaxed">
-                          {extendedDescription}
+                          {project.shortDescription}
                         </p>
 
-                        {/* Funding Progress */}
+                        {/* Reserved-interest progress */}
                         <div className="space-y-3">
                           <div className="flex items-center justify-between text-sm font-medium text-foreground">
                             <span>
-                              {t("percentFunded", {
-                                progress: project.progress,
+                              {t("percentReserved", {
+                                progress: project.interestPercent,
                               })}
                             </span>
                             <span>
                               {t("daysLeft", {
-                                count: getDaysLeft(project.campaignEndDate),
+                                count: daysLeftUntil(project.deadline, now),
                               })}
                             </span>
                           </div>
@@ -395,7 +364,7 @@ export default function FeaturedStartups() {
                             <div
                               className="h-full rounded-full bg-emerald-500 transition-all"
                               style={{
-                                width: `${Math.min(project.progress, 100)}%`,
+                                width: `${Math.min(project.interestPercent, 100)}%`,
                               }}
                             />
                           </div>
@@ -405,25 +374,18 @@ export default function FeaturedStartups() {
                                 goal: formatCurrency(project.fundingGoal),
                               })}
                             </span>
-                            {typeof project.backersCount === "number" && (
-                              <span>
-                                {t("supportersCount", {
-                                  count: project.backersCount,
-                                })}
-                              </span>
-                            )}
+                            <span>
+                              {t("interestedCount", {
+                                count: project.reserversCount,
+                              })}
+                            </span>
                           </div>
-                          {project.rewardPreview && (
-                            <p className="text-sm font-medium text-emerald-700">
-                              {project.rewardPreview}
-                            </p>
-                          )}
                           <AllOrNothingBadge />
                         </div>
 
                         {/* Tags */}
                         <div className="flex flex-wrap gap-2">
-                          {getProjectTags(project).map((tag, tagIndex) => (
+                          {project.tags.map((tag, tagIndex) => (
                             <span
                               key={tagIndex}
                               className="bg-background text-foreground px-4 py-2 rounded-lg text-sm font-normal border border-border"

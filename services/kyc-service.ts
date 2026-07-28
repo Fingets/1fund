@@ -21,6 +21,8 @@ export interface KycStatus {
   addressVerified: boolean;
   accredited: boolean;
   verifiedAt: string | null;
+  /** Reviewer-entered reason when status is rejected; null otherwise. */
+  rejectedReason: string | null;
 }
 
 /** Not-started default: no row yet (or unauthenticated / read failure). */
@@ -31,6 +33,7 @@ export const NOT_STARTED: KycStatus = {
   addressVerified: false,
   accredited: false,
   verifiedAt: null,
+  rejectedReason: null,
 };
 
 type KycRow = {
@@ -40,6 +43,7 @@ type KycRow = {
   address_verified: boolean;
   accredited: boolean;
   verified_at: string | null;
+  rejected_reason: string | null;
 };
 
 function toKycStatus(r: KycRow | null | undefined): KycStatus {
@@ -51,6 +55,7 @@ function toKycStatus(r: KycRow | null | undefined): KycStatus {
     addressVerified: r.address_verified,
     accredited: r.accredited,
     verifiedAt: r.verified_at,
+    rejectedReason: r.rejected_reason,
   };
 }
 
@@ -65,7 +70,7 @@ export async function getMyKyc(): Promise<KycStatus> {
   const { data, error } = await supabase
     .from("kyc_verifications")
     .select(
-      "status, documents_submitted, identity_verified, address_verified, accredited, verified_at",
+      "status, documents_submitted, identity_verified, address_verified, accredited, verified_at, rejected_reason",
     )
     .eq("profile_id", user.id)
     .maybeSingle();

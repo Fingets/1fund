@@ -7,6 +7,13 @@ import gsap from "gsap";
 
 gsap.registerPlugin(ScrollTrigger);
 
+declare global {
+  interface Window {
+    /** Lenis instance exposed for navigation and other components. */
+    lenis?: Lenis;
+  }
+}
+
 export default function SmoothScrollProvider({
   children,
 }: {
@@ -31,7 +38,7 @@ export default function SmoothScrollProvider({
     });
 
     // Expose Lenis globally for navigation and other components
-    (window as any).lenis = lenis;
+    window.lenis = lenis;
 
     function raf(time: number) {
       lenis.raf(time);
@@ -48,7 +55,7 @@ export default function SmoothScrollProvider({
 
     return () => {
       lenis.destroy();
-      delete (window as any).lenis;
+      delete window.lenis;
       ScrollTrigger.getAll().forEach((t) => t.kill());
       window.removeEventListener("resize", handleResize);
     };

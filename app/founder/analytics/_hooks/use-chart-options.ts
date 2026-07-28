@@ -5,7 +5,7 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import type { ChartOptions } from "chart.js";
+import type { ChartOptions, TooltipItem } from "chart.js";
 
 /**
  * Hook to get the current foreground color from CSS variables
@@ -40,11 +40,12 @@ export function useLineChartOptions(
           backgroundColor: "rgba(0, 0, 0, 0.8)",
           padding: 12,
           callbacks: {
-            label: function (context: any) {
+            label: function (context: TooltipItem<"line">) {
+              const y = context.parsed.y ?? 0;
               if (valueFormatter) {
-                return valueFormatter(context.parsed.y);
+                return valueFormatter(y);
               }
-              return `$${context.parsed.y.toLocaleString()}`;
+              return `$${y.toLocaleString()}`;
             },
           },
         },
@@ -59,11 +60,12 @@ export function useLineChartOptions(
           ticks: {
             color: fg,
             font: { size: 11 },
-            callback: function (value: any) {
+            callback: function (value: number | string) {
+              const numeric = typeof value === "number" ? value : Number(value);
               if (valueFormatter) {
-                return valueFormatter(value);
+                return valueFormatter(numeric);
               }
-              return `$${(value / 1000).toFixed(0)}k`;
+              return `$${(numeric / 1000).toFixed(0)}k`;
             },
           },
         },
@@ -85,7 +87,7 @@ export function useDoughnutChartOptions(): ChartOptions<"doughnut"> {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: function (context: any) {
+            label: function (context: TooltipItem<"doughnut">) {
               return `${context.label}: ${context.parsed}%`;
             },
           },
@@ -111,8 +113,8 @@ export function useBarChartOptions(): ChartOptions<"bar"> {
         legend: { display: false },
         tooltip: {
           callbacks: {
-            label: function (context: any) {
-              return t("tooltipComplete", { value: context.parsed.y });
+            label: function (context: TooltipItem<"bar">) {
+              return t("tooltipComplete", { value: context.parsed.y ?? 0 });
             },
           },
         },
@@ -127,7 +129,7 @@ export function useBarChartOptions(): ChartOptions<"bar"> {
           ticks: {
             color: fg,
             font: { size: 11 },
-            callback: function (value: any) {
+            callback: function (value: number | string) {
               return `${value}%`;
             },
           },

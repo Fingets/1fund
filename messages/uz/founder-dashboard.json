@@ -6,7 +6,7 @@
     },
     "summaryCards": {
       "totalProjects": "Jami loyihalar",
-      "totalFundsRaised": "Jami yigʻilgan mablagʻ",
+      "totalFundsRaised": "Jami bron qilingan",
       "activeCampaigns": "Faol kampaniyalar",
       "totalSupporters": "Jami homiylar"
     },
@@ -32,7 +32,7 @@
         },
         "conversionRate": {
           "label": "Konversiya darajasi",
-          "description": "Koʻrgan homiylarning hissa qoʻshganlarga nisbati"
+          "description": "Koʻrgan homiylarning bron qilganlarga nisbati"
         },
         "engagementRate": {
           "label": "Faollik darajasi",
@@ -41,9 +41,9 @@
       }
     },
     "fundingProgressChart": {
-      "title": "Mablagʻ yigʻish jarayonining umumiy koʻrinishi",
-      "subtitle": "Barcha loyihalaringiz boʻyicha jami yigʻilgan mablagʻni vaqt davomida kuzating",
-      "datasetLabel": "Yigʻilgan mablagʻ"
+      "title": "Bronlarning umumiy koʻrinishi",
+      "subtitle": "Barcha loyihalaringiz boʻyicha jami bron qilingan summani vaqt davomida kuzating",
+      "datasetLabel": "Bron qilingan summa"
     },
     "recentActivity": {
       "title": "Soʻnggi faollik",
@@ -51,20 +51,20 @@
       "viewAll": "Barchasini koʻrish →",
       "viewProject": "{projectName} loyihasini koʻrish →",
       "newSupporterTitle": "Yangi homiy",
-      "newSupporterDescription": "{name} {amount} mablagʻ tikdi"
+      "newSupporterDescription": "{name} {amount} bron qildi"
     },
     "quickActions": {
       "createProject": {
         "title": "Yangi loyiha yaratish",
-        "description": "Navbatdagi startap loyihangizni ishga tushiring va mablagʻ yigʻishni boshlang"
+        "description": "Navbatdagi startap loyihangizni ishga tushiring va homiylar toʻplashni boshlang"
       },
       "manageProjects": {
         "title": "Loyihalarni boshqarish",
         "description": "Mavjud loyihalaringizni koʻring va tahrirlang"
       },
-      "viewAnalytics": {
-        "title": "Analitikani koʻrish",
-        "description": "Batafsil tahlillar va samaradorlik koʻrsatkichlari"
+      "viewSupporters": {
+        "title": "Qoʻllab-quvvatlovchilar",
+        "description": "Loyihalaringizga kimlar qiziqish bildirib bron qilganini koʻring"
       }
     }
   },
@@ -74,9 +74,9 @@
       "description": "Loyihalaringiz samaradorligi, mablagʻ yigʻish jarayoni va homiylar faolligi haqida toʻliq tahlillar."
     },
     "fundingOverTime": {
-      "title": "Mablagʻ yigʻish dinamikasi",
-      "subtitle": "Barcha loyihalar boʻyicha jami yigʻilgan mablagʻni kuzating",
-      "datasetLabel": "Yigʻilgan mablagʻ"
+      "title": "Bronlar dinamikasi",
+      "subtitle": "Barcha loyihalar boʻyicha jami bron qilingan summani kuzating",
+      "datasetLabel": "Bron qilingan summa"
     },
     "rewardTierBreakdown": {
       "title": "Mukofot darajalari taqsimoti"
@@ -99,7 +99,7 @@
         "project": "Loyiha",
         "fundingProgress": "Mablagʻ yigʻish jarayoni",
         "supporters": "Homiylar",
-        "avgPledge": "Oʻrtacha hissa",
+        "avgPledge": "Oʻrtacha bron",
         "engagementScore": "Faollik balli"
       }
     }
@@ -107,11 +107,11 @@
   "supporters": {
     "header": {
       "title": "Homiylar",
-      "description": "Homiylaringizni boshqaring va barcha loyihalar boʻyicha ulushlar taqsimotini kuzating."
+      "description": "Homiylaringizni boshqaring va barcha loyihalar boʻyicha qoʻllab-quvvatlashni kuzating."
     },
     "summaryCards": {
       "totalSupporters": "Jami homiylar",
-      "totalPledged": "Jami hissalar",
+      "totalPledged": "Jami bron qilingan",
       "tiersClaimed": "Tanlangan mukofot darajalari"
     },
     "filter": {
@@ -128,23 +128,23 @@
         "needsWork": "Yaxshilash kerak"
       },
       "factors": {
-        "loyalty": "Qayta hissa qoʻshgan homiylar",
+        "loyalty": "Qayta qoʻllab-quvvatlagan homiylar",
         "highValue": "Yuqori qiymatli darajalar",
-        "depth": "Oʻrtacha hissa darajasi"
+        "depth": "Oʻrtacha bron darajasi"
       }
     },
     "table": {
       "empty": {
         "title": "Homiylar topilmadi",
-        "descriptionAll": "Homiylar loyihalaringizga hissa qoʻshgach, bu yerda paydo boʻladi",
+        "descriptionAll": "Homiylar loyihalaringizni qoʻllab-quvvatlagach, bu yerda paydo boʻladi",
         "descriptionProject": "{projectName} uchun homiylar topilmadi"
       },
       "headers": {
         "supporter": "Homiy",
         "project": "Loyiha",
-        "pledgeAmount": "Hissa summasi",
+        "pledgeAmount": "Bron summasi",
         "rewardTier": "Mukofot darajasi",
-        "pledgeDate": "Hissa sanasi",
+        "pledgeDate": "Bron sanasi",
         "status": "Holat",
         "actions": "Amallar"
       },

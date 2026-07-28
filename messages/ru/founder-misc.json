@@ -17,9 +17,6 @@
     },
     "infoForm": {
       "title": "Личная информация",
-      "profileAlt": "Профиль",
-      "changePhoto": "Сменить фото",
-      "photoHint": "JPG, PNG или GIF. Максимальный размер — 2 МБ. (Имитация загрузки)",
       "fullNameLabel": "Полное имя",
       "emailLabel": "Электронная почта",
       "phoneLabel": "Номер телефона",
@@ -54,16 +51,6 @@
       "saving": "Сохранение…",
       "saveChanges": "Сохранить изменения"
     },
-    "activityOverview": {
-      "title": "Обзор активности",
-      "totalProjects": "Всего проектов",
-      "totalSupporters": "Всего сторонников",
-      "recentActivity": "Недавняя активность"
-    },
-    "recentActivity": {
-      "title": "Недавняя активность",
-      "empty": "Нет недавней активности"
-    },
     "verification": {
       "title": "Статус идентификации (KYC)",
       "accountVerification": "Идентификация аккаунта",
@@ -81,6 +68,6 @@
     }
   },
   "notifications": {
-    "description": "Будьте в курсе своих проектов"
+    "description": "Будьте в курсе своих проектов и сторонников"
   }
 }

@@ -5,7 +5,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, type FC } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
@@ -76,9 +76,9 @@ const mockPaymentHistory: PaymentHistoryItem[] = [
   },
 ];
 
-export function PaymentTabContent({
-  loading: externalLoading,
-}: PaymentTabContentProps) {
+// `loading` stays in the props type for the settings page that passes it, but
+// this PAYMENTS_ENABLED-gated mock surface renders local data and ignores it.
+export const PaymentTabContent: FC<PaymentTabContentProps> = () => {
   const t = useTranslations("founderSettings.payment");
   const [paymentHistory] = useState<PaymentHistoryItem[]>(mockPaymentHistory);
 
@@ -118,7 +118,7 @@ export function PaymentTabContent({
       className="space-y-6"
     >
       {/* Payment Methods */}
-      <PaymentMethodsSection loading={externalLoading} />
+      <PaymentMethodsSection />
 
       {/* Payment History */}
       <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
@@ -231,4 +231,4 @@ export function PaymentTabContent({
       </div>
     </motion.div>
   );
-}
+};

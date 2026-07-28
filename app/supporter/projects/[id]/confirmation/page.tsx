@@ -1,8 +1,9 @@
 /**
- * Pledge Confirmation Page
+ * Reservation Confirmation Page
  *
- * Orchestration-only page shown after a successful (mock) pledge.
- * Reached via /supporter/projects/[id]/confirmation?amount=...&txn=...
+ * Orchestration-only page shown after a successful interest reservation
+ * (no payment is taken). Reached via
+ * /supporter/projects/[id]/confirmation?amount=...&reservation=...
  *
  * Architecture:
  * - Data + tier matching: _hooks/use-confirmation-data.ts
@@ -20,7 +21,7 @@ import { useConfirmationData } from "./_hooks/use-confirmation-data";
 
 function ConfirmationContent() {
   const t = useTranslations("supporterProjectDetail.confirmation.notFound");
-  const { project, amount, txnId, matchedTier, paymentMethod, loading } =
+  const { project, amount, reservationRef, matchedTier, loading } =
     useConfirmationData();
 
   if (loading) {
@@ -47,15 +48,14 @@ function ConfirmationContent() {
     <ConfirmationCard
       project={project}
       amount={amount}
-      txnId={txnId}
+      reservationRef={reservationRef}
       matchedTier={matchedTier}
-      paymentMethod={paymentMethod}
     />
   );
 }
 
 // useSearchParams requires a Suspense boundary for static rendering
-export default function PledgeConfirmationPage() {
+export default function ReservationConfirmationPage() {
   return (
     <Suspense>
       <ConfirmationContent />

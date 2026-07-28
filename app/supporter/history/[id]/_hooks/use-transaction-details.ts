@@ -10,7 +10,9 @@ import type { Transaction } from "../../_types/history.types";
 /**
  * Hook to get transaction details by ID
  */
-export function useTransactionDetails(transactionId: string): Transaction | null {
+export function useTransactionDetails(
+  transactionId: string,
+): Transaction | null {
   return useMemo(() => {
     const transaction = historyData.transactions.find(
       (t: { transactionId: string }) => t.transactionId === transactionId,
@@ -18,4 +20,3 @@ export function useTransactionDetails(transactionId: string): Transaction | null
     return (transaction as Transaction) || null;
   }, [transactionId]);
 }
-

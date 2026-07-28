@@ -1,23 +1,21 @@
 /**
- * Hook for pledge functionality
- * Manages pledge amount, status, and the real pledge write (E2.4); on success
- * the supporter is taken to the pledge confirmation page (4.5) with the
- * server-generated txn_ref. Closing the modal mid-processing abandons the
- * pending redirect, and ended campaigns cannot open the pledge flow at all.
+ * Hook for the reserve-interest flow (production no-payment path).
+ * Manages the intended amount, status, and the real reservation write; on
+ * success the supporter is taken to the confirmation page with the
+ * server-generated reservation_ref. No money is collected. Closing the modal
+ * mid-processing abandons the pending redirect, and ended campaigns cannot
+ * open the flow at all.
  */
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import type {
-  Project,
-  PledgeStatus,
-  PaymentMethod,
-} from "../../_types/project.types";
+import posthog from "posthog-js";
+import type { Project, PledgeStatus } from "../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 import { parsePledgeAmount } from "../_utils/parse-pledge-amount";
-import { createPledge } from "@/services/pledge-service";
+import { createReservation } from "@/services/reservation-service";
 
 /**
  * Hook to manage pledge state and logic
@@ -33,7 +31,6 @@ export function usePledge(project: Project) {
   // The tier picked via «Выбрать» (null = generic "Support" → server auto-match)
   const [selectedTier, setSelectedTier] = useState<RewardTier | null>(null);
   // How the supporter chooses to pay (presentational until real rails land — E3)
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("payme");
   // Set when the modal closes or the page unmounts — guards against navigating
   // (or touching state) after an in-flight pledge resolves.
   const abortedRef = useRef(false);
@@ -43,9 +40,11 @@ export function usePledge(project: Project) {
     : false;
 
   // A chosen tier raises the floor to its own price; otherwise the lowest tier.
-  const minimumPledge = selectedTier?.amountUZS ?? project.minimumContribution ?? 0;
+  const minimumPledge =
+    selectedTier?.amountUZS ?? project.minimumContribution ?? 0;
   const parsedAmount = parsePledgeAmount(pledgeAmount);
-  const isPledgeDisabled = parsedAmount === null || parsedAmount < minimumPledge;
+  const isPledgeDisabled =
+    parsedAmount === null || parsedAmount < minimumPledge;
 
   // Never navigate after the page is gone
   useEffect(() => {
@@ -60,7 +59,6 @@ export function usePledge(project: Project) {
     abortedRef.current = false;
     setSelectedTier(null);
     setPledgeAmount("");
-    setPaymentMethod("payme");
     setShowPledgeModal(true);
     setPledgeStatus(null);
   };
@@ -71,7 +69,6 @@ export function usePledge(project: Project) {
     abortedRef.current = false;
     setSelectedTier(tier);
     setPledgeAmount(String(tier.amountUZS));
-    setPaymentMethod("payme");
     setShowPledgeModal(true);
     setPledgeStatus(null);
   };
@@ -102,14 +99,28 @@ export function usePledge(project: Project) {
     abortedRef.current = false;
     setPledgeStatus("processing");
     try {
-      const { txnRef } = await createPledge(
+      const { reservationRef } = await createReservation(
         project,
         parsedAmount,
         selectedTier?.id,
       );
       if (abortedRef.current) return;
+      // Consent-gated: __loaded is only true after AnalyticsConsent init.
+      if (posthog.__loaded) {
+        posthog.capture("reservation_created", {
+          campaign: project.id,
+          amount: parsedAmount,
+          tier: selectedTier?.name ?? null,
+        });
+      }
+      // The confirmation page reads the reservation row itself (by ref, RLS
+      // supporter-scoped) — the amount param is only a first-paint fallback.
+      const params = new URLSearchParams({
+        amount: String(parsedAmount),
+        reservation: reservationRef,
+      });
       router.push(
-        `/supporter/projects/${project.id}/confirmation?amount=${parsedAmount}&txn=${txnRef}&method=${paymentMethod}`,
+        `/supporter/projects/${project.id}/confirmation?${params.toString()}`,
       );
     } catch {
       if (abortedRef.current) return;
@@ -130,8 +141,6 @@ export function usePledge(project: Project) {
     campaignEnded,
     selectedTier,
     minimumPledge,
-    paymentMethod,
-    setPaymentMethod,
     handlePledge,
     handleSelectTier,
     handleModalOpenChange,

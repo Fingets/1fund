@@ -1,6 +1,6 @@
 {
   "notifications": {
-    "description": "Hissalaringizdan doim xabardor boʻling"
+    "description": "Bronlaringizdan doim xabardor boʻling"
   },
   "profile": {
     "header": {
@@ -43,21 +43,6 @@
       "notProvided": "Koʻrsatilmagan",
       "connectTwitter": "Twitter hisobini ulash"
     },
-    "pictureUpload": {
-      "profileAlt": "Profil",
-      "changePhoto": "Suratni oʻzgartirish",
-      "photoHint": "JPG, PNG yoki GIF. Maksimal hajm — 2 MB."
-    },
-    "activityOverview": {
-      "title": "Umumiy faollik",
-      "campaignsSupported": "Qoʻllab-quvvatlangan kampaniyalar",
-      "activeProjects": "Faol loyihalar",
-      "recentActivity": "Soʻnggi faollik"
-    },
-    "recentActivity": {
-      "title": "Soʻnggi faollik",
-      "empty": "Soʻnggi faollik yoʻq"
-    },
     "kyc": {
       "title": "Identifikatsiya (KYC) holati",
       "verifiedOn": "{date} kuni tasdiqlangan",
@@ -70,11 +55,9 @@
         "documentsSubmitted": "Hujjatlar topshirilgan",
         "identityVerified": "Shaxs tasdiqlangan",
         "addressVerified": "Manzil tasdiqlangan",
-        "submit": "Yuborish",
         "accredited": "Akkreditatsiyalangan homiy"
       },
-      "note": "Kampaniyalarni qoʻllab-quvvatlash uchun identifikatsiyadan (KYC) oʻting. Yuborish tasdiqlash soʻrovini ochadi — hujjat yuklash hozircha mavjud emas.",
-      "startVerification": "Identifikatsiyani boshlash"
+      "note": "Identifikatsiya hozircha faqat loyiha mualliflaridan talab qilinadi — loyihaga qiziqish bildirib bron qilish uchun tasdiqlash shart emas. Agar hisobingizga kerak boʻlsa, bu yerda xabar beramiz."
     },
     "verificationChecklist": {
       "complete": "Bajarildi",
@@ -108,14 +91,13 @@
       "toasts": {
         "fillAllFields": "Iltimos, barcha parol maydonlarini toʻldiring",
         "passwordsDoNotMatch": "Yangi parollar mos kelmaydi",
-        "passwordTooShort": "Parol kamida 8 ta belgidan iborat boʻlishi kerak",
         "changed": "Parol muvaffaqiyatli oʻzgartirildi",
         "changeFailed": "Parolni oʻzgartirib boʻlmadi"
       }
     },
     "verification": {
       "title": "Identifikatsiya (KYC)",
-      "description": "Muayyan summadan yuqori hissalar uchun qonun boʻyicha identifikatsiyadan oʻtish talab etiladi (AML talablari). Identifikatsiyadan oʻtish, shuningdek, yuqoriroq hissa limitlari va pulni tezroq qaytarish imkonini beradi.",
+      "description": "Identifikatsiyadan oʻtish 1fund hamjamiyatidagi ishonchni mustahkamlaydi. Toʻlovlar ishga tushgach, muayyan summadan yuqori toʻlovlar uchun qonun boʻyicha identifikatsiya talab etiladi (AML talablari).",
       "statusLabel": "Identifikatsiya holati",
       "notVerified": "Tasdiqlanmagan",
       "verified": "Tasdiqlangan",

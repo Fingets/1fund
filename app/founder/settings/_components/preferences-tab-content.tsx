@@ -9,7 +9,6 @@ import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Select } from "@/components/ui/form-controls";
 import { ToggleSwitch } from "./toggle-switch";
-import { Icon } from "@/utils/icon-mapping";
 import type { PreferencesSettings } from "../_types/settings.types";
 
 interface PreferencesTabContentProps {

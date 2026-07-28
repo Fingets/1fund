@@ -42,7 +42,9 @@ export function useProjectsFilter(projects: Project[], initialCategory = "") {
 
   // Canonical categories first, then any extra values present in the data
   const categories = useMemo(() => {
-    const fromData = projects.map((p) => p.category).filter(Boolean) as string[];
+    const fromData = projects
+      .map((p) => p.category)
+      .filter(Boolean) as string[];
     return Array.from(new Set([...PROJECT_CATEGORIES, ...fromData]));
   }, [projects]);
 

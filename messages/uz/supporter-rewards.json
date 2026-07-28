@@ -10,7 +10,7 @@
     },
     "refunds": {
       "title": "Pul qaytarish",
-      "subtitle": "Maqsadiga erishmagan kampaniyalar — har bir hissa avtomatik tarzda toʻliq qaytariladi."
+      "subtitle": "Maqsadiga erishmagan kampaniyalar. Toʻlovlar ishga tushgach, muvaffaqiyatsiz kampaniyalarga qilingan har bir toʻlov toʻliq qaytariladi."
     }
   },
   "rewardCard": {
@@ -28,7 +28,7 @@
       "socialImpact": "Ijtimoiy ta’sir",
       "creative": "Ijod"
     },
-    "pledgedLine": "Hissa: {amount} · {date}",
+    "pledgedLine": "Bron: {amount} · {date}",
     "expectedDelivery": "Taxminiy yetkazib berish sanasi:",
     "joinTelegram": "Telegram guruhiga qoʻshilish",
     "groupComingSoon": "Guruh havolasi tez orada",
@@ -39,29 +39,29 @@
       "refundInitiated": "Qaytarish boshlandi",
       "refundCompleted": "Qaytarish yakunlandi"
     },
-    "tierPledgedLine": "{tier} · hissa: {amount}",
+    "tierPledgedLine": "{tier} · bron: {amount}",
     "steps": {
       "goalNotReached": "Maqsadga erishilmadi",
       "refundInitiated": "Qaytarish boshlandi",
       "refundCompleted": "Qaytarish yakunlandi"
     },
-    "completedNote": "dastlabki toʻlov usulingizga {date} kuni toʻliq qaytarildi.",
-    "pendingNote": "dastlabki toʻlov usulingizga toʻliq qaytariladi. Hech qanday komissiya olinmaydi.",
-    "pendingNoteWithDate": "dastlabki toʻlov usulingizga {date} kuniga qadar toʻliq qaytariladi. Hech qanday komissiya olinmaydi."
+    "completedNote": "{date} kuni toʻliq qaytarildi.",
+    "pendingNote": "toʻliq qaytariladi. Hech qanday komissiya olinmaydi.",
+    "pendingNoteWithDate": "{date} kuniga qadar toʻliq qaytariladi. Hech qanday komissiya olinmaydi."
   },
   "history": {
     "header": {
       "title": "Homiylik tarixi",
-      "description": "Kampaniyalarga qoʻshgan barcha hissalaringizni koʻring",
+      "description": "Kampaniyalardagi barcha bronlaringizni koʻring",
       "exportCsv": "CSV yuklab olish"
     },
     "empty": {
-      "title": "Tranzaksiyalar topilmadi",
-      "description": "Hozircha hissalar yoʻq. Kampaniyani qoʻllab-quvvatlasangiz, u shu yerda koʻrinadi."
+      "title": "Bronlar topilmadi",
+      "description": "Hozircha bronlar yoʻq. Kampaniyani qoʻllab-quvvatlasangiz, u shu yerda koʻrinadi."
     },
-    "searchPlaceholder": "Tranzaksiyalarni qidirish…",
+    "searchPlaceholder": "Bronlarni qidirish…",
     "columns": {
-      "transactionId": "Tranzaksiya raqami",
+      "transactionId": "Bron raqami",
       "campaign": "Kampaniya",
       "type": "Turi",
       "date": "Sana",
@@ -71,19 +71,29 @@
       "actions": "Amallar"
     },
     "viewDetails": "Batafsil",
+    "cancel": {
+      "action": "Bekor qilish",
+      "confirmTitle": "Bu bronni bekor qilasizmi?",
+      "confirmBody": "Siz {campaign} loyihasidagi {ref} bronni bekor qilyapsiz. Hech qanday toʻlov olinmagan — bekor qilish band qilingan qiziqishingizni shunchaki olib tashlaydi.",
+      "confirmCta": "Ha, bekor qilish",
+      "keep": "Bronni qoldirish",
+      "success": "Bron bekor qilindi"
+    },
     "fundingType": {
       "reward": "Mukofot",
       "crowdfunding": "Kraudfanding",
       "rewardBased": "Mukofot asosida"
     },
     "status": {
+      "active": "Faol",
+      "cancelled": "Bekor qilingan",
       "confirmed": "Tasdiqlangan",
       "pending": "Kutilmoqda",
       "failed": "Muvaffaqiyatsiz",
       "refunded": "Qaytarilgan"
     },
     "csv": {
-      "transactionId": "Tranzaksiya raqami",
+      "transactionId": "Bron raqami",
       "projectName": "Loyiha nomi",
       "fundingType": "Moliyalashtirish turi",
       "date": "Sana",
@@ -94,7 +104,7 @@
   },
   "detail": {
     "header": {
-      "pledgeAmount": "Hissa summasi",
+      "pledgeAmount": "Bron summasi",
       "date": "Sana",
       "rewardTier": "Mukofot darajasi"
     },
@@ -139,9 +149,9 @@
       "includedRewards": "Tarkibidagi mukofotlar"
     },
     "notFound": {
-      "title": "Hissa topilmadi",
-      "description": "Siz izlayotgan hissa mavjud emas yoki oʻchirib yuborilgan.",
-      "backToHistory": "Hissalar tarixiga qaytish"
+      "title": "Bron topilmadi",
+      "description": "Siz izlayotgan bron mavjud emas yoki oʻchirib yuborilgan.",
+      "backToHistory": "Homiylik tarixiga qaytish"
     }
   }
 }

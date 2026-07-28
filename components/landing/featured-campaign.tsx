@@ -4,62 +4,29 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import projectsData from "@/mock/projects.json";
-import { formatCurrency } from "@/utils/format";
+import { formatCurrency, daysLeftUntil } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
-
-type Project = {
-  id: string;
-  name: string;
-  shortDescription: string;
-  fundingGoal: number;
-  fundsRaised?: number;
-  progress: number;
-  founder: string;
-  backersCount?: number;
-  rewardPreview?: string;
-  campaignEndDate?: string;
-};
+import type { LandingCampaign } from "@/app/_data/landing";
 
 /**
- * The spotlight campaign: the active campaign with the most momentum
- * (highest progress that hasn't yet reached its goal), so the homepage
- * always features a live, close-but-not-finished campaign. Falls back to
- * the highest-progress campaign overall if none are still running.
+ * The spotlight campaign — selected server-side in app/_data/landing.ts (the
+ * live campaign with the most reserved supporter interest). All numbers shown
+ * are reserved INTEREST, not money raised: nothing is collected in the
+ * no-payment reservation era.
  */
-function selectFeatured(projects: Project[], now: number): Project | null {
-  if (projects.length === 0) return null;
-  const live = projects.filter(
-    (p) =>
-      p.campaignEndDate !== undefined &&
-      new Date(p.campaignEndDate).getTime() > now &&
-      p.progress < 100,
-  );
-  const pool = live.length > 0 ? live : projects;
-  return [...pool].sort((a, b) => b.progress - a.progress)[0];
-}
-
-export default function FeaturedCampaign() {
+export default function FeaturedCampaign({
+  campaign,
+}: {
+  campaign: LandingCampaign | null;
+}) {
   const t = useTranslations("landing.featuredCampaign");
   const router = useRouter();
   // Captured once on mount so render stays pure (react-hooks/purity)
   const [now] = useState(() => Date.now());
 
-  const featured = selectFeatured(projectsData as Project[], now);
-  if (!featured) return null;
+  if (!campaign) return null;
 
-  const daysLeft = featured.campaignEndDate
-    ? Math.max(
-        0,
-        Math.ceil(
-          (new Date(featured.campaignEndDate).getTime() - now) /
-            (1000 * 60 * 60 * 24),
-        ),
-      )
-    : 0;
-  const raised =
-    featured.fundsRaised ??
-    Math.round((featured.fundingGoal * featured.progress) / 100);
+  const daysLeft = daysLeftUntil(campaign.deadline, now);
 
   return (
     <section className="py-20 md:py-28 bg-background">
@@ -88,66 +55,63 @@ export default function FeaturedCampaign() {
           {/* Visual */}
           <div className="bg-[#E8E3F5] rounded-2xl aspect-[4/3] flex items-center justify-center border border-border p-10">
             <span className="text-6xl md:text-7xl font-bold text-foreground/80 text-center leading-tight">
-              {featured.progress}%
+              {campaign.interestPercent}%
             </span>
           </div>
 
           {/* Content */}
           <div className="space-y-6">
             <span className="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">
-              {t("almostThere")}
+              {t("liveNow")}
             </span>
 
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
-              {featured.name}
+              {campaign.name}
             </h2>
 
             <p className="text-base md:text-lg text-foreground leading-relaxed line-clamp-4">
-              {featured.shortDescription}
+              {campaign.shortDescription}
             </p>
 
-            {/* Progress */}
+            {/* Reserved-interest progress */}
             <div className="space-y-3">
               <div className="flex items-center justify-between text-sm font-medium text-foreground">
-                <span>{t("percentFunded", { progress: featured.progress })}</span>
+                <span>
+                  {t("percentReserved", { progress: campaign.interestPercent })}
+                </span>
                 <span>{t("daysLeft", { count: daysLeft })}</span>
               </div>
               <div className="h-2.5 w-full rounded-full bg-background border border-border overflow-hidden">
                 <div
                   className="h-full rounded-full bg-emerald-500 transition-all"
-                  style={{ width: `${Math.min(featured.progress, 100)}%` }}
+                  style={{
+                    width: `${Math.min(campaign.interestPercent, 100)}%`,
+                  }}
                 />
               </div>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-1 text-sm text-muted">
                 <span>
-                  {t("raisedOfGoal", {
-                    raised: formatCurrency(raised),
-                    goal: formatCurrency(featured.fundingGoal),
+                  {t("interestOfGoal", {
+                    reserved: formatCurrency(campaign.reservedInterest),
+                    goal: formatCurrency(campaign.fundingGoal),
                   })}
                 </span>
-                {typeof featured.backersCount === "number" && (
-                  <span>
-                    {t("supportersCount", { count: featured.backersCount })}
-                  </span>
-                )}
+                <span>
+                  {t("interestedCount", { count: campaign.reserversCount })}
+                </span>
               </div>
-              {featured.rewardPreview && (
-                <p className="text-sm font-medium text-emerald-700">
-                  {featured.rewardPreview}
-                </p>
-              )}
             </div>
 
             <AllOrNothingBadge />
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <motion.button
-                onClick={() => router.push("/register")}
+                onClick={() => router.push(`/campaigns/${campaign.slug}`)}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="bg-[var(--foreground)] text-[var(--background)] px-8 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-sm"
               >
-                {t("backThisCampaign")}
+                {t("supportThisCampaign")}
               </motion.button>
               <button
                 onClick={() => {

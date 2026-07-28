@@ -37,11 +37,13 @@ const quickActions: QuickAction[] = [
     descriptionKey: "manageProjects.description",
     variant: "default",
   },
+  // The standalone analytics page was mock-only and now redirects to the
+  // dashboard; real per-campaign analytics live on each project's detail tab.
   {
-    href: "/founder/analytics",
+    href: "/founder/supporters",
     icon: "activity",
-    titleKey: "viewAnalytics.title",
-    descriptionKey: "viewAnalytics.description",
+    titleKey: "viewSupporters.title",
+    descriptionKey: "viewSupporters.description",
     variant: "default",
   },
 ];

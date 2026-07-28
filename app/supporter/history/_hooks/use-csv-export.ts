@@ -18,6 +18,8 @@ const FUNDING_TYPE_KEYS: Record<string, string> = {
 };
 
 const STATUS_KEYS: Record<string, string> = {
+  Active: "active",
+  Cancelled: "cancelled",
   Confirmed: "confirmed",
   Pending: "pending",
   Failed: "failed",
@@ -62,7 +64,7 @@ export function useCSVExport() {
       ];
     };
 
-    exportToCSV(transactions, headers, getRowData, "pledge-history");
+    exportToCSV(transactions, headers, getRowData, "reservation-history");
   };
 
   return { exportTransactions };

@@ -45,9 +45,7 @@ function BrowseProjectsContent() {
   } = useProjectsFilter(projects, searchParams.get("category") ?? "");
 
   if (loading) {
-    return (
-      <LoadingState />
-    );
+    return <LoadingState />;
   }
 
   return (

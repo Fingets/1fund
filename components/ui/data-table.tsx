@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import {
   ColumnDef,
   flexRender,
@@ -17,20 +17,23 @@ import Dropdown from "@/components/ui/dropdown";
 import { Icon } from "@/utils/icon-mapping";
 import { cn } from "@/utils/class-names";
 
+/** Shape consumed by the row "⋯" menu (structurally matches Dropdown items). */
+type RowMenuItem = {
+  label: string;
+  onSelect: () => void;
+  disabled?: boolean;
+  tone?: "default" | "danger";
+};
+
 type DataTableProps<TData> = {
-  columns: ColumnDef<TData, any>[];
+  columns: ColumnDef<TData, unknown>[];
   data: TData[];
   searchable?: boolean;
   searchPlaceholder?: string;
   pageSize?: number;
   showPagination?: boolean;
   selectable?: boolean;
-  rowMenu?: (row: TData) => {
-    label: string;
-    onSelect: () => void;
-    disabled?: boolean;
-    tone?: "default" | "danger";
-  }[];
+  rowMenu?: (row: TData) => RowMenuItem[];
   /**
    * Server-side pagination: `data` holds ONE page and the caller owns the page
    * state (fetching with .range() under the API max_rows cap). All four props
@@ -62,7 +65,7 @@ export default function DataTable<TData>({
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [globalFilter, setGlobalFilter] = useState("");
   const [rowSelection, setRowSelection] = useState({});
-  const selectionColumn: ColumnDef<TData, any> | null = selectable
+  const selectionColumn: ColumnDef<TData, unknown> | null = selectable
     ? {
         id: "select",
         header: ({ table }) => (
@@ -84,15 +87,20 @@ export default function DataTable<TData>({
       }
     : null;
 
-  const menuColumn: ColumnDef<TData, any> | null = rowMenu
+  const menuColumn: ColumnDef<TData, unknown> | null = rowMenu
     ? {
         id: "menu",
         header: () => null,
-        cell: ({ row }) => (
-          <div className="relative">
-            <Dropdown items={(rowMenu as any)(row.original)} />
-          </div>
-        ),
+        cell: ({ row }) => {
+          // Rows with no applicable actions get no "⋯" trigger at all.
+          const items = rowMenu?.(row.original) ?? [];
+          if (!items.length) return null;
+          return (
+            <div className="relative">
+              <Dropdown items={items} />
+            </div>
+          );
+        },
         size: 48,
       }
     : null;
@@ -103,6 +111,7 @@ export default function DataTable<TData>({
     ...(menuColumn ? [menuColumn] : []),
   ];
 
+  // eslint-disable-next-line react-hooks/incompatible-library -- TanStack Table's useReactTable returns unmemoizable functions; the React Compiler intentionally skips this component (sanctioned)
   const table = useReactTable({
     data,
     columns: composedColumns,
@@ -323,7 +332,7 @@ function IndeterminateCheckbox({
 }: {
   checked: boolean;
   indeterminate?: boolean;
-  onChange: (e: any) => void;
+  onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   disabled?: boolean;
 }) {
   const ref = useRef<HTMLInputElement | null>(null);

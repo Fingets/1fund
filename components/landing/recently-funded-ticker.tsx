@@ -1,23 +1,26 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
+import { Rocket } from "lucide-react";
 import { useTranslations } from "next-intl";
-import recentlyFundedData from "@/mock/recentlyFunded.json";
-import { formatCurrency } from "@/utils/format";
+import { formatCurrency, daysLeftUntil } from "@/utils/format";
+import type { LandingCampaign } from "@/app/_data/landing";
 
-type FundedCampaign = {
-  id: string;
-  name: string;
-  category: string;
-  raisedUZS: number;
-  backers: number;
-  percentFunded: number;
-};
-
-export default function RecentlyFundedTicker() {
-  const t = useTranslations("landing.recentlyFunded");
-  const campaigns = recentlyFundedData.campaigns as FundedCampaign[];
+/**
+ * "Recently Launched" marquee — live active campaigns by newest created_at.
+ * (This file used to be a fictional "Recently Funded" ticker; nothing has
+ * been funded in the no-payment reservation era, so the section was
+ * repurposed to the honest equivalent. Data comes from app/_data/landing.ts.)
+ */
+export default function RecentlyLaunchedTicker({
+  campaigns,
+}: {
+  campaigns: LandingCampaign[];
+}) {
+  const t = useTranslations("landing.recentlyLaunched");
+  // Captured once on mount so render stays pure (react-hooks/purity)
+  const [now] = useState(() => Date.now());
   if (campaigns.length === 0) return null;
 
   // Duplicate the list so the marquee can loop seamlessly (animate 0 → -50%)
@@ -33,9 +36,6 @@ export default function RecentlyFundedTicker() {
           <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
           <span className="text-base md:text-lg font-semibold text-foreground">
             {t("label")}
-          </span>
-          <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium text-muted">
-            {t("sample")}
           </span>
         </div>
       </div>
@@ -64,20 +64,24 @@ export default function RecentlyFundedTicker() {
               className="mr-4 flex items-center gap-3 rounded-2xl border border-border bg-white px-5 py-3 shadow-sm whitespace-nowrap"
             >
               <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600">
-                <Check size={14} strokeWidth={3} />
+                <Rocket size={14} strokeWidth={2.5} />
               </span>
               <span className="font-semibold text-foreground">
                 {campaign.name}
               </span>
               <span className="text-emerald-700 font-medium">
-                {t("percentFunded", { percent: campaign.percentFunded })}
+                {t("goal", { goal: formatCurrency(campaign.fundingGoal) })}
               </span>
               <span className="text-muted">
-                {t("raisedFromBackers", {
-                  raised: formatCurrency(campaign.raisedUZS),
-                  count: campaign.backers,
+                {t("daysLeft", {
+                  count: daysLeftUntil(campaign.deadline, now),
                 })}
               </span>
+              {campaign.reserversCount > 0 && (
+                <span className="text-muted">
+                  {t("interested", { count: campaign.reserversCount })}
+                </span>
+              )}
             </li>
           ))}
         </motion.ul>

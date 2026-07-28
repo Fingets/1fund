@@ -3,6 +3,14 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 
+/**
+ * NOT rendered on the landing page for the no-payment launch (removed from
+ * app/page.tsx composition): payments are not integrated yet, so a payment
+ * partners marquee would be dishonest. The heading copy is already
+ * future-tense ("Payments will launch with…") so this section can be re-added
+ * to the composition when payment integration ships.
+ */
+
 // Payment partner brand names are not translated
 const partners = ["Payme", "Uzcard", "Humo"];
 

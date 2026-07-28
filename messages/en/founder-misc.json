@@ -17,9 +17,6 @@
     },
     "infoForm": {
       "title": "Personal Information",
-      "profileAlt": "Profile",
-      "changePhoto": "Change Photo",
-      "photoHint": "JPG, PNG or GIF. Max size 2MB. (Mock upload)",
       "fullNameLabel": "Full Name",
       "emailLabel": "Email",
       "phoneLabel": "Phone Number",
@@ -54,16 +51,6 @@
       "saving": "Saving...",
       "saveChanges": "Save Changes"
     },
-    "activityOverview": {
-      "title": "Activity Overview",
-      "totalProjects": "Total Projects",
-      "totalSupporters": "Total Supporters",
-      "recentActivity": "Recent Activity"
-    },
-    "recentActivity": {
-      "title": "Recent Activity",
-      "empty": "No recent activity"
-    },
     "verification": {
       "title": "Verification Status",
       "accountVerification": "Account Verification",
@@ -81,6 +68,6 @@
     }
   },
   "notifications": {
-    "description": "Stay updated on your projects and investments"
+    "description": "Stay updated on your projects and supporters"
   }
 }

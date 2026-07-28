@@ -47,10 +47,7 @@
       "amount": 500000,
       "fundingType": "reward",
       "rewardTier": "Beta Access",
-      "rewards": [
-        "Early beta access",
-        "Priority screening slot"
-      ],
+      "rewards": ["Early beta access", "Priority screening slot"],
       "status": "Confirmed",
       "payment": {
         "method": "Humo",
@@ -80,10 +77,7 @@
       "amount": 180000,
       "fundingType": "reward",
       "rewardTier": "Zero-Waste Kit",
-      "rewards": [
-        "Zero-waste starter kit",
-        "App premium for a year"
-      ],
+      "rewards": ["Zero-waste starter kit", "App premium for a year"],
       "status": "Confirmed",
       "payment": {
         "method": "Payme",
@@ -152,9 +146,7 @@
       "amount": 100000,
       "fundingType": "reward",
       "rewardTier": "VR Classes Pass",
-      "rewards": [
-        "6 months of VR classes"
-      ],
+      "rewards": ["6 months of VR classes"],
       "status": "Confirmed",
       "payment": {
         "method": "Humo",
@@ -184,9 +176,7 @@
       "amount": 75000,
       "fundingType": "reward",
       "rewardTier": "Ride Pack",
-      "rewards": [
-        "100 free ride minutes"
-      ],
+      "rewards": ["100 free ride minutes"],
       "status": "Confirmed",
       "payment": {
         "method": "Payme",
@@ -216,10 +206,7 @@
       "amount": 120000,
       "fundingType": "reward",
       "rewardTier": "Early Bird",
-      "rewards": [
-        "Early marketplace access",
-        "Artisan goods voucher"
-      ],
+      "rewards": ["Early marketplace access", "Artisan goods voucher"],
       "status": "Confirmed",
       "payment": {
         "method": "Humo",
@@ -249,9 +236,7 @@
       "amount": 55000,
       "fundingType": "reward",
       "rewardTier": "Taster Box",
-      "rewards": [
-        "Curated taster box"
-      ],
+      "rewards": ["Curated taster box"],
       "status": "Confirmed",
       "payment": {
         "method": "Payme",
@@ -281,9 +266,7 @@
       "amount": 90000,
       "fundingType": "reward",
       "rewardTier": "Starter Box",
-      "rewards": [
-        "Monthly produce starter box"
-      ],
+      "rewards": ["Monthly produce starter box"],
       "status": "Refunded",
       "payment": {
         "method": "Humo",
@@ -313,9 +296,7 @@
       "amount": 60000,
       "fundingType": "reward",
       "rewardTier": "Festival Pass",
-      "rewards": [
-        "Two-day festival pass"
-      ],
+      "rewards": ["Two-day festival pass"],
       "status": "Refunded",
       "payment": {
         "method": "Payme",

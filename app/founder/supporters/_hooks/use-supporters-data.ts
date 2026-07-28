@@ -1,39 +1,31 @@
 /**
  * Supporters of the logged-in founder's campaigns — read from Supabase.
  *
- * RLS lets a campaign owner read the pledges on their own campaigns
- * (pledges_owner_read); the backer's display name comes from the public
- * profiles table. Email is not exposed (it lives in auth.users, unreadable
- * client-side), so supporterEmail stays blank for the MVP. projectId is the
- * campaign slug — the canonical route token for the table's project links.
+ * No-payment launch: rows are active campaign_reservations (reserved interest,
+ * not money). RLS lets a campaign owner read the reservations on their own
+ * campaigns (reservations_owner_read); the supporter's display name comes from
+ * the public profiles table. Email is not exposed (it lives in auth.users,
+ * unreadable client-side), so supporterEmail stays blank for the MVP.
+ * projectId is the campaign slug — the canonical route token for the table's
+ * project links. pledgeAmount carries the reservation's intended amount.
  */
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { Supporter } from "../_types/supporters.types";
 
-type PledgeRow = {
+type ReservationRow = {
   id: string;
-  amount: number;
-  status: string;
-  pledged_at: string;
-  backer_id: string;
-  backer: { name: string } | null;
+  intended_amount: number;
+  created_at: string;
+  supporter_id: string;
+  supporter: { name: string } | null;
   campaign: { slug: string; name: string } | null;
   reward_tier: { name: string } | null;
 };
 
-const STATUS_DISPLAY: Record<string, string> = {
-  authorized: "Confirmed",
-  captured: "Confirmed",
-  refunded: "Refunded",
-  failed: "Failed",
-  canceled: "Failed",
-  pending: "Pending",
-};
-
 /**
- * Hook to get the supporters who backed the founder's campaigns.
+ * Hook to get the supporters who reserved interest in the founder's campaigns.
  */
 export function useSupportersData(): {
   supporters: Supporter[];
@@ -54,7 +46,7 @@ export function useSupportersData(): {
         return;
       }
 
-      // The campaigns this founder owns scope which pledges are visible.
+      // The campaigns this founder owns scope which reservations are visible.
       const { data: campaignData } = await supabase
         .from("campaigns")
         .select("id")
@@ -70,26 +62,29 @@ export function useSupportersData(): {
         return;
       }
 
-      const { data: pledgeData } = await supabase
-        .from("pledges")
+      const { data: reservationData } = await supabase
+        .from("campaign_reservations")
         .select(
-          "id, amount, status, pledged_at, backer_id, backer:profiles(name), campaign:campaigns(slug, name), reward_tier:reward_tiers(name)",
+          "id, intended_amount, created_at, supporter_id, supporter:profiles(name), campaign:campaigns(slug, name), reward_tier:reward_tiers(name)",
         )
         .in("campaign_id", campaignIds)
-        .order("pledged_at", { ascending: false });
-      const rows = (pledgeData ?? []) as unknown as PledgeRow[];
+        .eq("status", "active")
+        .order("created_at", { ascending: false });
+      const rows = (reservationData ?? []) as unknown as ReservationRow[];
 
-      const mapped: Supporter[] = rows.map((p) => ({
-        id: p.id,
-        projectId: p.campaign?.slug ?? "",
-        projectName: p.campaign?.name ?? "—",
-        supporterId: p.backer_id,
-        supporterName: p.backer?.name ?? "—",
+      const mapped: Supporter[] = rows.map((r) => ({
+        id: r.id,
+        projectId: r.campaign?.slug ?? "",
+        projectName: r.campaign?.name ?? "—",
+        supporterId: r.supporter_id,
+        supporterName: r.supporter?.name ?? "—",
         supporterEmail: "",
-        pledgeAmount: Number(p.amount),
-        rewardTier: p.reward_tier?.name ?? "—",
-        pledgeDate: (p.pledged_at ?? "").slice(0, 10),
-        status: STATUS_DISPLAY[p.status] ?? "Confirmed",
+        pledgeAmount: Number(r.intended_amount),
+        rewardTier: r.reward_tier?.name ?? "—",
+        pledgeDate: (r.created_at ?? "").slice(0, 10),
+        // Only active reservations are listed; the tables translate
+        // "Confirmed" via their existing key-maps.
+        status: "Confirmed",
       }));
 
       if (active) {

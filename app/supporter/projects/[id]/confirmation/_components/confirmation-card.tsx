@@ -1,7 +1,9 @@
 /**
- * Pledge Confirmation Card Component
- * Thank-you card: amount, matched reward tier (or a fallback note when no
- * tier matches), transaction id, all-or-nothing reminder, and share tools.
+ * Reservation Confirmation Card Component
+ * Thank-you card: reserved amount, matched reward tier (or a fallback note
+ * when no tier matches), reservation reference, an explicit no-payment note,
+ * and share tools. No payment method or transaction language — no money is
+ * collected in this flow.
  */
 
 "use client";
@@ -14,30 +16,23 @@ import { formatCurrency, formatDelivery } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import { ShareMenu } from "@/components/ui/share-menu";
 import { SupportContact } from "@/components/ui/support-contact";
-import type {
-  Project,
-  PaymentMethod,
-} from "../../../_types/project.types";
+import type { Project } from "../../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
 interface ConfirmationCardProps {
   project: Project;
   amount: number;
-  txnId: string;
+  reservationRef: string;
   matchedTier: RewardTier | null;
-  paymentMethod: PaymentMethod;
 }
 
 export function ConfirmationCard({
   project,
   amount,
-  txnId,
+  reservationRef,
   matchedTier,
-  paymentMethod,
 }: ConfirmationCardProps) {
   const t = useTranslations("supporterProjectDetail.confirmation");
-
-  const paymentLabel = paymentMethod === "card" ? t("bankCard") : "Payme";
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -56,7 +51,7 @@ export function ConfirmationCard({
             {t("thankYou", { name: project.name })}
           </h1>
           <p className="text-sm text-muted">
-            {t.rich("pledgeReceived", {
+            {t.rich("reservationReceived", {
               amount:
                 Number.isFinite(amount) && amount > 0
                   ? formatCurrency(amount)
@@ -94,22 +89,17 @@ export function ConfirmationCard({
           </div>
         )}
 
-        {/* Transaction */}
-        <div className="space-y-1 text-xs text-muted">
-          <div>
-            {t("transactionId")} <span className="font-mono">{txnId}</span>
-          </div>
-          <div>
-            {t("paymentMethod")}{" "}
-            <span className="font-medium text-foreground">{paymentLabel}</span>
-          </div>
+        {/* Reservation reference */}
+        <div className="text-xs text-muted">
+          {t("reservationRef")}{" "}
+          <span className="font-mono">{reservationRef}</span>
         </div>
 
-        {/* All-or-nothing reminder */}
+        {/* No money collected at this stage */}
         <div className="space-y-2">
           <AllOrNothingBadge />
           <p className="text-xs text-muted leading-relaxed max-w-md mx-auto">
-            {t("allOrNothingReminder", { name: project.name })}
+            {t("noPaymentNote", { name: project.name })}
           </p>
         </div>
 

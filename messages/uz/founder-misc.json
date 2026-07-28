@@ -17,9 +17,6 @@
     },
     "infoForm": {
       "title": "Shaxsiy ma’lumotlar",
-      "profileAlt": "Profil",
-      "changePhoto": "Rasmni oʻzgartirish",
-      "photoHint": "JPG, PNG yoki GIF. Maksimal hajm — 2 MB. (sinov yuklash)",
       "fullNameLabel": "Toʻliq ism",
       "emailLabel": "Elektron pochta",
       "phoneLabel": "Telefon raqami",
@@ -54,16 +51,6 @@
       "saving": "Saqlanmoqda…",
       "saveChanges": "Oʻzgarishlarni saqlash"
     },
-    "activityOverview": {
-      "title": "Umumiy faollik",
-      "totalProjects": "Jami loyihalar",
-      "totalSupporters": "Jami homiylar",
-      "recentActivity": "Soʻnggi faollik"
-    },
-    "recentActivity": {
-      "title": "Soʻnggi faollik",
-      "empty": "Soʻnggi faollik yoʻq"
-    },
     "verification": {
       "title": "Identifikatsiya (KYC) holati",
       "accountVerification": "Hisob identifikatsiyasi",
@@ -81,6 +68,6 @@
     }
   },
   "notifications": {
-    "description": "Loyihalaringiz va investitsiyalaringizdan doim xabardor boʻling"
+    "description": "Loyihalaringiz va homiylaringizdan doim xabardor boʻling"
   }
 }

@@ -23,12 +23,12 @@
     "videoTitle": "1fund Showreel",
     "heading": "Connecting creators with supporters",
     "paragraph1": "We bring together creative projects and the people who want to see them happen. Creators post campaigns with a funding goal and rewards; supporters back the ideas they believe in and receive exclusive rewards when campaigns succeed — across Uzbekistan.",
-    "paragraph2": "Every campaign is all-or-nothing: if it reaches its goal, the creator gets funded and delivers the rewards. If it doesn’t, every supporter receives a full refund. Simple, transparent, and safe for both sides.",
+    "paragraph2": "Every campaign is all-or-nothing: a project only moves forward when enough supporters believe in it. Right now, supporting a campaign means reserving your interest — free, with no payment taken. When funding launches, supporters are contacted before any payment is made.",
     "aboutUs": "About us"
   },
   "howItWorks": {
     "label": "How it works",
-    "heading": "From idea to funded — or your money back.",
+    "heading": "From idea to launch — powered by people like you.",
     "supportersTitle": "For Supporters",
     "creatorsTitle": "For Creators",
     "supporters": {
@@ -37,16 +37,16 @@
         "description": "Discover ideas from local creators — tech, food, fashion, education, and more."
       },
       "step2": {
-        "title": "Pledge for a reward",
-        "description": "Pick a reward tier you like and pledge via Payme, Humo, or Uzcard. Your money is held securely until the campaign ends."
+        "title": "Reserve a reward",
+        "description": "Pick a reward tier you like and reserve your interest — free, with no payment taken and no card details required."
       },
       "step3": {
-        "title": "Campaign succeeds — you get your reward",
-        "description": "If the goal is reached by the deadline, the creator gets funded and delivers your reward."
+        "title": "The project gathers support",
+        "description": "Reserved interest shows the creator their idea has real demand. If the campaign moves to funding, you will be contacted before any payment is made."
       },
       "step4": {
-        "title": "Goal not reached — full refund",
-        "description": "If the campaign misses its goal, you get a 100% refund to your original payment method. Automatically."
+        "title": "You stay in control",
+        "description": "A reservation is not a payment. You can cancel it anytime, and nothing is ever charged without your explicit confirmation."
       }
     },
     "creators": {
@@ -59,26 +59,26 @@
         "description": "Set a funding goal, build your reward tiers, and pick a deadline."
       },
       "step3": {
-        "title": "Get funded on success",
-        "description": "Reach your goal and receive the funds, minus a 7% platform fee. Miss it, and nobody pays anything."
+        "title": "Prove real demand",
+        "description": "Watch supporters reserve their interest in your idea. When payments launch, successful campaigns will receive their funding minus a 7% platform fee."
       },
       "step4": {
         "title": "Deliver your rewards",
-        "description": "Produce and ship the rewards, posting regular progress updates for your supporters."
+        "description": "Once your project is funded, produce and ship the rewards, posting regular progress updates for your supporters."
       }
     },
     "strip": {
       "prefix": "Every campaign is",
       "highlight": "all-or-nothing",
-      "suffix": ": creators are only funded if the goal is reached — otherwise every supporter is refunded in full."
+      "suffix": ": a project only moves toward funding when it gathers enough support — and reserving your interest is always free."
     }
   },
   "stats": {
     "ariaLabel": "Platform statistics",
-    "campaignsFunded": "campaigns funded",
-    "raisedForLocalIdeas": "raised for local ideas",
-    "supporters": "supporters",
-    "illustrative": "Illustrative figures — real data shown at launch"
+    "projectsLive": "live campaigns",
+    "supporters": "registered supporters",
+    "reservedInterest": "reserved in supporter interest",
+    "live": "Live figures from the platform — no money is collected at this stage"
   },
   "whyChooseUs": {
     "label": "Why Choose Us",
@@ -86,11 +86,11 @@
     "features": {
       "secure": {
         "title": "Secure & Verified",
-        "description": "Your funds are safely held in escrow, with verified campaigns and creators you can trust."
+        "description": "Every creator passes identity verification and every campaign is reviewed by our team before it goes live."
       },
       "payments": {
-        "title": "Local Payments",
-        "description": "Pay easily via Payme, Uzcard, and Humo."
+        "title": "Free to Support",
+        "description": "Reserving your interest costs nothing — and when payments launch, you will be contacted before anything is charged."
       },
       "language": {
         "title": "Multi-language",
@@ -104,35 +104,32 @@
   },
   "partners": {
     "label": "Partners",
-    "heading": "Powered by Uzbekistan’s trusted payment partners."
+    "heading": "Payments will launch with Uzbekistan’s trusted payment providers."
   },
-  "recentlyFunded": {
-    "label": "Recently Funded",
-    "sample": "Sample",
-    "ariaLabel": "Recently funded campaigns",
-    "percentFunded": "{percent}% funded",
-    "raisedFromBackers": "{raised} from {count, plural, one {# backer} other {# backers}}"
+  "recentlyLaunched": {
+    "label": "Recently Launched",
+    "ariaLabel": "Recently launched campaigns",
+    "goal": "Goal: {goal}",
+    "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+    "interested": "{count, plural, one {# supporter interested} other {# supporters interested}}"
   },
   "featuredCampaign": {
     "label": "Campaign Spotlight",
-    "almostThere": "Almost there",
-    "percentFunded": "{progress}% funded",
+    "liveNow": "Live now",
+    "percentReserved": "{progress}% of goal reserved",
     "daysLeft": "{count, plural, one {# day left} other {# days left}}",
-    "raisedOfGoal": "{raised} raised of {goal}",
-    "supportersCount": "{count, plural, one {# supporter} other {# supporters}}",
-    "backThisCampaign": "Back this campaign",
+    "interestOfGoal": "{reserved} of {goal} reserved in supporter interest",
+    "interestedCount": "{count, plural, one {# supporter interested} other {# supporters interested}}",
+    "supportThisCampaign": "Support this campaign",
     "browseAll": "Browse all campaigns"
   },
   "featured": {
     "label": "Featured Campaigns",
     "heading": "Local ideas, backed by people like you.",
-    "fundingType": {
-      "reward": "reward"
-    },
-    "percentFunded": "{progress}% funded",
+    "percentReserved": "{progress}% of goal reserved",
     "daysLeft": "{count, plural, one {# day left} other {# days left}}",
     "goal": "Goal: {goal}",
-    "supportersCount": "{count, plural, one {# supporter} other {# supporters}}",
+    "interestedCount": "{count, plural, one {# supporter interested} other {# supporters interested}}",
     "seeAll": "See all campaigns"
   },
   "categories": {
@@ -156,51 +153,29 @@
     "roles": {
       "supporter": "Supporter",
       "creator": "Creator"
-    },
-    "items": {
-      "1": {
-        "name": "Jasur T.",
-        "feedback": "I supported a local tech startup for 150,000 UZS and received their product 2 months before it hit stores. The full refund guarantee gave me the confidence to try crowdfunding for the first time."
-      },
-      "2": {
-        "name": "Nodira K.",
-        "feedback": "Backing FoodWaste Zero was so easy — I paid with Payme in under a minute. When the campaign reached its goal, I got my reward exactly when promised, and the creator posted updates every week."
-      },
-      "3": {
-        "name": "Алишер М.",
-        "feedback": "We raised 10,000,000 UZS from nearly 900 supporters. The platform handled payments and verification so we could focus on building. We only paid the fee after our campaign succeeded."
-      },
-      "4": {
-        "name": "Зарина У.",
-        "feedback": "My pledge came with 6 months of VR classes for my kids. Watching the campaign hit its goal felt like being part of something — and the all-or-nothing model means there is zero risk."
-      },
-      "5": {
-        "name": "Bekzod R.",
-        "feedback": "1fund let us test demand before committing to production. Our supporters pre-ordered ride minutes, and the campaign page made it simple to share everything on Telegram."
-      }
     }
   },
   "cta": {
     "label": "For creators",
-    "heading": "Have a product idea? Fund it with 1fund.",
-    "body": "Set a funding goal, build reward tiers, and pick a deadline. If your community backs you, you get funded — no loans, no equity given away. If the goal isn’t reached, nobody pays anything.",
+    "heading": "Have a product idea? Launch it on 1fund.",
+    "body": "Set a funding goal, build reward tiers, and pick a deadline. Supporters reserve their interest for free — and when funding launches, your community backs you with no loans and no equity given away.",
     "startCampaign": "Start a Campaign"
   },
   "faq": {
     "label": "FAQ",
-    "heading": "Everything about backing a campaign on 1fund.",
+    "heading": "Everything about supporting a campaign on 1fund.",
     "items": {
       "howItWorks": {
         "question": "How does the platform work?",
-        "answer": "Creators post campaigns with a funding goal, a deadline, and reward tiers. You browse campaigns, choose a reward tier you like, and pledge via Payme, Humo, or Uzcard. If the campaign reaches its goal, the creator gets funded and delivers your reward. If it doesn’t, you receive a full refund — automatically."
+        "answer": "Creators post campaigns with a funding goal, a deadline, and reward tiers. You browse campaigns, choose a reward tier you like, and reserve your interest — free, with no payment taken. If a campaign moves to funding, you are contacted before any payment is made."
       },
       "pledgeSafety": {
-        "question": "Is my pledge safe?",
-        "answer": "Yes. Your money is held securely until the campaign ends. Every campaign is all-or-nothing: funds are only released to the creator if the goal is reached. We also verify the identity of every creator before their campaign goes live."
+        "question": "Do I pay anything when I support a campaign?",
+        "answer": "No. Reserving your interest is completely free — no money is collected and no card details are required. If a project you reserved moves to funding, we contact you first, and nothing is ever charged without your confirmation. We also verify the identity of every creator before their campaign goes live."
       },
       "missedGoal": {
         "question": "What if a campaign doesn’t reach its goal?",
-        "answer": "You get a 100% refund. With our all-or-nothing model, the creator receives nothing unless the campaign reaches its full goal by the deadline — so there is no risk of a half-funded project that can’t deliver. Refunds are processed automatically to your original payment method."
+        "answer": "You lose nothing — no money was ever taken from you. Every campaign is all-or-nothing: a project only moves toward funding if it gathers enough support by its deadline. If it doesn’t, your reservation simply lapses and you are free to support other projects."
       },
       "verification": {
         "question": "How are creators verified?",

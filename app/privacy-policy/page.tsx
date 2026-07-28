@@ -75,12 +75,14 @@ export default function PrivacyPolicyPage() {
                   <li>Account credentials and authentication information</li>
                   <li>
                     Profile information, including professional background and
-                    campaign or pledge preferences
+                    campaign or support preferences
                   </li>
                   <li>
-                    Payment information necessary for pledge transactions and
-                    refunds (processed securely through third-party payment
-                    processors such as Payme, Uzcard, and Humo)
+                    Details of the reservations of interest you make in
+                    campaigns (no payment information is collected at this
+                    stage; when payments launch, payment information will be
+                    processed securely through licensed third-party payment
+                    processors)
                   </li>
                   <li>
                     Documents and information submitted for campaign listings or
@@ -122,7 +124,10 @@ export default function PrivacyPolicyPage() {
               </p>
               <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                 <li>Provide, maintain, and improve our services</li>
-                <li>Process pledges, payouts, and refunds</li>
+                <li>
+                  Process campaign reservations (and, when payments launch,
+                  pledges, payouts, and refunds)
+                </li>
                 <li>Match supporters with relevant campaigns</li>
                 <li>
                   Communicate with you about your account, transactions, and
@@ -152,8 +157,8 @@ export default function PrivacyPolicyPage() {
                 <li>
                   <strong>Service providers:</strong> We share information with
                   trusted third-party service providers who assist in operating
-                  our platform (payment processors, hosting services, analytics
-                  providers)
+                  our platform (hosting services, analytics providers, and —
+                  when payments launch — payment processors)
                 </li>
                 <li>
                   <strong>Legal requirements:</strong> We may disclose

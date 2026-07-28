@@ -54,20 +54,23 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
     );
   }, [projectSupporters]);
 
-  // Calculate funding over time for this project
+  // Calculate funding over time for this project (cumulative running total,
+  // built with a local loop so no closure reassigns a render-scope variable)
   const fundingOverTime = useMemo(() => {
-    let cumulative = 0;
-    return sortedSupporters.map((inv) => {
-      cumulative += inv.pledgeAmount;
+    const points: { month: string; amount: number }[] = [];
+    for (const inv of sortedSupporters) {
+      const previousTotal =
+        points.length > 0 ? points[points.length - 1].amount : 0;
       const date = new Date(inv.pledgeDate);
-      return {
+      points.push({
         month: date.toLocaleDateString("en-US", {
           month: "short",
           year: "numeric",
         }),
-        amount: cumulative,
-      };
-    });
+        amount: previousTotal + inv.pledgeAmount,
+      });
+    }
+    return points;
   }, [sortedSupporters]);
 
   // Supporters over time (cumulative count)
@@ -177,10 +180,12 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
               <h3 className="text-lg font-bold text-foreground mb-0.5">
                 {t("fundingOverTime.title")}
               </h3>
-              <p className="text-xs text-muted">{t("fundingOverTime.subtitle")}</p>
+              <p className="text-xs text-muted">
+                {t("fundingOverTime.subtitle")}
+              </p>
             </div>
             <div className="h-64">
-              <Line data={fundingChartData} options={lineChartOptions as any} />
+              <Line data={fundingChartData} options={lineChartOptions} />
             </div>
           </motion.div>
         )}
@@ -202,10 +207,7 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
               </p>
             </div>
             <div className="h-64">
-              <Line
-                data={supportersChartData}
-                options={lineChartOptions as any}
-              />
+              <Line data={supportersChartData} options={lineChartOptions} />
             </div>
           </motion.div>
         )}
@@ -224,10 +226,7 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
             <p className="text-xs text-muted">{t("tierBreakdown.subtitle")}</p>
           </div>
           <div className="h-64 flex items-center justify-center">
-            <Doughnut
-              data={tierChartData}
-              options={doughnutChartOptions as any}
-            />
+            <Doughnut data={tierChartData} options={doughnutChartOptions} />
           </div>
         </motion.div>
       </div>

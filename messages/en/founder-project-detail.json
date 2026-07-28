@@ -4,7 +4,7 @@
     "backToProjects": "← Back to Projects"
   },
   "preview": {
-    "banner": "Preview — this is how supporters see your campaign. Pledges made here are mock interactions.",
+    "banner": "Preview — this is how supporters see your campaign. Reservations made here are mock interactions.",
     "backToDashboard": "Back to dashboard"
   },
   "header": {
@@ -24,16 +24,16 @@
     "daysValue": "{count, plural, one {# day} other {# days}}"
   },
   "fundingProgress": {
-    "title": "Funding Progress",
-    "raised": "{amount} raised",
+    "title": "Reservation Progress",
+    "raised": "{amount} reserved",
     "goal": "{amount} goal"
   },
   "payout": {
     "failedTitle": "Campaign Ended — Goal Not Reached",
-    "failedBody": "Your campaign ended on {date} at {raised} of its {goal} goal. Under the all-or-nothing model, every supporter receives a full automatic refund and no fees are charged. You can refine your idea and launch a new campaign anytime.",
+    "failedBody": "Your campaign ended on {date} at {raised} of its {goal} goal. Under the all-or-nothing model, the campaign doesn’t go ahead and no fees apply. You can refine your idea and launch a new campaign anytime.",
     "title": "Payout Status",
-    "subtitle": "Campaign ended {date} — funded at {percent}%",
-    "feeBreakdown": "{gross} raised − 7% platform fee ({fee})",
+    "subtitle": "Campaign ended {date} — reached {percent}% of its goal",
+    "feeBreakdown": "{gross} reserved − 7% platform fee ({fee})",
     "currentBadge": "Current",
     "steps": {
       "ended": {
@@ -42,21 +42,21 @@
       },
       "processing": {
         "title": "Processing payout",
-        "description": "Funds are being prepared (3–5 business days)"
+        "description": "Funds will be prepared for transfer (3–5 business days)"
       },
       "sent": {
         "title": "Payout sent",
-        "description": "Bank transfer on its way to your account"
+        "description": "Bank transfer will be sent to your account"
       },
       "received": {
         "title": "Received",
-        "description": "Funds available in your account"
+        "description": "Funds arrive in your account"
       }
     }
   },
   "performance": {
     "title": "Campaign Performance Score",
-    "subtitle": "How this campaign performed across funding, backers, communication, and rewards.",
+    "subtitle": "How this campaign performed across funding, supporters, communication, and rewards.",
     "grades": {
       "excellent": "Excellent",
       "good": "Good",
@@ -65,8 +65,8 @@
     },
     "factors": {
       "funding": "Funding result",
-      "backers": "Backer turnout",
-      "updates": "Backer communication",
+      "backers": "Supporter turnout",
+      "updates": "Supporter communication",
       "rewards": "Reward sell-through"
     }
   },
@@ -109,7 +109,7 @@
     "title": "Reward Tiers",
     "tierCount": "{count, plural, one {# tier} other {# tiers}}",
     "loading": "Loading reward tiers…",
-    "empty": "No reward tiers yet — supporters need at least one tier to pledge for. Add your first tier below.",
+    "empty": "No reward tiers yet — supporters need at least one tier to reserve. Add your first tier below.",
     "slotsUnlimited": "Unlimited",
     "slotsLeft": "{left} of {limit} left",
     "estimatedDelivery": "Estimated delivery: {date}",
@@ -122,7 +122,7 @@
       "subtitle": "Changes are saved to your campaign immediately.",
       "nameLabel": "Tier Name",
       "namePlaceholder": "e.g. Early Bird",
-      "amountLabel": "Pledge Amount (UZS)",
+      "amountLabel": "Reservation Amount (UZS)",
       "amountPlaceholder": "150000",
       "descriptionLabel": "Reward Description",
       "descriptionPlaceholder": "What does a supporter at this tier receive?",
@@ -143,7 +143,7 @@
       "title": "Remove reward tier?",
       "confirm": "Remove Tier",
       "claimedWarning": "Supporters have already claimed <strong>{count}</strong> {count, plural, one {slot} other {slots}} of <strong>{name}</strong> — removing it erases that record.",
-      "onlyTierWarning": "This is your only tier; without it supporters have nothing to pledge for.",
+      "onlyTierWarning": "This is your only tier; without it supporters have nothing to reserve.",
       "cannotUndo": "This action can’t be undone."
     },
     "toast": {
@@ -156,9 +156,9 @@
   },
   "analytics": {
     "fundingOverTime": {
-      "title": "Funding Over Time",
-      "subtitle": "Track funding progress for this campaign",
-      "datasetLabel": "Funds Raised"
+      "title": "Reservations Over Time",
+      "subtitle": "Track reserved support for this campaign",
+      "datasetLabel": "Reserved Amount"
     },
     "supportersOverTime": {
       "title": "Supporters Over Time",
@@ -174,13 +174,13 @@
     "emptyTitle": "No supporters found",
     "emptyDescription": "Nobody has supported {name} yet. Supporters will appear here once they back your campaign.",
     "totalSupporters": "Total Supporters",
-    "totalPledged": "Total Pledged",
+    "totalPledged": "Total Reserved",
     "rewardTiersClaimed": "Reward Tiers Claimed",
     "table": {
       "supporter": "Supporter",
-      "pledgeAmount": "Pledge Amount",
+      "pledgeAmount": "Reserved Amount",
       "rewardTier": "Reward Tier",
-      "pledgeDate": "Pledge Date",
+      "pledgeDate": "Reservation Date",
       "status": "Status",
       "actions": "Actions"
     },

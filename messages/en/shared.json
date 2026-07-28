@@ -1,9 +1,9 @@
 {
   "allOrNothingBadge": {
-    "label": "Safe pledge: 100% refund if goal not reached"
+    "label": "All-or-nothing: this project only goes ahead if it reaches its goal"
   },
   "verificationBadge": {
-    "label": "Identity verified via MyID"
+    "label": "Verified creator"
   },
   "comingSoon": {
     "title": "Coming Soon",

@@ -53,7 +53,7 @@ export function MilestoneCompletionChart({
         <p className="text-xs text-muted">{t("subtitle")}</p>
       </div>
       <div className="h-64">
-        <Bar data={chartData} options={chartOptions as any} />
+        <Bar data={chartData} options={chartOptions} />
       </div>
     </motion.div>
   );

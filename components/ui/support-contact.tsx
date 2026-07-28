@@ -16,7 +16,13 @@ import { HelpCircle, Mail, Send } from "lucide-react";
 import { SUPPORT_EMAIL, SUPPORT_TELEGRAM_URL } from "@/constants/contact";
 import { cn } from "@/utils/class-names";
 
-function ContactLinks({ emailLabel, telegramLabel }: { emailLabel: string; telegramLabel: string }) {
+function ContactLinks({
+  emailLabel,
+  telegramLabel,
+}: {
+  emailLabel: string;
+  telegramLabel: string;
+}) {
   const linkClass =
     "inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-accent transition-colors";
   return (
@@ -56,7 +62,10 @@ export function SupportContact({ className }: { className?: string }) {
             </div>
             <p className="text-xs text-muted">{t("subtitle")}</p>
           </div>
-          <ContactLinks emailLabel={t("emailUs")} telegramLabel={t("telegram")} />
+          <ContactLinks
+            emailLabel={t("emailUs")}
+            telegramLabel={t("telegram")}
+          />
         </div>
       </div>
     </div>

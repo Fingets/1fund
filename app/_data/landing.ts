@@ -1,0 +1,204 @@
+import { createPublicClient } from "@/utils/supabase/public";
+import type { LandingStats } from "@/constants/landing-stats";
+
+/**
+ * Server-side reads for the public landing page (anon RLS, cookie-less client
+ * so the page stays ISR-cacheable — `app/page.tsx` sets `revalidate`).
+ *
+ * Reservation-era semantics: no money is collected, so every "progress"
+ * number here is RESERVED SUPPORTER INTEREST (the `campaign_interest_stats`
+ * view over `campaign_reservations`), never "funds raised".
+ *
+ * Guarded against a missing Supabase env (same pattern as
+ * `app/campaigns/[id]/_data/get-campaign.ts`): reads short-circuit to empty
+ * data instead of throwing, so `next build` doesn't hard-fail.
+ */
+
+const hasSupabaseEnv = () =>
+  Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  );
+
+export type LandingCampaign = {
+  id: string;
+  slug: string;
+  name: string;
+  shortDescription: string;
+  category: string | null;
+  fundingGoal: number;
+  deadline: string;
+  createdAt: string;
+  tags: string[];
+  /** Total active reserved interest (UZS) from campaign_interest_stats. */
+  reservedInterest: number;
+  /** Distinct supporters with an active reservation. */
+  reserversCount: number;
+  /** reservedInterest as % of the funding goal (rounded, ≥ 0). */
+  interestPercent: number;
+};
+
+export type LandingTestimonial = {
+  id: string;
+  name: string;
+  role: "Supporter" | "Creator";
+  projectSupported: string;
+  feedback: string;
+};
+
+export type LandingData = {
+  /** Active campaigns with the most reserved interest (max 4). */
+  featured: LandingCampaign[];
+  /** The single spotlight campaign (highest interest, still running). */
+  spotlight: LandingCampaign | null;
+  /** Active campaigns by newest created_at (max 8) for the launch ticker. */
+  recentlyLaunched: LandingCampaign[];
+  testimonials: LandingTestimonial[];
+  /** Active-campaign count per category (for the categories grid). */
+  categoryCounts: Record<string, number>;
+  stats: LandingStats;
+  /** Publicly routable campaigns (active/successful/ended) for JSON-LD. */
+  seoCampaigns: { slug: string; name: string }[];
+};
+
+const EMPTY: LandingData = {
+  featured: [],
+  spotlight: null,
+  recentlyLaunched: [],
+  testimonials: [],
+  categoryCounts: {},
+  stats: { liveProjects: 0, supporters: 0, reservedInterest: 0 },
+  seoCampaigns: [],
+};
+
+export async function getLandingData(): Promise<LandingData> {
+  if (!hasSupabaseEnv()) return EMPTY;
+  const supabase = createPublicClient();
+
+  const [
+    { data: activeCampaigns },
+    { data: interestRows },
+    { data: testimonialRows },
+    { count: supportersCount },
+    { data: publicRefs },
+  ] = await Promise.all([
+    supabase
+      .from("campaigns")
+      .select(
+        "id, slug, name, short_description, category, funding_goal, deadline, created_at, tags",
+      )
+      .eq("status", "active"),
+    supabase
+      .from("campaign_interest_stats")
+      .select("campaign_id, reserved_interest_amount, reservers_count"),
+    supabase
+      .from("testimonials")
+      .select("id, name, role, project_supported, feedback")
+      .eq("published", true)
+      .order("sort_order", { ascending: true }),
+    supabase
+      .from("profiles")
+      .select("id", { count: "exact", head: true })
+      .eq("role", "supporter"),
+    supabase
+      .from("campaigns")
+      .select("slug, name")
+      .in("status", ["active", "successful", "ended"]),
+  ]);
+
+  const interestByCampaign = new Map(
+    (interestRows ?? []).map((r) => [
+      r.campaign_id,
+      {
+        amount: Number(r.reserved_interest_amount ?? 0),
+        count: Number(r.reservers_count ?? 0),
+      },
+    ]),
+  );
+
+  const campaigns: LandingCampaign[] = (activeCampaigns ?? []).map((c) => {
+    const interest = interestByCampaign.get(c.id) ?? { amount: 0, count: 0 };
+    const goal = Number(c.funding_goal);
+    return {
+      id: c.id,
+      slug: c.slug,
+      name: c.name,
+      shortDescription: c.short_description,
+      category: c.category,
+      fundingGoal: goal,
+      deadline: c.deadline,
+      createdAt: c.created_at,
+      tags: Array.isArray(c.tags) ? (c.tags as string[]) : [],
+      reservedInterest: interest.amount,
+      reserversCount: interest.count,
+      interestPercent:
+        goal > 0 ? Math.max(0, Math.round((interest.amount / goal) * 100)) : 0,
+    };
+  });
+
+  const byInterest = [...campaigns].sort(
+    (a, b) =>
+      b.reservedInterest - a.reservedInterest ||
+      +new Date(b.createdAt) - +new Date(a.createdAt),
+  );
+
+  // Spotlight: the running campaign with the most momentum (goal not yet
+  // fully reserved); falls back to the top campaign overall.
+  const now = Date.now();
+  const running = byInterest.filter(
+    (c) => new Date(c.deadline).getTime() > now && c.interestPercent < 100,
+  );
+  const spotlight = running[0] ?? byInterest[0] ?? null;
+
+  const recentlyLaunched = [...campaigns]
+    .sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt))
+    .slice(0, 8);
+
+  const categoryCounts: Record<string, number> = {};
+  for (const c of campaigns) {
+    if (c.category) {
+      categoryCounts[c.category] = (categoryCounts[c.category] ?? 0) + 1;
+    }
+  }
+
+  // Platform-wide reserved interest (all campaigns, active reservations only —
+  // the view already filters to status='active' reservations).
+  const totalReservedInterest = (interestRows ?? []).reduce(
+    (sum, r) => sum + Number(r.reserved_interest_amount ?? 0),
+    0,
+  );
+
+  return {
+    featured: byInterest.slice(0, 4),
+    spotlight,
+    recentlyLaunched,
+    testimonials: (testimonialRows ?? []).map((row) => ({
+      id: row.id,
+      name: row.name,
+      role: row.role,
+      projectSupported: row.project_supported,
+      feedback: row.feedback,
+    })),
+    categoryCounts,
+    stats: {
+      liveProjects: campaigns.length,
+      supporters: supportersCount ?? 0,
+      reservedInterest: totalReservedInterest,
+    },
+    seoCampaigns: publicRefs ?? [],
+  };
+}
+
+/**
+ * Publicly routable campaign slugs (active/successful/ended — matching what
+ * the public /campaigns/[slug] page will actually render) for the sitemap.
+ */
+export async function listPublicCampaignSlugs(): Promise<string[]> {
+  if (!hasSupabaseEnv()) return [];
+  const supabase = createPublicClient();
+  const { data } = await supabase
+    .from("campaigns")
+    .select("slug")
+    .in("status", ["active", "successful", "ended"]);
+  return (data ?? []).map((r) => r.slug);
+}

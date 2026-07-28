@@ -47,7 +47,7 @@ ChartJS.register(
   Tooltip,
   Legend,
   ArcElement,
-  BarElement
+  BarElement,
 );
 
 /**
@@ -71,9 +71,7 @@ export default function SupporterDashboard() {
   } = useSupporterDashboard();
 
   if (loading) {
-    return (
-      <LoadingState />
-    );
+    return <LoadingState />;
   }
 
   return (

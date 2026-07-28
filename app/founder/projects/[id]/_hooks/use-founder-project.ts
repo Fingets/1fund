@@ -115,14 +115,16 @@ export function useFounderProject(slug: string): {
         return;
       }
 
+      // No-payment launch: campaign_interest_stats (reservations) is the
+      // numbers source — fundsRaised/backersCount carry reserved interest.
       const { data: statsData } = await supabase
-        .from("campaign_stats")
-        .select("funds_raised, backers_count")
+        .from("campaign_interest_stats")
+        .select("reserved_interest_amount, reservers_count")
         .eq("campaign_id", c.id)
         .maybeSingle();
       const stats = statsData as {
-        funds_raised: number;
-        backers_count: number;
+        reserved_interest_amount: number | null;
+        reservers_count: number | null;
       } | null;
 
       const tiers = [...(c.reward_tiers ?? [])].sort(bySort);
@@ -145,7 +147,7 @@ export function useFounderProject(slug: string): {
         description: c.short_description,
         fundingType: "reward",
         fundingGoal: Number(c.funding_goal),
-        fundsRaised: Number(stats?.funds_raised ?? 0),
+        fundsRaised: Number(stats?.reserved_interest_amount ?? 0),
         images: c.thumbnail_url
           ? [c.thumbnail_url]
           : Array.isArray(c.image_urls)
@@ -159,7 +161,7 @@ export function useFounderProject(slug: string): {
         mission: c.mission ?? undefined,
         vision: c.vision ?? undefined,
         campaignEndDate: c.deadline,
-        backersCount: Number(stats?.backers_count ?? 0),
+        backersCount: Number(stats?.reservers_count ?? 0),
         team: [...(c.team_members ?? [])].sort(bySort).map((m) => ({
           name: m.name,
           role: m.role,
@@ -168,13 +170,15 @@ export function useFounderProject(slug: string): {
           twitter: m.twitter_url ?? undefined,
           linkedin: m.linkedin_url ?? undefined,
         })),
-        milestones: [...(c.campaign_milestones ?? [])].sort(bySort).map((m) => ({
-          id: m.id,
-          title: m.title,
-          description: m.description ?? "",
-          deadline: m.deadline ?? "",
-          completion: m.completion ?? 0,
-        })),
+        milestones: [...(c.campaign_milestones ?? [])]
+          .sort(bySort)
+          .map((m) => ({
+            id: m.id,
+            title: m.title,
+            description: m.description ?? "",
+            deadline: m.deadline ?? "",
+            completion: m.completion ?? 0,
+          })),
         rewardTiers,
         minimumContribution: rewardTiers.length
           ? Math.min(...rewardTiers.map((t) => t.amountUZS))

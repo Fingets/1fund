@@ -4,7 +4,18 @@
  */
 
 export type FundingType = "reward";
-export type TransactionStatus = "Confirmed" | "Pending" | "Failed" | "Refunded";
+/**
+ * Display value derived from the reservation status ("active" | "cancelled").
+ * The legacy pledge display values remain for the PAYMENTS_ENABLED-gated mock
+ * detail page.
+ */
+export type TransactionStatus =
+  | "Active"
+  | "Cancelled"
+  | "Confirmed"
+  | "Pending"
+  | "Failed"
+  | "Refunded";
 export type ContractStatus = "signed" | "pending" | "draft";
 export type DocumentType = "contract" | "terms" | "reward" | "report";
 
@@ -30,8 +41,13 @@ export interface Contract {
 }
 
 export interface Transaction {
+  /** Reservation row id (uuid) — needed for the cancel_reservation RPC. Empty for mock detail rows. */
+  reservationId: string;
+  /** Reservation reference (RSV-…) shown to the user. */
   transactionId: string;
   projectName: string;
+  /** Campaign slug — the route token for project links. */
+  projectSlug?: string;
   date: string;
   amount: number;
   fundingType: FundingType;

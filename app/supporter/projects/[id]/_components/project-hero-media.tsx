@@ -23,7 +23,8 @@ interface ProjectHeroMediaProps {
   videoURL?: string;
 }
 
-const FRAME = "aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border";
+const FRAME =
+  "aspect-[16/9] w-full overflow-hidden rounded-2xl border border-border";
 
 export function ProjectHeroMedia({
   name,
@@ -36,12 +37,21 @@ export function ProjectHeroMedia({
 
   // Unique, non-empty images with the thumbnail first.
   const images = Array.from(
-    new Set([thumbnailURL, ...imageURLs].filter((u): u is string => Boolean(u))),
+    new Set(
+      [thumbnailURL, ...imageURLs].filter((u): u is string => Boolean(u)),
+    ),
   );
 
   const embedURL = videoURL ? getVideoEmbedURL(videoURL) : null;
   if (embedURL) {
-    return <HeroVideo embedURL={embedURL} poster={images[0]} title={t("title")} unsupported={t("unsupported")} />;
+    return (
+      <HeroVideo
+        embedURL={embedURL}
+        poster={images[0]}
+        title={t("title")}
+        unsupported={t("unsupported")}
+      />
+    );
   }
 
   if (images.length > 0) {
@@ -94,7 +104,12 @@ function HeroVideo({
   return (
     <div className={cn(FRAME, "bg-black")}>
       {direct ? (
-        <video controls autoPlay={playing} className="h-full w-full object-contain" src={embedURL}>
+        <video
+          controls
+          autoPlay={playing}
+          className="h-full w-full object-contain"
+          src={embedURL}
+        >
           {unsupported}
         </video>
       ) : (

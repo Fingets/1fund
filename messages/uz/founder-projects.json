@@ -15,8 +15,8 @@
   "card": {
     "inReview": "Koʻrib chiqilmoqda",
     "takenDown": "Olib tashlangan",
-    "fundingProgress": "Mablagʻ yigʻish jarayoni",
-    "raised": "{amount} yigʻildi",
+    "fundingProgress": "Bronlar jarayoni",
+    "raised": "{amount} bron qilindi",
     "goal": "Maqsad: {amount}",
     "supporters": "Homiylar",
     "daysLeft": "Qolgan kunlar",
@@ -36,7 +36,7 @@
   },
   "tierValidation": {
     "nameRequired": "Daraja nomini kiritish shart",
-    "amountInvalid": "Hissa summasi soʻmda 0 dan katta butun son boʻlishi kerak",
+    "amountInvalid": "Bron summasi soʻmda 0 dan katta butun son boʻlishi kerak",
     "descriptionRequired": "Mukofot tavsifini kiritish shart",
     "deliveryRequired": "Taxminiy yetkazib berish sanasini kiritish shart",
     "quantityInvalid": "Miqdor chegarasi musbat butun son boʻlishi kerak"
@@ -60,7 +60,7 @@
   "create": {
     "header": {
       "title": "Yangi loyiha yaratish",
-      "subtitle": "Gʻoyangizni ulashing va homiylardan mablagʻ yigʻishni boshlang."
+      "subtitle": "Gʻoyangizni ulashing va hamjamiyat qoʻllab-quvvatlashini toʻplashni boshlang."
     },
     "steps": {
       "basicInformation": "Asosiy ma’lumotlar",
@@ -120,8 +120,12 @@
       },
       "images": {
         "label": "Loyiha rasmlari",
-        "uploadButton": "Rasm yuklash uchun bosing (sinov yuklash)",
-        "formatHint": "PNG, JPG — har biri 10 MB gacha"
+        "uploadButton": "Rasm yuklash uchun bosing",
+        "formatHint": "JPG, PNG yoki WebP — har biri {limit} MB gacha, koʻpi bilan {count} ta",
+        "uploading": "Yuklanmoqda…",
+        "removeImage": "Rasmni olib tashlash",
+        "previewAlt": "Loyiha rasmi {index}",
+        "limitReachedHint": "Rasmlar soni chegarasiga yetildi ({limit})"
       }
     },
     "step3": {
@@ -145,7 +149,8 @@
         "previewAlt": "Jamoa a’zosi surati",
         "changePhoto": "Suratni oʻzgartirish",
         "uploadPhoto": "Surat yuklash uchun bosing",
-        "formatHint": "PNG, JPG 5 MB gacha"
+        "formatHint": "JPG, PNG yoki WebP — 5 MB gacha",
+        "uploading": "Yuklanmoqda…"
       },
       "addButton": "Jamoa a’zosini qoʻshish",
       "list": {
@@ -161,7 +166,7 @@
       },
       "campaignDeadline": {
         "label": "Kampaniya muddati",
-        "helper": "Agar shu sanagacha maqsadli summa yigʻilmasa, barcha homiylarning hissalari toʻliq qaytariladi."
+        "helper": "Agar shu sanagacha maqsadga erishilmasa, kampaniya davom etmaydi — bronlar shunchaki bekor boʻladi va hech qanday pul oʻtkazilmaydi."
       },
       "category": {
         "label": "Kategoriya",
@@ -195,13 +200,13 @@
       }
     },
     "step6": {
-      "subtitle": "Homiylar oʻz hissasi evaziga nima olishini belgilang. Kamida bitta daraja qoʻshing — har bir darajada hissa summasi va kampaniya muvaffaqiyatli yakunlanganda yetkazib bera oladigan mukofotingiz boʻlishi kerak.",
+      "subtitle": "Homiylar oʻz broni evaziga nima olishini belgilang. Kamida bitta daraja qoʻshing — har bir darajada bron summasi va kampaniya muvaffaqiyatli yakunlanganda yetkazib bera oladigan mukofotingiz boʻlishi kerak.",
       "tierName": {
         "label": "Daraja nomi",
         "placeholder": "masalan, Ilk homiylar"
       },
       "pledgeAmount": {
-        "label": "Hissa summasi (soʻm)",
+        "label": "Bron summasi (soʻm)",
         "placeholder": "150000"
       },
       "rewardDescription": {
@@ -228,7 +233,7 @@
         "removeAria": "{name} darajasini oʻchirish",
         "popular": "Eng ommabop"
       },
-      "empty": "Hozircha mukofot darajalari yoʻq. Homiylar hissa qoʻshishi mumkin boʻlgan kamida bitta daraja qoʻshing.",
+      "empty": "Hozircha mukofot darajalari yoʻq. Homiylar bron qilishi mumkin boʻlgan kamida bitta daraja qoʻshing.",
       "telegramLink": {
         "label": "Telegram guruh havolasi (ixtiyoriy)",
         "placeholder": "https://t.me/+..."
@@ -238,18 +243,17 @@
       "title": "Loyiha muvaffaqiyatli e’lon qilindi",
       "intro": "Kampaniyangiz endi faol! Kampaniya ma’lumotlari va mukofot darajalaringizni saqladik.",
       "noticeTitle": "✅ Kampaniyangiz faol",
-      "noticeBody": "Kampaniyangiz e’lon qilindi — u endi homiylar katalogida va oʻzining ommaviy sahifasida koʻrinadi hamda homiylik yigʻishga tayyor. Ma’lumotlarni istalgan vaqtda «Mening loyihalarim» boʻlimidan tahrirlashingiz mumkin.",
-      "statusHint": "Uni istalgan vaqtda «Mening loyihalarim» boʻlimidan topasiz va homiylik yigʻishni boshlash uchun ommaviy sahifasini ulashing.",
+      "noticeBody": "Kampaniyangiz e’lon qilindi — u endi homiylar katalogida va oʻzining ommaviy sahifasida koʻrinadi hamda bronlar qabul qilishga tayyor. Ma’lumotlarni istalgan vaqtda «Mening loyihalarim» boʻlimidan tahrirlashingiz mumkin.",
+      "statusHint": "Uni istalgan vaqtda «Mening loyihalarim» boʻlimidan topasiz va bronlar toʻplashni boshlash uchun ommaviy sahifasini ulashing.",
       "reviewIntro": "Kampaniyangiz yuborildi! Kampaniya ma’lumotlari va mukofot darajalaringizni saqladik.",
       "reviewNoticeTitle": "🕒 Kampaniyangiz koʻrib chiqilmoqda",
-      "reviewNoticeBody": "Jamoamiz har bir yangi kampaniyani e’lon qilinishidan oldin koʻrib chiqadi. Tasdiqlanishi bilanoq bildirishnoma olasiz — soʻng u homiylar katalogida paydo boʻladi va homiylik yigʻishga tayyor boʻladi.",
+      "reviewNoticeBody": "Jamoamiz har bir yangi kampaniyani e’lon qilinishidan oldin koʻrib chiqadi. Tasdiqlanishi bilanoq bildirishnoma olasiz — soʻng u homiylar katalogida paydo boʻladi va bronlar qabul qilishga tayyor boʻladi.",
       "reviewStatusHint": "Koʻrib chiqish holatini istalgan vaqtda «Mening loyihalarim» boʻlimidan kuzatishingiz mumkin.",
       "confirm": "Loyihalarni koʻrish",
       "cancel": "Yopish"
     },
     "toasts": {
-      "teamImageUploaded": "Jamoa a’zosining surati yuklandi (sinov)",
-      "imageUploadSimulated": "Rasm yuklash simulyatsiya qilingan. Haqiqiy ilovada u bulutli xotiraga yuklanardi.",
+      "teamImageUploaded": "Jamoa a’zosining surati yuklandi",
       "fillRequiredFields": "Iltimos, barcha majburiy maydonlarni toʻldiring",
       "unsavedTier": "Saqlanmagan mukofot darajasi bor — avval “Mukofot darajasini qoʻshish” tugmasini bosing yoki formani tozalang",
       "addTierBeforeSubmit": "Yuborishdan oldin kamida bitta mukofot darajasini qoʻshing",
@@ -257,7 +261,11 @@
       "videoTooLarge": "Video hajmi juda katta — chegara {limit} MB",
       "videoUnsupportedType": "Video formati qoʻllab-quvvatlanmaydi — MP4, WebM yoki OGG dan foydalaning",
       "videoUploadFailed": "Videoni yuklab boʻlmadi. Qaytadan urinib koʻring.",
-      "invalidVideoUrl": "YouTube, Vimeo yoki toʻgʻridan-toʻgʻri video fayl havolasini kiriting"
+      "invalidVideoUrl": "YouTube, Vimeo yoki toʻgʻridan-toʻgʻri video fayl havolasini kiriting",
+      "imageUploadFailed": "Rasmni yuklab boʻlmadi. Qaytadan urinib koʻring.",
+      "imageTooLarge": "Rasm hajmi juda katta — chegara {limit} MB",
+      "imageUnsupportedType": "Rasm formati qoʻllab-quvvatlanmaydi — JPG, PNG yoki WebP dan foydalaning",
+      "imageLimitReached": "Koʻpi bilan {limit} ta rasm qoʻshish mumkin"
     }
   }
 }

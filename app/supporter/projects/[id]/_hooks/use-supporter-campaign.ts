@@ -117,10 +117,11 @@ type CampaignRow = {
   campaign_updates: UpdateRow[];
 };
 
+// No-payment launch: campaign_interest_stats (reservations) is the numbers
+// source — fundsRaised/backersCount/progress carry reserved interest, not money.
 type StatsRow = {
-  funds_raised: number;
-  backers_count: number;
-  progress: number;
+  reserved_interest_amount: number | null;
+  reservers_count: number | null;
 };
 
 const CAMPAIGN_SELECT = `
@@ -158,14 +159,16 @@ function toProject(c: CampaignRow, stats: StatsRow | undefined): Project {
     .sort((a, b) => Number(a.amount_uzs) - Number(b.amount_uzs))
     .map(mapTier);
   const limited = tiers.filter((t) => t.quantityLimit != null);
+  const reserved = Number(stats?.reserved_interest_amount ?? 0);
+  const goal = Number(c.funding_goal);
   return {
     id: c.slug,
     campaignId: c.id,
     name: c.name,
     shortDescription: c.short_description,
-    fundingGoal: Number(c.funding_goal),
-    fundsRaised: Number(stats?.funds_raised ?? 0),
-    progress: Number(stats?.progress ?? 0),
+    fundingGoal: goal,
+    fundsRaised: reserved,
+    progress: goal > 0 ? Math.round((reserved / goal) * 100) : 0,
     thumbnailURL: c.thumbnail_url ?? "",
     imageURLs: (c.image_urls as string[] | null) ?? [],
     videoURL: c.video_url ?? undefined,
@@ -175,7 +178,7 @@ function toProject(c: CampaignRow, stats: StatsRow | undefined): Project {
     founder: c.owner?.name ?? "—",
     creatorVerified: c.owner?.identity_verified ?? false,
     rewardTiers: tiers,
-    backersCount: Number(stats?.backers_count ?? 0),
+    backersCount: Number(stats?.reservers_count ?? 0),
     minimumContribution: tiers.length
       ? Math.min(...tiers.map((t) => t.amountUZS))
       : undefined,
@@ -265,8 +268,8 @@ export function useSupporterCampaign(slug: string): SupporterCampaign {
       const c = campaign as unknown as CampaignRow;
 
       const { data: stats } = await supabase
-        .from("campaign_stats")
-        .select("funds_raised, backers_count, progress")
+        .from("campaign_interest_stats")
+        .select("reserved_interest_amount, reservers_count")
         .eq("campaign_id", c.id)
         .maybeSingle();
       if (cancelled) return;

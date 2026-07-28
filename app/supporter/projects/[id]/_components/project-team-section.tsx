@@ -58,6 +58,7 @@ export function ProjectTeamSection({
             {/* Image Section */}
             <div className="relative w-full h-64 bg-[var(--surface)] overflow-hidden">
               {member.image ? (
+                // eslint-disable-next-line @next/next/no-img-element -- arbitrary user-provided team photo URL; next/image needs a host allowlist
                 <img
                   src={member.image}
                   alt={member.name}

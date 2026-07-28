@@ -1,14 +1,29 @@
 /**
- * Platform statistics shown on the landing page stats bar.
- * Single source of truth — update these when real data is available
- * (or swap for an API call later).
+ * Landing stats bar definition — WHICH live metrics are shown and in what
+ * order. The values themselves are no longer hardcoded: they are fetched
+ * server-side from Supabase in `app/_data/landing.ts` (live campaign count,
+ * registered supporters, total reserved supporter interest) and passed to
+ * `components/landing/stats-bar.tsx` as props.
  *
  * `labelKey` resolves under the `landing.stats` translation namespace
  * (see messages/en/landing.json).
  */
 
-export const PLATFORM_STATS = [
-  { value: "50+", labelKey: "campaignsFunded" },
-  { value: "250,000,000 UZS+", labelKey: "raisedForLocalIdeas" },
-  { value: "1,200+", labelKey: "supporters" },
-] as const;
+export type LandingStats = {
+  /** Campaigns currently live (status = 'active'). */
+  liveProjects: number;
+  /** Registered supporter accounts. */
+  supporters: number;
+  /** Total active reserved supporter interest, in UZS (no money collected). */
+  reservedInterest: number;
+};
+
+export const LANDING_STAT_DEFS = [
+  { key: "liveProjects", labelKey: "projectsLive", format: "number" },
+  { key: "supporters", labelKey: "supporters", format: "number" },
+  { key: "reservedInterest", labelKey: "reservedInterest", format: "currency" },
+] as const satisfies ReadonlyArray<{
+  key: keyof LandingStats;
+  labelKey: string;
+  format: "number" | "currency";
+}>;

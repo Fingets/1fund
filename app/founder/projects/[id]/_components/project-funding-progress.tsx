@@ -47,8 +47,12 @@ export function ProjectFundingProgress({
         </div>
       </div>
       <div className="flex items-center justify-between text-sm text-muted">
-        <span>{t("raised", { amount: formatCurrency(project.fundsRaised) })}</span>
-        <span>{t("goal", { amount: formatCurrency(project.fundingGoal) })}</span>
+        <span>
+          {t("raised", { amount: formatCurrency(project.fundsRaised) })}
+        </span>
+        <span>
+          {t("goal", { amount: formatCurrency(project.fundingGoal) })}
+        </span>
       </div>
     </motion.div>
   );

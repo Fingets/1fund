@@ -44,9 +44,7 @@ export default function MyProjects() {
   const filteredProjects = useProjectsFilter(projects, statusFilter);
 
   if (loading) {
-    return (
-      <LoadingState />
-    );
+    return <LoadingState />;
   }
 
   return (
