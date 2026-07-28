@@ -125,13 +125,15 @@ export function useEditProjectData(slug: string): {
           twitter: m.twitter_url ?? undefined,
           linkedin: m.linkedin_url ?? undefined,
         })),
-        milestones: [...(c.campaign_milestones ?? [])].sort(bySort).map((m) => ({
-          id: m.id,
-          title: m.title,
-          description: m.description ?? "",
-          deadline: m.deadline ? m.deadline.slice(0, 10) : "",
-          completion: m.completion ?? 0,
-        })),
+        milestones: [...(c.campaign_milestones ?? [])]
+          .sort(bySort)
+          .map((m) => ({
+            id: m.id,
+            title: m.title,
+            description: m.description ?? "",
+            deadline: m.deadline ? m.deadline.slice(0, 10) : "",
+            completion: m.completion ?? 0,
+          })),
       };
 
       if (active) {

@@ -9,3 +9,4 @@ export { ProjectCard } from "./project-card";
 export { ProjectsGrid } from "./projects-grid";
 export { ProjectsEmptyState } from "./projects-empty-state";
 export { VideoInput } from "./video-input";
+export { CampaignImagesInput } from "./campaign-images-input";

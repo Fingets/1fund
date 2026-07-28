@@ -14,7 +14,8 @@ import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/utils/icon-mapping";
 import { InitialAvatar } from "@/components/ui/initial-avatar";
 import { PROJECT_CATEGORIES } from "../../../_constants/project.constants";
-import { VideoInput } from "../../../_components";
+import { CampaignImagesInput, VideoInput } from "../../../_components";
+import { IMAGE_FILE_ACCEPT } from "@/services/image-upload-service";
 import { useEditProjectForm } from "../_hooks/use-edit-project-form";
 import type { EditProjectInitial } from "../_hooks/use-edit-project-data";
 
@@ -44,6 +45,8 @@ export function EditProjectForm({
     newMilestone,
     setNewMilestone,
     videoFile,
+    imagesUploading,
+    teamImageUploading,
     saving,
     handleInputChange,
     handleVideoFileChange,
@@ -52,7 +55,8 @@ export function EditProjectForm({
     handleTeamMemberImageUpload,
     addMilestone,
     removeMilestone,
-    handleImageUpload,
+    handleImagesSelected,
+    removeImage,
     addTag,
     removeTag,
     handleSubmit,
@@ -210,40 +214,13 @@ export function EditProjectForm({
               disabled={saving}
             />
 
-            <div>
-              <label className="block text-sm font-medium text-foreground mb-2">
-                {t("step2.images.label")}
-              </label>
-              {formData.images.length > 0 && (
-                <div className="flex flex-wrap gap-3 mb-3">
-                  {formData.images.map((src, index) => (
-                    <img
-                      key={index}
-                      src={src}
-                      alt=""
-                      className="h-20 w-20 rounded-xl object-cover border border-border"
-                    />
-                  ))}
-                </div>
-              )}
-              <button
-                type="button"
-                onClick={handleImageUpload}
-                className="w-full rounded-xl border-2 border-dashed border-border bg-background px-4 py-8 text-center hover:border-[var(--accent)] transition-colors"
-              >
-                <Icon
-                  name="products"
-                  size={32}
-                  className="mx-auto mb-2 text-muted"
-                />
-                <p className="text-sm text-muted">
-                  {t("step2.images.uploadButton")}
-                </p>
-                <p className="text-xs text-muted mt-1">
-                  {t("step2.images.formatHint")}
-                </p>
-              </button>
-            </div>
+            <CampaignImagesInput
+              images={formData.images}
+              uploading={imagesUploading}
+              disabled={saving}
+              onFilesSelected={handleImagesSelected}
+              onRemove={removeImage}
+            />
           </div>
         </section>
 
@@ -374,6 +351,7 @@ export function EditProjectForm({
               <div className="flex items-center gap-4">
                 {newTeamMember.image && (
                   <div className="flex-shrink-0">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- upload preview with arbitrary/blob URL; next/image needs a host allowlist */}
                     <img
                       src={newTeamMember.image}
                       alt={t("step3.photo.previewAlt")}
@@ -384,8 +362,9 @@ export function EditProjectForm({
                 <label className="flex-1 cursor-pointer">
                   <input
                     type="file"
-                    accept="image/*"
+                    accept={IMAGE_FILE_ACCEPT}
                     className="hidden"
+                    disabled={teamImageUploading}
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) {
@@ -393,13 +372,16 @@ export function EditProjectForm({
                           setNewTeamMember({ ...newTeamMember, image: url });
                         });
                       }
+                      e.target.value = "";
                     }}
                   />
                   <div className="w-full rounded-xl border-2 border-dashed border-border bg-background px-4 py-3 text-center hover:border-[var(--accent)] transition-colors">
                     <p className="text-sm text-muted">
-                      {newTeamMember.image
-                        ? t("step3.photo.changePhoto")
-                        : t("step3.photo.uploadPhoto")}
+                      {teamImageUploading
+                        ? t("step3.photo.uploading")
+                        : newTeamMember.image
+                          ? t("step3.photo.changePhoto")
+                          : t("step3.photo.uploadPhoto")}
                     </p>
                     <p className="text-xs text-muted mt-1">
                       {t("step3.photo.formatHint")}
@@ -426,6 +408,7 @@ export function EditProjectForm({
                 >
                   <div className="flex-shrink-0">
                     {member.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- arbitrary user-provided team photo URL; next/image needs a host allowlist
                       <img
                         src={member.image}
                         alt={member.name}

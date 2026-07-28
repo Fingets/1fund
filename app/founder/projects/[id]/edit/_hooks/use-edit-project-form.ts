@@ -22,6 +22,13 @@ import {
   uploadCampaignVideo,
   validateVideoFile,
 } from "@/services/campaign-video-service";
+import {
+  MAX_CAMPAIGN_IMAGES,
+  MAX_IMAGE_MB,
+  deleteCampaignImage,
+  uploadCampaignImage,
+  validateImageFile,
+} from "@/services/image-upload-service";
 import { getVideoEmbedURL } from "@/utils/video-embed";
 import type { EditProjectInitial } from "./use-edit-project-data";
 
@@ -66,6 +73,8 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
     useState<TeamMember>(emptyTeamMember);
   const [newMilestone, setNewMilestone] = useState<Milestone>(emptyMilestone);
   const [videoFile, setVideoFile] = useState<File | null>(null);
+  const [imagesUploading, setImagesUploading] = useState(false);
+  const [teamImageUploading, setTeamImageUploading] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const handleInputChange = (field: string, value: string | number) => {
@@ -97,16 +106,24 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
     }));
   };
 
-  const handleTeamMemberImageUpload = (
+  const handleTeamMemberImageUpload = async (
     file: File,
     callback: (url: string) => void,
   ) => {
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      callback(reader.result as string);
+    const error = validateImageFile(file);
+    if (error) {
+      toast.error(t(error, { limit: MAX_IMAGE_MB }));
+      return;
+    }
+    setTeamImageUploading(true);
+    try {
+      callback(await uploadCampaignImage(file));
       toast.success(t("teamImageUploaded"));
-    };
-    reader.readAsDataURL(file);
+    } catch {
+      toast.error(t("imageUploadFailed"));
+    } finally {
+      setTeamImageUploading(false);
+    }
   };
 
   const addMilestone = () => {
@@ -123,8 +140,44 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
     setMilestones((prev) => prev.filter((m) => m.id !== id));
   };
 
-  const handleImageUpload = () => {
-    toast.info(t("imageUploadSimulated"));
+  const handleImagesSelected = async (files: FileList | null) => {
+    if (!files || files.length === 0) return;
+    const room = MAX_CAMPAIGN_IMAGES - formData.images.length;
+    if (room <= 0) {
+      toast.error(t("imageLimitReached", { limit: MAX_CAMPAIGN_IMAGES }));
+      return;
+    }
+    const picked = Array.from(files);
+    if (picked.length > room) {
+      toast.error(t("imageLimitReached", { limit: MAX_CAMPAIGN_IMAGES }));
+    }
+    setImagesUploading(true);
+    try {
+      for (const file of picked.slice(0, room)) {
+        const error = validateImageFile(file);
+        if (error) {
+          toast.error(t(error, { limit: MAX_IMAGE_MB }));
+          continue;
+        }
+        try {
+          const url = await uploadCampaignImage(file);
+          setFormData((prev) => ({ ...prev, images: [...prev.images, url] }));
+        } catch {
+          toast.error(t("imageUploadFailed"));
+        }
+      }
+    } finally {
+      setImagesUploading(false);
+    }
+  };
+
+  const removeImage = (index: number) => {
+    const url = formData.images[index];
+    setFormData((prev) => ({
+      ...prev,
+      images: prev.images.filter((_, i) => i !== index),
+    }));
+    if (url) void deleteCampaignImage(url);
   };
 
   const handleVideoFileChange = (file: File | null) => {
@@ -217,6 +270,8 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
     newMilestone,
     setNewMilestone,
     videoFile,
+    imagesUploading,
+    teamImageUploading,
     saving,
     handleInputChange,
     handleVideoFileChange,
@@ -225,7 +280,8 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
     handleTeamMemberImageUpload,
     addMilestone,
     removeMilestone,
-    handleImageUpload,
+    handleImagesSelected,
+    removeImage,
     addTag,
     removeTag,
     handleSubmit,
