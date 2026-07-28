@@ -16,6 +16,14 @@ function truncate(text: string, max = 160): string {
   return `${text.slice(0, max - 1).trimEnd()}…`;
 }
 
+/**
+ * ISR window, matching the landing page (`app/page.tsx`). Without it the route
+ * is prerendered once at build time and never refreshes, so founder edits and
+ * the reserved-interest totals stay frozen on the public page until the next
+ * deploy.
+ */
+export const revalidate = 300;
+
 export async function generateStaticParams() {
   const slugs = await listCampaignSlugs();
   return slugs.map((slug) => ({ id: slug }));
