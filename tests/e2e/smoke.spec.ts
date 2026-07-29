@@ -127,3 +127,40 @@ test("admin pledges surface is unreachable while payments are off", async ({
   expect(new URL(page.url()).pathname).toBe("/login");
   await expect(page.locator('input[type="email"]')).toBeVisible();
 });
+
+test("xazna merchant API refuses to act while payments are off", async ({
+  request,
+}) => {
+  // The bank-facing endpoint must never process a callback in a deployment
+  // that has payments disabled (or no Xazna credentials): it answers with the
+  // documented "merchant temporarily unavailable" code (-3) and touches no
+  // payment state. Unauthenticated on purpose — the gate is checked before
+  // credentials, so no valid Basic header is needed to observe it.
+  const response = await request.post("/api/payments/xazna", {
+    data: {
+      jsonrpc: "2.0",
+      method: "pay",
+      id: "smoke-1",
+      params: {
+        invoice: "INV00000000000000000000000000smoke",
+        amount: 100000,
+        xaznaTransactionId: "00000000-0000-4000-8000-000000000000",
+      },
+    },
+  });
+
+  expect(response.status()).toBe(503);
+  const body = await response.json();
+  expect(body.error?.code).toBe(-3);
+  expect(body.result).toBeNull();
+});
+
+test("xazna checkout route is not reachable while payments are off", async ({
+  page,
+}) => {
+  // The review page redirects back to the campaign when PAYMENTS_ENABLED is
+  // false; unauthenticated that redirect chain ends at /login, which is what
+  // is deterministic in both environments.
+  await page.goto("/supporter/projects/any-campaign/checkout?amount=1000");
+  expect(new URL(page.url()).pathname).not.toContain("/checkout");
+});
