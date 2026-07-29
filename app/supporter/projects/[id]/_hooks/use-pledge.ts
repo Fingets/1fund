@@ -16,6 +16,7 @@ import type { Project, PledgeStatus } from "../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 import { parsePledgeAmount } from "../_utils/parse-pledge-amount";
 import { createReservation } from "@/services/reservation-service";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 
 /**
  * Hook to manage pledge state and logic
@@ -94,8 +95,21 @@ export function usePledge(project: Project) {
       return;
     }
 
-    // Second step: write the pledge to Supabase, then go to confirmation.
     if (parsedAmount === null) return;
+
+    // Payments live: hand off to the Xazna review page instead of reserving.
+    // The invoice (and therefore any money movement) is only created when the
+    // supporter presses "Pay with Xazna" there, so no financial record is
+    // written twice and the reservation path stays untouched when the flag is
+    // off.
+    if (PAYMENTS_ENABLED) {
+      const params = new URLSearchParams({ amount: String(parsedAmount) });
+      if (selectedTier?.id) params.set("tier", selectedTier.id);
+      router.push(`/supporter/projects/${project.id}/checkout?${params}`);
+      return;
+    }
+
+    // Second step: write the reservation to Supabase, then go to confirmation.
     abortedRef.current = false;
     setPledgeStatus("processing");
     try {

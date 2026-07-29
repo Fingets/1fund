@@ -25,6 +25,7 @@ import enSupporterShell from "./en/supporter-shell.json";
 import enSupporterDashboard from "./en/supporter-dashboard.json";
 import enSupporterProjects from "./en/supporter-projects.json";
 import enSupporterProjectDetail from "./en/supporter-project-detail.json";
+import enSupporterPayments from "./en/supporter-payments.json";
 import enSupporterRewards from "./en/supporter-rewards.json";
 import enSupporterMisc from "./en/supporter-misc.json";
 import enPublicCampaign from "./en/public-campaign.json";
@@ -56,6 +57,7 @@ import uzSupporterShell from "./uz/supporter-shell.json";
 import uzSupporterDashboard from "./uz/supporter-dashboard.json";
 import uzSupporterProjects from "./uz/supporter-projects.json";
 import uzSupporterProjectDetail from "./uz/supporter-project-detail.json";
+import uzSupporterPayments from "./uz/supporter-payments.json";
 import uzSupporterRewards from "./uz/supporter-rewards.json";
 import uzSupporterMisc from "./uz/supporter-misc.json";
 import uzPublicCampaign from "./uz/public-campaign.json";
@@ -87,6 +89,7 @@ import ruSupporterShell from "./ru/supporter-shell.json";
 import ruSupporterDashboard from "./ru/supporter-dashboard.json";
 import ruSupporterProjects from "./ru/supporter-projects.json";
 import ruSupporterProjectDetail from "./ru/supporter-project-detail.json";
+import ruSupporterPayments from "./ru/supporter-payments.json";
 import ruSupporterRewards from "./ru/supporter-rewards.json";
 import ruSupporterMisc from "./ru/supporter-misc.json";
 import ruPublicCampaign from "./ru/public-campaign.json";
@@ -141,6 +144,7 @@ function buildCatalog(fragments: {
   supporterDashboard: Messages;
   supporterProjects: Messages;
   supporterProjectDetail: Messages;
+  supporterPayments: Messages;
   supporterRewards: Messages;
   supporterMisc: Messages;
   publicCampaign: Messages;
@@ -176,6 +180,7 @@ const en = buildCatalog({
   supporterDashboard: enSupporterDashboard,
   supporterProjects: enSupporterProjects,
   supporterProjectDetail: enSupporterProjectDetail,
+  supporterPayments: enSupporterPayments,
   supporterRewards: enSupporterRewards,
   supporterMisc: enSupporterMisc,
   publicCampaign: enPublicCampaign,
@@ -209,6 +214,7 @@ const uz = buildCatalog({
   supporterDashboard: uzSupporterDashboard,
   supporterProjects: uzSupporterProjects,
   supporterProjectDetail: uzSupporterProjectDetail,
+  supporterPayments: uzSupporterPayments,
   supporterRewards: uzSupporterRewards,
   supporterMisc: uzSupporterMisc,
   publicCampaign: uzPublicCampaign,
@@ -242,6 +248,7 @@ const ru = buildCatalog({
   supporterDashboard: ruSupporterDashboard,
   supporterProjects: ruSupporterProjects,
   supporterProjectDetail: ruSupporterProjectDetail,
+  supporterPayments: ruSupporterPayments,
   supporterRewards: ruSupporterRewards,
   supporterMisc: ruSupporterMisc,
   publicCampaign: ruPublicCampaign,

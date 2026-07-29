@@ -1,0 +1,56 @@
+{
+  "unavailable": {
+    "title": "Payments are not available yet",
+    "body": "1fund is currently running without payments. You can still reserve your interest in a campaign."
+  },
+  "summary": {
+    "campaign": "Campaign",
+    "amount": "Amount",
+    "currency": "Currency",
+    "provider": "Payment provider",
+    "reference": "Reference",
+    "invoice": "Invoice"
+  },
+  "actions": {
+    "browse": "Browse campaigns",
+    "history": "View my support history",
+    "tryAgain": "Try again",
+    "recheck": "Check again"
+  },
+  "states": {
+    "paid": {
+      "title": "Payment successful",
+      "body": "Your payment went through and your support has been recorded."
+    },
+    "pending": {
+      "title": "Payment is being verified",
+      "body": "We haven’t received the final confirmation from Xazna yet. This usually takes a moment — check again shortly."
+    },
+    "not_completed": {
+      "title": "Payment was not completed",
+      "body": "No money was taken. You can start the payment again whenever you are ready."
+    },
+    "expired": {
+      "title": "Payment expired",
+      "body": "This payment link is no longer valid. Start a new payment to support the campaign."
+    },
+    "not_found": {
+      "title": "Payment not found",
+      "body": "We couldn’t find this payment. If you were charged, contact support with your invoice reference."
+    }
+  },
+  "checkout": {
+    "title": "Confirm your payment",
+    "subtitle": "Review the details below, then continue to Xazna to pay.",
+    "payButton": "Pay with Xazna",
+    "redirecting": "Opening Xazna…",
+    "redirectHint": "You’ll continue in the Xazna app, or in your browser if the app isn’t installed.",
+    "cancel": "Cancel and go back",
+    "notFound": "Campaign not found",
+    "errors": {
+      "unavailable": "Payments are not available right now. Please try again later.",
+      "invalid_amount": "Enter a whole amount in soʻm.",
+      "failed": "We couldn’t start the payment. Please try again."
+    }
+  }
+}

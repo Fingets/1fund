@@ -1,0 +1,56 @@
+{
+  "unavailable": {
+    "title": "Toʻlovlar hozircha mavjud emas",
+    "body": "1fund hozircha toʻlovlarsiz ishlamoqda. Siz kampaniyaga qiziqishingizni band qilib qoʻyishingiz mumkin."
+  },
+  "summary": {
+    "campaign": "Kampaniya",
+    "amount": "Summa",
+    "currency": "Valyuta",
+    "provider": "Toʻlov provayderi",
+    "reference": "Ma’lumotnoma",
+    "invoice": "Hisob-faktura"
+  },
+  "actions": {
+    "browse": "Kampaniyalarni koʻrish",
+    "history": "Qoʻllab-quvvatlash tarixim",
+    "tryAgain": "Qaytadan urinish",
+    "recheck": "Qayta tekshirish"
+  },
+  "states": {
+    "paid": {
+      "title": "Toʻlov muvaffaqiyatli",
+      "body": "Toʻlovingiz amalga oshdi va qoʻllab-quvvatlashingiz qayd etildi."
+    },
+    "pending": {
+      "title": "Toʻlov tekshirilmoqda",
+      "body": "Xaznadan yakuniy tasdiq hali kelmadi. Bu odatda bir necha soniya oladi — birozdan soʻng qayta tekshiring."
+    },
+    "not_completed": {
+      "title": "Toʻlov yakunlanmadi",
+      "body": "Hech qanday mablagʻ yechilmadi. Tayyor boʻlganingizda toʻlovni qaytadan boshlashingiz mumkin."
+    },
+    "expired": {
+      "title": "Toʻlov muddati tugadi",
+      "body": "Bu toʻlov havolasi endi amal qilmaydi. Kampaniyani qoʻllab-quvvatlash uchun yangi toʻlov boshlang."
+    },
+    "not_found": {
+      "title": "Toʻlov topilmadi",
+      "body": "Bu toʻlovni topa olmadik. Agar mablagʻ yechilgan boʻlsa, hisob-faktura raqami bilan qoʻllab-quvvatlash xizmatiga murojaat qiling."
+    }
+  },
+  "checkout": {
+    "title": "Toʻlovni tasdiqlang",
+    "subtitle": "Quyidagi ma’lumotlarni tekshiring va toʻlash uchun Xaznaga oʻting.",
+    "payButton": "Xazna orqali toʻlash",
+    "redirecting": "Xazna ochilmoqda…",
+    "redirectHint": "Siz Xazna ilovasida, ilova oʻrnatilmagan boʻlsa brauzerda davom etasiz.",
+    "cancel": "Bekor qilish va ortga qaytish",
+    "notFound": "Kampaniya topilmadi",
+    "errors": {
+      "unavailable": "Toʻlovlar hozir mavjud emas. Keyinroq urinib koʻring.",
+      "invalid_amount": "Butun summani soʻmda kiriting.",
+      "failed": "Toʻlovni boshlab boʻlmadi. Qaytadan urinib koʻring."
+    }
+  }
+}
