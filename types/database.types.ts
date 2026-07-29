@@ -1083,6 +1083,103 @@ export type Database = {
           },
         ]
       }
+      xazna_invoices: {
+        Row: {
+          amount_minor: number
+          campaign_id: string
+          created_at: string
+          currency: string
+          description: string | null
+          expires_at: string
+          id: string
+          invoice: string
+          paid_at: string | null
+          pledge_id: string | null
+          reward_tier_id: string | null
+          status: Database["public"]["Enums"]["xazna_invoice_status"]
+          supporter_id: string
+          updated_at: string
+          xazna_transaction_id: string | null
+        }
+        Insert: {
+          amount_minor: number
+          campaign_id: string
+          created_at?: string
+          currency?: string
+          description?: string | null
+          expires_at: string
+          id?: string
+          invoice: string
+          paid_at?: string | null
+          pledge_id?: string | null
+          reward_tier_id?: string | null
+          status?: Database["public"]["Enums"]["xazna_invoice_status"]
+          supporter_id: string
+          updated_at?: string
+          xazna_transaction_id?: string | null
+        }
+        Update: {
+          amount_minor?: number
+          campaign_id?: string
+          created_at?: string
+          currency?: string
+          description?: string | null
+          expires_at?: string
+          id?: string
+          invoice?: string
+          paid_at?: string | null
+          pledge_id?: string | null
+          reward_tier_id?: string | null
+          status?: Database["public"]["Enums"]["xazna_invoice_status"]
+          supporter_id?: string
+          updated_at?: string
+          xazna_transaction_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "xazna_invoices_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_interest_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "xazna_invoices_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "xazna_invoices_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: false
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "xazna_invoices_pledge_id_fkey"
+            columns: ["pledge_id"]
+            isOneToOne: true
+            referencedRelation: "pledges"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "xazna_invoices_reward_tier_id_fkey"
+            columns: ["reward_tier_id"]
+            isOneToOne: false
+            referencedRelation: "reward_tiers"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "xazna_invoices_supporter_id_fkey"
+            columns: ["supporter_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       campaign_interest_stats: {
@@ -1433,6 +1530,20 @@ export type Database = {
           reward_tier_id: string
         }[]
       }
+      create_xazna_invoice: {
+        Args: {
+          p_amount_minor: number
+          p_campaign_id: string
+          p_reward_tier_id?: string
+          p_ttl_minutes?: number
+        }
+        Returns: {
+          amount_minor: number
+          expires_at: string
+          invoice: string
+          invoice_id: string
+        }[]
+      }
       is_active_user: { Args: never; Returns: boolean }
       is_admin: { Args: never; Returns: boolean }
       review_gate_enabled: { Args: never; Returns: boolean }
@@ -1461,6 +1572,20 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      xazna_apply_payment: {
+        Args: {
+          p_amount_minor: number
+          p_invoice: string
+          p_paid_at?: string
+          p_xazna_transaction_id: string
+        }
+        Returns: {
+          outcome: string
+          pledge_id: string
+          txn_ref: string
+        }[]
+      }
+      xazna_expire_stale_invoices: { Args: never; Returns: number }
     }
     Enums: {
       account_status: "active" | "suspended" | "deleted"
@@ -1480,7 +1605,7 @@ export type Database = {
         | "kyc_update"
         | "campaign_status"
         | "announcement"
-      payment_gateway: "payme" | "click" | "bank_transfer"
+      payment_gateway: "payme" | "click" | "bank_transfer" | "xazna"
       payout_status: "ended" | "processing" | "sent" | "received"
       pledge_status:
         | "pending"
@@ -1501,6 +1626,7 @@ export type Database = {
         | "started"
         | "completed"
         | "failed"
+      xazna_invoice_status: "created" | "paid" | "cancelled" | "expired"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -1650,7 +1776,7 @@ export const Constants = {
         "campaign_status",
         "announcement",
       ],
-      payment_gateway: ["payme", "click", "bank_transfer"],
+      payment_gateway: ["payme", "click", "bank_transfer", "xazna"],
       payout_status: ["ended", "processing", "sent", "received"],
       pledge_status: [
         "pending",
@@ -1673,6 +1799,7 @@ export const Constants = {
         "completed",
         "failed",
       ],
+      xazna_invoice_status: ["created", "paid", "cancelled", "expired"],
     },
   },
 } as const
