@@ -8,7 +8,6 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { formatDate } from "@/utils/date";
 import { useCurrency } from "@/hooks/use-currency";
-import { PAYMENTS_ENABLED } from "@/constants/features";
 import type { ColumnDef } from "@/components/ui/data-table";
 import type { Transaction } from "../_types/history.types";
 
@@ -21,7 +20,7 @@ function getFundingTypeBadgeColor(): string {
 
 // Display-only translation keys for canonical data values. The underlying
 // values are data and stay as-is. Active/Cancelled are the reservation-era
-// statuses; the rest survive for the PAYMENTS_ENABLED-gated mock detail rows.
+// statuses; the payment statuses apply to real Xazna payment rows (TXN-…).
 const STATUS_KEYS: Record<string, string> = {
   Active: "active",
   Cancelled: "cancelled",
@@ -143,16 +142,14 @@ export function useTransactionColumns({
                   {t("cancel.action")}
                 </button>
               )}
-              {/* "View Details" links to the mock transaction-receipt detail
-                  page (/supporter/history/[ref]) — hidden for the no-payment
-                  launch together with the detail page itself. */}
-              {PAYMENTS_ENABLED && (
-                <Link href={`/supporter/history/${transaction.transactionId}`}>
-                  <span className="text-sm text-accent hover:underline cursor-pointer">
-                    {t("viewDetails")}
-                  </span>
-                </Link>
-              )}
+              {/* The detail page now reads real Supabase records for both
+                  reservations (RSV-…) and Xazna payments (TXN-…), so it is
+                  available regardless of the payments flag. */}
+              <Link href={`/supporter/history/${transaction.transactionId}`}>
+                <span className="text-sm text-accent hover:underline cursor-pointer">
+                  {t("viewDetails")}
+                </span>
+              </Link>
             </div>
           );
         },
