@@ -157,3 +157,37 @@ Supporters can view amounts in UZS (canonical) or an approximate USD. `hooks/use
 - **Payments are OFF by design** — the no-payment launch collects zero money; `PAYMENTS_ENABLED` (`constants/features.ts`) gates every money surface and is bundler-inlined (re-enabling = env change + redeploy). It remains the **single** flag: the Xazna integration adds no competing switch, only a provisioning condition (`isXaznaConfigured()` — are `XAZNA_MERCHANT_ID` + Basic credentials present?). Both must hold before any real money moves; with either missing the merchant API answers `-3 merchant unavailable` and no checkout URL is ever produced. With the flag off the reservation path is untouched and no `xazna_invoices` row exists, so the two systems cannot create duplicate financial records. Public copy in EN/UZ/RU promises only reservations; payment language is future-tense.
 - **Observability is env-gated** — Sentry (`instrumentation.ts` + `instrumentation-client.ts` + `sentry.{server,edge}.config.ts`, no-ops without `SENTRY_DSN`/`NEXT_PUBLIC_SENTRY_DSN`; `withSentryConfig`/source maps deliberately not wired yet) and PostHog (`components/layout/analytics-consent.tsx`, initializes only after cookie-consent accept AND `NEXT_PUBLIC_POSTHOG_KEY`). Error pages: `app/error.tsx` + `app/global-error.tsx` (hardcoded UZ+EN copy — no i18n inside error boundaries).
 - Legal pages (`terms-conditions`, `privacy-policy`, `code-of-conduct`) carry a `NOTE (launch checklist)` doc comment above the page component: final wording needs lawyer review before launch.
+
+## Reservation MVP execution program
+
+The current delivery objective is a secure reservation-based MVP. Real payment collection remains disabled until a separate payment-readiness program is approved.
+
+Before architecture, database, authorization, campaign lifecycle, reservation, payment, KYC, or launch work, read:
+
+@docs/mvp/00-mvp-objective.md
+@docs/mvp/02-mvp-scope.md
+@docs/mvp/04-security-invariants.md
+@docs/mvp/STATUS.md
+@docs/mvp/DECISIONS.md
+
+For larger work, also read:
+
+@docs/mvp/01-current-project-review.md
+@docs/mvp/03-engineering-roadmap.md
+@docs/mvp/05-testing-strategy.md
+@docs/mvp/06-launch-checklist.md
+
+### MVP execution rules
+
+- Work on one bounded pull request at a time.
+- Verify review findings against the current repository before editing.
+- PostgreSQL/RLS/RPCs are the final authorization boundary.
+- Never solve authorization only with frontend redirects.
+- Do not modify historical migrations; add corrective migrations.
+- Keep real payments and legacy pledge writes disabled for the reservation MVP.
+- Do not let browser code choose financial status, captured amounts, transaction references, or settlement state.
+- Every security-sensitive rule requires automated database coverage.
+- Do not continue into the next roadmap item after completing the requested task.
+- Do not claim a check passed unless it was executed successfully.
+- Update docs/mvp/STATUS.md after each completed PR.
+- Record architectural decisions in docs/mvp/DECISIONS.md.
