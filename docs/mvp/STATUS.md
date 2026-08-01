@@ -5,16 +5,43 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A/1B complete, PR 1C next
+- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A/1B/1C complete, PR 1D next
 - Current review date: 2026-08-01
-- Latest existing migration observed: `0030_reservation_display_snapshots.sql`
+- Latest existing migration observed: `0031_role_status_enforcement.sql`
 - Payment posture: Disabled for MVP
-- Repository state: sanitized; verification baseline green; profile and campaign visibility boundaries hardened in DEV
+- Repository state: sanitized; verification baseline green; profile, campaign visibility, role, status, and ownership boundaries hardened in DEV
 
 ## Latest completed PR
 
+- PR/branch: `codex/step-3-role-enforcement`
+- Commit: this status record ships in the verified Step 3 branch commit; use branch HEAD
+- Date: 2026-08-01
+- Summary: Completed Step 3 / PR 1C role, status, and ownership enforcement.
+  - Added canonical active-user, founder, supporter, admin, and campaign-owner
+    helpers and used them consistently in RLS and security-definer RPCs.
+  - Restricted campaign/content writes to active owning founders; reservation
+    operations to active supporters acting on their own rows; KYC submission to
+    the active founder/supporter owner; and notification writes to the active
+    recipient's `read` column only.
+  - Preserved the existing admin compatibility rule: active admins without a
+    verified factor can enroll, while admins with a verified factor require an
+    AAL2 session. Suspended admins are always denied. Campaign activation also
+    requires an active, verified founder owner.
+  - Hardened campaign image/video and avatar mutations with role/status and
+    owner-folder checks while preserving current public reads. Full object-to-
+    campaign linkage and private delivery remain the Storage roadmap task.
+  - Added a rollout preflight that aborts on legacy non-founder campaign owners
+    or non-supporter reservation owners instead of guessing a destructive
+    repair. DEV passed with zero invalid rows.
+  - Added adversarial Auth/PostgREST/Storage/MFA coverage. The final clean-stack
+    suite passes 41/41 database tests, including fresh-install testimonial ACLs.
+  - Applied only `0031` to the documented linked DEV project and regenerated
+    types; staging and production were not changed.
+
+## Previous PR — Step 2 / PR 1B campaign visibility
+
 - PR/branch: `codex/step-2-campaign-visibility`
-- Commit: current branch HEAD after final verification
+- Commit: `49f65a8`
 - Date: 2026-08-01
 - Summary: Completed Step 2 / PR 1B campaign visibility.
   - Replaced unconditional campaign/content reads with one database-enforced
@@ -105,16 +132,16 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0030_reservation_display_snapshots.sql`
-- Migration applied locally: Yes; full `0001`–`0030` reset passed with no seed
-- Migration applied DEV: Yes; linked project now reports local/remote `0001`–`0030` aligned
+- Latest migration: `0031_role_status_enforcement.sql`
+- Migration applied locally: Yes; full `0001`–`0031` reset passed with no seed
+- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0031` aligned
 - Migration applied staging: No
 - Migration applied production: No
-- Generated types current: Yes; regenerated from the linked DEV schema after `0030`
+- Generated types current: Yes; regenerated from the linked DEV schema after `0031`
 
 ## Verification
 
-All commands below were executed on branch `codex/step-2-campaign-visibility` and
+All commands below were executed on branch `codex/step-3-role-enforcement` and
 passed. Exit codes were captured explicitly, not inferred from output text.
 
 - Typecheck (`npx tsc --noEmit`): Pass (exit 0)
@@ -124,24 +151,27 @@ passed. Exit codes were captured explicitly, not inferred from output text.
 - Message check (`yarn check:messages`): Pass (1875 EN keys, uz/ru full parity)
 - Unit tests (`yarn test`): Pass — 9 files, 117 tests, including projection
   error handling and bounded lookup batching
-- Database tests (`yarn test:db`): Pass — 2 files, 26 tests. The runner reset
-  the full `0001`–`0030` chain and stopped the disposable stack afterward.
-  Before `0029`, all 6 initial campaign tests failed by exposing private rows,
-  every child, nested detail content, aggregate IDs, and a Telegram sentinel.
-  The corrected suite covers all lifecycle states and required identities.
-- Linked DEV verification: Pass — 7 visible campaigns and 7 aggregate rows;
-  zero non-public lifecycle states or aggregate mismatches; all 6 existing
-  reservation rows have complete snapshots and belong to active campaigns;
-  anonymous Telegram-column, reservation-display, and reservation-table reads
-  are denied with PostgreSQL code `42501`.
-- Linked DEV schema lint (`npx supabase db lint --linked --schema public`):
+- Database tests (`yarn test:db`): Pass — 3 files, 41 tests. The runner reset
+  the full `0001`–`0031` chain and stopped the disposable stack afterward.
+  Before the fix, 7 of the then-40 adversarial tests failed through missing
+  helper functions or reachable role/status/ownership bypasses. The final suite
+  covers founders, supporters, non-owners, suspended users, forged admins,
+  Storage, KYC, notifications, testimonial ACLs, and real TOTP AAL1/AAL2 flows.
+- Linked DEV preflight: Pass — 7 campaigns and 6 reservations; zero campaigns
+  owned by a non-founder and zero reservations owned by a non-supporter. The
+  dry run listed only `0031` before deployment.
+- Linked DEV verification: Pass — founder/supporter helper matrices, own- and
+  cross-campaign ownership, ordinary-user admin denial, anonymous helper denial,
+  and public testimonial reads all match the intended boundary.
+- Linked DEV schema lint (`supabase db lint --linked --schema public`):
   Pass — no schema errors found
 - Build (`yarn build`): Pass — 39 static pages generated; landing,
   `/campaigns/[id]`, and `/sitemap.xml` confirmed dynamic
 - E2E (`yarn test:e2e`): Pass — 10/10 Playwright smoke specs
-- Independent read-only review: Pass — database/test, compatibility, and fresh
-  security reviews found no remaining actionable issue after snapshot,
-  concurrency-lock, explicit reservation-ACL, and confirmation-identity fixes.
+- Independent read-only review: Pass — SQL/security, application compatibility,
+  and adversarial-test reviews found no P0/P1 issue or reachable write bypass
+  within the Step 3 role/status/ownership scope.
+  Their fresh-stack testimonial grant finding was corrected and regression-tested.
 - Secret scan: Not run locally; gitleaks is not installed. CI must rerun the
   working-tree and history scans on the eventual pull request.
 - Branch protection: Not configurable — see Blockers.
@@ -169,7 +199,6 @@ Three of its claims did not hold and should not be carried forward:
 
 Still open (Phase 1+):
 
-- incomplete founder/supporter database role enforcement;
 - legacy pledge writes and RPCs can create false financial data;
 - deadlines not enforced consistently in write paths;
 - core campaign terms editable after activation;
@@ -177,6 +206,10 @@ Still open (Phase 1+):
 
 Closed by this PR:
 
+- ~~incomplete founder/supporter database role enforcement~~ —
+  `0031_role_status_enforcement.sql` standardizes active role helpers and closes
+  campaign, child, reservation, KYC, notification, admin, and active Storage
+  mutation boundaries with ownership checks;
 - ~~public access to unpublished campaigns and child records~~ —
   `0029_campaign_visibility.sql` enforces public lifecycle states, owner/admin
   exceptions, inherited child/aggregate visibility, and private tier fields;
@@ -207,29 +240,38 @@ Closed by this PR:
   detect the flag being flipped on. Authenticated-session coverage needs DB
   fixtures (PR 1D / Phase 7). The database-level proof (revoked grants, dropped
   pledge insert policy) is PR 1D.
-- Deployed profile migrations and every `profiles` query/public projection
-  dependency are now audited and recorded by PR 1A. Storage buckets in active
-  flows and runbook freshness remain later roadmap work.
+- Deployed profile, campaign-visibility, and role/status/ownership migrations
+  and their consumers are now audited through PR 1C. Finance shutdown, complete
+  Storage linkage/delivery hardening, and lifecycle invariants remain later work.
 
 ## Decisions added
 
-ADR-009 records the campaign lifecycle matrix, suspended-owner read-only
-behavior, child/aggregate inheritance, relationship-scoped tier and immutable
-reservation display projections, immediate takedown rendering, and the
-remaining Storage boundary.
+ADR-010 records canonical active-role helpers, founder-owned campaign writes,
+supporter-owned reservation writes, KYC/admin/AAL2 rules, notification and
+Storage mutation boundaries, and the rollout preflight posture.
 
 ## Known limitations
 
 - **Deployment is DEV-only.** Staging and production still require the reviewed
-  `0027`–`0030` migration chain before these privacy boundaries are live there.
+  `0027`–`0031` migration chain before these boundaries are live there.
 - **Historical backfill uses the best values available at rollout time.** DEV's
   6 existing reservations all belong to active campaigns, so no private edited
   label was frozen there. Before staging/production rollout, audit any existing
   reservation attached to a cancelled or previously edited campaign; original
   terms that were never stored cannot be reconstructed by `0030`.
 - **Known public Storage URLs remain directly fetchable.** Database RLS now
-  prevents discovering draft/cancelled media URLs through campaign rows, but
-  the public buckets require the dedicated storage-hardening roadmap task.
+  prevents discovering draft/cancelled media URLs through campaign rows and
+  `0031` restricts mutations by role/status/owner folder, but the public buckets
+  still require object-to-campaign linkage and private-delivery hardening.
+- **Legacy finance remains reachable until Step 4.** Pledge/RPC/payment grants,
+  status manipulation, and aggregate inflation are intentionally handled by
+  `05-disable-legacy-finance.md`; Step 3 did not broaden those paths.
+- **KYC metadata does not prove the Storage object exists.** Submission still
+  requires a metadata row, but object-existence/provider lifecycle hardening is
+  a later KYC/operations concern.
+- **Campaign lifecycle and economic-term edits are not solved here.** Direct
+  post-submission mutation, transactional create/update, deadline, and complete
+  reservation term snapshots remain their dedicated roadmap steps.
 - **Immediate takedowns trade cache efficiency for freshness.** Landing,
   campaign detail, and sitemap routes render dynamically until an audited
   on-demand invalidation design replaces that posture.
@@ -244,17 +286,17 @@ remaining Storage boundary.
 
 ## Current task
 
-None — Step 2 / PR 1B campaign visibility is implemented and verified. Step 3
-must start only when explicitly requested.
+None — Step 3 / PR 1C role, status, and ownership enforcement is implemented,
+deployed to DEV, and verified. Step 4 must start only when explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/04-role-enforcement.md
+docs/mvp/prompts/05-disable-legacy-finance.md
 ```
 
-PR 1C — role and ownership enforcement: standardize database helpers and prove
-founder, supporter, suspended-account, ownership, and admin/AAL2 write rules.
+PR 1D — disable legacy finance: make the reservation MVP incapable of creating
+unverified pledge/transaction data or initiating a live payment flow.
 
 ## Blockers
 
@@ -286,11 +328,10 @@ required checks") stays unchecked.
 Two unlock paths:
 
 - **GitHub Pro** (~$4/user/month) — keeps the repository private.
-- **Make the repository public** — free, but not before Phase 1. The review in
-  `01-current-project-review.md` still documents live, unfixed campaign
-  authorization holes (anonymous reads of draft and submitted campaigns and
-  their child records). Publishing the repository today publishes the exact
-  queries needed to exploit that remaining boundary.
+- **Make the repository public** — free, but not before Phase 1. Profile,
+  campaign-visibility, and role/ownership holes are now closed, but the review
+  still documents live finance and lifecycle write paths that later Phase 1
+  tasks must remove before repository visibility is reconsidered.
 
 Recommended: Pro now, or accept advisory-only CI until Phase 1 closes the
 authorization holes and then reconsider going public.

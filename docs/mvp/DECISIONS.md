@@ -62,7 +62,8 @@ This validates campaign supply and supporter demand without exposing users or th
 
 ### Verification
 
-Adversarial tests prove that direct pledge insertion, legacy pledge RPC execution, and payment initiation are unavailable.
+Pending PR 1D / Step 4. Required adversarial tests must prove that direct pledge
+insertion, legacy pledge RPC execution, and payment initiation are unavailable.
 
 ---
 
@@ -162,7 +163,8 @@ Timestamp conversion logic must not be duplicated in clients. Existing deadline 
 
 ### Verification
 
-Boundary tests cover the start and end of the selected local date.
+Pending the deadline/lifecycle roadmap task. Boundary tests must cover the start
+and end of the selected local date.
 
 ---
 
@@ -186,7 +188,8 @@ Frontend services submit validated payloads and handle explicit validation/confl
 
 ### Verification
 
-Tests intentionally fail child inserts and prove full rollback.
+Pending the transactional campaign create/update roadmap tasks. Tests must
+intentionally fail child inserts and prove full rollback.
 
 ---
 
@@ -210,7 +213,9 @@ Minor content edits may be separately allowed and audited. Reservation records p
 
 ### Verification
 
-Database tests reject direct material-field updates in submitted/active states.
+Pending the lifecycle and reservation-hardening roadmap tasks. Database tests
+must reject direct material-field updates in submitted/active states and prove
+the required reservation-term snapshots.
 
 ---
 
@@ -314,3 +319,68 @@ reservation-owner display projection, including later private edits,
 cancellation, re-reservation, source-tier deletion, and campaign-delete
 rejection. Read-only linked-DEV assertions verify the public state set and
 anonymous denials.
+
+---
+
+## ADR-010 — Protected writes require active role and ownership at the database boundary
+
+- Status: Accepted
+- Date: 2026-08-01
+- Owners: Product, Operations, and Engineering
+
+### Context
+
+Several write policies treated any authenticated active account as eligible or
+checked only row ownership. A supporter could therefore self-own campaign data,
+a founder could enter supporter reservation paths, and suspension/admin-factor
+rules varied by table or RPC. Client role checks could not close direct Data API
+or RPC access.
+
+### Decision
+
+- `is_active_user()` means a profile whose status is `active`.
+  `is_founder()` and `is_supporter()` include that status requirement;
+  `owns_campaign(id)` answers only the ownership relation and is combined with
+  the appropriate role helper at mutation boundaries.
+- Campaigns, reward tiers, updates, milestones, team members, and campaign media
+  fields may be mutated only by the active founder who owns the parent campaign.
+- Reservation creation/cancellation is available only to an active supporter
+  acting on their own reservation. Founders and admins cannot use that path.
+- KYC document metadata, private object uploads, and submission are available to
+  the active founder/supporter owner. Manual review stays behind the admin RPC.
+- `is_admin()` requires an active admin. If the account has a verified MFA
+  factor, the current JWT must be AAL2; an admin with no verified factor remains
+  eligible for first-login enrollment compatibility. Suspension always denies.
+  Activating a campaign additionally requires an active founder owner whose
+  identity is verified.
+- A notification recipient may change only `read`, and only while active.
+- Campaign image/video object mutations require an active founder and their own
+  UID folder. Avatar mutations require an active user and their own UID folder.
+  Existing public reads remain until the dedicated Storage delivery redesign.
+- Signup metadata is role-whitelisted, and self-service profile updates cannot
+  change role, status, or identity verification. `service_role` remains the
+  explicit trusted operations boundary.
+- Rollout aborts if existing campaigns have a non-founder owner or reservations
+  have a non-supporter owner. The migration does not guess how to rewrite
+  security-relevant legacy ownership.
+- Published testimonials remain anonymously readable; curation is available
+  only to an authorized admin, with service-role access for trusted operations.
+
+### Consequences
+
+Role and suspension checks are enforced even when callers bypass the UI. Storage
+authorization in this step governs mutation identity, not known public URLs or
+object-to-campaign linkage. Legacy pledge/payment paths, campaign lifecycle and
+economic-term immutability, transactional campaign writes, and complete
+reservation snapshots remain separate roadmap tasks.
+
+### Verification
+
+A clean local `0001`–`0031` reset runs Auth/PostgREST/Storage tests across active
+and suspended founders/supporters, non-owners, forged and valid admins, public
+testimonial readers, KYC, notifications, and real TOTP AAL1/AAL2 sessions.
+Read-only DEV checks verify the role matrix, ownership and cross-owner results,
+ordinary-user admin denial, anonymous helper denial, rollout data preflight, and
+linked schema lint. Independent SQL, compatibility, and test reviews found no
+remaining reachable write bypass within the Step 3 role/status/ownership scope;
+legacy finance was explicitly excluded and remains Step 4 work.

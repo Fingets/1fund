@@ -27,13 +27,33 @@ in-country for production.
 
 ## 2. Migration + deploy order
 
-1. `npx supabase db push` against the **target** project (CLI link / connection
-   string decides the target — verify it first).
-2. `npm run gen:types` if the migration changed the schema or RPCs; commit
+1. Verify the exact target project/host and confirm a current backup exists.
+2. Before applying `0031` to staging/production, run a read-only ownership audit:
+
+   ```sql
+   select count(*)
+   from public.campaigns c
+   join public.profiles p on p.id = c.owner_id
+   where p.role <> 'founder';
+
+   select count(*)
+   from public.campaign_reservations r
+   join public.profiles p on p.id = r.supporter_id
+   where p.role <> 'supporter';
+   ```
+
+   Both counts must be zero. A non-zero result requires an operator-reviewed
+   ownership correction and audit trail; never delete rows or change a profile
+   role merely to make the migration pass. `0031` locks and repeats this check,
+   then aborts safely if invalid ownership still exists.
+
+3. `npx supabase db push` against the **target** project (CLI link / connection
+   string decides the target — verify it again before confirming).
+4. `npm run gen:types` if the migration changed the schema or RPCs; commit
    `types/database.types.ts`.
-3. `npm run build` locally (plus `npm run lint`, `npm run check:messages`).
-4. Deploy to Vercel (merge to `main` auto-deploys production).
-5. Env-var changes on Vercel require a **redeploy** to take effect.
+5. `npm run build` locally (plus `npm run lint`, `npm run check:messages`).
+6. Deploy to Vercel (merge to `main` auto-deploys production).
+7. Env-var changes on Vercel require a **redeploy** to take effect.
 
 Order matters: push migrations **before** deploying code that depends on them
 (old code + new schema is safe; new code + old schema is not).
@@ -61,9 +81,10 @@ Dashboard settings — not in-repo, must be set per project:
 
 - **Nightly `pg_dump`** of the production database, shipped to separate
   storage (not on the DB host). Retention: 7 daily, 4 weekly, 12 monthly.
-- **Nightly storage sync** of the buckets (`campaign-videos`, `kyc-documents`)
-  to the same backup store. `kyc-documents` holds identity documents — the
-  backup store must be private and access-logged.
+- **Nightly storage sync** of the buckets (`campaign-videos`,
+  `campaign-images`, `avatars`, `kyc-documents`) to the same backup store.
+  `kyc-documents` holds identity documents — the backup store must be private
+  and access-logged.
 - **Restore drill (quarterly, on staging):** restore the latest `pg_dump` into
   the staging project, sync a bucket sample, then verify: login works, a
   campaign page renders, admin KYC queue lists documents. A backup that has
@@ -123,11 +144,15 @@ controlled by `NEXT_PUBLIC_ADMIN_MFA_REQUIRED`.
    the user's factors, or the service-role API
    (`supabase.auth.admin.mfa.deleteFactor({ id, userId })`). Never flip the
    env flag off globally to unblock a single admin.
-5. **Scope note:** the gate is client-side UX like the shell role check; the
-   DB backstop remains `is_admin()` RLS on the anon key. A future hardening
-   can additionally require `aal2` inside RLS/RPCs
-   (`auth.jwt()->>'aal' = 'aal2'`) for admin reads and the `admin_*`
-   functions.
+5. **Database backstop:** `is_admin()` now requires an active admin profile. If
+   that account has any verified MFA factor, the current JWT must be `aal2` for
+   admin RLS and `admin_*` RPCs; an AAL1 session is denied. An admin with no
+   verified factor remains database-eligible so first-login enrollment can
+   work, which is why `NEXT_PUBLIC_ADMIN_MFA_REQUIRED=true` and the shell gate
+   are still mandatory in staging/production. Suspension denies every session,
+   including AAL2. Deleting a lost factor temporarily returns the account to
+   the no-factor state, so require immediate re-enrollment and do not disable
+   MFA globally.
 
 ## 8. Observability (Sentry + PostHog)
 

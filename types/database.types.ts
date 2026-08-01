@@ -1579,6 +1579,9 @@ export type Database = {
       }
       is_active_user: { Args: never; Returns: boolean }
       is_admin: { Args: never; Returns: boolean }
+      is_founder: { Args: never; Returns: boolean }
+      is_supporter: { Args: never; Returns: boolean }
+      owns_campaign: { Args: { p_campaign_id: string }; Returns: boolean }
       public_profile_rows: {
         Args: never
         Returns: {

@@ -10,6 +10,11 @@ Read and follow:
 
 Verify all assumptions against the current repository. Do not trust the static review blindly.
 
+Starting baseline: `0031_role_status_enforcement.sql` is deployed to DEV,
+generated types are current, and the database suite passes 3 files / 41 tests.
+Preserve those role/status/ownership controls. Full Storage delivery and campaign
+lifecycle hardening remain separate tasks.
+
 # Task
 
 Make the reservation MVP technically incapable of creating unverified financial records or initiating live payment flows.
