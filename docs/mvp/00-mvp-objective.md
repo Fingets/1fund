@@ -116,16 +116,16 @@ The MVP does not attempt to provide:
 
 Use these terms consistently:
 
-| Preferred term | Meaning |
-|---|---|
-| Reservation | A supporter's expression of intended funding interest |
-| Intended amount | Amount a supporter may contribute later |
-| Reserved interest | Aggregate of active reservation amounts |
-| Active campaign | Administratively approved and currently open campaign |
-| Submitted campaign | Campaign awaiting moderation |
-| Draft campaign | Founder-editable, unpublished campaign |
-| Cancelled reservation | Historical reservation withdrawn by its owner |
-| Collected funds | Not available in the MVP |
+| Preferred term        | Meaning                                               |
+| --------------------- | ----------------------------------------------------- |
+| Reservation           | A supporter's expression of intended funding interest |
+| Intended amount       | Amount a supporter may contribute later               |
+| Reserved interest     | Aggregate of active reservation amounts               |
+| Active campaign       | Administratively approved and currently open campaign |
+| Submitted campaign    | Campaign awaiting moderation                          |
+| Draft campaign        | Founder-editable, unpublished campaign                |
+| Cancelled reservation | Historical reservation withdrawn by its owner         |
+| Collected funds       | Not available in the MVP                              |
 
 Avoid these terms for reservation data:
 
