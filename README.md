@@ -106,8 +106,12 @@ before that file existed, reset your local override once:
 
 ```bash
 git config core.autocrlf false
-git rm --cached -r -q . && git reset --hard   # rewrites the worktree as LF
+git add --renormalize .   # re-stages every text file under the LF policy
 ```
+
+`--renormalize` rewrites line endings through the index without touching your
+uncommitted content. Do **not** use the `git rm --cached -r . && git reset --hard`
+recipe found in older notes — `reset --hard` silently discards work in progress.
 
 `npm run format:check` runs in CI and will fail on CRLF.
 

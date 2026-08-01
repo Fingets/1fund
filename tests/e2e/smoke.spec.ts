@@ -117,11 +117,14 @@ test("sitemap.xml responds with XML", async ({ request }) => {
 test("admin pledges surface is unreachable while payments are off", async ({
   page,
 }) => {
-  // Two layers hide this legacy money surface: proxy.ts redirects any
-  // unauthenticated /admin/* request to /login, and the page itself calls
-  // notFound() while PAYMENTS_ENABLED is false. A fresh (unauthenticated)
-  // context hits the first layer, so what we can observe deterministically
-  // in both environments is the redirect — the pledges UI is never served.
+  // NOT PAY-001 EVIDENCE. Two layers hide this legacy money surface: proxy.ts
+  // redirects any unauthenticated /admin/* request to /login, and the page
+  // itself calls notFound() while PAYMENTS_ENABLED is false. A fresh
+  // (unauthenticated) context only ever reaches the first layer, so this spec
+  // passes identically with the payments flag ON — it proves the auth gate,
+  // not the payments gate. Isolating the notFound() branch needs an
+  // authenticated admin session; that belongs with the DB fixtures in
+  // PR 1D / Phase 7. Kept because the redirect itself is worth asserting.
   const response = await page.goto("/admin/pledges");
   expect(response?.status()).toBe(200); // final response after the redirect
   expect(new URL(page.url()).pathname).toBe("/login");
@@ -131,11 +134,17 @@ test("admin pledges surface is unreachable while payments are off", async ({
 test("xazna merchant API refuses to act while payments are off", async ({
   request,
 }) => {
-  // The bank-facing endpoint must never process a callback in a deployment
-  // that has payments disabled (or no Xazna credentials): it answers with the
+  // PAY-007 evidence (the "unconfigured endpoint fails safely" half). The
+  // bank-facing endpoint must never process a callback in a deployment that
+  // has payments disabled (or no Xazna credentials): it answers with the
   // documented "merchant temporarily unavailable" code (-3) and touches no
   // payment state. Unauthenticated on purpose — the gate is checked before
   // credentials, so no valid Basic header is needed to observe it.
+  //
+  // This is the only spec here that isolates a payment gate, because the
+  // route short-circuits before auth. With XAZNA_* credentials absent (CI) it
+  // exercises the `!cfg.ok` branch; the `!PAYMENTS_ON()` branch is the same
+  // early return.
   const response = await request.post("/api/payments/xazna", {
     data: {
       jsonrpc: "2.0",
@@ -158,9 +167,14 @@ test("xazna merchant API refuses to act while payments are off", async ({
 test("xazna checkout route is not reachable while payments are off", async ({
   page,
 }) => {
+  // NOT PAY-001 EVIDENCE — same limitation as the /admin/pledges spec above.
   // The review page redirects back to the campaign when PAYMENTS_ENABLED is
-  // false; unauthenticated that redirect chain ends at /login, which is what
-  // is deterministic in both environments.
-  await page.goto("/supporter/projects/any-campaign/checkout?amount=1000");
+  // false, but proxy.ts gates /supporter/* first, so an unauthenticated request
+  // lands on /login with the flag either way. Distinguishing the two needs a
+  // supporter session (PR 1D / Phase 7).
+  const response = await page.goto(
+    "/supporter/projects/any-campaign/checkout?amount=1000",
+  );
+  expect(response?.status()).toBe(200);
   expect(new URL(page.url()).pathname).not.toContain("/checkout");
 });

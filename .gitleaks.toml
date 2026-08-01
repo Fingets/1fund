@@ -15,22 +15,18 @@ title = "1Fund secret scan"
 [extend]
 useDefault = true
 
-[allowlist]
-description = "Verified false positives"
-
+# Unauthored content: generated build output and vendored dependencies. Never
+# committed (all are gitignored), regenerable, and not written here. Without
+# these a local `gitleaks dir` run drowns in Next.js preview-mode signing keys
+# and source-map noise. In CI these match nothing — a fresh checkout has no
+# node_modules or .next — so this entry costs nothing there.
+#
+# Deliberately absent: `.env`, `.env.local`, `.env.example`, and yarn.lock. CI
+# scans a fresh checkout, so anything matching those paths is by definition a
+# TRACKED file — exactly the leak this gate exists to catch.
+[[allowlists]]
+description = "Generated and vendored output (never authored, never committed)"
 paths = [
-  # Placeholder-only env contract (`your-service-role-key`, etc.). Verified by
-  # inspection; it is the committed documentation of variable NAMES.
-  '''^\.env\.example$''',
-
-  # Generated build output and vendored dependencies. Never committed (all are
-  # gitignored), regenerable, and not authored here. Without these a local
-  # `gitleaks dir` run drowns in Next.js preview-mode signing keys and
-  # source-map noise.
-  #
-  # Deliberately absent from this list: `.env`, `.env.local`, and yarn.lock.
-  # A CI run scans a fresh checkout, so anything matching those paths is by
-  # definition a TRACKED file — exactly the leak this gate must catch.
   '''^\.next/''',
   '''^node_modules/''',
   '''^dist/''',
@@ -39,12 +35,34 @@ paths = [
   '''^playwright-report/''',
 ]
 
-regexes = [
-  # Public Supabase project ref for the DEV project. This is the project's
-  # public subdomain (it forms NEXT_PUBLIC_SUPABASE_URL), not a credential.
-  # It appears in docs/PRODUCTION-RUNBOOK.md and, critically, in
-  # scripts/seed.mjs as the dev-only allowlist that stops the destructive
-  # seed from ever running against a non-dev project. Removing it would
-  # disable that guard.
-  '''jgyxwxdazihmmlgvjhxh''',
+# The DEV Supabase project ref. A public subdomain (it forms
+# NEXT_PUBLIC_SUPABASE_URL), not a credential, and it must stay in the tree:
+# scripts/seed.mjs uses it as the dev-only allowlist that stops the destructive
+# seed from ever running against a non-dev project.
+#
+# `condition = "AND"` is load-bearing. As a bare global `regexes` entry this
+# would match the SECRET of *any* finding anywhere, silently suppressing a real
+# credential that happens to embed the ref — a Supabase pooler URI is exactly
+# that shape:
+#   postgresql://postgres.<ref>:<REAL PASSWORD>@…pooler.supabase.com:6543/…
+# Requiring the path to match too keeps that URI a finding everywhere.
+[[allowlists]]
+description = "Known-public DEV project ref, only where it legitimately lives"
+condition = "AND"
+paths = [
+  '''^docs/PRODUCTION-RUNBOOK\.md$''',
+  '''^scripts/seed\.mjs$''',
+  '''^\.gitleaks\.toml$''',
 ]
+regexes = ['''jgyxwxdazihmmlgvjhxh''']
+
+# `.env.example` is the committed documentation of variable NAMES, so every
+# value in it has the shape `your-<thing>`. Allowlisted by VALUE, not by path:
+# a blanket `^\.env\.example$` path entry would mean a real key pasted into
+# that file ships unscanned forever. This keeps the file scanned and silences
+# only the documented fakes.
+[[allowlists]]
+description = ".env.example placeholder values"
+condition = "AND"
+paths = ['''^\.env\.example$''']
+regexes = ['''your-(anon-key|service-role-key|db-password|project-ref)''']

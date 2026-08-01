@@ -23,6 +23,40 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   (verified `git archive` export) and gitleaks secret scanning over tree and
   full history; added `format:check` to CI.
 
+### Post-merge corrections (independent review of PR #14, 2026-08-01)
+
+An adversarial read-only review of the merged PR found the engineering sound but
+the **evidence record overstated**. Applied on top, no behaviour change:
+
+- **Blocking:** three smoke specs were recorded as PAY-001/PAY-007 evidence.
+  Rebuilding with `NEXT_PUBLIC_PAYMENTS_ENABLED=true` and re-running gives
+  10/10 pass, so **none of them is PAY-001 evidence** — the two page specs only
+  observe the `/login` auth redirect, and the Xazna spec rides the `!cfg.ok`
+  arm because credentials are absent. Corrected the Verification and
+  orientation-answer claims below and added the caveat inline in
+  `tests/e2e/smoke.spec.ts`. The Xazna spec remains valid PAY-007 evidence.
+- `.gitleaks.toml`: the DEV project-ref entry was a **global** value allowlist,
+  which matches the secret of any finding anywhere — a Supabase pooler URI
+  (`postgresql://postgres.<ref>:<password>@…`) embeds that ref and would have
+  been silently suppressed. Re-scoped to `[[allowlists]]` with
+  `condition = "AND"` + the three paths that legitimately carry it. The blanket
+  `^\.env\.example$` path allowlist is likewise now a placeholder-value regex,
+  so a real key pasted into that file is still caught.
+- `README.md`: replaced the documented `git rm --cached -r . && git reset --hard`
+  renormalize recipe with `git add --renormalize .` — the old one silently
+  discards uncommitted work.
+- `docs/mvp/HOW-TO-USE-CLAUDE-CODE.md`: the new `format:check` gate had prettier
+  reformat a ` ```md ` fence, indenting `Transaction:` into the preceding list
+  item. Fence changed to ` ```text `.
+
+Still open as follow-ups (not done here): `npm run archive` does not run in CI,
+so its denylist assertion only fires manually; no dependency/vulnerability scan
+exists (`05-testing-strategy.md` §5, Phase 7); the runbook does not document that
+a secret landing in history makes `gitleaks git` fail on every future PR
+(remediation is rotate + fingerprint, never disabling the job); and `ci`,
+`secret-scan`, `e2e-smoke` are three independent jobs that must all be marked
+required on `main`.
+
 ## Database state
 
 - Latest migration: `0027_view_security_invoker.sql` (unchanged — this PR adds no SQL)
@@ -41,8 +75,24 @@ All commands below were executed on this branch and passed.
 - Unit tests (`npm test`): Pass — 8 files, 113 tests. **Was exiting 1 ("No test files found") before this PR.**
 - Database tests: Not run — none exist yet (Phase 1/7 scope)
 - Build (`npm run build`): Pass
-- E2E (`npm run test:e2e`): Pass — 10/10 Playwright smoke specs, including the three payments-off gating specs (PAY-001 / PAY-007 evidence)
-- Secret scan (gitleaks 8.28.0, tree + all 118 commits of history): Pass — 0 findings in tracked content
+- E2E (`npm run test:e2e`): Pass — 10/10 Playwright smoke specs. **Evidence
+  caveat, measured not assumed:** rebuilding with `NEXT_PUBLIC_PAYMENTS_ENABLED=true`
+  and re-running gives **10/10 pass again**. None of the three "payments-off"
+  specs can fail when the flag is on, so **none of them is PAY-001 evidence**:
+  - `/admin/pledges` and supporter-checkout assert the unauthenticated auth
+    redirect only — `utils/supabase/middleware.ts` bounces both paths to `/login`
+    whichever way the flag is set, before the page's `notFound()`/`redirect()`
+    is ever reached.
+  - the Xazna spec passes with the flag on because `XAZNA_*` credentials are
+    absent, so it exercises the `!cfg.ok` arm of the same early return. It is
+    genuine **PAY-007** "unconfigured endpoint fails safely" evidence, but it
+    does not isolate the flag either.
+
+  Isolating the flag needs authenticated fixtures (PR 1D / Phase 7).
+
+- Secret scan (gitleaks 8.28.0, tree + full history — 118 commits across all
+  refs, which is gitleaks' own count, not `git rev-list --count HEAD`): Pass —
+  0 findings in tracked content
 - Archive (`npm run archive`): Pass — manifest verified against the sensitive-path denylist
 
 ## Corrections to `01-current-project-review.md`
@@ -90,10 +140,17 @@ Closed by this PR:
 - **Is `yarn.lock` authoritative?** Yes. It is the only tracked lockfile
   (`yarn lockfile v1`, Yarn Classic). Now pinned via `packageManager` and
   protected by gitignoring competing lockfiles.
-- **Is any payment route reachable when `PAYMENTS_ENABLED` is false?** No — three
-  restored smoke specs assert `/admin/pledges`, the Xazna merchant API, and the
-  supporter checkout route all refuse. (UI/route level only; the database-level
-  proof is PR 1D.)
+- **Is any payment route reachable when `PAYMENTS_ENABLED` is false?** **Not proven
+  by the current suite.** Route-level gating is _implemented_ —
+  `app/admin/pledges/page.tsx` calls `notFound()`,
+  `app/supporter/projects/[id]/checkout/page.tsx` calls `redirect()` before any
+  other work, and `app/api/payments/xazna/route.ts` returns 503/`-3` before auth,
+  body parsing, or any `createAdminClient()` call. But only the Xazna endpoint has
+  a test that comes close, and only for the _unconfigured_ case. Measured: with
+  the flag rebuilt to `true`, all 10 smoke specs still pass — no current test can
+  detect the flag being flipped on. Authenticated-session coverage needs DB
+  fixtures (PR 1D / Phase 7). The database-level proof (revoked grants, dropped
+  pledge insert policy) is PR 1D.
 - Remaining questions (deployed migrations, `profiles` query dependencies,
   public view dependencies, storage buckets in active flows, runbook freshness)
   are Phase 1 scope and are **not** answered by this PR.
