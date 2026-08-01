@@ -1,0 +1,60 @@
+# Dependency update automation.
+#
+# Deliberately NOT a blocking CI gate. A `yarn audit` step that fails the build
+# turns any new upstream advisory — including transitive ones with no fix
+# available — into an overnight block on unrelated pull requests, and the
+# predictable response is to disable the gate. Dependabot instead opens a PR
+# that runs the normal CI suite, so an update is reviewed and verified rather
+# than merely announced.
+#
+# docs/mvp/03-engineering-roadmap.md assigns the *blocking* dependency scan to
+# Phase 7 (testing and CI completion), together with the launch-checklist §12
+# item "Dependency scan has no unaccepted critical issue". This file is the
+# Phase 0 half: keep the surface small and visible now, gate it later.
+#
+# Dependabot alerts (the vulnerability feed itself) are a repository setting,
+# not a file — enable "Dependabot alerts" and "Dependabot security updates"
+# under Settings → Code security. They are free on private repositories.
+
+version: 2
+updates:
+  # Application dependencies. yarn.lock (Yarn Classic 1.x) is the authoritative
+  # lockfile — Dependabot detects it from package.json's `packageManager` pin
+  # and will not introduce a competing package-lock.json.
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: Asia/Tashkent
+    open-pull-requests-limit: 5
+    groups:
+      # One PR per risk class instead of a dozen. Patch/minor bumps across dev
+      # tooling are reviewed together; anything major stays a separate PR.
+      dev-dependencies:
+        dependency-type: development
+        update-types: [minor, patch]
+      production-minor-patch:
+        dependency-type: production
+        update-types: [minor, patch]
+    ignore:
+      # Framework majors are migrations, not dependency bumps: Next.js majors
+      # have moved middleware to proxy.ts and reshaped caching in this project's
+      # lifetime. React must move in lockstep with next + eslint-config-next.
+      # Take these deliberately, with the upgrade guide open.
+      - dependency-name: next
+        update-types: [version-update:semver-major]
+      - dependency-name: react
+        update-types: [version-update:semver-major]
+      - dependency-name: react-dom
+        update-types: [version-update:semver-major]
+
+  # The CI workflow pins actions by major tag (actions/checkout@v4) and the
+  # gitleaks release binary by exact version. Both need a maintainer to move
+  # them; without this block they silently rot.
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3

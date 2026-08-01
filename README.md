@@ -115,6 +115,21 @@ recipe found in older notes — `reset --hard` silently discards work in progres
 
 `npm run format:check` runs in CI and will fail on CRLF.
 
+**If `format:check` fails locally but CI is green**, the file is LF in the index
+and CRLF only in your working tree — an editor or generator wrote CRLF directly,
+bypassing git. `git diff` shows nothing (git normalizes on read), so the drift is
+invisible until Prettier trips over it. Confirm and repair:
+
+```bash
+git ls-files --eol | grep w/crlf   # lists the drifted files
+npm run format                     # Prettier writes LF (its endOfLine default)
+```
+
+This is the working-tree counterpart to `--renormalize` above, which only fixes
+the index. Repairing a file that was already LF in the index produces **no git
+diff** — expect `git status` to briefly report it as modified anyway, which is a
+stale stat cache that `git add <file>` clears.
+
 ### Distributing source
 
 Never hand-zip the project folder — that is how `.env.local`, `.git/`,

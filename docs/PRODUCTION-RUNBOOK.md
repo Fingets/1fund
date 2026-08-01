@@ -152,3 +152,116 @@ Both are env-gated no-ops until keys are set; no code change needed to enable.
   interest on a campaign, confirm the funnel event arrives.
 - Accounts for both go under khusniddin.akhmadjanov@gmail.com (same as all
   infra accounts).
+
+## 9. Credential exposure and rotation
+
+### 9.1 Standing rotation list
+
+Rotate in this order — highest blast radius first. Every one of these lives
+only in `.env.local` (gitignored) and in the Vercel project env; none has ever
+been committed (verified: `git log --diff-filter=A` finds no `.env*` other than
+`.env.example`, and gitleaks scans the full history on every CI run).
+
+| Secret                      | Where to rotate                                  | Blast radius if leaked                      |
+| --------------------------- | ------------------------------------------------ | ------------------------------------------- |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase dashboard → Settings → API → rotate     | **Total.** Bypasses every RLS policy.       |
+| `SUPABASE_DB_PASSWORD`      | Supabase dashboard → Settings → Database         | Direct Postgres superuser-equivalent access |
+| `XAZNA_API_PASSWORD`        | AK Xalq bank / Xazna merchant contact            | Forged payment callbacks (dormant today)    |
+| `RESEND_API_KEY`            | Resend dashboard → API Keys                      | Outbound mail sent as 1fund                 |
+| `SENTRY_DSN`                | Sentry → project settings → Client Keys          | Log spam / noise injection only             |
+| `NEXT_PUBLIC_*`             | n/a — public by design, bundled into the browser | None; not secrets                           |
+
+`NEXT_PUBLIC_SUPABASE_ANON_KEY` is the one trap in that table. It _looks_ like
+a credential and is public by design, but it can only be rotated by rotating
+the project's **JWT secret**, which invalidates every live session and every
+other issued key at once. Do not rotate it reactively — it grants nothing that
+RLS does not already gate.
+
+After any rotation: update `.env.local`, update the Vercel project env, and
+**redeploy** (Vercel reads env at build/boot, so an env change alone changes
+nothing). Then re-run:
+
+```bash
+node --env-file=.env.local scripts/verify-reservations.mjs
+```
+
+### 9.2 If a secret reaches the repository
+
+The important thing to understand before you touch anything: **`gitleaks git`
+scans the full history on every CI run, so a committed secret fails CI on every
+future pull request — permanently — even after the file is deleted.** Deleting
+the file in a follow-up commit does not clear it; the blob is still reachable
+from history.
+
+That permanent red is the pressure that makes people do the wrong thing. The
+wrong things, in descending order of how tempting they are:
+
+- deleting or `continue-on-error`-ing the `secret-scan` job;
+- adding the leaked value to `.gitleaks.toml` as a `regexes` allowlist entry
+  (a global value allowlist matches that secret _anywhere_, forever — this is
+  exactly the defect corrected in the PR #14 post-merge review);
+- rewriting history with `filter-repo`/BFG as the _first_ step.
+
+Do this instead:
+
+1. **Rotate first.** The moment a secret is pushed, treat it as public. GitHub
+   serves blobs from unreferenced commits, forks retain them, and any history
+   rewrite is a race you have already lost. Rotation is what actually fixes the
+   exposure; everything below is cleanup.
+2. **Remove the value** from the working tree and commit that.
+3. **Narrowly allowlist the historical finding** so CI goes green for the
+   now-worthless credential, without blinding the scanner. Get the exact
+   commit, path, and rule from a local run:
+
+   ```bash
+   gitleaks git . --config .gitleaks.toml --report-path leaks.json
+   ```
+
+   Then scope an allowlist to that one commit and path. `condition = "AND"`
+   is mandatory — without it each field is an independent OR, and a bare
+   `commits` or `regexes` entry suppresses matches far beyond the one leak:
+
+   ```toml
+   [[allowlists]]
+   description = "Rotated <date>: <what it was>, leaked in <short-sha>. Value is dead."
+   condition = "AND"
+   commits = ["<full 40-char sha>"]
+   paths = ['''^path/to/leaked/file$''']
+   ```
+
+   The alternative, preferable when a single leak produced many findings, is a
+   baseline instead of config edits — it matches on the full finding
+   fingerprint and needs no allowlist at all:
+
+   ```bash
+   gitleaks git . --config .gitleaks.toml --baseline-path leaks.json
+   ```
+
+   Note that gitleaks' config allowlist has **no `fingerprints` field**;
+   fingerprint matching only exists via `--baseline-path`.
+
+   Either way, record the rotation date and what was rotated. An allowlist
+   entry with no explanation becomes permanent by default.
+
+4. **Only then consider history rewriting**, and only if the repository is
+   private and you can force-push before anyone forks. It invalidates every
+   open PR and every local clone. For a private repo with a rotated secret it
+   is usually not worth it.
+5. **Record it** in `docs/mvp/STATUS.md` under Blockers until rotation is
+   confirmed done.
+
+### 9.3 Distributing source for review
+
+Never hand-zip the project folder. That is how `.env.local`, `.git/`,
+`.vercel/`, and `supabase/.temp/` reached an external reviewer once already
+(`docs/mvp/01-current-project-review.md` finding #1).
+
+```bash
+npm run archive          # -> dist/1fund-<sha>.zip
+```
+
+`scripts/archive.mjs` builds from a commit via `git archive`, so untracked and
+gitignored files are excluded structurally, and it asserts the manifest against
+a sensitive-path denylist before writing. The same assertion runs in CI
+(`secret-scan` job), so a sensitive path cannot be committed without failing
+the build.

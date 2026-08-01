@@ -5,16 +5,45 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 0 complete → Phase 1 (Authorization and database security) not started
-- Current review date: 2026-07-31
+- Current phase: Phase 0 complete (follow-ups closed) → Phase 1 (Authorization and database security) not started
+- Current review date: 2026-08-01
 - Latest existing migration observed: `0027_view_security_invoker.sql`
 - Payment posture: Disabled for MVP
 - Repository state: sanitized; verification baseline restored and green
 
 ## Latest completed PR
 
-- PR/branch: `chore/repository-security`
-- Commit: see branch tip (Phase 0 implementation + this status update)
+- PR/branch: `chore/phase-0-hygiene-followups`
+- Commit: see branch tip
+- Date: 2026-08-01
+- Summary: Closes the four follow-ups left open by PR #14. No product,
+  schema, or RLS change.
+  - **Archive denylist now runs in CI.** `node scripts/archive.mjs` was added
+    to the `secret-scan` job. gitleaks catches a secret by its _value_; the
+    archive manifest catches a sensitive _path_ (`.env*`, `.vercel/`,
+    `.claude/`, `*.pem`, `*.key`, `.temp/`, build output). A committed
+    `.vercel/project.json` passed both gitleaks scans and now fails the build.
+    Placed in `secret-scan` rather than `ci` because `archive.mjs` imports only
+    `node:*` builtins and needs no `yarn install`.
+  - **Line-ending drift had already recurred.** `npm run format:check` was
+    failing locally on `docs/MVP-ROADMAP.md` (committed in `629121a`) and the
+    untracked `docs/IPLEMENTATION-PLAN.md`. Both were `i/lf w/crlf` — LF in the
+    index, CRLF on disk — so **CI was green and `git diff` was empty**; only
+    Prettier saw it. Repaired with `npx prettier --write`, which produced
+    **zero git diff** on the tracked file. Documented in `README.md` as the
+    working-tree counterpart to `git add --renormalize`.
+  - **Credential-exposure runbook added** (`docs/PRODUCTION-RUNBOOK.md` §9):
+    standing rotation list with blast radius, the `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+    trap (rotating it means rotating the JWT secret, invalidating every live
+    session), and the secret-in-history procedure — rotate first, then
+    fingerprint-allowlist, never a global value allowlist and never disabling
+    the job.
+  - **Dependabot configured** (`.github/dependabot.yml`): weekly npm + monthly
+    github-actions updates, grouped, with framework majors ignored. Deliberately
+    non-blocking — see Known limitations.
+
+## Previous PR — `chore/repository-security` (PR #14)
+
 - Date: 2026-07-31
 - Summary: Repository and credential-hygiene baseline. Added `.gitattributes`
   (repo-owned LF policy, binary rules, `.claude/**` export-ignore); normalized
@@ -49,13 +78,26 @@ the **evidence record overstated**. Applied on top, no behaviour change:
   reformat a ` ```md ` fence, indenting `Transaction:` into the preceding list
   item. Fence changed to ` ```text `.
 
-Still open as follow-ups (not done here): `npm run archive` does not run in CI,
-so its denylist assertion only fires manually; no dependency/vulnerability scan
-exists (`05-testing-strategy.md` §5, Phase 7); the runbook does not document that
-a secret landing in history makes `gitleaks git` fail on every future PR
-(remediation is rotate + fingerprint, never disabling the job); and `ci`,
-`secret-scan`, `e2e-smoke` are three independent jobs that must all be marked
-required on `main`.
+Those four follow-ups are closed by `chore/phase-0-hygiene-followups` above,
+with one exception that turned out to be **not implementable**:
+
+- ~~`npm run archive` does not run in CI~~ — now a step in `secret-scan`.
+- ~~no dependency/vulnerability scan~~ — Dependabot added; the _blocking_ audit
+  gate stays Phase 7 per `03-engineering-roadmap.md`.
+- ~~the runbook does not document the `gitleaks git` permanent-failure trap~~ —
+  `docs/PRODUCTION-RUNBOOK.md` §9.2.
+- **`ci`, `secret-scan`, `e2e-smoke` cannot be marked required on `main`.**
+  Measured, not assumed:
+
+  ```text
+  GET /repos/:owner/:repo/branches/main/protection → 403
+  GET /repos/:owner/:repo/rulesets                 → 403
+  "Upgrade to GitHub Pro or make this repository public to enable this feature."
+  ```
+
+  The repository is **private on a free GitHub plan**, where both branch
+  protection and rulesets are paid features. This is a billing/visibility
+  decision, not an engineering task — see Blockers.
 
 ## Database state
 
@@ -66,15 +108,28 @@ required on `main`.
 
 ## Verification
 
-All commands below were executed on this branch and passed.
+All commands below were executed on branch `chore/phase-0-hygiene-followups`
+and passed. Exit codes were captured explicitly, not inferred from output text.
 
-- Typecheck (`npx tsc --noEmit`): Pass
-- Lint (`npm run lint`): Pass
-- Format check (`npm run format:check`): Pass — **was failing on 32 files before this PR**
+- Typecheck (`npx tsc --noEmit`): Pass (exit 0)
+- Lint (`npm run lint`): Pass (exit 0)
+- Format check (`npm run format:check`): Pass — **was failing on 2 files at the
+  start of this PR** (`docs/MVP-ROADMAP.md`, untracked
+  `docs/IPLEMENTATION-PLAN.md`), both CRLF-on-disk only
 - Message check (`npm run check:messages`): Pass (1875 EN keys, uz/ru full parity)
-- Unit tests (`npm test`): Pass — 8 files, 113 tests. **Was exiting 1 ("No test files found") before this PR.**
+- Unit tests (`npm test`): Pass — 8 files, 113 tests
 - Database tests: Not run — none exist yet (Phase 1/7 scope)
-- Build (`npm run build`): Pass
+- Build (`npm run build`): Pass (with the CI dummy public Supabase env)
+- Workflow YAML: Pass — `.github/workflows/ci.yml` and `.github/dependabot.yml`
+  both parse (`js-yaml`); `secret-scan` resolves to 5 steps ending in
+  `Verify archive manifest`
+- Archive step, as CI will run it (`node scripts/archive.mjs`): Pass — 661
+  entries, 0 denylist matches. Also confirms `.gitattributes` `export-ignore`
+  works: 662 files are tracked at HEAD and exactly one, `.claude/settings.json`,
+  is excluded. Had export-ignore silently matched nothing (the documented
+  gitattributes-vs-gitignore pattern trap), that file would have shipped **and**
+  tripped the `^\.claude\/` denylist — so this run is positive evidence for both
+  mechanisms at once.
 - E2E (`npm run test:e2e`): Pass — 10/10 Playwright smoke specs. **Evidence
   caveat, measured not assumed:** rebuilding with `NEXT_PUBLIC_PAYMENTS_ENABLED=true`
   and re-running gives **10/10 pass again**. None of the three "payments-off"
@@ -90,10 +145,14 @@ All commands below were executed on this branch and passed.
 
   Isolating the flag needs authenticated fixtures (PR 1D / Phase 7).
 
-- Secret scan (gitleaks 8.28.0, tree + full history — 118 commits across all
-  refs, which is gitleaks' own count, not `git rev-list --count HEAD`): Pass —
-  0 findings in tracked content
-- Archive (`npm run archive`): Pass — manifest verified against the sensitive-path denylist
+- Secret scan: **Not re-run locally on this branch** — gitleaks is not installed
+  on the dev machine (`gitleaks: command not found`). The evidence carried
+  forward is the GitHub Actions `secret-scan` job, which passed on `main` at
+  `629121a` (run 30681702541: `ci: success`, `secret-scan: success`,
+  `e2e-smoke: success`) over the working tree and the full history. This branch
+  adds no source files, only YAML and Markdown, and CI re-runs both scans on the
+  pull request.
+- Branch protection: **Not configurable** — see Blockers.
 
 ## Corrections to `01-current-project-review.md`
 
@@ -155,9 +214,39 @@ Closed by this PR:
   public view dependencies, storage buckets in active flows, runbook freshness)
   are Phase 1 scope and are **not** answered by this PR.
 
+## Decisions added
+
+None. No ADR was required — every change here implements an already-accepted
+decision (ADR-007 immutability of history is untouched; no new architectural
+boundary was introduced).
+
+## Known limitations
+
+- **Dependency scanning is non-blocking.** `.github/dependabot.yml` opens update
+  PRs; nothing fails a build on a published advisory. That is deliberate — a
+  blocking `yarn audit` turns any new transitive advisory with no available fix
+  into an overnight block on unrelated PRs, and the predictable response is to
+  disable the gate. The blocking gate belongs to Phase 7 alongside the rest of
+  the CI completion work. **Dependabot _alerts_ are a repository setting, not a
+  file** — enable "Dependabot alerts" and "Dependabot security updates" under
+  Settings → Code security (free on private repos); this file alone does not
+  turn on the vulnerability feed.
+- **CI is advisory until branch protection exists.** See Blockers.
+- **The archive CI step proves absence of sensitive _paths_, not of sensitive
+  _content_.** A secret pasted into a normal source file is gitleaks' job, not
+  the manifest's. The two gates are complementary and neither subsumes the
+  other.
+- **Working-tree CRLF drift can recur.** `.gitattributes` governs what git
+  writes; a generator writing CRLF directly still bypasses it. The repair is now
+  documented in `README.md`, but nothing prevents it. A pre-commit hook would,
+  and was not added here — out of Phase 0 scope and it would need to survive
+  Windows/Git Bash.
+
 ## Current task
 
-None — Phase 0 is complete.
+None — Phase 0 is complete, including the follow-ups opened by the PR #14
+review. The one item that could not be completed (branch protection) is
+recorded under Blockers as an owner decision, not deferred silently.
 
 ## Next task
 
@@ -185,6 +274,29 @@ clean, so no history rewrite is needed.
 
 After rotating: update `.env.local`, redeploy Vercel (env changes require a
 redeploy), and re-run `node --env-file=.env.local scripts/verify-reservations.mjs`.
+Procedure and blast-radius table: `docs/PRODUCTION-RUNBOOK.md` §9.
+
+This blocker does not prevent Phase 1 work from starting.
+
+**Branch protection unavailable — owner decision, outside source control.**
+`main` cannot require the `ci` / `secret-scan` / `e2e-smoke` checks: the
+repository is private on a free GitHub plan, and both the branch-protection and
+rulesets APIs answer `403 "Upgrade to GitHub Pro or make this repository
+public"`. Until this is resolved, **every CI gate in this program is advisory —
+a red build can be merged.** Launch-checklist §12 ("`main` is protected by
+required checks") stays unchecked.
+
+Two unlock paths:
+
+- **GitHub Pro** (~$4/user/month) — keeps the repository private.
+- **Make the repository public** — free, but not before Phase 1. The review in
+  `01-current-project-review.md` documents live, unfixed authorization holes
+  (anonymous SELECT on all `profiles` columns; anonymous reads of draft and
+  submitted campaigns). Publishing the repository today publishes the exact
+  queries needed to exploit them against the live Supabase project.
+
+Recommended: Pro now, or accept advisory-only CI until Phase 1 closes the
+authorization holes and then reconsider going public.
 
 This blocker does not prevent Phase 1 work from starting.
 

@@ -97,6 +97,20 @@ jobs:
       - name: Scan full git history
         run: gitleaks git . --config .gitleaks.toml --redact --no-banner --verbose
 
+      - name: Verify archive manifest
+        # Complements gitleaks rather than duplicating it. gitleaks catches a
+        # secret by its VALUE; scripts/archive.mjs asserts that no sensitive
+        # PATH (.env*, .vercel/, .claude/, *.pem, *.key, .temp/, build output)
+        # is tracked at HEAD. A committed `.vercel/project.json` or a key file
+        # whose contents happen not to match any gitleaks rule passes the two
+        # scans above and fails here.
+        #
+        # It lives in this job, not `ci`: archive.mjs imports only `node:*`
+        # builtins, so it needs no `yarn install`, and this job already has the
+        # full history it reads. Before this step the denylist only ran when
+        # somebody remembered to type `npm run archive` by hand.
+        run: node scripts/archive.mjs
+
   e2e-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 20
