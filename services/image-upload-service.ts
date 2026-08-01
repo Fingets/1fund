@@ -125,8 +125,10 @@ export async function deleteCampaignImage(url: string): Promise<void> {
 }
 
 /**
- * Best-effort cleanup of a replaced or abandoned avatar upload. Skipped while
- * any profile still references the URL; never throws.
+ * Best-effort cleanup of a replaced or abandoned avatar upload. Avatar objects
+ * are owner-owned assets; cross-profile URL reuse is not an ownership model we
+ * preserve. Both this check and Storage RLS limit deletion to the caller's
+ * avatar folder. Never throws.
  */
 export async function deleteAvatar(url: string): Promise<void> {
   try {
@@ -134,9 +136,16 @@ export async function deleteAvatar(url: string): Promise<void> {
     if (!path) return;
 
     const supabase = createClient();
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+    if (userError || !user || path.split("/", 1)[0] !== user.id) return;
+
     const { count, error } = await supabase
       .from("profiles")
       .select("id", { count: "exact", head: true })
+      .eq("id", user.id)
       .eq("avatar_url", url);
     if (error || (count ?? 0) > 0) return;
 

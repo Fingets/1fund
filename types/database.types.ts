@@ -110,13 +110,6 @@ export type Database = {
             foreignKeyName: "campaign_milestones_campaign_id_fkey"
             columns: ["campaign_id"]
             isOneToOne: false
-            referencedRelation: "campaign_interest_stats"
-            referencedColumns: ["campaign_id"]
-          },
-          {
-            foreignKeyName: "campaign_milestones_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
             referencedRelation: "campaign_stats"
             referencedColumns: ["campaign_id"]
           },
@@ -174,13 +167,6 @@ export type Database = {
             foreignKeyName: "campaign_reservations_campaign_id_fkey"
             columns: ["campaign_id"]
             isOneToOne: false
-            referencedRelation: "campaign_interest_stats"
-            referencedColumns: ["campaign_id"]
-          },
-          {
-            foreignKeyName: "campaign_reservations_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
             referencedRelation: "campaign_stats"
             referencedColumns: ["campaign_id"]
           },
@@ -230,13 +216,6 @@ export type Database = {
           title?: string
         }
         Relationships: [
-          {
-            foreignKeyName: "campaign_updates_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "campaign_interest_stats"
-            referencedColumns: ["campaign_id"]
-          },
           {
             foreignKeyName: "campaign_updates_campaign_id_fkey"
             columns: ["campaign_id"]
@@ -497,13 +476,6 @@ export type Database = {
             foreignKeyName: "notifications_project_id_fkey"
             columns: ["project_id"]
             isOneToOne: false
-            referencedRelation: "campaign_interest_stats"
-            referencedColumns: ["campaign_id"]
-          },
-          {
-            foreignKeyName: "notifications_project_id_fkey"
-            columns: ["project_id"]
-            isOneToOne: false
             referencedRelation: "campaign_stats"
             referencedColumns: ["campaign_id"]
           },
@@ -567,13 +539,6 @@ export type Database = {
           status?: Database["public"]["Enums"]["payout_status"]
         }
         Relationships: [
-          {
-            foreignKeyName: "payouts_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: true
-            referencedRelation: "campaign_interest_stats"
-            referencedColumns: ["campaign_id"]
-          },
           {
             foreignKeyName: "payouts_campaign_id_fkey"
             columns: ["campaign_id"]
@@ -662,13 +627,6 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "profiles"
             referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "pledges_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "campaign_interest_stats"
-            referencedColumns: ["campaign_id"]
           },
           {
             foreignKeyName: "pledges_campaign_id_fkey"
@@ -879,13 +837,6 @@ export type Database = {
             foreignKeyName: "reward_tiers_campaign_id_fkey"
             columns: ["campaign_id"]
             isOneToOne: false
-            referencedRelation: "campaign_interest_stats"
-            referencedColumns: ["campaign_id"]
-          },
-          {
-            foreignKeyName: "reward_tiers_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
             referencedRelation: "campaign_stats"
             referencedColumns: ["campaign_id"]
           },
@@ -933,13 +884,6 @@ export type Database = {
           twitter_url?: string | null
         }
         Relationships: [
-          {
-            foreignKeyName: "team_members_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
-            referencedRelation: "campaign_interest_stats"
-            referencedColumns: ["campaign_id"]
-          },
           {
             foreignKeyName: "team_members_campaign_id_fkey"
             columns: ["campaign_id"]
@@ -1140,13 +1084,6 @@ export type Database = {
             foreignKeyName: "xazna_invoices_campaign_id_fkey"
             columns: ["campaign_id"]
             isOneToOne: false
-            referencedRelation: "campaign_interest_stats"
-            referencedColumns: ["campaign_id"]
-          },
-          {
-            foreignKeyName: "xazna_invoices_campaign_id_fkey"
-            columns: ["campaign_id"]
-            isOneToOne: false
             referencedRelation: "campaign_stats"
             referencedColumns: ["campaign_id"]
           },
@@ -1196,6 +1133,21 @@ export type Database = {
           campaign_id: string | null
           funds_raised: number | null
           progress: number | null
+        }
+        Relationships: []
+      }
+      public_profiles: {
+        Row: {
+          id: string | null
+          identity_verified: boolean | null
+          name: string | null
+        }
+        Relationships: []
+      }
+      reservation_supporter_profiles: {
+        Row: {
+          id: string | null
+          name: string | null
         }
         Relationships: []
       }
@@ -1483,6 +1435,14 @@ export type Database = {
           profile_id: string
         }[]
       }
+      campaign_interest_rollup: {
+        Args: never
+        Returns: {
+          campaign_id: string
+          reserved_interest_amount: number
+          reservers_count: number
+        }[]
+      }
       cancel_reservation: {
         Args: { p_reservation_id: string }
         Returns: {
@@ -1546,6 +1506,22 @@ export type Database = {
       }
       is_active_user: { Args: never; Returns: boolean }
       is_admin: { Args: never; Returns: boolean }
+      public_profile_rows: {
+        Args: never
+        Returns: {
+          id: string
+          identity_verified: boolean
+          name: string
+        }[]
+      }
+      public_registered_supporter_count: { Args: never; Returns: number }
+      reservation_supporter_profile_rows: {
+        Args: never
+        Returns: {
+          id: string
+          name: string
+        }[]
+      }
       review_gate_enabled: { Args: never; Returns: boolean }
       submit_kyc: {
         Args: never

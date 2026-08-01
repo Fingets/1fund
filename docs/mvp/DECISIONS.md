@@ -95,6 +95,7 @@ Tests execute as anonymous, founder, supporter, suspended, owner, non-owner, and
 - Status: Accepted
 - Date: 2026-07-31
 - Owners: Product and Engineering
+- Related PR/migration: `codex/step-1-profile-privacy` / `0028_profile_privacy.sql`
 
 ### Context
 
@@ -102,15 +103,42 @@ The base profile table contains both public presentation data and private accoun
 
 ### Decision
 
-Anonymous/public consumers use a narrow `public_profiles` view or equivalent projection. Direct anonymous access to the base table is removed.
+The base `profiles` table is readable only by the authenticated row owner or a
+database-authorized admin. An owner may read their row while suspended so the
+authentication flow can detect the status, but suspended owners cannot update
+it.
+
+Anonymous/public consumers use `public_profiles`, containing exactly:
+
+- `id`, as the campaign-owner join key;
+- `name`, for founder attribution;
+- `identity_verified`, for the existing trust badge.
+
+Anonymous callers see only active founders attached to an `active`,
+`successful`, or `ended` campaign. An active authenticated caller may also
+resolve their own row for draft preview. Supporter names are not globally
+public: campaign owners receive only related reservation supporter `id`/`name`
+rows. The landing-page supporter total uses an aggregate-only function.
+
+### Rationale
+
+These are the only profile fields required by current public product behavior.
+Keeping the projection and its row scope narrow prevents publication of contact
+details, preferences, account state, investment data, and a supporter directory.
 
 ### Consequences
 
-New public profile fields require an explicit privacy review and projection change.
+- New public profile fields require an explicit privacy review and a forward
+  migration; application code must not fall back to the base table.
+- Cross-user display data requires a public or relationship-scoped projection.
+- Direct anonymous or ordinary cross-user reads of `profiles` are prohibited.
 
 ### Verification
 
-Anonymous queries for private fields fail, while intended public fields remain available.
+Local PostgREST/Auth integration tests exercise anonymous, owner, other-user,
+suspended, campaign-owner, and admin identities. They prove the base-table
+denial, exact public field allowlist, relationship scope, update restrictions,
+and intended campaign-founder behavior.
 
 ---
 

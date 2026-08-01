@@ -79,7 +79,7 @@ export async function getLandingData(): Promise<LandingData> {
     { data: activeCampaigns },
     { data: interestRows },
     { data: testimonialRows },
-    { count: supportersCount },
+    { data: supportersCount },
     { data: publicRefs },
   ] = await Promise.all([
     supabase
@@ -96,10 +96,7 @@ export async function getLandingData(): Promise<LandingData> {
       .select("id, name, role, project_supported, feedback")
       .eq("published", true)
       .order("sort_order", { ascending: true }),
-    supabase
-      .from("profiles")
-      .select("id", { count: "exact", head: true })
-      .eq("role", "supporter"),
+    supabase.rpc("public_registered_supporter_count"),
     supabase
       .from("campaigns")
       .select("slug, name")
@@ -182,7 +179,7 @@ export async function getLandingData(): Promise<LandingData> {
     categoryCounts,
     stats: {
       liveProjects: campaigns.length,
-      supporters: supportersCount ?? 0,
+      supporters: Number(supportersCount ?? 0),
       reservedInterest: totalReservedInterest,
     },
     seoCampaigns: publicRefs ?? [],

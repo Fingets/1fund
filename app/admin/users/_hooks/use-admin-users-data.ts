@@ -1,9 +1,9 @@
 /**
  * Admin users list — one server page of 50 profiles per fetch.
  *
- * profiles is world-readable under RLS, so the browser client queries it
- * directly (search + role/status filters + `.range()` pagination with an exact
- * count). Emails live in auth.users and are merged in afterwards via the
+ * The browser client queries profiles through the database-authorized admin
+ * read policy (search + role/status filters + `.range()` pagination with an
+ * exact count). Emails live in auth.users and are merged in afterwards via the
  * admin_user_emails RPC (services/admin-users-service). Suspend/reactivate
  * updates rows locally through `updateRowStatus` — no refetch needed.
  */

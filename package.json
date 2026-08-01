@@ -12,6 +12,7 @@
     "format:check": "prettier --check .",
     "check:messages": "node scripts/check-messages.mjs",
     "test": "vitest run",
+    "test:db": "node scripts/test-database.mjs",
     "test:e2e": "playwright test",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
     "gen:types": "supabase gen types typescript --linked > types/database.types.ts",

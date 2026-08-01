@@ -1,4 +1,5 @@
 import { createPublicClient } from "@/utils/supabase/public";
+import { getPublicProfilesById } from "@/services/profile-lookup-service";
 
 /**
  * Server-side reads for the public campaign page (anon RLS, cookie-less so the
@@ -17,9 +18,8 @@ const hasSupabaseEnv = () =>
   );
 
 const CAMPAIGN_SELECT = `
-  id, slug, name, short_description, full_description, category, funding_goal,
+  id, owner_id, slug, name, short_description, full_description, category, funding_goal,
   deadline, status, thumbnail_url, video_url, image_urls, tags, mission, vision, problem, solution, risks,
-  owner:profiles!campaigns_owner_id_fkey ( name, identity_verified ),
   reward_tiers ( id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular ),
   team_members ( id, name, role, description, image_url, sort_order ),
   campaign_updates ( id, title, body, created_at )
@@ -43,11 +43,15 @@ export async function getPublicCampaign(slug: string) {
   // No-payment launch: numbers come from campaign_interest_stats
   // (reservations) — fundsRaised/backersCount/progress carry reserved
   // interest, not money.
-  const { data: stats } = await supabase
-    .from("campaign_interest_stats")
-    .select("reserved_interest_amount, reservers_count")
-    .eq("campaign_id", campaign.id)
-    .maybeSingle();
+  const [{ data: stats }, publicProfiles] = await Promise.all([
+    supabase
+      .from("campaign_interest_stats")
+      .select("reserved_interest_amount, reservers_count")
+      .eq("campaign_id", campaign.id)
+      .maybeSingle(),
+    getPublicProfilesById(supabase, [campaign.owner_id]),
+  ]);
+  const founder = publicProfiles.get(campaign.owner_id);
 
   const tiers = [...(campaign.reward_tiers ?? [])].sort(
     (a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0),
@@ -69,8 +73,8 @@ export async function getPublicCampaign(slug: string) {
     updates: [...(campaign.campaign_updates ?? [])].sort(
       (a, b) => +new Date(b.created_at) - +new Date(a.created_at),
     ),
-    founderName: campaign.owner?.name ?? "—",
-    founderVerified: campaign.owner?.identity_verified ?? false,
+    founderName: founder?.name ?? "—",
+    founderVerified: founder?.identityVerified ?? false,
     fundsRaised: Number(stats?.reserved_interest_amount ?? 0),
     backersCount: Number(stats?.reservers_count ?? 0),
     progress:

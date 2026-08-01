@@ -5,42 +5,29 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 0 complete (follow-ups closed) → Phase 1 (Authorization and database security) not started
+- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A complete, PR 1B next
 - Current review date: 2026-08-01
-- Latest existing migration observed: `0027_view_security_invoker.sql`
+- Latest existing migration observed: `0028_profile_privacy.sql`
 - Payment posture: Disabled for MVP
-- Repository state: sanitized; verification baseline restored and green
+- Repository state: sanitized; verification baseline green; profile privacy boundary hardened in DEV
 
 ## Latest completed PR
 
-- PR/branch: `chore/phase-0-hygiene-followups`
-- Commit: see branch tip
+- PR/branch: `codex/step-1-profile-privacy`
+- Commit: not created; verified working-tree handoff
 - Date: 2026-08-01
-- Summary: Closes the four follow-ups left open by PR #14. No product,
-  schema, or RLS change.
-  - **Archive denylist now runs in CI.** `node scripts/archive.mjs` was added
-    to the `secret-scan` job. gitleaks catches a secret by its _value_; the
-    archive manifest catches a sensitive _path_ (`.env*`, `.vercel/`,
-    `.claude/`, `*.pem`, `*.key`, `.temp/`, build output). A committed
-    `.vercel/project.json` passed both gitleaks scans and now fails the build.
-    Placed in `secret-scan` rather than `ci` because `archive.mjs` imports only
-    `node:*` builtins and needs no `yarn install`.
-  - **Line-ending drift had already recurred.** `npm run format:check` was
-    failing locally on `docs/MVP-ROADMAP.md` (committed in `629121a`) and the
-    untracked `docs/IPLEMENTATION-PLAN.md`. Both were `i/lf w/crlf` — LF in the
-    index, CRLF on disk — so **CI was green and `git diff` was empty**; only
-    Prettier saw it. Repaired with `npx prettier --write`, which produced
-    **zero git diff** on the tracked file. Documented in `README.md` as the
-    working-tree counterpart to `git add --renormalize`.
-  - **Credential-exposure runbook added** (`docs/PRODUCTION-RUNBOOK.md` §9):
-    standing rotation list with blast radius, the `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-    trap (rotating it means rotating the JWT secret, invalidating every live
-    session), and the secret-in-history procedure — rotate first, then
-    fingerprint-allowlist, never a global value allowlist and never disabling
-    the job.
-  - **Dependabot configured** (`.github/dependabot.yml`): weekly npm + monthly
-    github-actions updates, grouped, with framework majors ignored. Deliberately
-    non-blocking — see Known limitations.
+- Summary: Completed Step 1 / PR 1A profile privacy.
+  - Removed anonymous access to the complete `profiles` table and restricted
+    base rows to their authenticated owner or `is_admin()`.
+  - Added the exact-field `public_profiles` founder projection, an
+    owner-scoped reservation supporter-name projection, and an aggregate-only
+    registered-supporter count.
+  - Migrated every public and founder cross-user consumer away from direct
+    profile joins while preserving self-profile and admin access.
+  - Added a loopback-only local Supabase runner and 12 Auth/PostgREST database
+    regression tests covering the complete privacy boundary.
+  - Applied migrations `0027` and `0028` to the documented linked DEV project;
+    staging and production were not changed.
 
 ## Previous PR — `chore/repository-security` (PR #14)
 
@@ -101,58 +88,45 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0027_view_security_invoker.sql` (unchanged — this PR adds no SQL)
-- Migration applied locally: N/A (no new migration)
-- Migration applied staging: N/A (no new migration)
-- Generated types current: Yes (`types/database.types.ts` untouched)
+- Latest migration: `0028_profile_privacy.sql`
+- Migration applied locally: Yes; full `0001`–`0028` reset passed with no seed
+- Migration applied DEV: Yes; linked project now reports local/remote `0001`–`0028` aligned
+- Migration applied staging: No
+- Migration applied production: No
+- Generated types current: Yes; regenerated from the linked DEV schema after `0028`
 
 ## Verification
 
-All commands below were executed on branch `chore/phase-0-hygiene-followups`
-and passed. Exit codes were captured explicitly, not inferred from output text.
+All commands below were executed on branch `codex/step-1-profile-privacy` and
+passed. Exit codes were captured explicitly, not inferred from output text.
 
 - Typecheck (`npx tsc --noEmit`): Pass (exit 0)
-- Lint (`npm run lint`): Pass (exit 0)
-- Format check (`npm run format:check`): Pass — **was failing on 2 files at the
-  start of this PR** (`docs/MVP-ROADMAP.md`, untracked
-  `docs/IPLEMENTATION-PLAN.md`), both CRLF-on-disk only
+- Lint (`npm run lint`): Pass (exit 0); emitted only the existing stale
+  `baseline-browser-mapping` data notice
+- Format check (`npm run format:check`): Pass (exit 0)
 - Message check (`npm run check:messages`): Pass (1875 EN keys, uz/ru full parity)
-- Unit tests (`npm test`): Pass — 8 files, 113 tests
-- Database tests: Not run — none exist yet (Phase 1/7 scope)
-- Build (`npm run build`): Pass (with the CI dummy public Supabase env)
-- Workflow YAML: Pass — `.github/workflows/ci.yml` and `.github/dependabot.yml`
-  both parse (`js-yaml`); `secret-scan` resolves to 5 steps ending in
-  `Verify archive manifest`
-- Archive step, as CI will run it (`node scripts/archive.mjs`): Pass — 661
-  entries, 0 denylist matches. Also confirms `.gitattributes` `export-ignore`
-  works: 662 files are tracked at HEAD and exactly one, `.claude/settings.json`,
-  is excluded. Had export-ignore silently matched nothing (the documented
-  gitattributes-vs-gitignore pattern trap), that file would have shipped **and**
-  tripped the `^\.claude\/` denylist — so this run is positive evidence for both
-  mechanisms at once.
-- E2E (`npm run test:e2e`): Pass — 10/10 Playwright smoke specs. **Evidence
-  caveat, measured not assumed:** rebuilding with `NEXT_PUBLIC_PAYMENTS_ENABLED=true`
-  and re-running gives **10/10 pass again**. None of the three "payments-off"
-  specs can fail when the flag is on, so **none of them is PAY-001 evidence**:
-  - `/admin/pledges` and supporter-checkout assert the unauthenticated auth
-    redirect only — `utils/supabase/middleware.ts` bounces both paths to `/login`
-    whichever way the flag is set, before the page's `notFound()`/`redirect()`
-    is ever reached.
-  - the Xazna spec passes with the flag on because `XAZNA_*` credentials are
-    absent, so it exercises the `!cfg.ok` arm of the same early return. It is
-    genuine **PAY-007** "unconfigured endpoint fails safely" evidence, but it
-    does not isolate the flag either.
-
-  Isolating the flag needs authenticated fixtures (PR 1D / Phase 7).
-
-- Secret scan: **Not re-run locally on this branch** — gitleaks is not installed
-  on the dev machine (`gitleaks: command not found`). The evidence carried
-  forward is the GitHub Actions `secret-scan` job, which passed on `main` at
-  `629121a` (run 30681702541: `ci: success`, `secret-scan: success`,
-  `e2e-smoke: success`) over the working tree and the full history. This branch
-  adds no source files, only YAML and Markdown, and CI re-runs both scans on the
-  pull request.
-- Branch protection: **Not configurable** — see Blockers.
+- Unit tests (`npm test`): Pass — 9 files, 117 tests, including projection
+  error handling and bounded lookup batching
+- Database tests (`npm run test:db`): Pass — 1 file, 12 tests. The runner reset
+  the full local migration chain and stopped the disposable stack afterward.
+  Before `0028`, the same fixture exposed private sentinels and failed 8 tests;
+  after `0028`, anonymous base reads are denied and every required legitimate
+  path passes.
+- Linked DEV verification: Pass — anonymous base-table read is denied with
+  PostgreSQL code `42501`; `public_profiles` returns exactly `id`, `name`, and
+  `identity_verified`; requesting a private projection column fails; the
+  aggregate RPC remains readable.
+- Linked DEV schema lint (`npx supabase db lint --linked --schema public`):
+  Pass — no schema errors found
+- Build (`npm run build`): Pass — 48 static pages generated, including the
+  public campaign pages backed by the new profile projection
+- E2E (`npm run test:e2e`): Pass — 10/10 Playwright smoke specs
+- Independent read-only review: Pass — the initial error-handling, avatar
+  ownership, and request-size findings were corrected; the final pass reported
+  no remaining actionable findings
+- Secret scan: Not run locally; gitleaks is not installed. CI must rerun the
+  working-tree and history scans on the eventual pull request.
+- Branch protection: Not configurable — see Blockers.
 
 ## Corrections to `01-current-project-review.md`
 
@@ -177,7 +151,6 @@ Three of its claims did not hold and should not be carried forward:
 
 Still open (Phase 1+):
 
-- public access to private profile columns;
 - public access to unpublished campaigns and child records;
 - incomplete founder/supporter database role enforcement;
 - legacy pledge writes and RPCs can create false financial data;
@@ -187,6 +160,8 @@ Still open (Phase 1+):
 
 Closed by this PR:
 
+- ~~public access to private profile columns~~ — `0028_profile_privacy.sql`
+  removes anonymous base-table access and exposes only the ADR-003 allowlist;
 - ~~sensitive credentials and metadata included in shared archive~~ — `npm run archive`
   now builds from a commit and asserts the manifest against a denylist; CI blocks
   committed secrets. **Rotation of the already-exposed credentials remains open —
@@ -210,54 +185,43 @@ Closed by this PR:
   detect the flag being flipped on. Authenticated-session coverage needs DB
   fixtures (PR 1D / Phase 7). The database-level proof (revoked grants, dropped
   pledge insert policy) is PR 1D.
-- Remaining questions (deployed migrations, `profiles` query dependencies,
-  public view dependencies, storage buckets in active flows, runbook freshness)
-  are Phase 1 scope and are **not** answered by this PR.
+- Deployed profile migrations and every `profiles` query/public projection
+  dependency are now audited and recorded by PR 1A. Storage buckets in active
+  flows and runbook freshness remain later roadmap work.
 
 ## Decisions added
 
-None. No ADR was required — every change here implements an already-accepted
-decision (ADR-007 immutability of history is untouched; no new architectural
-boundary was introduced).
+ADR-003 was implemented and clarified with the exact public fields, visible row
+scope, suspended-owner behavior, supporter relationship projection, and
+aggregate-only landing statistic. No new ADR was required.
 
 ## Known limitations
 
-- **Dependency scanning is non-blocking.** `.github/dependabot.yml` opens update
-  PRs; nothing fails a build on a published advisory. That is deliberate — a
-  blocking `yarn audit` turns any new transitive advisory with no available fix
-  into an overnight block on unrelated PRs, and the predictable response is to
-  disable the gate. The blocking gate belongs to Phase 7 alongside the rest of
-  the CI completion work. **Dependabot _alerts_ are a repository setting, not a
-  file** — enable "Dependabot alerts" and "Dependabot security updates" under
-  Settings → Code security (free on private repos); this file alone does not
-  turn on the vulnerability feed.
+- **Deployment is DEV-only.** Staging and production still require the reviewed
+  `0027`/`0028` migration chain before this boundary is live there.
+- **Database tests are local and Docker-backed.** The safe runner refuses hosted
+  URLs and recreates only the historical grants needed to make the old exposure
+  reproducible on a modern local Supabase stack. A CI database job remains
+  Phase 7 work.
+- **Secret scanning was not available locally.** The eventual pull request must
+  run the existing gitleaks working-tree and history jobs.
 - **CI is advisory until branch protection exists.** See Blockers.
-- **The archive CI step proves absence of sensitive _paths_, not of sensitive
-  _content_.** A secret pasted into a normal source file is gitleaks' job, not
-  the manifest's. The two gates are complementary and neither subsumes the
-  other.
-- **Working-tree CRLF drift can recur.** `.gitattributes` governs what git
-  writes; a generator writing CRLF directly still bypasses it. The repair is now
-  documented in `README.md`, but nothing prevents it. A pre-commit hook would,
-  and was not added here — out of Phase 0 scope and it would need to survive
-  Windows/Git Bash.
+- **Dependency scanning remains non-blocking** until the Phase 7 CI work.
 
 ## Current task
 
-None — Phase 0 is complete, including the follow-ups opened by the PR #14
-review. The one item that could not be completed (branch protection) is
-recorded under Blockers as an owner decision, not deferred silently.
+None — Step 1 / PR 1A profile privacy is implemented and verified. Step 2 must
+start only when explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/02-profile-privacy.md
+docs/mvp/prompts/03-campaign-visibility.md
 ```
 
-PR 1A — profile privacy: remove unconditional public SELECT on `profiles`, add a
-narrow `public_profiles` projection, owner-only full access, admin access via the
-existing `is_admin()` boundary (ADR-003). Adds the first corrective migration
-(`0028_*`) and the first database integration tests.
+PR 1B — campaign visibility: close anonymous reads of draft/submitted/cancelled
+campaigns and their child records while preserving owner preview and public
+active/successful/ended pages.
 
 ## Blockers
 
@@ -276,7 +240,7 @@ After rotating: update `.env.local`, redeploy Vercel (env changes require a
 redeploy), and re-run `node --env-file=.env.local scripts/verify-reservations.mjs`.
 Procedure and blast-radius table: `docs/PRODUCTION-RUNBOOK.md` §9.
 
-This blocker does not prevent Phase 1 work from starting.
+This blocker does not prevent Phase 1 work from continuing.
 
 **Branch protection unavailable — owner decision, outside source control.**
 `main` cannot require the `ci` / `secret-scan` / `e2e-smoke` checks: the
@@ -290,15 +254,15 @@ Two unlock paths:
 
 - **GitHub Pro** (~$4/user/month) — keeps the repository private.
 - **Make the repository public** — free, but not before Phase 1. The review in
-  `01-current-project-review.md` documents live, unfixed authorization holes
-  (anonymous SELECT on all `profiles` columns; anonymous reads of draft and
-  submitted campaigns). Publishing the repository today publishes the exact
-  queries needed to exploit them against the live Supabase project.
+  `01-current-project-review.md` still documents live, unfixed campaign
+  authorization holes (anonymous reads of draft and submitted campaigns and
+  their child records). Publishing the repository today publishes the exact
+  queries needed to exploit that remaining boundary.
 
 Recommended: Pro now, or accept advisory-only CI until Phase 1 closes the
 authorization holes and then reconsider going public.
 
-This blocker does not prevent Phase 1 work from starting.
+This blocker does not prevent Phase 1 work from continuing.
 
 ## Required status update format after each PR
 

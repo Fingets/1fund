@@ -11,6 +11,10 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
+import {
+  getPublicProfilesById,
+  type PublicProfileSummary,
+} from "@/services/profile-lookup-service";
 import type { Project, ProjectDetails } from "../../_types/project.types";
 import type {
   TeamMember as GrowthTeamMember,
@@ -95,6 +99,7 @@ type UpdateRow = {
 
 type CampaignRow = {
   id: string;
+  owner_id: string;
   slug: string;
   name: string;
   short_description: string;
@@ -110,7 +115,6 @@ type CampaignRow = {
   solution: string | null;
   traction: string | null;
   risks: string | null;
-  owner: { name: string; identity_verified: boolean } | null;
   reward_tiers: TierRow[];
   team_members: TeamRow[];
   campaign_milestones: MilestoneRow[];
@@ -125,9 +129,8 @@ type StatsRow = {
 };
 
 const CAMPAIGN_SELECT = `
-  id, slug, name, short_description, full_description, category, funding_goal,
+  id, owner_id, slug, name, short_description, full_description, category, funding_goal,
   deadline, thumbnail_url, video_url, image_urls, tags, problem, solution, traction, risks,
-  owner:profiles!campaigns_owner_id_fkey ( name, identity_verified ),
   reward_tiers ( id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular ),
   team_members ( name, role, description, image_url, twitter_url, linkedin_url, sort_order ),
   campaign_milestones ( title, completion, deadline, sort_order ),
@@ -153,7 +156,11 @@ const mapTier = (r: TierRow): RewardTier => ({
   isPopular: r.is_popular,
 });
 
-function toProject(c: CampaignRow, stats: StatsRow | undefined): Project {
+function toProject(
+  c: CampaignRow,
+  founder: PublicProfileSummary | undefined,
+  stats: StatsRow | undefined,
+): Project {
   const tiers = [...(c.reward_tiers ?? [])]
     .sort(bySortOrder)
     .sort((a, b) => Number(a.amount_uzs) - Number(b.amount_uzs))
@@ -175,8 +182,8 @@ function toProject(c: CampaignRow, stats: StatsRow | undefined): Project {
     fundingType: "reward",
     tags: (c.tags as string[] | null) ?? [],
     category: c.category ?? undefined,
-    founder: c.owner?.name ?? "—",
-    creatorVerified: c.owner?.identity_verified ?? false,
+    founder: founder?.name ?? "—",
+    creatorVerified: founder?.identityVerified ?? false,
     rewardTiers: tiers,
     backersCount: Number(stats?.reservers_count ?? 0),
     minimumContribution: tiers.length
@@ -250,39 +257,62 @@ export function useSupporterCampaign(slug: string): SupporterCampaign {
     loading: true,
     ...EMPTY_CONTENT,
   });
+  const [failure, setFailure] = useState<Error | null>(null);
 
   useEffect(() => {
     const supabase = createClient();
     let cancelled = false;
-    (async () => {
-      const { data: campaign } = await supabase
-        .from("campaigns")
-        .select(CAMPAIGN_SELECT)
-        .eq("slug", slug)
-        .maybeSingle();
-      if (cancelled) return;
-      if (!campaign) {
-        setState({ project: null, loading: false, ...EMPTY_CONTENT });
-        return;
+    setFailure(null);
+    void (async () => {
+      try {
+        const { data: campaign, error: campaignError } = await supabase
+          .from("campaigns")
+          .select(CAMPAIGN_SELECT)
+          .eq("slug", slug)
+          .maybeSingle();
+        if (campaignError) throw campaignError;
+        if (cancelled) return;
+        if (!campaign) {
+          setState({ project: null, loading: false, ...EMPTY_CONTENT });
+          return;
+        }
+        const c = campaign as unknown as CampaignRow;
+
+        const [statsResult, publicProfiles] = await Promise.all([
+          supabase
+            .from("campaign_interest_stats")
+            .select("reserved_interest_amount, reservers_count")
+            .eq("campaign_id", c.id)
+            .maybeSingle(),
+          getPublicProfilesById(supabase, [c.owner_id]),
+        ]);
+        if (statsResult.error) throw statsResult.error;
+        if (cancelled) return;
+
+        const project = toProject(
+          c,
+          publicProfiles.get(c.owner_id),
+          (statsResult.data as StatsRow | null) ?? undefined,
+        );
+        const content = toContent(c);
+
+        if (!cancelled) setState({ project, loading: false, ...content });
+      } catch (error) {
+        if (!cancelled) {
+          setState({ project: null, loading: false, ...EMPTY_CONTENT });
+          setFailure(
+            error instanceof Error
+              ? error
+              : new Error("Failed to load campaign", { cause: error }),
+          );
+        }
       }
-      const c = campaign as unknown as CampaignRow;
-
-      const { data: stats } = await supabase
-        .from("campaign_interest_stats")
-        .select("reserved_interest_amount, reservers_count")
-        .eq("campaign_id", c.id)
-        .maybeSingle();
-      if (cancelled) return;
-
-      const project = toProject(c, (stats as StatsRow | null) ?? undefined);
-      const content = toContent(c);
-
-      if (!cancelled) setState({ project, loading: false, ...content });
     })();
     return () => {
       cancelled = true;
     };
   }, [slug]);
 
+  if (failure) throw failure;
   return state;
 }
