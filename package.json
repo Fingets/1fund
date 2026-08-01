@@ -2,6 +2,7 @@
   "name": "admin",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "yarn@1.22.22",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -13,7 +14,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "seed": "node --env-file=.env.local scripts/seed.mjs",
-    "gen:types": "supabase gen types typescript --linked > types/database.types.ts"
+    "gen:types": "supabase gen types typescript --linked > types/database.types.ts",
+    "archive": "node scripts/archive.mjs"
   },
   "dependencies": {
     "@sentry/nextjs": "^10.63.0",

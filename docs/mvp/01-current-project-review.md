@@ -271,7 +271,7 @@ Generate/retry slugs atomically at the database boundary.
 Creation and editing store:
 
 ```ts
-`${formData.campaignDeadline}T00:00:00Z`
+`${formData.campaignDeadline}T00:00:00Z`;
 ```
 
 - `services/campaign-service.ts:71`

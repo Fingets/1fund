@@ -80,3 +80,62 @@ docs/
 8. Execute one implementation prompt per branch or worktree.
 
 Read `docs/mvp/HOW-TO-USE-CLAUDE-CODE.md` for the complete process.
+
+## Repository hygiene
+
+### Package manager
+
+**`yarn.lock` (Yarn Classic 1.x) is the authoritative lockfile.** `package.json`
+pins `"packageManager": "yarn@1.22.22"`, so Corepack resolves the same version
+locally and in CI.
+
+```bash
+yarn install --frozen-lockfile   # the only sanctioned install command
+```
+
+The `npm run <script>` entries are runner-agnostic and safe to invoke with any
+client — but **never run `npm install` or `pnpm install`**, which would generate
+a competing lockfile and fork dependency resolution. `package-lock.json`,
+`pnpm-lock.yaml`, and `bun.lockb` are gitignored to make that mistake loud.
+
+### Line endings
+
+`.gitattributes` sets `* text=auto eol=lf`, so line endings are a property of
+the repository rather than of each developer's `core.autocrlf`. If you cloned
+before that file existed, reset your local override once:
+
+```bash
+git config core.autocrlf false
+git rm --cached -r -q . && git reset --hard   # rewrites the worktree as LF
+```
+
+`npm run format:check` runs in CI and will fail on CRLF.
+
+### Distributing source
+
+Never hand-zip the project folder — that is how `.env.local`, `.git/`,
+`.vercel/`, and `supabase/.temp/` escaped in an earlier review archive.
+
+```bash
+npm run archive          # -> dist/1fund-<sha>.zip
+```
+
+`scripts/archive.mjs` builds from a commit via `git archive`, so untracked and
+gitignored files cannot be included, and it additionally asserts the resulting
+manifest against a denylist of sensitive paths before writing anything. It
+refuses to run on a dirty tree unless given `--allow-dirty`.
+
+### Secret scanning
+
+CI runs [gitleaks](https://github.com/gitleaks/gitleaks) (pinned binary) against
+both the working tree and the full commit history. To reproduce locally, install
+gitleaks and run:
+
+```bash
+gitleaks git . --config .gitleaks.toml --redact   # history
+gitleaks dir . --config .gitleaks.toml --redact   # working tree
+```
+
+The `dir` scan reports your real `.env.local` if you have one. That is expected
+and correct — the file is gitignored, so CI never sees it. Findings in any
+_tracked_ file are real and must be fixed, not allowlisted.

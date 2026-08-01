@@ -22,15 +22,18 @@ npm run format:check # prettier --check . (use in CI / before committing)
 npm run check:messages   # validate i18n catalog parity (run after touching messages/)
 npm run seed         # node --env-file=.env.local scripts/seed.mjs — (re)seed Supabase from mock JSON (guarded: refuses non-dev refs / NODE_ENV=production without an explicit SEED_ALLOW_DESTRUCTIVE token)
 npm run gen:types    # regenerate types/database.types.ts from the linked Supabase project
+npm run archive      # node scripts/archive.mjs — safe source zip into dist/ (git archive + sensitive-path assertion; refuses a dirty tree)
 node --env-file=.env.local scripts/verify-reservations.mjs   # live end-to-end check of the reservation slice (RPCs, RLS, upsert, cancel)
 node --env-file=.env.local scripts/verify-xazna.mjs          # live check of the Xazna payment slice (invoice RLS + every xazna_apply_payment idempotency branch)
 ```
 
-CI (`.github/workflows/ci.yml`) runs `tsc --noEmit` + `lint` + `check:messages` + `build` on push/PR to main (build works with dummy public Supabase env — DB reads short-circuit).
+CI (`.github/workflows/ci.yml`) runs `tsc --noEmit` + `lint` + `format:check` + `check:messages` + `build` on push/PR to main (build works with dummy public Supabase env — DB reads short-circuit), plus a **`secret-scan`** job (pinned gitleaks binary over the working tree _and_ the full commit history, `--redact`) and the `e2e-smoke` job.
 
-Tests: `npm test` runs **vitest** (`tests/unit`, pure-logic units: password policy, amount parsing, formatting, video-embed host anchoring, verification provider) and `npm run test:e2e` runs **Playwright smoke tests** (`tests/e2e`, against `npm run start`; dummy-env-safe). Both run in CI. Full per-slice verification remains: `tsc --noEmit` + `lint` + `check:messages` + `build` + tests, plus a live RLS click-through/script against the seeded DB.
+Tests: `npm test` runs **vitest** (`tests/unit`, pure-logic units: password policy, amount parsing, formatting, video-embed host anchoring, verification provider, Xazna amount/RPC/checkout-URL) and `npm run test:e2e` runs **Playwright smoke tests** (`tests/e2e`, against `npm run start`; dummy-env-safe). Both run in CI. Full per-slice verification remains: `tsc --noEmit` + `lint` + `format:check` + `check:messages` + `build` + tests, plus a live RLS click-through/script against the seeded DB.
 
-The lockfile is `yarn.lock` (use `yarn install`), but the scripts above are package-manager-agnostic.
+**Package manager: `yarn.lock` (Yarn Classic 1.x) is authoritative**, pinned via `package.json` `"packageManager": "yarn@1.22.22"`. Install with `yarn install --frozen-lockfile`. The `npm run …` scripts are runner-agnostic, but **never `npm install`/`pnpm install`** — a competing lockfile forks resolution (`package-lock.json`/`pnpm-lock.yaml`/`bun.lockb` are gitignored to catch this).
+
+**Line endings are repo-owned:** `.gitattributes` sets `* text=auto eol=lf`, which overrides any local `core.autocrlf`. `format:check` enforces it. Never hand-zip the repo to share source — use `npm run archive` (see **Repository hygiene** in `README.md`).
 
 ## Data layer (Supabase)
 

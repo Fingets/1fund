@@ -10,6 +10,13 @@
 !.yarn/releases
 !.yarn/versions
 
+# competing lockfiles — yarn.lock (Yarn Classic 1.x) is the ONLY authoritative
+# lockfile for this repo. Committing another one silently forks dependency
+# resolution between contributors and CI.
+package-lock.json
+pnpm-lock.yaml
+bun.lockb
+
 # testing
 /coverage
 
@@ -28,9 +35,15 @@
 # production
 /build
 
+# source archives produced by `npm run archive`
+/dist/
+
 # misc
 .DS_Store
 *.pem
+*.key
+*.p12
+*.pfx
 
 # debug
 npm-debug.log*

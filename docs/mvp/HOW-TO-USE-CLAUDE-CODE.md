@@ -184,12 +184,13 @@ RPC: create_campaign_v1(payload jsonb)
 Caller: active founder
 Success: { campaign_id, slug, status, version }
 Errors:
+
 - forbidden
 - account_suspended
 - invalid_payload
 - slug_conflict
 - feature_unavailable
-Transaction: campaign + rewards + milestones + team + audit
+  Transaction: campaign + rewards + milestones + team + audit
 ```
 
 Only then can one worktree implement the RPC while another prepares frontend integration against the approved contract.

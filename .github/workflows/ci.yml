@@ -32,6 +32,11 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Format check
+        # Enforces the LF line-ending policy from .gitattributes. Before that
+        # file existed this failed on 32 files whose only defect was CRLF.
+        run: npm run format:check
+
       - name: Check i18n message catalogs
         run: npm run check:messages
 
@@ -58,6 +63,39 @@ jobs:
           NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
           NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy
         run: npm run build
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history — the `gitleaks git` scan below inspects every commit,
+          # not just the tip. A shallow clone would silently scan almost
+          # nothing and still report success.
+          fetch-depth: 0
+
+      - name: Install gitleaks
+        # Pinned release binary rather than gitleaks-action@v2: the action
+        # requires a paid GITLEAKS_LICENSE for organization-owned repos, which
+        # would break this gate the day the repo moves to an org. gitleaks
+        # itself is MIT and has no such restriction.
+        env:
+          GITLEAKS_VERSION: 8.28.0
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" -o gitleaks.tar.gz
+          tar -xzf gitleaks.tar.gz gitleaks
+          sudo install gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Scan working tree
+        # A fresh checkout contains exactly the tracked files, so any hit here
+        # is a committed secret. --redact keeps the value out of the CI log.
+        run: gitleaks dir . --config .gitleaks.toml --redact --no-banner --verbose
+
+      - name: Scan full git history
+        run: gitleaks git . --config .gitleaks.toml --redact --no-banner --verbose
 
   e2e-smoke:
     runs-on: ubuntu-latest

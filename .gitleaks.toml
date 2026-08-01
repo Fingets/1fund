@@ -1,0 +1,50 @@
+# gitleaks configuration for 1Fund
+#
+# Runs in CI against both the working tree (`gitleaks dir`) and the full commit
+# history (`gitleaks git`). See .github/workflows/ci.yml.
+#
+# Allowlist policy: every entry below must correspond to a finding that was
+# actually produced by a real scan and then verified to be a false positive.
+# Do not pre-emptively allowlist paths "just in case" — an over-broad allowlist
+# is how a real credential eventually ships unnoticed. In particular yarn.lock
+# is deliberately NOT path-allowlisted: a registry URL carrying an auth token
+# is exactly the kind of leak this scanner exists to catch.
+
+title = "1Fund secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Verified false positives"
+
+paths = [
+  # Placeholder-only env contract (`your-service-role-key`, etc.). Verified by
+  # inspection; it is the committed documentation of variable NAMES.
+  '''^\.env\.example$''',
+
+  # Generated build output and vendored dependencies. Never committed (all are
+  # gitignored), regenerable, and not authored here. Without these a local
+  # `gitleaks dir` run drowns in Next.js preview-mode signing keys and
+  # source-map noise.
+  #
+  # Deliberately absent from this list: `.env`, `.env.local`, and yarn.lock.
+  # A CI run scans a fresh checkout, so anything matching those paths is by
+  # definition a TRACKED file — exactly the leak this gate must catch.
+  '''^\.next/''',
+  '''^node_modules/''',
+  '''^dist/''',
+  '''^coverage/''',
+  '''^test-results/''',
+  '''^playwright-report/''',
+]
+
+regexes = [
+  # Public Supabase project ref for the DEV project. This is the project's
+  # public subdomain (it forms NEXT_PUBLIC_SUPABASE_URL), not a credential.
+  # It appears in docs/PRODUCTION-RUNBOOK.md and, critically, in
+  # scripts/seed.mjs as the dev-only allowlist that stops the destructive
+  # seed from ever running against a non-dev project. Removing it would
+  # disable that guard.
+  '''jgyxwxdazihmmlgvjhxh''',
+]
