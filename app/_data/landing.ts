@@ -2,8 +2,8 @@ import { createPublicClient } from "@/utils/supabase/public";
 import type { LandingStats } from "@/constants/landing-stats";
 
 /**
- * Server-side reads for the public landing page (anon RLS, cookie-less client
- * so the page stays ISR-cacheable — `app/page.tsx` sets `revalidate`).
+ * Server-side reads for the public landing page (anon RLS, cookie-less client).
+ * `app/page.tsx` renders dynamically so campaign takedowns are immediate.
  *
  * Reservation-era semantics: no money is collected, so every "progress"
  * number here is RESERVED SUPPORTER INTEREST (the `campaign_interest_stats`

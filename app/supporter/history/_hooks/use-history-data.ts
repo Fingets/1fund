@@ -1,8 +1,8 @@
 /**
  * Support History list — the logged-in supporter's reservations from Supabase
- * (campaign_reservations, RLS-scoped via reservations_supporter_read), mapped
- * onto the Transaction shape the table uses. No-payment launch: rows are
- * reserved interest, not money movements.
+ * through the reservation-owner display projection, mapped onto the
+ * Transaction shape the table uses. No-payment launch: rows are reserved
+ * interest, not money movements.
  *
  * Exposes `refresh` so the cancel-reservation row action can re-fetch the list.
  */
@@ -18,13 +18,14 @@ const STATUS_DISPLAY: Record<string, TransactionStatus> = {
 };
 
 type Row = {
-  id: string;
+  reservation_id: string;
   reservation_ref: string;
   intended_amount: number;
-  created_at: string;
-  status: string;
-  campaign: { name: string; slug: string } | null;
-  reward_tier: { name: string } | null;
+  reservation_created_at: string;
+  reservation_status: string;
+  campaign_name: string;
+  campaign_slug: string;
+  reward_tier_name: string | null;
 };
 
 export function useHistoryData(): {
@@ -50,24 +51,23 @@ export function useHistoryData(): {
         return;
       }
       const { data } = await supabase
-        .from("campaign_reservations")
+        .from("supporter_reservation_display")
         .select(
-          "id, reservation_ref, intended_amount, created_at, status, campaign:campaigns(name, slug), reward_tier:reward_tiers(name)",
+          "reservation_id, reservation_ref, intended_amount, reservation_created_at, reservation_status, campaign_name, campaign_slug, reward_tier_name",
         )
-        .eq("supporter_id", user.id)
-        .order("created_at", { ascending: false });
+        .order("reservation_created_at", { ascending: false });
 
       const txns: Transaction[] = ((data ?? []) as unknown as Row[]).map(
         (r) => ({
-          reservationId: r.id,
+          reservationId: r.reservation_id,
           transactionId: r.reservation_ref,
-          projectName: r.campaign?.name ?? "—",
-          projectSlug: r.campaign?.slug,
-          date: (r.created_at ?? "").slice(0, 10),
+          projectName: r.campaign_name,
+          projectSlug: r.campaign_slug,
+          date: (r.reservation_created_at ?? "").slice(0, 10),
           amount: Number(r.intended_amount),
           fundingType: "reward",
-          rewardTier: r.reward_tier?.name ?? undefined,
-          status: STATUS_DISPLAY[r.status] ?? "Active",
+          rewardTier: r.reward_tier_name ?? undefined,
+          status: STATUS_DISPLAY[r.reservation_status] ?? "Active",
           // Detail-only fields (the PAYMENTS_ENABLED-gated mock detail page):
           payment: {
             method: "",

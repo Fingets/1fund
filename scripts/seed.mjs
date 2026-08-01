@@ -142,6 +142,7 @@ async function main() {
     "refunds",
     "pledges",
     "payouts",
+    "campaign_reservations",
     "reward_tiers",
     "campaign_updates",
     "campaign_milestones",

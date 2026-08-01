@@ -2,6 +2,10 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/constants/site";
 import { listPublicCampaignSlugs } from "@/app/_data/landing";
 
+// Metadata routes are cached by default. Recompute this one so a campaign
+// takedown disappears from discovery on the next sitemap request.
+export const dynamic = "force-dynamic";
+
 /**
  * Sitemap — public, indexable URLs only. The auth-gated dashboards
  * (/founder/*, /supporter/*, /admin/*) are intentionally excluded; the public

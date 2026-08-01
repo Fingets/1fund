@@ -3,8 +3,8 @@
  *
  * PAYMENTS_ENABLED — master switch for every money-movement surface:
  * payment-method settings tabs (founder + supporter), the founder payout
- * tracker, the supporter refund pipeline and mock transaction-receipt detail
- * page, and the admin pledges/payouts/refunds pages (which host the
+ * tracker, the supporter refund pipeline and payment transaction-detail
+ * branch, and the admin pledges/payouts/refunds pages (which host the
  * settlement, payout-advance, and refund actions).
  *
  * The production launch is a NO-PAYMENT launch: supporters reserve interest

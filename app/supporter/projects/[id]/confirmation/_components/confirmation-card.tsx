@@ -24,6 +24,7 @@ interface ConfirmationCardProps {
   amount: number;
   reservationRef: string;
   matchedTier: RewardTier | null;
+  campaignAvailable: boolean;
 }
 
 export function ConfirmationCard({
@@ -31,6 +32,7 @@ export function ConfirmationCard({
   amount,
   reservationRef,
   matchedTier,
+  campaignAvailable,
 }: ConfirmationCardProps) {
   const t = useTranslations("supporterProjectDetail.confirmation");
 
@@ -105,16 +107,20 @@ export function ConfirmationCard({
 
         {/* Share + navigation */}
         <div className="flex items-center justify-center gap-3 flex-wrap pt-2">
-          <ShareMenu
-            path={`/campaigns/${project.id}`}
-            title={t("shareTitle", { name: project.name })}
-          />
-          <Link
-            href={`/supporter/projects/${project.id}`}
-            className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors text-sm"
-          >
-            {t("backToCampaign")}
-          </Link>
+          {campaignAvailable && (
+            <>
+              <ShareMenu
+                path={`/campaigns/${project.id}`}
+                title={t("shareTitle", { name: project.name })}
+              />
+              <Link
+                href={`/supporter/projects/${project.id}`}
+                className="px-4 py-2 rounded-xl border border-border hover:bg-background transition-colors text-sm"
+              >
+                {t("backToCampaign")}
+              </Link>
+            </>
+          )}
           <Link
             href="/supporter/projects"
             className="px-4 py-2 rounded-xl border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] hover:opacity-90 transition-opacity text-sm"

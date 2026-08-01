@@ -2,11 +2,9 @@
  * Supporter dashboard data — derived from the logged-in user's reservations
  * (no-payment launch: numbers carry reserved interest, not money).
  *
- * One fetch (active campaign_reservations + campaign_interest_stats + updates,
- * all RLS-scoped to the supporter) powers every dashboard surface: the summary
- * totals, the monthly support activity, the supported-campaigns grid, the
- * category chart, and the updates feed (real campaign_updates rows for the
- * campaigns the supporter has reserved).
+ * The reservation-owner display projection preserves minimal campaign/reward
+ * labels even after a campaign is taken private; public aggregates and updates
+ * continue to follow the campaign lifecycle boundary.
  */
 
 import { useEffect, useState } from "react";
@@ -20,19 +18,17 @@ import type {
 const NEW_UPDATE_WINDOW_DAYS = 7;
 
 type ReservationRow = {
-  id: string;
+  reservation_id: string;
   intended_amount: number;
-  created_at: string;
+  reservation_created_at: string;
   reward_tier_id: string | null;
-  campaign: {
-    id: string;
-    slug: string;
-    name: string;
-    category: string | null;
-    status: string;
-    funding_goal: number;
-  } | null;
-  reward_tier: { name: string } | null;
+  reward_tier_name: string | null;
+  campaign_id: string;
+  campaign_slug: string;
+  campaign_name: string;
+  campaign_category: string | null;
+  campaign_status: string;
+  campaign_funding_goal: number;
 };
 
 export interface SupporterDashboard extends SupporterDashboardData {
@@ -76,18 +72,15 @@ export function useSupporterDashboard(): SupporterDashboard {
       // Active reservations only — a cancelled reservation is no longer
       // support, so it drops out of every dashboard number.
       const { data: reservationData } = await supabase
-        .from("campaign_reservations")
+        .from("supporter_reservation_display")
         .select(
-          "id, intended_amount, created_at, reward_tier_id, campaign:campaigns(id, slug, name, category, status, funding_goal), reward_tier:reward_tiers(name)",
+          "reservation_id, intended_amount, reservation_created_at, reward_tier_id, reward_tier_name, campaign_id, campaign_slug, campaign_name, campaign_category, campaign_status, campaign_funding_goal",
         )
-        .eq("supporter_id", user.id)
-        .eq("status", "active")
-        .order("created_at", { ascending: true });
+        .eq("reservation_status", "active")
+        .order("reservation_created_at", { ascending: true });
       const rows = (reservationData ?? []) as unknown as ReservationRow[];
 
-      const campaignIds = [
-        ...new Set(rows.map((p) => p.campaign?.id).filter(Boolean) as string[]),
-      ];
+      const campaignIds = [...new Set(rows.map((row) => row.campaign_id))];
 
       const [{ data: statsData }, { data: updatesData }] = await Promise.all([
         campaignIds.length
@@ -117,25 +110,22 @@ export function useSupporterDashboard(): SupporterDashboard {
           ),
         ]),
       );
-      const progressFor = (campaign: {
-        id: string;
-        funding_goal: number;
-      }): number => {
-        const goal = Number(campaign.funding_goal);
-        const reserved = reservedById.get(campaign.id) ?? 0;
+      const progressFor = (row: ReservationRow): number => {
+        const goal = Number(row.campaign_funding_goal);
+        const reserved = reservedById.get(row.campaign_id) ?? 0;
         return goal > 0 ? Math.round((reserved / goal) * 100) : 0;
       };
 
       // pledgeAmount now carries the reservation's intended amount.
       const pledges: PledgeItem[] = rows.map((p) => ({
-        id: p.id,
-        projectName: p.campaign?.name ?? "—",
+        id: p.reservation_id,
+        projectName: p.campaign_name,
         pledgeAmount: Number(p.intended_amount),
-        rewardTier: p.reward_tier?.name ?? "—",
-        projectStatus: p.campaign?.status ?? "",
-        progress: p.campaign ? progressFor(p.campaign) : 0,
-        category: p.campaign?.category ?? "",
-        pledgeDate: (p.created_at ?? "").slice(0, 10),
+        rewardTier: p.reward_tier_name ?? "—",
+        projectStatus: p.campaign_status,
+        progress: progressFor(p),
+        category: p.campaign_category ?? "",
+        pledgeDate: (p.reservation_created_at ?? "").slice(0, 10),
       }));
 
       const summary = {
@@ -154,7 +144,7 @@ export function useSupporterDashboard(): SupporterDashboard {
         { month: string; count: number; sort: number }
       >();
       for (const p of rows) {
-        const d = new Date(p.created_at);
+        const d = new Date(p.reservation_created_at);
         const key = `${d.getFullYear()}-${d.getMonth()}`;
         const entry = months.get(key) ?? {
           month: d.toLocaleDateString("en-US", { month: "short" }),
@@ -171,15 +161,15 @@ export function useSupporterDashboard(): SupporterDashboard {
       // One supported-campaign entry per distinct campaign
       const seen = new Set<string>();
       const supportedCampaigns = rows.flatMap((p) => {
-        if (!p.campaign || seen.has(p.campaign.id)) return [];
-        seen.add(p.campaign.id);
+        if (seen.has(p.campaign_id)) return [];
+        seen.add(p.campaign_id);
         return [
           {
-            id: p.campaign.slug,
-            projectName: p.campaign.name,
+            id: p.campaign_slug,
+            projectName: p.campaign_name,
             pledgeAmount: Number(p.intended_amount),
-            rewardTier: p.reward_tier?.name ?? "—",
-            progress: progressFor(p.campaign),
+            rewardTier: p.reward_tier_name ?? "—",
+            progress: progressFor(p),
           },
         ];
       });

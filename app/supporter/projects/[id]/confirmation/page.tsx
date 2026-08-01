@@ -21,8 +21,14 @@ import { useConfirmationData } from "./_hooks/use-confirmation-data";
 
 function ConfirmationContent() {
   const t = useTranslations("supporterProjectDetail.confirmation.notFound");
-  const { project, amount, reservationRef, matchedTier, loading } =
-    useConfirmationData();
+  const {
+    project,
+    campaignAvailable,
+    amount,
+    reservationRef,
+    matchedTier,
+    loading,
+  } = useConfirmationData();
 
   if (loading) {
     return <LoadingState />;
@@ -50,6 +56,7 @@ function ConfirmationContent() {
       amount={amount}
       reservationRef={reservationRef}
       matchedTier={matchedTier}
+      campaignAvailable={campaignAvailable}
     />
   );
 }

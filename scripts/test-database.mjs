@@ -63,11 +63,20 @@ function assertLoopback(rawUrl) {
 function prepareLocalFixtureGrants() {
   // Migrations 0001-0027 relied on the hosted project's historical automatic
   // grants. New local stacks default those grants off. Recreate only the ACLs
-  // needed for this integration fixture; the conditional profiles grant makes
-  // removing 0028 reproduce the original leak instead of passing accidentally.
+  // needed for this integration fixture. Conditional browser grants make
+  // removing a corrective privacy migration reproduce the original exposure
+  // instead of passing because the runner silently restored the fixed ACLs.
   const sql = `
     grant select, insert, update, delete on public.campaigns to service_role;
-    grant select on public.campaigns to anon, authenticated;
+    grant select, insert, update, delete on public.reward_tiers to service_role;
+    grant select, insert, update, delete on public.campaign_updates to service_role;
+    grant select, insert, update, delete on public.campaign_milestones to service_role;
+    grant select, insert, update, delete on public.team_members to service_role;
+    grant insert, update, delete on public.campaigns to authenticated;
+    grant insert, update, delete on public.reward_tiers to authenticated;
+    grant insert, update, delete on public.campaign_updates to authenticated;
+    grant insert, update, delete on public.campaign_milestones to authenticated;
+    grant insert, update, delete on public.team_members to authenticated;
     grant select, insert, update, delete on public.campaign_reservations to service_role;
     grant select on public.campaign_reservations to authenticated;
     do $fixture$
@@ -79,6 +88,19 @@ function prepareLocalFixtureGrants() {
           and policyname = 'profiles_read'
       ) then
         grant select on public.profiles to anon, authenticated, service_role;
+      end if;
+
+      if exists (
+        select 1 from pg_policies
+        where schemaname = 'public'
+          and tablename = 'campaigns'
+          and policyname = 'campaigns_read'
+      ) then
+        grant select on public.campaigns to anon, authenticated;
+        grant select on public.reward_tiers to anon, authenticated;
+        grant select on public.campaign_updates to anon, authenticated;
+        grant select on public.campaign_milestones to anon, authenticated;
+        grant select on public.team_members to anon, authenticated;
       end if;
     end
     $fixture$;

@@ -11,6 +11,7 @@
  */
 
 import { useEffect, useState } from "react";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 import { createClient } from "@/utils/supabase/client";
 import type { Transaction } from "../../_types/history.types";
 
@@ -48,6 +49,13 @@ export function useTransactionDetails(
         const isPayment = transactionId.startsWith("TXN-");
 
         if (isPayment) {
+          // Payment history has not yet received the reservation-style
+          // immutable projection. Keep this branch dormant until the payment
+          // launch work adds that boundary.
+          if (!PAYMENTS_ENABLED) {
+            setTransaction(null);
+            return;
+          }
           const { data, error: err } = await supabase
             .from("pledges")
             .select(
@@ -95,9 +103,9 @@ export function useTransactionDetails(
           }
         } else {
           const { data, error: err } = await supabase
-            .from("campaign_reservations")
+            .from("supporter_reservation_display")
             .select(
-              "id, reservation_ref, intended_amount, status, created_at, campaigns(name, slug), reward_tiers(name)",
+              "reservation_id, reservation_ref, intended_amount, reservation_status, reservation_created_at, campaign_name, campaign_slug, reward_tier_name",
             )
             .eq("reservation_ref", transactionId)
             .maybeSingle();
@@ -107,22 +115,17 @@ export function useTransactionDetails(
           if (!data) {
             setTransaction(null);
           } else {
-            const campaign = data.campaigns as {
-              name: string;
-              slug: string;
-            } | null;
-            const tier = data.reward_tiers as { name: string } | null;
-
             setTransaction({
-              reservationId: data.id,
-              transactionId: data.reservation_ref,
-              projectName: campaign?.name ?? "",
-              projectSlug: campaign?.slug,
-              date: data.created_at,
+              reservationId: data.reservation_id ?? "",
+              transactionId: data.reservation_ref ?? transactionId,
+              projectName: data.campaign_name ?? "",
+              projectSlug: data.campaign_slug ?? undefined,
+              date: data.reservation_created_at ?? "",
               amount: Number(data.intended_amount),
               fundingType: "reward",
-              rewardTier: tier?.name,
-              status: data.status === "active" ? "Active" : "Cancelled",
+              rewardTier: data.reward_tier_name ?? undefined,
+              status:
+                data.reservation_status === "active" ? "Active" : "Cancelled",
               // No money is taken on the reservation path.
               payment: {
                 method: "",

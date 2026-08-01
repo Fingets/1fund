@@ -1,13 +1,10 @@
 /**
- * Hook for the reservation confirmation page data.
+ * Hook for reservation confirmation data.
  *
- * Resolves the campaign through the same hybrid Supabase resolver the detail
- * page uses (so confirmations work for any campaign, including created ones),
- * and reads the reserved amount + reward tier from the real reservation row
- * (looked up by reservation_ref, RLS-scoped to the supporter) — so the
- * confirmation always matches what was stored, not a re-derived guess.
- * No payment is taken in this flow; there is deliberately no payment method
- * or transaction concept here.
+ * A live campaign comes from the normal campaign resolver. The supporter's
+ * relationship-scoped reservation projection supplies immutable campaign and
+ * reward presentation fields, so a historical confirmation still works after
+ * takedown without exposing newly edited private campaign content.
  */
 
 import { useEffect, useState } from "react";
@@ -19,6 +16,7 @@ import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
 export interface ConfirmationData {
   project: Project | null;
+  campaignAvailable: boolean;
   amount: number;
   reservationRef: string;
   matchedTier: RewardTier | null;
@@ -27,18 +25,33 @@ export interface ConfirmationData {
 
 type ReservationRow = {
   intended_amount: number;
-  reward_tier: {
-    name: string;
-    description: string;
-    estimated_delivery: string;
-    amount_uzs: number;
-  } | null;
+  campaign_id: string;
+  campaign_slug: string;
+  campaign_name: string;
+  campaign_category: string | null;
+  campaign_funding_goal: number;
+  reward_tier_name: string | null;
+  reward_tier_description: string | null;
+  reward_tier_estimated_delivery: string | null;
+  reward_tier_amount_uzs: number | null;
 };
 
-/**
- * Hook to get reservation confirmation data from the route params + the real
- * reservation row.
- */
+function toSnapshotProject(row: ReservationRow): Project {
+  return {
+    id: row.campaign_slug,
+    campaignId: row.campaign_id,
+    name: row.campaign_name,
+    shortDescription: "",
+    fundingGoal: Number(row.campaign_funding_goal),
+    fundsRaised: 0,
+    progress: 0,
+    thumbnailURL: "",
+    fundingType: "reward",
+    category: row.campaign_category ?? undefined,
+    founder: "—",
+  };
+}
+
 export function useConfirmationData(): ConfirmationData {
   const params = useParams();
   const searchParams = useSearchParams();
@@ -50,39 +63,82 @@ export function useConfirmationData(): ConfirmationData {
   const { project, loading } = useSupporterCampaign(projectId);
   const [amount, setAmount] = useState<number>(fallbackAmount);
   const [matchedTier, setMatchedTier] = useState<RewardTier | null>(null);
+  const [snapshotProject, setSnapshotProject] = useState<Project | null>(null);
+  const [reservationLoading, setReservationLoading] = useState(true);
 
   useEffect(() => {
-    if (!reservationRef || reservationRef === "—") return;
+    setSnapshotProject(null);
+    setMatchedTier(null);
+    if (!reservationRef || reservationRef === "—") {
+      setReservationLoading(false);
+      return;
+    }
+
+    setReservationLoading(true);
     const supabase = createClient();
     let cancelled = false;
-    (async () => {
-      const { data } = await supabase
-        .from("campaign_reservations")
-        .select(
-          "intended_amount, reward_tier:reward_tiers(name, description, estimated_delivery, amount_uzs)",
-        )
-        .eq("reservation_ref", reservationRef)
-        .maybeSingle();
-      if (cancelled) return;
-      const row = data as ReservationRow | null;
-      if (row) setAmount(Number(row.intended_amount));
-      const rt = row?.reward_tier;
-      setMatchedTier(
-        rt
-          ? {
-              id: "",
-              name: rt.name,
-              amountUZS: Number(rt.amount_uzs),
-              description: rt.description,
-              estimatedDelivery: rt.estimated_delivery,
-            }
-          : null,
-      );
+
+    void (async () => {
+      try {
+        const { data, error } = await supabase
+          .from("supporter_reservation_display")
+          .select(
+            "intended_amount, campaign_id, campaign_slug, campaign_name, campaign_category, campaign_funding_goal, reward_tier_name, reward_tier_description, reward_tier_estimated_delivery, reward_tier_amount_uzs",
+          )
+          .eq("reservation_ref", reservationRef)
+          .eq("campaign_slug", projectId)
+          .maybeSingle();
+        if (error) throw error;
+        if (cancelled) return;
+
+        const row = data as ReservationRow | null;
+        if (row) {
+          setAmount(Number(row.intended_amount));
+          setSnapshotProject(toSnapshotProject(row));
+        }
+        setMatchedTier(
+          row?.reward_tier_name != null &&
+            row.reward_tier_description != null &&
+            row.reward_tier_estimated_delivery != null &&
+            row.reward_tier_amount_uzs != null
+            ? {
+                id: "",
+                name: row.reward_tier_name,
+                amountUZS: Number(row.reward_tier_amount_uzs),
+                description: row.reward_tier_description,
+                estimatedDelivery: row.reward_tier_estimated_delivery,
+              }
+            : null,
+        );
+      } catch {
+        if (!cancelled) {
+          setSnapshotProject(null);
+          setMatchedTier(null);
+        }
+      } finally {
+        if (!cancelled) setReservationLoading(false);
+      }
     })();
+
     return () => {
       cancelled = true;
     };
-  }, [reservationRef]);
+  }, [projectId, reservationRef]);
 
-  return { project, amount, reservationRef, matchedTier, loading };
+  const liveCampaignMatchesSnapshot =
+    snapshotProject?.campaignId != null &&
+    project?.campaignId === snapshotProject.campaignId;
+
+  return {
+    project: snapshotProject
+      ? liveCampaignMatchesSnapshot
+        ? project
+        : snapshotProject
+      : null,
+    campaignAvailable: liveCampaignMatchesSnapshot,
+    amount,
+    reservationRef,
+    matchedTier,
+    loading: loading || reservationLoading,
+  };
 }

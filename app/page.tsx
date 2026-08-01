@@ -17,9 +17,9 @@ import StructuredData from "@/components/landing/structured-data";
 import SmoothScrollProvider from "@/components/layout/smooth-scroll-provider";
 import { getLandingData } from "@/app/_data/landing";
 
-// ISR: social-proof numbers (live campaigns, reserved interest, supporters)
-// refresh every 5 minutes without opting the page into dynamic rendering.
-export const revalidate = 300;
+// Campaign takedowns and privacy transitions must be reflected immediately;
+// do not retain campaign cards or media URLs in an ISR response.
+export const dynamic = "force-dynamic";
 
 // The payment-partners marquee (components/landing/partners-section.tsx) is
 // intentionally NOT rendered: payments are not integrated yet, so advertising

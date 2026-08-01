@@ -255,3 +255,62 @@ Parallel investigation is encouraged. Parallel writes require isolated worktrees
 ### Verification
 
 `STATUS.md` identifies one current task and one next task.
+
+---
+
+## ADR-009 — Campaign visibility follows lifecycle, ownership, and relationship scope
+
+- Status: Accepted
+- Date: 2026-08-01
+- Owners: Product and Engineering
+
+### Context
+
+The original campaign and campaign-child SELECT policies used `using (true)`.
+Client status filters hid unpublished campaigns in normal screens but did not
+prevent direct Data API reads. The aggregate function also enumerated every
+campaign, and `reward_tiers.telegram_link` mixed a private backer invite into a
+public content table.
+
+### Decision
+
+- `active`, `successful`, and `ended` campaigns are public. `draft`,
+  `submitted`, and `cancelled` campaigns are private.
+- An authenticated owner may read every lifecycle state of their own campaign,
+  including while suspended; suspension continues to block writes. A
+  database-authorized admin may read every state.
+- Reward tiers, updates, milestones, team members, campaign media fields, and
+  reservation-interest aggregates follow the same parent visibility rule.
+- Telegram invites are excluded from base-table browser reads. Owners/admins
+  use an owner-scoped projection; a supporter receives only the invite for an
+  active reservation on a public campaign.
+- A reservation owner may resolve a minimal, reservation-time campaign/reward
+  display row for their own history after a campaign becomes private. The
+  snapshot refreshes only on an explicit re-reservation; later private edits,
+  cancellation, or source-tier deletion do not rewrite it. This exception does
+  not expose the campaign body, updates, team, media, or aggregate.
+- Campaigns with reservation history cannot be physically deleted; lifecycle
+  cancellation is the durable takedown mechanism.
+- Public landing, campaign detail, and sitemap responses are dynamically
+  rendered so a takedown is reflected on the next request.
+
+### Consequences
+
+Campaign creation must tolerate a slug collision that RLS hides during an
+optimistic uniqueness check. Public Storage object URLs already known to a
+caller remain fetchable until the dedicated storage-hardening task changes the
+bucket delivery model; database RLS prevents discovering those URLs from a
+private campaign row. The Step 2 reservation snapshot is deliberately limited
+to display fields; full term/version/deadline/currency snapshots remain in the
+reservation-hardening roadmap task.
+
+### Verification
+
+Local Auth/PostgREST tests create every campaign state and exercise anonymous,
+supporter, owner, non-owner founder, suspended owner/non-owner, and admin
+identities. Tests cover every campaign child, nested detail reads, direct and
+view-backed aggregates, write preservation, private tier fields, and the
+reservation-owner display projection, including later private edits,
+cancellation, re-reservation, source-tier deletion, and campaign-delete
+rejection. Read-only linked-DEV assertions verify the public state set and
+anonymous denials.

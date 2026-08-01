@@ -8,7 +8,7 @@
 
 import type { Metadata } from "next";
 import { SITE_URL, SITE_NAME, OG_IMAGE } from "@/constants/site";
-import { getPublicCampaign, listCampaignSlugs } from "./_data/get-campaign";
+import { getPublicCampaign } from "./_data/get-campaign";
 import { PublicCampaignView } from "./_components/public-campaign-view";
 
 function truncate(text: string, max = 160): string {
@@ -16,18 +16,9 @@ function truncate(text: string, max = 160): string {
   return `${text.slice(0, max - 1).trimEnd()}…`;
 }
 
-/**
- * ISR window, matching the landing page (`app/page.tsx`). Without it the route
- * is prerendered once at build time and never refreshes, so founder edits and
- * the reserved-interest totals stay frozen on the public page until the next
- * deploy.
- */
-export const revalidate = 300;
-
-export async function generateStaticParams() {
-  const slugs = await listCampaignSlugs();
-  return slugs.map((slug) => ({ id: slug }));
-}
+// Render against current anon RLS on every request. A cancelled campaign must
+// stop returning its body and media URLs without waiting for an ISR window.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,

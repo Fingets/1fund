@@ -2,13 +2,12 @@ import { createPublicClient } from "@/utils/supabase/public";
 import { getPublicProfilesById } from "@/services/profile-lookup-service";
 
 /**
- * Server-side reads for the public campaign page (anon RLS, cookie-less so the
- * page stays statically prerenderable). Campaigns are addressed by slug.
+ * Server-side reads for the public campaign page (anon RLS, cookie-less).
+ * Campaigns are addressed by slug and rendered against current lifecycle RLS.
  *
  * Guarded against a missing Supabase env: when the public env vars are absent
  * (e.g. a build environment where they aren't wired up), the reads
- * short-circuit instead of throwing, so `next build` doesn't hard-fail in
- * generateStaticParams — the route simply renders on-demand once the env is set.
+ * short-circuit instead of throwing; the route renders once the env is set.
  */
 
 const hasSupabaseEnv = () =>
@@ -97,15 +96,3 @@ export async function getPublicCampaign(slug: string) {
 export type PublicCampaign = NonNullable<
   Awaited<ReturnType<typeof getPublicCampaign>>
 >;
-
-export async function listCampaignSlugs(): Promise<string[]> {
-  if (!hasSupabaseEnv()) return [];
-  const supabase = createPublicClient();
-  // Same visibility filter as getPublicCampaign — pre-live/taken-down
-  // campaigns must not be prerendered or leak into sitemaps.
-  const { data } = await supabase
-    .from("campaigns")
-    .select("slug")
-    .in("status", ["active", "successful", "ended"]);
-  return (data ?? []).map((r) => r.slug);
-}

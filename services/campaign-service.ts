@@ -55,29 +55,40 @@ export async function createCampaign(
     .select("id")
     .eq("slug", base)
     .maybeSingle();
-  const slug = clash ? `${base}-${Date.now().toString(36).slice(-4)}` : base;
+  let slug = clash ? `${base}-${Date.now().toString(36).slice(-4)}` : base;
+  const campaignFields = {
+    owner_id: user.id,
+    name: formData.name,
+    short_description: formData.shortDescription,
+    full_description: formData.fullDescription || null,
+    category: formData.category || null,
+    funding_type: "reward" as const,
+    funding_goal: Number(formData.fundingGoal),
+    deadline: `${formData.campaignDeadline}T00:00:00Z`,
+    status,
+    video_url: formData.videoURL || null,
+    image_urls: formData.images,
+    tags: formData.tags,
+    risks: formData.risks || null,
+  };
 
-  const { data: campaign, error } = await supabase
-    .from("campaigns")
-    .insert({
-      owner_id: user.id,
-      slug,
-      name: formData.name,
-      short_description: formData.shortDescription,
-      full_description: formData.fullDescription || null,
-      category: formData.category || null,
-      funding_type: "reward",
-      funding_goal: Number(formData.fundingGoal),
-      deadline: `${formData.campaignDeadline}T00:00:00Z`,
-      status,
-      video_url: formData.videoURL || null,
-      image_urls: formData.images,
-      tags: formData.tags,
-      risks: formData.risks || null,
-    })
-    .select("id, slug")
-    .single();
-  if (error) throw error;
+  const insertCampaign = (candidateSlug: string) =>
+    supabase
+      .from("campaigns")
+      .insert({ ...campaignFields, slug: candidateSlug })
+      .select("id, slug")
+      .single();
+
+  let insertResult = await insertCampaign(slug);
+  // RLS intentionally hides another owner's private slug, so the optimistic
+  // preflight above cannot prove global uniqueness. Retry a hidden/concurrent
+  // collision with a high-entropy suffix instead of surfacing a broken create.
+  if (insertResult.error?.code === "23505") {
+    slug = `${base}-${crypto.randomUUID().slice(0, 8)}`;
+    insertResult = await insertCampaign(slug);
+  }
+  if (insertResult.error) throw insertResult.error;
+  const campaign = insertResult.data;
   const campaignId = campaign.id;
 
   try {

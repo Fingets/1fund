@@ -5,29 +5,46 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A complete, PR 1B next
+- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A/1B complete, PR 1C next
 - Current review date: 2026-08-01
-- Latest existing migration observed: `0028_profile_privacy.sql`
+- Latest existing migration observed: `0030_reservation_display_snapshots.sql`
 - Payment posture: Disabled for MVP
-- Repository state: sanitized; verification baseline green; profile privacy boundary hardened in DEV
+- Repository state: sanitized; verification baseline green; profile and campaign visibility boundaries hardened in DEV
 
 ## Latest completed PR
 
-- PR/branch: `codex/step-1-profile-privacy`
-- Commit: not created; verified working-tree handoff
+- PR/branch: `codex/step-2-campaign-visibility`
+- Commit: current branch HEAD after final verification
 - Date: 2026-08-01
-- Summary: Completed Step 1 / PR 1A profile privacy.
-  - Removed anonymous access to the complete `profiles` table and restricted
-    base rows to their authenticated owner or `is_admin()`.
-  - Added the exact-field `public_profiles` founder projection, an
-    owner-scoped reservation supporter-name projection, and an aggregate-only
-    registered-supporter count.
-  - Migrated every public and founder cross-user consumer away from direct
-    profile joins while preserving self-profile and admin access.
-  - Added a loopback-only local Supabase runner and 12 Auth/PostgREST database
-    regression tests covering the complete privacy boundary.
-  - Applied migrations `0027` and `0028` to the documented linked DEV project;
-    staging and production were not changed.
+- Summary: Completed Step 2 / PR 1B campaign visibility.
+  - Replaced unconditional campaign/content reads with one database-enforced
+    lifecycle, owner, and admin rule for campaigns, tiers, updates, milestones,
+    team members, media fields, and reservation-interest aggregates.
+  - Removed the private tier Telegram link from browser base-table reads and
+    added owner/admin and reservation-owner projections.
+  - Preserved supporter history after campaign takedown through a minimal
+    relationship-scoped display projection; `0030` freezes those display fields
+    at reservation/re-reservation time, preserves tier identity after deletion,
+    and prevents campaigns with reservation history from being physically
+    deleted. Full private campaign content remains hidden.
+  - Made landing, public campaign detail, and sitemap routes dynamic so
+    cancelled content is not retained for an ISR window.
+  - Added 14 campaign-boundary integration tests (26 database tests total). The
+    pre-fix suite failed all 6 initial exposure tests; the corrected suite also
+    covers immutable display snapshots, suspended reservation writes,
+    re-reservation, cancellation, campaign deletion, and tier deletion.
+  - Applied `0029` and forward remediation `0030` to the documented linked DEV
+    project and regenerated types; staging and production were not changed.
+
+## Previous PR — Step 1 / PR 1A profile privacy
+
+- PR/branch: `codex/step-1-profile-privacy`
+- Commit: `231b912`
+- Date: 2026-08-01
+- Summary: Removed anonymous access to complete profile rows; added exact-field
+  public founder, relationship supporter-name, and aggregate-only projections;
+  migrated consumers; added the local database runner and 12 integration tests;
+  applied `0027`/`0028` to DEV only.
 
 ## Previous PR — `chore/repository-security` (PR #14)
 
@@ -88,42 +105,43 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0028_profile_privacy.sql`
-- Migration applied locally: Yes; full `0001`–`0028` reset passed with no seed
-- Migration applied DEV: Yes; linked project now reports local/remote `0001`–`0028` aligned
+- Latest migration: `0030_reservation_display_snapshots.sql`
+- Migration applied locally: Yes; full `0001`–`0030` reset passed with no seed
+- Migration applied DEV: Yes; linked project now reports local/remote `0001`–`0030` aligned
 - Migration applied staging: No
 - Migration applied production: No
-- Generated types current: Yes; regenerated from the linked DEV schema after `0028`
+- Generated types current: Yes; regenerated from the linked DEV schema after `0030`
 
 ## Verification
 
-All commands below were executed on branch `codex/step-1-profile-privacy` and
+All commands below were executed on branch `codex/step-2-campaign-visibility` and
 passed. Exit codes were captured explicitly, not inferred from output text.
 
 - Typecheck (`npx tsc --noEmit`): Pass (exit 0)
-- Lint (`npm run lint`): Pass (exit 0); emitted only the existing stale
+- Lint (`yarn lint`): Pass (exit 0); emitted only the existing stale
   `baseline-browser-mapping` data notice
-- Format check (`npm run format:check`): Pass (exit 0)
-- Message check (`npm run check:messages`): Pass (1875 EN keys, uz/ru full parity)
-- Unit tests (`npm test`): Pass — 9 files, 117 tests, including projection
+- Format check (`yarn format:check`): Pass (exit 0)
+- Message check (`yarn check:messages`): Pass (1875 EN keys, uz/ru full parity)
+- Unit tests (`yarn test`): Pass — 9 files, 117 tests, including projection
   error handling and bounded lookup batching
-- Database tests (`npm run test:db`): Pass — 1 file, 12 tests. The runner reset
-  the full local migration chain and stopped the disposable stack afterward.
-  Before `0028`, the same fixture exposed private sentinels and failed 8 tests;
-  after `0028`, anonymous base reads are denied and every required legitimate
-  path passes.
-- Linked DEV verification: Pass — anonymous base-table read is denied with
-  PostgreSQL code `42501`; `public_profiles` returns exactly `id`, `name`, and
-  `identity_verified`; requesting a private projection column fails; the
-  aggregate RPC remains readable.
+- Database tests (`yarn test:db`): Pass — 2 files, 26 tests. The runner reset
+  the full `0001`–`0030` chain and stopped the disposable stack afterward.
+  Before `0029`, all 6 initial campaign tests failed by exposing private rows,
+  every child, nested detail content, aggregate IDs, and a Telegram sentinel.
+  The corrected suite covers all lifecycle states and required identities.
+- Linked DEV verification: Pass — 7 visible campaigns and 7 aggregate rows;
+  zero non-public lifecycle states or aggregate mismatches; all 6 existing
+  reservation rows have complete snapshots and belong to active campaigns;
+  anonymous Telegram-column, reservation-display, and reservation-table reads
+  are denied with PostgreSQL code `42501`.
 - Linked DEV schema lint (`npx supabase db lint --linked --schema public`):
   Pass — no schema errors found
-- Build (`npm run build`): Pass — 48 static pages generated, including the
-  public campaign pages backed by the new profile projection
-- E2E (`npm run test:e2e`): Pass — 10/10 Playwright smoke specs
-- Independent read-only review: Pass — the initial error-handling, avatar
-  ownership, and request-size findings were corrected; the final pass reported
-  no remaining actionable findings
+- Build (`yarn build`): Pass — 39 static pages generated; landing,
+  `/campaigns/[id]`, and `/sitemap.xml` confirmed dynamic
+- E2E (`yarn test:e2e`): Pass — 10/10 Playwright smoke specs
+- Independent read-only review: Pass — database/test, compatibility, and fresh
+  security reviews found no remaining actionable issue after snapshot,
+  concurrency-lock, explicit reservation-ACL, and confirmation-identity fixes.
 - Secret scan: Not run locally; gitleaks is not installed. CI must rerun the
   working-tree and history scans on the eventual pull request.
 - Branch protection: Not configurable — see Blockers.
@@ -151,7 +169,6 @@ Three of its claims did not hold and should not be carried forward:
 
 Still open (Phase 1+):
 
-- public access to unpublished campaigns and child records;
 - incomplete founder/supporter database role enforcement;
 - legacy pledge writes and RPCs can create false financial data;
 - deadlines not enforced consistently in write paths;
@@ -160,6 +177,11 @@ Still open (Phase 1+):
 
 Closed by this PR:
 
+- ~~public access to unpublished campaigns and child records~~ —
+  `0029_campaign_visibility.sql` enforces public lifecycle states, owner/admin
+  exceptions, inherited child/aggregate visibility, and private tier fields;
+  `0030_reservation_display_snapshots.sql` prevents the narrow reservation
+  history exception from exposing later private edits;
 - ~~public access to private profile columns~~ — `0028_profile_privacy.sql`
   removes anonymous base-table access and exposes only the ADR-003 allowlist;
 - ~~sensitive credentials and metadata included in shared archive~~ — `npm run archive`
@@ -191,14 +213,26 @@ Closed by this PR:
 
 ## Decisions added
 
-ADR-003 was implemented and clarified with the exact public fields, visible row
-scope, suspended-owner behavior, supporter relationship projection, and
-aggregate-only landing statistic. No new ADR was required.
+ADR-009 records the campaign lifecycle matrix, suspended-owner read-only
+behavior, child/aggregate inheritance, relationship-scoped tier and immutable
+reservation display projections, immediate takedown rendering, and the
+remaining Storage boundary.
 
 ## Known limitations
 
 - **Deployment is DEV-only.** Staging and production still require the reviewed
-  `0027`/`0028` migration chain before this boundary is live there.
+  `0027`–`0030` migration chain before these privacy boundaries are live there.
+- **Historical backfill uses the best values available at rollout time.** DEV's
+  6 existing reservations all belong to active campaigns, so no private edited
+  label was frozen there. Before staging/production rollout, audit any existing
+  reservation attached to a cancelled or previously edited campaign; original
+  terms that were never stored cannot be reconstructed by `0030`.
+- **Known public Storage URLs remain directly fetchable.** Database RLS now
+  prevents discovering draft/cancelled media URLs through campaign rows, but
+  the public buckets require the dedicated storage-hardening roadmap task.
+- **Immediate takedowns trade cache efficiency for freshness.** Landing,
+  campaign detail, and sitemap routes render dynamically until an audited
+  on-demand invalidation design replaces that posture.
 - **Database tests are local and Docker-backed.** The safe runner refuses hosted
   URLs and recreates only the historical grants needed to make the old exposure
   reproducible on a modern local Supabase stack. A CI database job remains
@@ -210,18 +244,17 @@ aggregate-only landing statistic. No new ADR was required.
 
 ## Current task
 
-None — Step 1 / PR 1A profile privacy is implemented and verified. Step 2 must
-start only when explicitly requested.
+None — Step 2 / PR 1B campaign visibility is implemented and verified. Step 3
+must start only when explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/03-campaign-visibility.md
+docs/mvp/prompts/04-role-enforcement.md
 ```
 
-PR 1B — campaign visibility: close anonymous reads of draft/submitted/cancelled
-campaigns and their child records while preserving owner preview and public
-active/successful/ended pages.
+PR 1C — role and ownership enforcement: standardize database helpers and prove
+founder, supporter, suspended-account, ownership, and admin/AAL2 write rules.
 
 ## Blockers
 

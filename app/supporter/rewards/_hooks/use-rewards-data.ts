@@ -3,10 +3,9 @@
  * Supabase (no-payment launch: reservations carry reserved interest, not
  * money).
  *
- * Queries `campaign_reservations` for the current user (RLS
- * reservations_supporter_read scopes to the supporter), joined to the campaign
- * + reserved reward tier, and maps onto the PledgedReward shape the cards
- * expect. Only ACTIVE reservations with a reward tier become reward cards.
+ * Queries the relationship-scoped reservation display projection and maps it
+ * onto the PledgedReward shape the cards expect. Only ACTIVE reservations with
+ * a reward tier become reward cards.
  * Refunds don't exist pre-payments — the refunds list stays empty (the section
  * is PAYMENTS_ENABLED-gated in page.tsx).
  */
@@ -18,40 +17,36 @@ import type { PledgedReward } from "../_types/rewards.types";
 const EMPTY_REFUNDS: PledgedReward[] = [];
 
 type ReservationRow = {
-  id: string;
+  reservation_id: string;
   intended_amount: number;
-  created_at: string;
+  reservation_created_at: string;
   reservation_ref: string;
-  campaign: {
-    slug: string;
-    name: string;
-    category: string | null;
-    status: string;
-  } | null;
-  reward_tier: {
-    name: string;
-    estimated_delivery: string;
-    telegram_link: string | null;
-  } | null;
+  campaign_slug: string;
+  campaign_name: string;
+  campaign_category: string | null;
+  campaign_status: string;
+  reward_tier_name: string | null;
+  reward_tier_estimated_delivery: string | null;
+  reward_tier_telegram_link: string | null;
 };
 
 function toPledgedReward(r: ReservationRow): PledgedReward {
   return {
-    id: r.id,
-    projectId: r.campaign?.slug,
-    projectName: r.campaign?.name ?? "—",
+    id: r.reservation_id,
+    projectId: r.campaign_slug,
+    projectName: r.campaign_name,
     // Carries the reserved interest amount (intended_amount).
     pledgeAmount: Number(r.intended_amount),
-    rewardTier: r.reward_tier?.name ?? "—",
-    projectStatus: r.campaign?.status ?? "",
+    rewardTier: r.reward_tier_name ?? "—",
+    projectStatus: r.campaign_status,
     progress: 0,
-    category: r.campaign?.category ?? "",
-    pledgeDate: (r.created_at ?? "").slice(0, 10),
-    estimatedDelivery: r.reward_tier?.estimated_delivery ?? "",
+    category: r.campaign_category ?? "",
+    pledgeDate: (r.reservation_created_at ?? "").slice(0, 10),
+    estimatedDelivery: r.reward_tier_estimated_delivery ?? "",
     // Fulfillment starts only when payments launch — reservations are Pending.
     rewardStatus: "Pending",
     txnId: r.reservation_ref,
-    telegramLink: r.reward_tier?.telegram_link ?? undefined,
+    telegramLink: r.reward_tier_telegram_link ?? undefined,
   };
 }
 
@@ -75,14 +70,13 @@ export function useRewardsData(): {
         return;
       }
       const { data } = await supabase
-        .from("campaign_reservations")
+        .from("supporter_reservation_display")
         .select(
-          "id, intended_amount, created_at, reservation_ref, campaign:campaigns(slug, name, category, status), reward_tier:reward_tiers(name, estimated_delivery, telegram_link)",
+          "reservation_id, intended_amount, reservation_created_at, reservation_ref, campaign_slug, campaign_name, campaign_category, campaign_status, reward_tier_name, reward_tier_estimated_delivery, reward_tier_telegram_link",
         )
-        .eq("supporter_id", user.id)
-        .eq("status", "active")
+        .eq("reservation_status", "active")
         .not("reward_tier_id", "is", null)
-        .order("created_at", { ascending: false });
+        .order("reservation_created_at", { ascending: false });
 
       const mapped = ((data ?? []) as unknown as ReservationRow[]).map(
         toPledgedReward,

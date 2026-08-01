@@ -30,21 +30,37 @@ const toTier = (r: Row): RewardTier => ({
   telegramLink: r.telegram_link ?? undefined,
 });
 
-/** Campaign's reward tiers (public read), ordered for stable display. */
+/** Owner-visible reward tiers, including relationship-private invite links. */
 export async function getRewardTiers(
   campaignId: string,
 ): Promise<RewardTier[]> {
   const supabase = createClient();
-  const { data, error } = await supabase
-    .from("reward_tiers")
-    .select(
-      "id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular, telegram_link",
-    )
-    .eq("campaign_id", campaignId)
-    .order("sort_order", { ascending: true, nullsFirst: false })
-    .order("amount_uzs", { ascending: true });
+  const [{ data, error }, privateFields] = await Promise.all([
+    supabase
+      .from("reward_tiers")
+      .select(
+        "id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular",
+      )
+      .eq("campaign_id", campaignId)
+      .order("sort_order", { ascending: true, nullsFirst: false })
+      .order("amount_uzs", { ascending: true }),
+    supabase
+      .from("reward_tier_private_details")
+      .select("tier_id, telegram_link")
+      .eq("campaign_id", campaignId),
+  ]);
   if (error) throw error;
-  return (data ?? []).map((r) => toTier(r as Row));
+  if (privateFields.error) throw privateFields.error;
+
+  const telegramByTier = new Map(
+    (privateFields.data ?? []).map((row) => [row.tier_id, row.telegram_link]),
+  );
+  return (data ?? []).map((row) =>
+    toTier({
+      ...(row as Omit<Row, "telegram_link">),
+      telegram_link: telegramByTier.get(row.id) ?? null,
+    }),
+  );
 }
 
 /**

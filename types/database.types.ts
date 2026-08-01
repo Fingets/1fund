@@ -124,40 +124,70 @@ export type Database = {
       }
       campaign_reservations: {
         Row: {
+          campaign_category_snapshot: string | null
+          campaign_funding_goal_snapshot: number
           campaign_id: string
+          campaign_name_snapshot: string
+          campaign_slug_snapshot: string
           cancelled_at: string | null
           created_at: string
+          display_snapshot_captured_at: string
           id: string
           intended_amount: number
           note: string | null
           reservation_ref: string
+          reward_tier_amount_uzs_snapshot: number | null
+          reward_tier_description_snapshot: string | null
+          reward_tier_estimated_delivery_snapshot: string | null
           reward_tier_id: string | null
+          reward_tier_id_snapshot: string | null
+          reward_tier_name_snapshot: string | null
           status: Database["public"]["Enums"]["reservation_status"]
           supporter_id: string
           updated_at: string
         }
         Insert: {
+          campaign_category_snapshot?: string | null
+          campaign_funding_goal_snapshot: number
           campaign_id: string
+          campaign_name_snapshot: string
+          campaign_slug_snapshot: string
           cancelled_at?: string | null
           created_at?: string
+          display_snapshot_captured_at?: string
           id?: string
           intended_amount: number
           note?: string | null
           reservation_ref: string
+          reward_tier_amount_uzs_snapshot?: number | null
+          reward_tier_description_snapshot?: string | null
+          reward_tier_estimated_delivery_snapshot?: string | null
           reward_tier_id?: string | null
+          reward_tier_id_snapshot?: string | null
+          reward_tier_name_snapshot?: string | null
           status?: Database["public"]["Enums"]["reservation_status"]
           supporter_id: string
           updated_at?: string
         }
         Update: {
+          campaign_category_snapshot?: string | null
+          campaign_funding_goal_snapshot?: number
           campaign_id?: string
+          campaign_name_snapshot?: string
+          campaign_slug_snapshot?: string
           cancelled_at?: string | null
           created_at?: string
+          display_snapshot_captured_at?: string
           id?: string
           intended_amount?: number
           note?: string | null
           reservation_ref?: string
+          reward_tier_amount_uzs_snapshot?: number | null
+          reward_tier_description_snapshot?: string | null
+          reward_tier_estimated_delivery_snapshot?: string | null
           reward_tier_id?: string | null
+          reward_tier_id_snapshot?: string | null
+          reward_tier_name_snapshot?: string | null
           status?: Database["public"]["Enums"]["reservation_status"]
           supporter_id?: string
           updated_at?: string
@@ -1151,6 +1181,38 @@ export type Database = {
         }
         Relationships: []
       }
+      reward_tier_private_details: {
+        Row: {
+          campaign_id: string | null
+          telegram_link: string | null
+          tier_id: string | null
+        }
+        Relationships: []
+      }
+      supporter_reservation_display: {
+        Row: {
+          campaign_category: string | null
+          campaign_funding_goal: number | null
+          campaign_id: string | null
+          campaign_name: string | null
+          campaign_slug: string | null
+          campaign_status: Database["public"]["Enums"]["campaign_status"] | null
+          intended_amount: number | null
+          reservation_created_at: string | null
+          reservation_id: string | null
+          reservation_ref: string | null
+          reservation_status:
+            | Database["public"]["Enums"]["reservation_status"]
+            | null
+          reward_tier_amount_uzs: number | null
+          reward_tier_description: string | null
+          reward_tier_estimated_delivery: string | null
+          reward_tier_id: string | null
+          reward_tier_name: string | null
+          reward_tier_telegram_link: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       _log_admin_action: {
@@ -1443,17 +1505,28 @@ export type Database = {
           reservers_count: number
         }[]
       }
+      can_read_campaign: { Args: { p_campaign_id: string }; Returns: boolean }
       cancel_reservation: {
         Args: { p_reservation_id: string }
         Returns: {
+          campaign_category_snapshot: string | null
+          campaign_funding_goal_snapshot: number
           campaign_id: string
+          campaign_name_snapshot: string
+          campaign_slug_snapshot: string
           cancelled_at: string | null
           created_at: string
+          display_snapshot_captured_at: string
           id: string
           intended_amount: number
           note: string | null
           reservation_ref: string
+          reward_tier_amount_uzs_snapshot: number | null
+          reward_tier_description_snapshot: string | null
+          reward_tier_estimated_delivery_snapshot: string | null
           reward_tier_id: string | null
+          reward_tier_id_snapshot: string | null
+          reward_tier_name_snapshot: string | null
           status: Database["public"]["Enums"]["reservation_status"]
           supporter_id: string
           updated_at: string
@@ -1523,6 +1596,14 @@ export type Database = {
         }[]
       }
       review_gate_enabled: { Args: never; Returns: boolean }
+      reward_tier_private_rows: {
+        Args: never
+        Returns: {
+          campaign_id: string
+          telegram_link: string
+          tier_id: string
+        }[]
+      }
       submit_kyc: {
         Args: never
         Returns: {
@@ -1547,6 +1628,28 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      supporter_reservation_display_rows: {
+        Args: never
+        Returns: {
+          campaign_category: string
+          campaign_funding_goal: number
+          campaign_id: string
+          campaign_name: string
+          campaign_slug: string
+          campaign_status: Database["public"]["Enums"]["campaign_status"]
+          intended_amount: number
+          reservation_created_at: string
+          reservation_id: string
+          reservation_ref: string
+          reservation_status: Database["public"]["Enums"]["reservation_status"]
+          reward_tier_amount_uzs: number
+          reward_tier_description: string
+          reward_tier_estimated_delivery: string
+          reward_tier_id: string
+          reward_tier_name: string
+          reward_tier_telegram_link: string
+        }[]
       }
       xazna_apply_payment: {
         Args: {
