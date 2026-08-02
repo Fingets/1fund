@@ -384,3 +384,77 @@ ordinary-user admin denial, anonymous helper denial, rollout data preflight, and
 linked schema lint. Independent SQL, compatibility, and test reviews found no
 remaining reachable write bypass within the Step 3 role/status/ownership scope;
 legacy finance was explicitly excluded and remains Step 4 work.
+
+---
+
+## ADR-011 — Legacy pledge and Xazna-invoice writes are revoked, not redesigned
+
+- Status: Accepted
+- Date: 2026-08-02
+- Owners: Engineering
+- Related PR/migration: `codex/step-4-disable-legacy-finance` / `0032_disable_legacy_finance.sql`
+
+### Context
+
+`create_pledge` (0002/0007/0015) and the ordinary-client `pledges_insert` policy
+(0001, tightened in 0015) remained callable by any active authenticated user.
+`create_xazna_invoice` (0026) was reachable by any active authenticated user
+without the `is_supporter()` check `create_reservation` gained in 0031 — a gap
+`STATUS.md` already flagged as a Step 4 blocker. `PAYMENTS_ENABLED` only gates
+the UI and the `createXaznaCheckout` server action; neither RPC nor the base
+`pledges` table read that flag, so a direct Data API/RPC call bypassed the
+frontend gate entirely and could fabricate `authorized`/`captured` pledge rows
+with a browser-chosen amount and status (PAY-001..PAY-004).
+
+### Decision
+
+Revoke, do not redesign: drop `pledges_insert` (no replacement — RLS defaults
+to deny), revoke table-level `insert/update/delete` on `pledges` from
+`authenticated`/`anon`, and revoke `execute` on `create_pledge` and
+`create_xazna_invoice` from every ordinary-client role. `xazna_apply_payment`
+was already service-role-only (0026) and is unchanged. Admin-only settlement/
+payout/refund RPCs (`admin_settle_campaign` and siblings) stay `is_admin()`-
+gated and out of scope — they are a separate, already-authorized surface, not
+this migration's problem. The dead client call site (`services/pledge-
+service.ts`, which called `create_pledge` from the browser and had zero
+importers) is deleted rather than left to fail at runtime.
+
+### Rationale
+
+The reservation MVP promises no pledge, payment, or transaction record can
+exist before the payment-phase program (ADR-001) begins. A frontend flag is
+explicitly insufficient per `02-mvp-scope.md` §8 ("a build-time UI flag is not
+a security boundary") — the same invariant this decision closes at the grant
+level. Revoking is reversible by a future migration once `create_xazna_invoice`
+gains a proper role/eligibility check and a payment-phase program is approved;
+redesigning the functions now would be scope creep into work `02-mvp-scope.md`
+§11 explicitly defers.
+
+### Consequences
+
+No ordinary-client path can create a `pledges`, `transactions`, or
+`xazna_invoices` row going forward. `campaign_stats` (pledge-derived) and
+`campaign_interest_stats` (reservation-derived, the MVP's actual "raised"
+number) are both unaffected by this change and remain structurally incapable
+of legacy-pledge inflation, since neither the reservation aggregate function
+nor any public surface reads pledges. Re-enabling real payments requires a new
+migration to re-grant and re-check these RPCs under the future payment-phase
+program, not a `PAYMENTS_ENABLED` flip.
+
+### Verification
+
+`tests/database/legacy-finance-shutdown.test.ts` (exploit-first: 5 of 7 cases
+failed against the pre-fix schema, then failed again against two of the new
+suite's own wrong assertions once the fix landed, both traced to a local-only
+Docker fixture-grant gap and a wrong test expectation — both corrected, not the
+migration) proves direct pledge insert, `create_pledge`, and
+`create_xazna_invoice` are all rejected for signed-in founders/supporters;
+`xazna_apply_payment` stays unreachable; direct status/`txn_ref` manipulation
+on an existing pledge is rejected; `campaign_interest_stats` is unchanged by a
+service-inserted pledge; and the reservation create/cancel flow still works
+end to end. `tests/unit/xazna-checkout-gate.test.ts` proves the
+`createXaznaCheckout` server action returns a safe `unavailable` result with no
+checkout URL while `PAYMENTS_ENABLED` is off. A live read-only/negative-write
+check against linked DEV (anon and a real seeded supporter session) confirmed
+`permission denied` for `create_pledge` (anon and authenticated),
+`create_xazna_invoice`, direct pledge insert, and `xazna_apply_payment`.

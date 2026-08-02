@@ -79,6 +79,10 @@ function prepareLocalFixtureGrants() {
     grant insert, update, delete on public.team_members to authenticated;
     grant select, insert, update, delete on public.campaign_reservations to service_role;
     grant select on public.campaign_reservations to authenticated;
+    grant select, insert, delete on public.pledges to service_role;
+    grant select on public.xazna_invoices to service_role;
+    grant select on public.campaign_interest_stats to service_role;
+    grant execute on function public.campaign_interest_rollup() to service_role;
     do $fixture$
     begin
       if exists (

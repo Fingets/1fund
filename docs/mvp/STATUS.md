@@ -5,16 +5,49 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A/1B/1C complete, PR 1D next
-- Current review date: 2026-08-01
-- Latest existing migration observed: `0031_role_status_enforcement.sql`
-- Payment posture: Disabled for MVP
-- Repository state: sanitized; verification baseline green; profile, campaign visibility, role, status, and ownership boundaries hardened in DEV
+- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A/1B/1C/1D complete, PR 1E next
+- Current review date: 2026-08-02
+- Latest existing migration observed: `0032_disable_legacy_finance.sql`
+- Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths now revoked at the database boundary, not just the UI flag
+- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, and legacy-finance boundaries hardened in DEV
 
 ## Latest completed PR
 
+- PR/branch: `codex/step-4-disable-legacy-finance`
+- Commit: this status record ships in the verified Step 4 branch commit; use branch HEAD
+- Date: 2026-08-02
+- Summary: Completed Step 4 / PR 1D disable legacy finance.
+  - Dropped the ordinary-client `pledges_insert` policy (no replacement — RLS
+    defaults to deny) and revoked table-level insert/update/delete on `pledges`
+    from `authenticated`/`anon`, closing both the RLS and grant layers.
+  - Revoked execute on the legacy `create_pledge` RPC from every ordinary-client
+    role, and on `create_xazna_invoice` from `authenticated` — the latter never
+    enforced `is_supporter()` the way `create_reservation` does, so it is closed
+    rather than patched; re-enabling it is future payment-phase work.
+  - Confirmed `xazna_apply_payment` was already service-role-only (0026) and left
+    it, the callback route, and admin-only settlement/payout/refund RPCs
+    unchanged — those stay `is_admin()`-gated and are out of scope for this PR.
+  - Deleted `services/pledge-service.ts`, a client-side `create_pledge` caller
+    with zero importers — dead code that was also exactly the forbidden
+    browser-initiated pledge-write path.
+  - Audited `campaign_stats` (pledge-derived) and confirmed no live surface
+    reads it; the MVP's displayed totals come from `campaign_interest_stats`
+    (reservation-derived), which is structurally unaffected by this change.
+  - Confirmed the raw card/CVV settings UI (`payment-methods-section.tsx`) was
+    already `PAYMENTS_ENABLED`-gated at render time (build-time dead code when
+    off) — no change needed there.
+  - Added `tests/database/legacy-finance-shutdown.test.ts` (7 exploit-first
+    cases) and `tests/unit/xazna-checkout-gate.test.ts` (2 cases). The final
+    clean-stack suite passes 4 files / 48 database tests total.
+  - Applied only `0032` to the documented linked DEV project, regenerated types
+    (no diff — grants/policies don't change generated types), and ran a live
+    read-only/negative-write check against DEV with a real seeded supporter
+    session; staging and production were not changed.
+
+## Previous PR — Step 3 / PR 1C role enforcement
+
 - PR/branch: `codex/step-3-role-enforcement`
-- Commit: this status record ships in the verified Step 3 branch commit; use branch HEAD
+- Commit: `7c92036`
 - Date: 2026-08-01
 - Summary: Completed Step 3 / PR 1C role, status, and ownership enforcement.
   - Added canonical active-user, founder, supporter, admin, and campaign-owner
@@ -132,46 +165,53 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0031_role_status_enforcement.sql`
-- Migration applied locally: Yes; full `0001`–`0031` reset passed with no seed
-- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0031` aligned
+- Latest migration: `0032_disable_legacy_finance.sql`
+- Migration applied locally: Yes; full `0001`–`0032` reset passed with no seed
+- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0032` aligned
 - Migration applied staging: No
 - Migration applied production: No
-- Generated types current: Yes; regenerated from the linked DEV schema after `0031`
+- Generated types current: Yes; regenerated from the linked DEV schema after `0032` (no diff)
 
 ## Verification
 
-All commands below were executed on branch `codex/step-3-role-enforcement` and
-passed. Exit codes were captured explicitly, not inferred from output text.
+All commands below were executed on branch `codex/step-4-disable-legacy-finance`
+and passed. Exit codes were captured explicitly, not inferred from output text.
 
 - Typecheck (`npx tsc --noEmit`): Pass (exit 0)
-- Lint (`yarn lint`): Pass (exit 0); emitted only the existing stale
+- Lint (`npx eslint .`): Pass (exit 0); emitted only the existing stale
   `baseline-browser-mapping` data notice
-- Format check (`yarn format:check`): Pass (exit 0)
-- Message check (`yarn check:messages`): Pass (1875 EN keys, uz/ru full parity)
-- Unit tests (`yarn test`): Pass — 9 files, 117 tests, including projection
-  error handling and bounded lookup batching
-- Database tests (`yarn test:db`): Pass — 3 files, 41 tests. The runner reset
-  the full `0001`–`0031` chain and stopped the disposable stack afterward.
-  Before the fix, 7 of the then-40 adversarial tests failed through missing
-  helper functions or reachable role/status/ownership bypasses. The final suite
-  covers founders, supporters, non-owners, suspended users, forged admins,
-  Storage, KYC, notifications, testimonial ACLs, and real TOTP AAL1/AAL2 flows.
-- Linked DEV preflight: Pass — 7 campaigns and 6 reservations; zero campaigns
-  owned by a non-founder and zero reservations owned by a non-supporter. The
-  dry run listed only `0031` before deployment.
-- Linked DEV verification: Pass — founder/supporter helper matrices, own- and
-  cross-campaign ownership, ordinary-user admin denial, anonymous helper denial,
-  and public testimonial reads all match the intended boundary.
+- Format check (`npx prettier --check .`): Pass (exit 0)
+- Message check (`node scripts/check-messages.mjs`): Pass (1875 EN keys, uz/ru full parity)
+- Unit tests (`npx vitest run`): Pass — 10 files, 119 tests (117 prior + the 2
+  new `xazna-checkout-gate` cases)
+- Database tests (`npm run test:db`): Pass — 4 files, 48 tests. The runner reset
+  the full `0001`–`0032` chain and stopped the disposable stack afterward.
+  Exploit-first: against the pre-`0032` schema, 5 of the 7 new
+  `legacy-finance-shutdown` cases failed (direct pledge insert, `create_pledge`,
+  `create_xazna_invoice`, status/`txn_ref` manipulation, and the aggregate-
+  inflation check all succeeded when they should not have). After `0032`
+  landed, 2 of those 7 still failed — both traced to test-harness bugs, not the
+  migration: the local Docker stack's `service_role` lacked grants on
+  `pledges`/`xazna_invoices`/`campaign_interest_stats` (same class of gap 0031
+  already documented and worked around for other tables; extended
+  `scripts/test-database.mjs`'s fixture-grant block to cover them), and one
+  assertion wrongly expected a zero-row update instead of the correct hard
+  permission error (no UPDATE grant exists on `pledges` for `authenticated` at
+  all, which is stricter than the RLS-only pattern used elsewhere). Both fixes
+  were to the test harness/assertions; the migration itself was not changed
+  after the exploit-first run. The other 3 files (41 tests: profile privacy,
+  campaign visibility, role/status/ownership) pass unchanged.
+- Linked DEV migration: Pass — dry run listed only `0032`; applied cleanly.
 - Linked DEV schema lint (`supabase db lint --linked --schema public`):
   Pass — no schema errors found
-- Build (`yarn build`): Pass — 39 static pages generated; landing,
-  `/campaigns/[id]`, and `/sitemap.xml` confirmed dynamic
-- E2E (`yarn test:e2e`): Pass — 10/10 Playwright smoke specs
-- Independent read-only review: Pass — SQL/security, application compatibility,
-  and adversarial-test reviews found no P0/P1 issue or reachable write bypass
-  within the Step 3 role/status/ownership scope.
-  Their fresh-stack testimonial grant finding was corrected and regression-tested.
+- Linked DEV live verification: Pass — a real seeded supporter session
+  (`investor@example.com`) and an anonymous client both received
+  `permission denied` for `create_pledge`, `create_xazna_invoice`, a direct
+  `pledges` insert, and `xazna_apply_payment`.
+- Build (`npx next build`): Pass — 39 static pages generated (unchanged)
+- E2E (`npx playwright test`): Pass — 10/10 Playwright smoke specs
+- Independent read-only review: Not run this PR — no second reviewing session
+  was requested.
 - Secret scan: Not run locally; gitleaks is not installed. CI must rerun the
   working-tree and history scans on the eventual pull request.
 - Branch protection: Not configurable — see Blockers.
@@ -199,13 +239,18 @@ Three of its claims did not hold and should not be carried forward:
 
 Still open (Phase 1+):
 
-- legacy pledge writes and RPCs can create false financial data;
 - deadlines not enforced consistently in write paths;
 - core campaign terms editable after activation;
 - campaign create/edit operations are non-transactional.
 
 Closed by this PR:
 
+- ~~legacy pledge writes and RPCs can create false financial data~~ —
+  `0032_disable_legacy_finance.sql` drops the ordinary-client pledge-insert
+  policy, revokes the table-level grants and both `create_pledge` and
+  `create_xazna_invoice` execute grants, and deletes the dead client call site.
+  Admin-only settlement/payout/refund RPCs remain `is_admin()`-gated and were
+  out of scope.
 - ~~incomplete founder/supporter database role enforcement~~ —
   `0031_role_status_enforcement.sql` standardizes active role helpers and closes
   campaign, child, reservation, KYC, notification, admin, and active Storage
@@ -229,26 +274,30 @@ Closed by this PR:
 - **Is `yarn.lock` authoritative?** Yes. It is the only tracked lockfile
   (`yarn lockfile v1`, Yarn Classic). Now pinned via `packageManager` and
   protected by gitignoring competing lockfiles.
-- **Is any payment route reachable when `PAYMENTS_ENABLED` is false?** **Not proven
-  by the current suite.** Route-level gating is _implemented_ —
-  `app/admin/pledges/page.tsx` calls `notFound()`,
-  `app/supporter/projects/[id]/checkout/page.tsx` calls `redirect()` before any
-  other work, and `app/api/payments/xazna/route.ts` returns 503/`-3` before auth,
-  body parsing, or any `createAdminClient()` call. But only the Xazna endpoint has
-  a test that comes close, and only for the _unconfigured_ case. Measured: with
-  the flag rebuilt to `true`, all 10 smoke specs still pass — no current test can
-  detect the flag being flipped on. Authenticated-session coverage needs DB
-  fixtures (PR 1D / Phase 7). The database-level proof (revoked grants, dropped
-  pledge insert policy) is PR 1D.
-- Deployed profile, campaign-visibility, and role/status/ownership migrations
-  and their consumers are now audited through PR 1C. Finance shutdown, complete
-  Storage linkage/delivery hardening, and lifecycle invariants remain later work.
+- **Is any payment route reachable when `PAYMENTS_ENABLED` is false?** **Now
+  proven at the database level (PR 1D).** Route-level gating was already
+  implemented (`notFound()`/`redirect()`/503 responses) but only UI-observable.
+  `tests/database/legacy-finance-shutdown.test.ts` now proves, under a real
+  authenticated session, that `create_pledge`, `create_xazna_invoice`, and a
+  direct `pledges` insert are all rejected by Postgres regardless of the
+  frontend flag's state, and the linked-DEV live check confirms the same
+  against the real hosted project. What remains unproven by an automated test:
+  the admin-only settlement/payout/refund RPCs' behavior once a campaign
+  actually reaches `successful` — out of scope for PR 1D, tracked under
+  campaign lifecycle/transactional-write work.
+- Deployed profile, campaign-visibility, role/status/ownership, and legacy-
+  finance migrations and their consumers are now audited through PR 1D.
+  Complete Storage linkage/delivery hardening and lifecycle invariants remain
+  later work.
 
 ## Decisions added
 
 ADR-010 records canonical active-role helpers, founder-owned campaign writes,
 supporter-owned reservation writes, KYC/admin/AAL2 rules, notification and
-Storage mutation boundaries, and the rollout preflight posture.
+Storage mutation boundaries, and the rollout preflight posture. ADR-011 records
+revoking (rather than redesigning) `create_pledge` and `create_xazna_invoice`,
+and the reasoning for leaving `xazna_apply_payment` and admin-only settlement
+RPCs untouched.
 
 ## Known limitations
 
@@ -263,9 +312,17 @@ Storage mutation boundaries, and the rollout preflight posture.
   prevents discovering draft/cancelled media URLs through campaign rows and
   `0031` restricts mutations by role/status/owner folder, but the public buckets
   still require object-to-campaign linkage and private-delivery hardening.
-- **Legacy finance remains reachable until Step 4.** Pledge/RPC/payment grants,
-  status manipulation, and aggregate inflation are intentionally handled by
-  `05-disable-legacy-finance.md`; Step 3 did not broaden those paths.
+- **`create_xazna_invoice` is revoked, not fixed.** It never gained the
+  `is_supporter()` check `create_reservation` has; Step 4 closed the RPC
+  entirely rather than adding that check, since re-enabling any payment path is
+  explicitly deferred to the future payment-phase program (ADR-001, ADR-011).
+- **Admin-only settlement/payout/refund RPCs are unchanged.** They stay
+  `is_admin()`-gated and were out of scope for Step 4; a campaign reaching
+  `successful` and running `admin_settle_campaign` is not covered by an
+  automated test in this PR.
+- **`campaign_stats` (pledge-derived) is untouched but unread.** No live
+  surface queries it; confirmed by audit, not by removing the view. It stays
+  structurally inert until a future payment program needs it.
 - **KYC metadata does not prove the Storage object exists.** Submission still
   requires a metadata row, but object-existence/provider lifecycle hardening is
   a later KYC/operations concern.
@@ -286,17 +343,19 @@ Storage mutation boundaries, and the rollout preflight posture.
 
 ## Current task
 
-None — Step 3 / PR 1C role, status, and ownership enforcement is implemented,
-deployed to DEV, and verified. Step 4 must start only when explicitly requested.
+None — Step 4 / PR 1D disable legacy finance is implemented, deployed to DEV,
+and verified. Step 5 must start only when explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/05-disable-legacy-finance.md
+docs/mvp/prompts/06-storage-hardening.md
 ```
 
-PR 1D — disable legacy finance: make the reservation MVP incapable of creating
-unverified pledge/transaction data or initiating a live payment flow.
+PR 1E — Storage policy hardening: enforce authenticated active users, role, and
+ownership on protected Storage writes; preserve private KYC storage; test
+direct object access. (Phase 1 acceptance criteria remain the target — see
+`03-engineering-roadmap.md` §"Phase 1 acceptance criteria".)
 
 ## Blockers
 
