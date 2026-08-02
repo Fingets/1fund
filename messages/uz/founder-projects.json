@@ -258,6 +258,7 @@
       "unsavedTier": "Saqlanmagan mukofot darajasi bor — avval “Mukofot darajasini qoʻshish” tugmasini bosing yoki formani tozalang",
       "addTierBeforeSubmit": "Yuborishdan oldin kamida bitta mukofot darajasini qoʻshing",
       "createFailed": "Loyihani yaratib boʻlmadi",
+      "createValidationFailed": "Kampaniya tafsilotlari notoʻgʻri kiritilgan — tekshirib, qayta urinib koʻring",
       "videoTooLarge": "Video hajmi juda katta — chegara {limit} MB",
       "videoUnsupportedType": "Video formati qoʻllab-quvvatlanmaydi — MP4, WebM yoki OGG dan foydalaning",
       "videoUploadFailed": "Videoni yuklab boʻlmadi. Qaytadan urinib koʻring.",

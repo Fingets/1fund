@@ -1538,6 +1538,14 @@ export type Database = {
           isSetofReturn: false
         }
       }
+      create_campaign_v1: {
+        Args: { payload: Json }
+        Returns: {
+          campaign_id: string
+          slug: string
+          status: Database["public"]["Enums"]["campaign_status"]
+        }[]
+      }
       create_pledge: {
         Args: {
           p_amount: number

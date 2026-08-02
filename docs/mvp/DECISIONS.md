@@ -564,3 +564,121 @@ and the owner upload/list/delete round trip still works. A live check against
 linked DEV with a real seeded founder session confirmed the same
 extension-mismatch rejection and anonymous-empty-list behavior, and that a
 valid upload/delete round trip still succeeds.
+
+---
+
+## ADR-013 — Transactional campaign creation: contract, scope, and two deliberate non-additions
+
+- Status: Accepted
+- Date: 2026-08-02
+- Owners: Engineering
+- Related PR/migration: `codex/step-6-transactional-campaign-create` / `0034_transactional_campaign_create.sql`
+
+### Context
+
+`services/campaign-service.ts#createCampaign` (E2.3) inserted a campaign, then
+separately inserted reward tiers, milestones, and team members as three more
+client round trips, with a best-effort `DELETE` of the campaign row if any
+child insert failed — not a transaction, just a client-side approximation of
+one. A network drop or RLS surprise between calls could leave a campaign with
+no reward tiers (which the product requires at least one of) or partial
+children. Separately, no payload validation happened in the database at all;
+only client-side wizard-step checks stood between a malformed payload and a
+row.
+
+### Contract (per `07-transactional-campaign-create.md`'s required gate)
+
+- **Input**: `create_campaign_v1(payload jsonb)`, one argument. Top-level
+  keys mirror `campaigns` columns in snake_case
+  (`name`, `short_description`, `full_description`, `category`,
+  `funding_goal`, `deadline` as `YYYY-MM-DD`, `video_url`, `image_urls`,
+  `tags`, `risks`) plus three arrays: `reward_tiers`, `milestones`,
+  `team_members`, each shaped like their respective table's client-settable
+  columns.
+- **Output**: `table (campaign_id uuid, slug text, status campaign_status)`.
+  The TS wrapper narrows `status` to `"active" | "submitted"` at runtime
+  (those are the only two values the function ever produces) rather than
+  trusting the wider generated enum type.
+- **Error taxonomy** (message prefix): `forbidden: …` (not authenticated / not
+  an active founder), `validation: …` (a payload field failed a business
+  rule — the whole payload is checked before any row is written), anything
+  else is unexpected. `services/campaign-service.ts` throws a
+  `CampaignValidationError` for the `validation:` case so
+  `use-create-project-form.ts` can show a more specific toast
+  (`createValidationFailed`) while every other failure keeps the existing
+  generic `createFailed` toast — no other UI change.
+- **Transaction contents**: role/payload validation (no writes) → status
+  resolution via the existing `review_gate_enabled()` → collision-safe slug
+  insert (retry loop with a random suffix on `unique_violation`, function-
+  local, no separate preflight round trip) → bulk insert of reward tiers,
+  milestones, team members via `jsonb_to_recordset` + `ROWS FROM (...) WITH
+ORDINALITY` for stable `sort_order`. A PL/pgSQL function's writes are part
+  of the calling statement's transaction, so any exception — validation or a
+  raw constraint violation — undoes every write already made; the old
+  best-effort `DELETE` rollback is structurally unnecessary and removed.
+- **Ownership/role checks**: `auth.uid()` must be non-null and
+  `is_founder()` (role = founder, status = active) must hold; `owner_id` is
+  always `auth.uid()`, never client-supplied.
+- **Compatibility plan**: `createCampaign`'s external TypeScript signature
+  (`(formData, milestones) => Promise<{ slug, status }>`) is unchanged, so the
+  create wizard's hook needed only two small edits: build a `payload` object
+  instead of doing three separate inserts, and catch
+  `CampaignValidationError` for a more specific toast. No visual redesign.
+
+### Two deliberate non-additions
+
+1. **Direct `campaigns_write` / `tiers_write` / `milestones_write` /
+   `team_write` INSERT grants are left reachable.** They remain the write
+   path for the still-direct-write edit flow (`updateCampaign`, explicitly
+   out of scope) and reward-tier management elsewhere in the app. A founder
+   inserting their own campaign row directly, bypassing this RPC, was already
+   RLS-safe before this migration (owner_id = auth.uid(), role-checked since 0031) and remains so — just non-atomic and unvalidated by this function's
+   business rules, exactly as before. Revoking those grants to force every
+   write through the RPC is a separate, more invasive decision (it would also
+   need to reconcile with the edit flow's continued direct writes) and is
+   deferred to its own task rather than bundled here.
+2. **No new audit table.** This repo's only audit trail
+   (`admin_audit_log`) records ADMIN actions (OPS-001/OPS-002); campaign
+   creation is a founder self-service action, not an admin one. The row's own
+   `owner_id` + `created_at` is the traceability record. Introducing a
+   founder-action audit table is schema scope creep beyond "one bounded PR."
+
+### Consequences
+
+No campaign can exist with zero reward tiers, an invalid deadline, or partial
+children going forward through the app's create flow. Slug collisions are
+resolved with full visibility (the SECURITY DEFINER function sees every
+existing slug, including other owners' private draft campaigns that RLS would
+hide from an ordinary client) — strictly better than the old client-side
+preflight, which could only prove uniqueness against campaigns the caller was
+already allowed to see. Re-scoping direct table grants, or building a
+founder-action audit trail, remain open, undecided follow-ups if a future PR
+finds a concrete need.
+
+### Verification
+
+`tests/database/transactional-campaign-create.test.ts` (7 cases): a valid
+founder creation is verified end-to-end (campaign, reward tier, milestone, and
+team member rows all correct; owner_id/created_at attribution checked); a
+supporter and a suspended founder are both rejected with a `forbidden:`
+message; an invalid milestone, an invalid reward tier, and an invalid team
+member each roll back to zero campaigns with that name; the "≥1 tier" and
+"only one most-popular tier" rules are enforced; and two different owners
+creating campaigns with the identical name get distinct, non-colliding slugs.
+Exploit-first: the first implementation used `jsonb_to_recordset(...) WITH
+ORDINALITY AS t(cols)`, which is invalid Postgres syntax
+("WITH ORDINALITY cannot be used with a column definition list") — caught
+immediately by the local suite; fixed to `ROWS FROM (jsonb_to_recordset(...)
+AS (cols)) WITH ORDINALITY AS t(names)`. Separately, temporarily disabling the
+milestone-title check reproduced exactly the expected single test failure,
+confirming that validation does real work (no table-level constraint would
+have caught an empty title). `supabase db lint` flagged one real warning (an
+implicit `text → campaign_status` assignment) — fixed with an explicit cast.
+Final clean-stack suite: 6 files / 63 database tests. A live browser session
+(a real seeded founder account, `founder2@example.com`, against linked DEV)
+walked the actual create-campaign wizard end to end five times, confirming
+the real RPC calls succeeded, reward tiers attached correctly, and the
+collision-safe slug loop produced distinct suffixed slugs
+(`browser-verify-campaign`, then `-65959141`, `-53d633c0`, `-b1c308e8`,
+`-30f8faa5`) for five submissions sharing one name; all five were cleaned up
+after verification.

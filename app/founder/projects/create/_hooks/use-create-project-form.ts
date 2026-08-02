@@ -20,7 +20,10 @@ import {
   isTierDraftDirty,
   tierFromDraft,
 } from "../../_utils/reward-tiers";
-import { createCampaign } from "@/services/campaign-service";
+import {
+  createCampaign,
+  CampaignValidationError,
+} from "@/services/campaign-service";
 import {
   MAX_VIDEO_MB,
   deleteCampaignVideo,
@@ -374,10 +377,14 @@ export function useCreateProjectForm() {
       // in-review outcome differently from instant publish.
       setCreatedStatus(status);
       setShowSuccessModal(true);
-    } catch {
+    } catch (err) {
       // Don't leave this attempt's upload orphaned in the bucket.
       if (uploadedURL) void deleteCampaignVideo(uploadedURL);
-      toast.error(t("createFailed"));
+      toast.error(
+        err instanceof CampaignValidationError
+          ? t("createValidationFailed")
+          : t("createFailed"),
+      );
     } finally {
       setLoading(false);
     }

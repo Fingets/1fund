@@ -5,16 +5,63 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A/1B/1C/1D/1E complete — Phase 1 acceptance criteria met; Phase 2 next
+- Current phase: Phase 1 complete (PR 1A–1E); Phase 2 (Campaign domain hardening) in progress — PR 2A done, PR 2B next
 - Current review date: 2026-08-02
-- Latest existing migration observed: `0033_storage_hardening.sql`
+- Latest existing migration observed: `0034_transactional_campaign_create.sql`
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
-- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, and Storage boundaries hardened in DEV
+- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, and Storage boundaries hardened in DEV; campaign creation is now transactional
 
 ## Latest completed PR
 
+- PR/branch: `codex/step-6-transactional-campaign-create`
+- Commit: this status record ships in the verified Step 6 branch commit; use branch HEAD
+- Date: 2026-08-02
+- Summary: Completed Step 6 / PR 2A transactional campaign creation.
+  - Replaced the multi-request `createCampaign` client flow (separate
+    campaign/reward-tier/milestone/team-member inserts plus a best-effort
+    `DELETE` "rollback") with `create_campaign_v1(payload jsonb)`, a single
+    SECURITY DEFINER RPC. Full contract (input/output schema, error taxonomy,
+    transaction contents, ownership checks, compatibility plan) recorded in
+    ADR-013 per the task's required contract gate.
+  - The whole payload is validated before any row is written; a PL/pgSQL
+    function's writes are part of the calling transaction, so any exception —
+    validation or a raw constraint violation — rolls back everything. No
+    campaign can be left with zero reward tiers or partial children.
+  - Collision-safe slug generation moved server-side (retry loop on
+    `unique_violation`, no separate client preflight round trip) and is
+    strictly more correct than before: the SECURITY DEFINER function sees
+    every existing slug, including ones RLS would hide from the client.
+  - Error taxonomy (`forbidden: …` / `validation: …` / unexpected) lets
+    `services/campaign-service.ts` throw a typed `CampaignValidationError`
+    that the create-wizard hook catches for a more specific toast
+    (`createValidationFailed`, added to EN/UZ/RU); every other failure keeps
+    the existing generic toast. No visual redesign.
+  - Direct `campaigns_write`/`tiers_write`/`milestones_write`/`team_write`
+    INSERT grants are deliberately left reachable (still used by the
+    out-of-scope edit flow); no new founder-action audit table was added
+    (this repo's only audit trail is admin-action-scoped) — both documented
+    as deliberate non-additions in ADR-013, not oversights.
+  - Added `tests/database/transactional-campaign-create.test.ts` (7 cases).
+    Exploit-first: the first `jsonb_to_recordset(...) WITH ORDINALITY AS
+t(cols)` syntax was invalid Postgres and caught immediately by the local
+    suite; fixed to `ROWS FROM (...) WITH ORDINALITY`. Temporarily disabling
+    the milestone-title check reproduced exactly one expected failure,
+    confirming the validation does real work. `supabase db lint` caught one
+    real warning (implicit enum assignment cast) — fixed. Final clean-stack
+    suite: 6 files / 63 database tests.
+  - Applied `0034` to linked DEV (with an in-place correction after the lint
+    fix, via `migration repair` + re-push, since the fix landed minutes after
+    the first push in this same uncommitted PR), regenerated types, and drove
+    the real create-campaign wizard through a real browser session against a
+    real seeded founder account five times — confirming actual RPC calls,
+    correct reward-tier attachment, and correct collision-safe slugs live;
+    all five test campaigns were cleaned up afterward. Staging/production
+    were not changed.
+
+## Previous PR — Step 5 / PR 1E Storage hardening
+
 - PR/branch: `codex/step-5-storage-hardening`
-- Commit: this status record ships in the verified Step 5 branch commit; use branch HEAD
+- Commit: `714b03d`
 - Date: 2026-08-02
 - Summary: Completed Step 5 / PR 1E Storage policy hardening.
   - Audited all four active buckets (`campaign-images`, `campaign-videos`,
@@ -202,44 +249,58 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0033_storage_hardening.sql`
-- Migration applied locally: Yes; full `0001`–`0033` reset passed with no seed
-- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0033` aligned
+- Latest migration: `0034_transactional_campaign_create.sql`
+- Migration applied locally: Yes; full `0001`–`0034` reset passed with no seed
+- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0034` aligned
 - Migration applied staging: No
 - Migration applied production: No
-- Generated types current: Yes; regenerated from the linked DEV schema after `0033` (no diff)
+- Generated types current: Yes; regenerated from the linked DEV schema after `0034`
 
 ## Verification
 
-All commands below were executed on branch `codex/step-5-storage-hardening`
+All commands below were executed on branch `codex/step-6-transactional-campaign-create`
 and passed. Exit codes were captured explicitly, not inferred from output text.
 
-- Typecheck (`npx tsc --noEmit`): Pass (exit 0)
+- Typecheck (`npx tsc --noEmit`): Pass (exit 0) — required narrowing
+  `create_campaign_v1`'s generated `campaign_status` return to `"active" |
+"submitted"` at runtime in `campaign-service.ts`
 - Lint (`npx eslint .`): Pass (exit 0); emitted only the existing stale
   `baseline-browser-mapping` data notice
 - Format check (`npx prettier --check .`): Pass (exit 0)
-- Message check (`node scripts/check-messages.mjs`): Pass (1875 EN keys, uz/ru full parity)
+- Message check (`node scripts/check-messages.mjs`): Pass (1876 EN keys, uz/ru full parity)
 - Unit tests (`npx vitest run`): Pass — 10 files, 119 tests (unchanged this PR)
-- Database tests (`npm run test:db`): Pass — 5 files, 56 tests. The runner reset
-  the full `0001`–`0033` chain and stopped the disposable stack afterward.
-  Exploit-first: temporarily reverting `0033`'s policy bodies to a no-op and
-  re-running `storage-hardening.test.ts` reproduces exactly one failure — the
-  extension-mismatch case — confirming that specific check is what `0033`
-  closes; every other case in that file (anonymous list is RLS-filtered to
-  empty, disallowed MIME type, oversized upload, no-folder-path, KYC
-  owner/admin/peer/anon scoping, campaign-visibility-gated discovery, owner
-  round trip) was already correctly enforced by 0012/0016/0021/0024/0031 and
-  is regression coverage. Two of my own test assertions were wrong on the
-  first run and corrected before any of this evidence was collected (an
-  RLS-filtered-empty read mistaken for an error; both fixed in the test, not
-  the migration). The other 4 files (48 tests: profile privacy, campaign
-  visibility, role/status/ownership, legacy-finance shutdown) pass unchanged.
-- Linked DEV migration: Pass — dry run listed only `0033`; applied cleanly.
+- Database tests (`npm run test:db`): Pass — 6 files, 63 tests. The runner reset
+  the full `0001`–`0034` chain and stopped the disposable stack afterward.
+  Exploit-first, two rounds: (1) the first `jsonb_to_recordset(...) WITH
+ORDINALITY AS t(cols)` attempt is invalid Postgres syntax and failed
+  immediately with a clear parser error — fixed to `ROWS FROM
+(jsonb_to_recordset(...) AS (cols)) WITH ORDINALITY`; (2) temporarily
+  commenting out the milestone-title validation reproduced exactly the
+  expected single test failure (an empty-title milestone silently inserted —
+  no table-level constraint would have caught it), confirming the validation
+  layer does real work rather than duplicating an existing guarantee. The
+  other 5 files (56 tests: profile privacy, campaign visibility,
+  role/status/ownership, legacy-finance shutdown, storage hardening) pass
+  unchanged.
+- Linked DEV migration: Pass — dry run listed only `0034`; applied cleanly.
+  `supabase db lint` then flagged one real warning (implicit `text →
+campaign_status` assignment cast) — fixed in the migration file and
+  re-applied to DEV via `supabase migration repair --status reverted 0034`
+  - `db push` (safe here only because the first push was minutes earlier in
+    this same uncommitted PR, not a released migration — ADR-007's
+    immutability rule applies to merged/deployed history, not same-PR
+    in-progress work).
 - Linked DEV schema lint (`supabase db lint --linked --schema public`):
-  Pass — no schema errors found
-- Linked DEV live verification: Pass — a real seeded founder session
-  (`founder2@example.com`) got an RLS-filtered empty list as anon, a rejected
-  extension-mismatch upload, and a successful valid upload/delete round trip.
+  Pass — no schema errors found (after the fix above)
+- Linked DEV live verification: Pass — a real browser session signed in as
+  the seeded founder `founder2@example.com` and submitted the actual
+  create-campaign wizard five times. All five real RPC calls succeeded
+  (confirmed via `performance.getEntriesByType('resource')`, since the
+  browser tool's network-request reader did not surface the cross-origin
+  Supabase calls), reward tiers attached correctly, and the collision-safe
+  slug loop produced five distinct slugs for one shared name
+  (`browser-verify-campaign`, `-65959141`, `-53d633c0`, `-b1c308e8`,
+  `-30f8faa5`). All five test campaigns were deleted afterward.
 - Build (`npx next build`): Pass — 39 static pages generated (unchanged)
 - E2E (`npx playwright test`): Pass — 10/10 Playwright smoke specs
 - Independent read-only review: Not run this PR — no second reviewing session
@@ -269,14 +330,20 @@ Three of its claims did not hold and should not be carried forward:
 
 ## Known launch blockers from review
 
-Still open (Phase 1+):
+Still open (Phase 2+):
 
 - deadlines not enforced consistently in write paths;
 - core campaign terms editable after activation;
-- campaign create/edit operations are non-transactional.
+- campaign **edit** operations are still non-transactional (`updateCampaign`
+  was explicitly out of scope for PR 2A — see PR 2B).
 
 Closed by this PR:
 
+- ~~campaign **create** operations are non-transactional~~ —
+  `0034_transactional_campaign_create.sql` / `create_campaign_v1` inserts the
+  campaign plus reward tiers, milestones, and team members atomically, with
+  full payload validation and a collision-safe slug, replacing the old
+  multi-request-plus-best-effort-rollback client flow. Editing is unchanged.
 - ~~legacy pledge writes and RPCs can create false financial data~~ —
   `0032_disable_legacy_finance.sql` drops the ordinary-client pledge-insert
   policy, revokes the table-level grants and both `create_pledge` and
@@ -318,10 +385,12 @@ Closed by this PR:
   actually reaches `successful` — out of scope for PR 1D, tracked under
   campaign lifecycle/transactional-write work.
 - Deployed profile, campaign-visibility, role/status/ownership, legacy-finance,
-  and Storage-hardening migrations and their consumers are now audited through
-  PR 1E — Phase 1's acceptance criteria in `03-engineering-roadmap.md` are met.
-  Object-to-campaign linkage, private delivery for public buckets, and
-  campaign lifecycle/transactional-write invariants remain later work (Phase 2).
+  Storage-hardening, and now transactional-campaign-create migrations and
+  their consumers are audited through PR 2A — Phase 1's acceptance criteria
+  are met and Phase 2 (Campaign domain hardening) is underway. Object-to-
+  campaign linkage, private delivery for public buckets, transactional
+  campaign **editing**, deadline normalization, and lifecycle-transition
+  hardening remain later work.
 
 ## Decisions added
 
@@ -332,12 +401,32 @@ revoking (rather than redesigning) `create_pledge` and `create_xazna_invoice`,
 and the reasoning for leaving `xazna_apply_payment` and admin-only settlement
 RPCs untouched. ADR-012 records the Storage bucket/path/role matrix, the
 extension-validation fix, and why object-to-campaign linkage and private
-delivery stay explicitly deferred rather than attempted in PR 1E.
+delivery stay explicitly deferred rather than attempted in PR 1E. ADR-013
+records the `create_campaign_v1` contract (input/output schema, error
+taxonomy, transaction contents, ownership checks, compatibility plan) and two
+deliberate non-additions: direct campaign/child INSERT grants stay reachable
+(still needed by the out-of-scope edit flow), and no new founder-action audit
+table was introduced.
 
 ## Known limitations
 
 - **Deployment is DEV-only.** Staging and production still require the reviewed
-  `0027`–`0033` migration chain before these boundaries are live there.
+  `0027`–`0034` migration chain before these boundaries are live there.
+- **Campaign editing is still non-transactional and unvalidated in the
+  database.** `updateCampaign` (`services/campaign-service.ts`) still does
+  separate campaign/team/milestone writes with no atomicity and no
+  server-side business-rule validation — explicitly out of scope for PR 2A;
+  it is PR 2B (`08-transactional-campaign-update.md`).
+- **Direct `campaigns`/`reward_tiers`/`campaign_milestones`/`team_members`
+  INSERT grants remain reachable, bypassing `create_campaign_v1`'s
+  validation and atomicity.** This is unchanged from before PR 2A (a founder
+  inserting their own campaign directly was already RLS-safe) and is a
+  deliberate non-decision, not an oversight — see ADR-013. A future PR could
+  choose to revoke these grants now that the atomic path exists, but that
+  needs to be reconciled with the edit flow's continued direct writes first.
+- **No founder-action audit trail exists.** Campaign creation is traceable
+  only via the row's own `owner_id`/`created_at`; this repo's only audit log
+  (`admin_audit_log`) is admin-action-scoped by design (ADR-013).
 - **Historical backfill uses the best values available at rollout time.** DEV's
   6 existing reservations all belong to active campaigns, so no private edited
   label was frozen there. Before staging/production rollout, audit any existing
@@ -384,21 +473,23 @@ delivery stay explicitly deferred rather than attempted in PR 1E.
 
 ## Current task
 
-None — Step 5 / PR 1E Storage policy hardening is implemented, deployed to
-DEV, and verified. Phase 1 (Authorization and database security) is complete.
-Step 6 must start only when explicitly requested.
+None — Step 6 / PR 2A transactional campaign creation is implemented,
+deployed to DEV, and verified. Step 7 must start only when explicitly
+requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/07-transactional-campaign-create.md
+docs/mvp/prompts/08-transactional-campaign-update.md
 ```
 
-PR 2A — Phase 2 begins: transactional campaign creation. Replace the current
-multi-request create flow (`services/campaign-service.ts`) with a single
-atomic `create_campaign_v1`-style RPC (validate → collision-safe slug →
-insert campaign + rewards + milestones + team + audit event, full rollback on
-any failure) per ADR-005 and `03-engineering-roadmap.md` PR 2A.
+PR 2B — transactional campaign editing and concurrency: an
+`update_campaign_v1`-style RPC that locks the campaign, verifies ownership and
+state, checks optimistic concurrency (a version/`expected_updated_at`
+argument), updates allowed fields and child collections atomically, and
+returns a specific conflict on a stale version — replacing
+`services/campaign-service.ts#updateCampaign`'s current separate
+update/delete/insert calls with no concurrency protection.
 
 ## Blockers
 

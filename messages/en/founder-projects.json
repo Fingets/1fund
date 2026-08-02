@@ -258,6 +258,7 @@
       "unsavedTier": "You have an unsaved reward tier — click \"Add Reward Tier\" or clear the form first",
       "addTierBeforeSubmit": "Add at least one reward tier before submitting",
       "createFailed": "Failed to create project",
+      "createValidationFailed": "Some campaign details are invalid — please review and try again",
       "videoTooLarge": "The video is too large — the limit is {limit} MB",
       "videoUnsupportedType": "Unsupported video format — use MP4, WebM, or OGG",
       "videoUploadFailed": "Couldn’t upload the video. Please try again.",

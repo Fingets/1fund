@@ -4,30 +4,28 @@ import type {
   Milestone,
 } from "@/app/founder/projects/_types/project.types";
 
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
+/**
+ * Thrown when `create_campaign_v1` rejects the payload itself (missing
+ * field, non-positive amount, bad date, more than one "most popular" tier,
+ * …) as opposed to an authorization or unexpected server failure. Callers
+ * can catch this specifically to show a more targeted message.
+ */
+export class CampaignValidationError extends Error {}
 
 /**
- * Create a campaign (E2.3 — the founder's first real write).
+ * Create a campaign (E2.3 → PR 2A — the founder's first real write, now
+ * atomic).
  *
- * Inserts the campaign owned by the logged-in founder plus its reward tiers,
- * milestones, and team members. RLS (campaigns_write / tiers_write / …)
- * permits these inserts because owner_id = auth.uid().
- *
- * Review gate (A3): when platform_settings.review_gate_enabled is on, the
- * campaign is created as 'submitted' and only goes live after an admin
- * approves it from the moderation queue; when off, it publishes immediately
- * as 'active' (the original MVP behavior). A DB trigger enforces the same
- * rule server-side, so this read is UX, not security.
+ * Calls the `create_campaign_v1` SECURITY DEFINER RPC, which validates the
+ * whole payload, resolves the review-gate status, generates a collision-safe
+ * slug, and inserts the campaign plus its reward tiers, milestones, and team
+ * members in one transaction. A PL/pgSQL function's writes are part of the
+ * calling statement's transaction, so any rejection (validation or
+ * otherwise) rolls back everything the function wrote — there is no partial
+ * campaign to clean up, and no client-side best-effort rollback is needed.
  *
  * Returns the new campaign's slug + the status it was created with (the
- * success modal words the two outcomes differently). On a child-row failure
- * the just-created campaign is best-effort deleted so we don't leave a
- * campaign with no reward tiers behind (there is no transaction across the
- * supabase-js calls).
+ * success modal words the two outcomes differently).
  */
 export async function createCampaign(
   formData: CreateProjectFormData,
@@ -40,112 +38,58 @@ export async function createCampaign(
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
-  const { data: gateRow } = await supabase
-    .from("platform_settings")
-    .select("value")
-    .eq("key", "review_gate_enabled")
-    .maybeSingle();
-  const status: "active" | "submitted" =
-    gateRow?.value === true ? "submitted" : "active";
-
-  // Unique slug: fall back to a short suffix if the base is already taken.
-  const base = slugify(formData.name) || "campaign";
-  const { data: clash } = await supabase
-    .from("campaigns")
-    .select("id")
-    .eq("slug", base)
-    .maybeSingle();
-  let slug = clash ? `${base}-${Date.now().toString(36).slice(-4)}` : base;
-  const campaignFields = {
-    owner_id: user.id,
+  const payload = {
     name: formData.name,
     short_description: formData.shortDescription,
     full_description: formData.fullDescription || null,
     category: formData.category || null,
-    funding_type: "reward" as const,
     funding_goal: Number(formData.fundingGoal),
-    deadline: `${formData.campaignDeadline}T00:00:00Z`,
-    status,
+    deadline: formData.campaignDeadline,
     video_url: formData.videoURL || null,
     image_urls: formData.images,
     tags: formData.tags,
     risks: formData.risks || null,
+    reward_tiers: formData.rewardTiers.map((t) => ({
+      name: t.name,
+      amount_uzs: t.amountUZS,
+      description: t.description,
+      estimated_delivery: t.estimatedDelivery,
+      quantity_limit: t.quantityLimit ?? null,
+      is_popular: t.isPopular ?? false,
+      telegram_link: t.telegramLink ?? null,
+    })),
+    milestones: milestones.map((m) => ({
+      title: m.title,
+      description: m.description || null,
+      deadline: m.deadline,
+    })),
+    team_members: formData.team.map((tm) => ({
+      name: tm.name,
+      role: tm.role,
+      description: tm.description || null,
+      image_url: tm.image ?? null,
+      twitter_url: tm.twitter ?? null,
+      linkedin_url: tm.linkedin ?? null,
+    })),
   };
 
-  const insertCampaign = (candidateSlug: string) =>
-    supabase
-      .from("campaigns")
-      .insert({ ...campaignFields, slug: candidateSlug })
-      .select("id, slug")
-      .single();
-
-  let insertResult = await insertCampaign(slug);
-  // RLS intentionally hides another owner's private slug, so the optimistic
-  // preflight above cannot prove global uniqueness. Retry a hidden/concurrent
-  // collision with a high-entropy suffix instead of surfacing a broken create.
-  if (insertResult.error?.code === "23505") {
-    slug = `${base}-${crypto.randomUUID().slice(0, 8)}`;
-    insertResult = await insertCampaign(slug);
-  }
-  if (insertResult.error) throw insertResult.error;
-  const campaign = insertResult.data;
-  const campaignId = campaign.id;
-
-  try {
-    if (formData.rewardTiers.length) {
-      const { error: te } = await supabase.from("reward_tiers").insert(
-        formData.rewardTiers.map((t, i) => ({
-          campaign_id: campaignId,
-          name: t.name,
-          amount_uzs: t.amountUZS,
-          description: t.description,
-          estimated_delivery: t.estimatedDelivery,
-          quantity_limit: t.quantityLimit ?? null,
-          is_popular: t.isPopular ?? false,
-          telegram_link: t.telegramLink ?? null,
-          slots_taken: 0,
-          sort_order: i,
-        })),
-      );
-      if (te) throw te;
+  const { data, error } = await supabase.rpc("create_campaign_v1", {
+    payload,
+  });
+  if (error) {
+    if (error.message?.startsWith("validation:")) {
+      throw new CampaignValidationError(error.message);
     }
-
-    if (milestones.length) {
-      const { error: me } = await supabase.from("campaign_milestones").insert(
-        milestones.map((m, i) => ({
-          campaign_id: campaignId,
-          title: m.title,
-          description: m.description || null,
-          completion: 0,
-          deadline: m.deadline,
-          sort_order: i,
-        })),
-      );
-      if (me) throw me;
-    }
-
-    if (formData.team.length) {
-      const { error: tme } = await supabase.from("team_members").insert(
-        formData.team.map((tm, i) => ({
-          campaign_id: campaignId,
-          name: tm.name,
-          role: tm.role,
-          description: tm.description || null,
-          image_url: tm.image ?? null,
-          twitter_url: tm.twitter ?? null,
-          linkedin_url: tm.linkedin ?? null,
-          sort_order: i,
-        })),
-      );
-      if (tme) throw tme;
-    }
-  } catch (childError) {
-    // Roll back the orphaned campaign (best effort) before surfacing the error.
-    await supabase.from("campaigns").delete().eq("id", campaignId);
-    throw childError;
+    throw error;
   }
 
-  return { slug: campaign.slug, status };
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row?.slug || (row.status !== "active" && row.status !== "submitted")) {
+    // create_campaign_v1 only ever produces one of these two statuses; any
+    // other value means the RPC contract changed underneath this client.
+    throw new Error("Campaign creation returned an unexpected result");
+  }
+  return { slug: row.slug, status: row.status };
 }
 
 /**
