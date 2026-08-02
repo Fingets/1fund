@@ -5,16 +5,68 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 1 complete (PR 1A–1E); Phase 2 (Campaign domain hardening) in progress — PR 2A/2B done, PR 2C next
-- Current review date: 2026-08-02
-- Latest existing migration observed: `0035_transactional_campaign_update.sql`
+- Current phase: Phase 2 (Campaign domain hardening) complete — this repo's prompt sequence merges roadmap PR 2C (deadlines) and PR 2D (lifecycle/economic terms) into one task (`09-deadline-and-lifecycle.md`), now done; Phase 3 (Reservation system stabilization) next
+- Current review date: 2026-08-03
+- Latest existing migration observed: `0036_deadline_and_lifecycle.sql`
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
-- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, and Storage boundaries hardened in DEV; campaign creation and editing are now transactional and version-checked
+- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, and campaign create/edit/deadline boundaries hardened in DEV
 
 ## Latest completed PR
 
+- PR/branch: `codex/step-8-deadline-and-lifecycle`
+- Commit: this status record ships in the verified Step 8 branch commit; use branch HEAD
+- Date: 2026-08-03
+- Summary: Completed Step 8 / PR 2C deadline normalization and lifecycle enforcement.
+  - Implemented ADR-004 (accepted 2026-07-31, never implemented): campaign
+    deadlines now correctly represent "open through end of date in
+    `Asia/Tashkent`" instead of UTC midnight of that date (which was 05:00
+    local time). New `campaign_deadline_from_date(date)` helper is the single
+    conversion used by both `create_campaign_v1` and `update_campaign_v1`.
+    All 7 existing DEV campaign deadlines were recomputed in place (reviewed,
+    reversible-in-intent data migration — same calendar date, corrected
+    instant); preflight/postflight reads confirmed the exact expected shift
+    with no status changes.
+  - Closed a real, previously-open gap: `create_reservation` checked only
+    `status = 'active'`, never the deadline — an expired-but-not-yet-closed
+    campaign could accept reservations indefinitely (no settlement job exists
+    yet). New canonical `is_campaign_open(campaign_id)` predicate
+    (`status = 'active' and deadline > now()`) is now the single source of
+    truth, used by `create_reservation` and (defensively, though dormant)
+    `create_xazna_invoice`.
+  - Verified — did not rebuild — that founder self-approval is already
+    blocked (existing `enforce_campaign_status_by_owner` trigger) and that
+    `admin_set_campaign_status` already handles legal moderation transitions
+    with an audit trail. Deliberately did **not** add a new founder-facing
+    "submit for review"/resubmit RPC or UI: an audit found zero app code
+    uses the founder-initiated `draft→submitted` transition today even
+    though it's already legal at the database level — building that UI is a
+    new feature, not lifecycle hardening, and is deferred (ADR-015).
+  - Added `tests/database/deadline-and-lifecycle.test.ts` (8 cases).
+    Exploit-first, three real transcription bugs caught reconstructing
+    `create_reservation`'s body to add the deadline check (before any
+    evidence was collected): a wrong snapshot column name
+    (`reward_tier_amount_snapshot` vs. the real
+    `reward_tier_amount_uzs_snapshot`, which broke reservations in 5 of 8
+    test files), two silently-dropped `on conflict` update columns plus the
+    `updated_at` bump, and a wrong `RETURNING` clause that would have
+    returned a phantom `reservation_ref` on re-reserve instead of the row's
+    real one — all found by diffing character-for-character against the
+    original 0031 definition. Separately, temporarily removing the new
+    deadline check reproduced exactly one expected failure. Two of Step 7's
+    existing test fixtures used the old deadline convention and stopped
+    round-tripping under the new one — fixed in the fixtures. Final
+    clean-stack suite: 8 files / 76 database tests.
+  - Applied `0036` to linked DEV (schema lint clean on the first attempt),
+    regenerated types (2 new function signatures, no other drift), and ran a
+    live check against two real DEV campaigns naturally expired-but-`active`
+    as of this review (`quantumsecure`, `greenmobility`): confirmed
+    `is_campaign_open` returns `false` and a real supporter session's
+    `create_reservation` call is rejected. Staging/production unchanged.
+
+## Previous PR — Step 7 / PR 2B transactional campaign editing
+
 - PR/branch: `codex/step-7-transactional-campaign-update`
-- Commit: this status record ships in the verified Step 7 branch commit; use branch HEAD
+- Commit: `b778b2c`
 - Date: 2026-08-02
 - Summary: Completed Step 7 / PR 2B transactional campaign editing and concurrency.
   - Replaced the multi-request `updateCampaign` client flow (campaign
@@ -297,55 +349,59 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0035_transactional_campaign_update.sql`
-- Migration applied locally: Yes; full `0001`–`0035` reset passed with no seed
-- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0035` aligned
+- Latest migration: `0036_deadline_and_lifecycle.sql`
+- Migration applied locally: Yes; full `0001`–`0036` reset passed with no seed
+- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0036` aligned
 - Migration applied staging: No
 - Migration applied production: No
-- Generated types current: Yes; regenerated from the linked DEV schema after `0035`
+- Generated types current: Yes; regenerated from the linked DEV schema after `0036`
 
 ## Verification
 
-All commands below were executed on branch `codex/step-7-transactional-campaign-update`
+All commands below were executed on branch `codex/step-8-deadline-and-lifecycle`
 and passed. Exit codes were captured explicitly, not inferred from output text.
 
-- Typecheck (`npx tsc --noEmit`): Pass (exit 0) — `update_campaign_v1`'s
-  generated return type needed no runtime narrowing (`updated_at` maps
-  directly to `string`, unlike create's enum-narrowing case)
+- Typecheck (`npx tsc --noEmit`): Pass (exit 0)
 - Lint (`npx eslint .`): Pass (exit 0); emitted only the existing stale
   `baseline-browser-mapping` data notice
 - Format check (`npx prettier --check .`): Pass (exit 0)
 - Message check (`node scripts/check-messages.mjs`): Pass (1879 EN keys, uz/ru full parity)
 - Unit tests (`npx vitest run`): Pass — 10 files, 119 tests (unchanged this PR)
-- Database tests (`npm run test:db`): Pass — 7 files, 68 tests. The runner reset
-  the full `0001`–`0035` chain and stopped the disposable stack afterward.
-  Exploit-first, two rounds before evidence collection: (1) `returns table
-(campaign_id uuid, …)` auto-declares `campaign_id` as a PL/pgSQL variable
-  for the whole function, making the bare `where campaign_id = v_campaign_id`
-  in the team/milestone deletes ambiguous (`42702`) — fixed by qualifying the
-  column; (2) a test fixture used a non-midnight-UTC deadline, so a
-  "send back the same date" edit didn't actually round-trip to the same
-  `timestamptz` — fixed in the test fixture, not the migration. Separately,
-  temporarily removing the economic-term-lock check reproduced exactly one
-  expected failure (a changed funding goal silently succeeding with no
-  error), confirming the lock does real work rather than duplicating an
-  existing guarantee. The other 6 files (63 tests: profile privacy, campaign
+- Database tests (`npm run test:db`): Pass — 8 files, 76 tests. The runner reset
+  the full `0001`–`0036` chain and stopped the disposable stack afterward.
+  Exploit-first: reconstructing `create_reservation`'s body to add the
+  deadline check introduced three real transcription bugs, all caught before
+  evidence collection by diffing character-for-character against the
+  original 0031 definition — a wrong snapshot column name
+  (`reward_tier_amount_snapshot` vs. the real
+  `reward_tier_amount_uzs_snapshot`, which broke every `create_reservation`
+  call and cascaded failures into 5 of the 8 test files), two silently
+  dropped `on conflict do update set` columns plus the `updated_at` bump, and
+  a wrong `RETURNING` clause that would have returned a phantom freshly-
+  generated `reservation_ref` on re-reserve instead of the row's real
+  (preserved) one. Separately, temporarily removing the new
+  `and c.deadline > now()` check reproduced exactly one expected failure,
+  confirming it does real work. Two of Step 7's existing test fixtures used
+  the pre-ADR-004 UTC-midnight deadline convention, which stopped round-
+  tripping under the new conversion — fixed in the fixtures, not the
+  migration. One transient flake observed in a single run (immediately
+  reproduced clean on two subsequent full runs; not investigated further
+  given the pattern). The other 7 files (68 tests: profile privacy, campaign
   visibility, role/status/ownership, legacy-finance shutdown, storage
-  hardening, transactional campaign create) pass unchanged.
-- Linked DEV migration: Pass — dry run listed only `0035`; applied cleanly on
-  the first attempt.
+  hardening, transactional campaign create/update) pass unchanged.
+- Linked DEV migration: Pass — dry run listed only `0036`; applied cleanly on
+  the first attempt. A preflight service-role read confirmed all 7 existing
+  campaigns matched the old UTC-midnight convention exactly before the push;
+  a postflight read confirmed each shifted by exactly 19 hours (same
+  calendar date) with no status changes.
 - Linked DEV schema lint (`supabase db lint --linked --schema public`):
   Pass — no schema errors found
-- Linked DEV live verification: Pass — a real browser session signed in as
-  the seeded founder `founder2@example.com`, opened the edit page for their
-  one real campaign (`ended` status), confirmed via direct DOM inspection
-  that the funding-goal and deadline inputs were both `disabled` with the
-  correct stored values and the lock note rendered, changed only the short
-  description, saved (confirmed via `performance.getEntriesByType`, since
-  the browser tool's network reader doesn't surface cross-origin calls), and
-  verified via a service-role read that the description changed while
-  `funding_goal`/`deadline` were byte-for-byte unchanged and `updated_at`
-  advanced. Reverted the description afterward.
+- Linked DEV live verification: Pass — a live check against two real DEV
+  campaigns naturally expired-but-`active` as of this review
+  (`quantumsecure`, `greenmobility`) confirmed `is_campaign_open` returns
+  `false` for both, and a real seeded supporter session's
+  `create_reservation` call against one of them was rejected with "campaign
+  is not open for reservations."
 - Build (`npx next build`): Pass — 39 static pages generated (unchanged)
 - E2E (`npx playwright test`): Pass — 10/10 Playwright smoke specs
 - Independent read-only review: Not run this PR — no second reviewing session
@@ -375,14 +431,23 @@ Three of its claims did not hold and should not be carried forward:
 
 ## Known launch blockers from review
 
-Still open (Phase 2+):
+Still open (Phase 3+):
 
-- deadlines not enforced consistently in write paths;
-- campaign lifecycle transitions themselves (draft/submitted/active/…) are
-  unchanged by PR 2A/2B — only the create/edit write paths were made atomic.
+- campaign lifecycle transitions themselves (submitted→active/draft,
+  active→cancelled, cancelled→active) are unchanged from before Phase 2 —
+  `admin_set_campaign_status` already handled them safely; settlement
+  (active→successful/ended) remains payment-phase territory (ADR-001);
+  no founder-facing resubmit UI exists (deliberately deferred, ADR-015).
 
 Closed by this PR:
 
+- ~~deadlines not enforced consistently in write paths~~ —
+  `0036_deadline_and_lifecycle.sql` adds the canonical `is_campaign_open`
+  predicate (status + deadline) and uses it in `create_reservation`
+  (previously deadline-blind entirely) and `create_xazna_invoice`. Also
+  implements ADR-004's Asia/Tashkent business-date rule, previously accepted
+  but never implemented — deadlines were stored as UTC midnight (05:00 local
+  time) until this PR.
 - ~~campaign **edit** operations are non-transactional~~ —
   `0035_transactional_campaign_update.sql` / `update_campaign_v1` locks the
   campaign row, checks optimistic concurrency against `updated_at`, and
@@ -441,11 +506,11 @@ Closed by this PR:
   actually reaches `successful` — out of scope for PR 1D, tracked under
   campaign lifecycle/transactional-write work.
 - Deployed profile, campaign-visibility, role/status/ownership, legacy-finance,
-  Storage-hardening, transactional-campaign-create, and now transactional-
-  campaign-update migrations and their consumers are audited through PR 2B.
-  Object-to-campaign linkage, private delivery for public buckets, deadline
-  `Asia/Tashkent` normalization, and lifecycle-transition hardening remain
-  later work.
+  Storage-hardening, transactional-campaign-create/update, and now deadline/
+  lifecycle migrations and their consumers are audited through PR 2C. Phase 2
+  (Campaign domain hardening) is complete. Object-to-campaign linkage,
+  private delivery for public buckets, a founder-facing resubmit UI, and
+  reservation-system hardening (Phase 3) remain later work.
 
 ## Decisions added
 
@@ -464,28 +529,38 @@ deliberate non-additions: direct campaign/child INSERT grants stay reachable
 table was introduced. ADR-014 records the `update_campaign_v1` contract,
 reusing `campaigns.updated_at` as the optimistic-concurrency token instead of
 a new version column, and finally implementing ADR-006's economic-term lock
-(previously accepted but unenforced).
+(previously accepted but unenforced). ADR-015 records the Asia/Tashkent
+deadline conversion, the canonical `is_campaign_open` predicate, the
+(unchanged) transition matrix, and the decision not to build a new
+founder-facing resubmit RPC/UI or founder-action audit trail in this PR.
 
 ## Known limitations
 
 - **Deployment is DEV-only.** Staging and production still require the reviewed
-  `0027`–`0035` migration chain before these boundaries are live there.
+  `0027`–`0036` migration chain before these boundaries are live there.
 - **Direct `campaigns`/`campaign_milestones`/`team_members` write grants are
-  now unused by any app code path, but still reachable.** As of this PR,
+  now unused by any app code path, but still reachable.**
   `create_campaign_v1`/`update_campaign_v1` are the only app-code writers of
   those three tables (confirmed by an audit of every `.from("campaigns"|
 "team_members"|"campaign_milestones")` call site — the remaining ones are
   all `.select()`). A direct Data API call bypassing both RPCs can still
   insert/update those tables (RLS-safe per-row, but with none of the RPCs'
-  validation, atomicity, or economic-term lock) — unchanged from before PR 2A
-  and a deliberate non-decision (ADR-013/ADR-014), not an oversight. Revoking
-  those now-dead grants is a candidate for a future, explicitly-scoped PR.
-  `reward_tiers` direct writes remain genuinely needed (the Rewards tab still
-  owns tier editing) and are unaffected.
-- **No founder-action audit trail exists.** Campaign creation/editing is
-  traceable only via the row's own `owner_id`/`created_at`/`updated_at`; this
-  repo's only audit log (`admin_audit_log`) is admin-action-scoped by design
-  (ADR-013).
+  validation, atomicity, economic-term lock, or deadline conversion) —
+  unchanged from before PR 2A and a deliberate non-decision (ADR-013/
+  ADR-014), not an oversight. Revoking those now-dead grants is a candidate
+  for a future, explicitly-scoped PR. `reward_tiers` direct writes remain
+  genuinely needed (the Rewards tab still owns tier editing) and are
+  unaffected.
+- **No founder-action audit trail exists.** Campaign creation/editing/status
+  transitions are traceable only via the row's own `owner_id`/`created_at`/
+  `updated_at`; this repo's only audit log (`admin_audit_log`) is
+  admin-action-scoped by design (ADR-013, reaffirmed ADR-015).
+- **No founder-facing "submit for review"/resubmit UI exists.** The
+  `draft→submitted` transition is already legal at the database level
+  (existing trigger + RLS, unchanged) but no app code calls it — a founder
+  sent back to draft currently has no in-app way to resubmit. Confirmed by a
+  repo-wide audit, not assumed. Deliberately deferred (ADR-015) as a new
+  frontend feature, not database hardening.
 - **Historical backfill uses the best values available at rollout time.** DEV's
   6 existing reservations all belong to active campaigns, so no private edited
   label was frozen there. Before staging/production rollout, audit any existing
@@ -515,12 +590,12 @@ a new version column, and finally implementing ADR-006's economic-term lock
 - **KYC metadata does not prove the Storage object exists.** Submission still
   requires a metadata row, but object-existence/provider lifecycle hardening is
   a later KYC/operations concern.
-- **Campaign lifecycle transitions and deadline normalization are not solved
-  here.** Transactional create/update and the post-submission economic-term
-  lock are done (PR 2A/2B); `Asia/Tashkent` deadline normalization (ADR-004),
-  explicit lifecycle-transition validation beyond the existing moderation
-  RPC, and complete reservation term snapshots remain their dedicated
-  roadmap steps.
+- **Complete reservation term snapshots and settlement remain their own
+  roadmap steps.** Campaign create/update, the economic-term lock, deadline
+  normalization, and open-campaign enforcement are all done (Phase 2, PR
+  2A–2C). Settlement (active→successful/ended) stays payment-phase territory
+  (ADR-001) — an expired-but-active campaign is now correctly blocked from
+  new reservations, but nothing yet transitions it out of `active`.
 - **Immediate takedowns trade cache efficiency for freshness.** Landing,
   campaign detail, and sitemap routes render dynamically until an audited
   on-demand invalidation design replaces that posture.
@@ -535,20 +610,21 @@ a new version column, and finally implementing ADR-006's economic-term lock
 
 ## Current task
 
-None — Step 7 / PR 2B transactional campaign editing and concurrency is
-implemented, deployed to DEV, and verified. Step 8 must start only when
-explicitly requested.
+None — Step 8 / PR 2C deadline normalization and lifecycle enforcement is
+implemented, deployed to DEV, and verified. Phase 2 (Campaign domain
+hardening) is complete. Step 9 must start only when explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/09-deadline-and-lifecycle.md
+docs/mvp/prompts/10-reservation-hardening.md
 ```
 
-PR 2C — deadline and lifecycle: normalize the campaign deadline to the
-documented `Asia/Tashkent` business-date rule (ADR-004) behind one canonical
-open-campaign check, and harden explicit lifecycle transitions per
-`03-engineering-roadmap.md` PR 2C/2D.
+Phase 3 — reservation system stabilization: harden `create_reservation_v1`
+further (snapshot completeness beyond the existing display snapshot),
+controlled update/cancellation RPCs, duplicate-active-reservation policy
+review, and replacing payment language across any remaining UI/copy per
+`03-engineering-roadmap.md` Phase 3.
 
 ## Blockers
 

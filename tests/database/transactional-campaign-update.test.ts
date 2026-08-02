@@ -73,18 +73,19 @@ async function signIn(fixture: FixtureUser): Promise<SupabaseClient> {
   return client;
 }
 
-// Matches the app's own convention exactly (`${date}T00:00:00Z`) so a
-// deadline round-tripped through a date-only edit payload compares equal to
-// what's stored — a non-midnight fixture deadline would make every
-// "unchanged" edit look like a change to update_campaign_v1's economic-term
-// lock.
+// Matches the app's canonical conversion exactly (0036,
+// campaign_deadline_from_date: midnight of date+1 in Asia/Tashkent, i.e.
+// 19:00 UTC on the selected date) so a deadline round-tripped through a
+// date-only edit payload compares equal to what's stored — a fixture
+// deadline computed any other way would make every "unchanged" edit look
+// like a change to update_campaign_v1's economic-term lock.
 function deadlineDateString(daysFromNow: number): string {
   return new Date(Date.now() + daysFromNow * 86_400_000)
     .toISOString()
     .slice(0, 10);
 }
-function midnightUtcDeadline(daysFromNow: number): string {
-  return `${deadlineDateString(daysFromNow)}T00:00:00Z`;
+function tashkentEndOfDayDeadline(daysFromNow: number): string {
+  return `${deadlineDateString(daysFromNow)}T19:00:00.000Z`;
 }
 
 async function createCampaignFixture(
@@ -104,7 +105,7 @@ async function createCampaignFixture(
       category: "Tech",
       funding_type: "reward",
       funding_goal: 1_000_000,
-      deadline: midnightUtcDeadline(30),
+      deadline: tashkentEndOfDayDeadline(30),
       status,
       image_urls: [],
       tags: ["original"],

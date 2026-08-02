@@ -1497,6 +1497,7 @@ export type Database = {
           profile_id: string
         }[]
       }
+      campaign_deadline_from_date: { Args: { p_date: string }; Returns: string }
       campaign_interest_rollup: {
         Args: never
         Returns: {
@@ -1587,6 +1588,7 @@ export type Database = {
       }
       is_active_user: { Args: never; Returns: boolean }
       is_admin: { Args: never; Returns: boolean }
+      is_campaign_open: { Args: { p_campaign_id: string }; Returns: boolean }
       is_founder: { Args: never; Returns: boolean }
       is_supporter: { Args: never; Returns: boolean }
       owns_campaign: { Args: { p_campaign_id: string }; Returns: boolean }

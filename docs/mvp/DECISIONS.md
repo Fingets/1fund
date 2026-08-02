@@ -807,3 +807,153 @@ note showed, changed only the short description, saved, and confirmed via a
 service-role read that the description changed, `funding_goal`/`deadline`
 were byte-for-byte unchanged, and `updated_at` advanced — then reverted the
 description to its original value.
+
+---
+
+## ADR-015 — Deadline normalization to Asia/Tashkent and a canonical open-campaign predicate
+
+- Status: Accepted
+- Date: 2026-08-03
+- Owners: Product and Engineering
+- Related PR/migration: `codex/step-8-deadline-and-lifecycle` / `0036_deadline_and_lifecycle.sql`
+
+### Context
+
+ADR-004 (accepted 2026-07-31) decided campaign deadlines should represent a
+calendar date in `Asia/Tashkent`, open through the end of that date, but was
+never implemented: `create_campaign_v1`/`update_campaign_v1` stored
+`${date}T00:00:00Z` — UTC midnight of the selected date, i.e. 05:00 local
+time in Uzbekistan (UTC+5). Separately, no single database predicate decided
+whether a campaign was "open" — `create_reservation` checked only
+`status = 'active'`, with **no deadline check at all**, so a campaign past
+its deadline (and no settlement job exists yet to close it) could still
+accept new reservations indefinitely.
+
+### Required decisions
+
+1. **Timestamp mapping.** The founder-selected calendar date was always
+   correct (it came straight off the date picker); only its conversion to a
+   stored instant was wrong. New helper
+   `campaign_deadline_from_date(p_date date)` maps a date to the start of
+   the **next** day in `Asia/Tashkent` — the exclusive upper bound of "open
+   through the selected date." `now() < deadline` is then the entire open
+   check; no separate date-vs-now comparison logic is duplicated anywhere.
+   Existing data: reinterpret the stored value's date component (extracted
+   via `(deadline at time zone 'UTC')::date`, session-timezone-safe since
+   every existing row was written at UTC midnight) and recompute through the
+   same helper. No campaign's intended closing date changes — only the
+   instant it maps to becomes correct. The migration's `WHERE` guard only
+   touches rows still in the old UTC-midnight form, making it safe to
+   re-run.
+2. **Transition matrix.** Unchanged from 0017/0031: insert as draft/
+   submitted (or active only while the review gate is off); direct-client
+   UPDATE allows only draft→submitted (gate on) or draft→active (gate off);
+   `admin_set_campaign_status` handles submitted→active/draft, active→
+   cancelled, cancelled→active. Settlement (active→successful/ended via
+   `admin_settle_campaign`) is payment-phase territory (ADR-001) and is not
+   touched.
+3. **Material economic terms.** Reaffirmed from ADR-006/Step 7:
+   `funding_goal` and `deadline` only.
+4. **Minor edits after submission.** Reaffirmed: every other field remains
+   editable through `update_campaign_v1` in any status it reaches.
+5. **Existing active-but-expired campaigns.** No forced status transition.
+   No settlement/auto-close job exists yet (deferred, ADR-001); an
+   expired-but-still-`active` row is now correctly rejected by every
+   open-campaign write path, while its _display_ state (already computed
+   client-side from status + deadline, never stored) is unaffected.
+
+### Decision
+
+Add `is_campaign_open(p_campaign_id uuid)` — `status = 'active' and
+deadline > now()` — as the one canonical predicate, and use it in
+`create_reservation` (previously missing the deadline check entirely) and
+`create_xazna_invoice` (dormant since 0032, updated anyway so a future
+payment-phase program inherits the check rather than reintroducing the gap
+when it re-grants execute). `admin_settle_campaign`'s own deadline check
+(`deadline >= now()` gates _eligibility to settle_, the opposite condition)
+is intentionally left as its own inline check — it isn't "is this campaign
+open," it's "has this campaign's window closed," a distinct question with a
+distinct admin-only, payment-phase-scoped caller.
+
+**No new founder-facing "submit for review"/"resubmit" RPC or UI was added.**
+A repo-wide audit found zero existing app code performs a founder-initiated
+`campaigns.status` transition today; the draft→submitted transition is
+already legal for a direct authenticated client write
+(`enforce_campaign_status_by_owner`, 0017/0031) under the existing
+`campaigns_write` RLS policy — it's just never been wired to any UI. Building
+that UI (a rejection-reason display + resubmit button) is a genuine new
+frontend feature, not a database-hardening task, and is deferred. The
+required test proving "return-to-draft/resubmit behavior works" therefore
+exercises the existing database-level capability directly (admin sends back
+→ founder edits in draft via `update_campaign_v1` → founder resubmits via a
+direct table write → admin re-approves), which is the actual security
+boundary this program verifies.
+
+**No new audit-log entries for founder-initiated transitions.** Consistent
+with ADR-013's precedent (founder self-service actions are traceable via the
+row's own `owner_id`/`updated_at`, not `admin_audit_log`, which stays
+admin-action-scoped by design). Admin-initiated transitions
+(`admin_set_campaign_status`) were already audited before this PR and remain
+so, unchanged.
+
+### Rationale
+
+Reusing one helper for the open-check keeps "is this campaign open" defined
+in exactly one place instead of three independent `status = 'active'`
+checks that could drift. Deferring the resubmit UI and founder-action audit
+trail matches this program's established pattern (ADR-008: one bounded PR
+per roadmap task) — a lifecycle/deadline _hardening_ PR should not also ship
+a net-new founder workflow feature.
+
+### Consequences
+
+An expired-but-still-`active` campaign can no longer accept a reservation
+(confirmed live against two real DEV campaigns that are naturally
+expired-but-active as of this review). All 7 existing DEV campaign deadlines
+were recomputed in place (each shifted exactly 19 hours later, same calendar
+date, confirmed via a pre/post read). No frontend code needed to change: every
+"days left"/"is this campaign ended" display already does generic date
+arithmetic against whatever `deadline` value is stored, so the corrected
+semantics propagate automatically. Multiple duplicated frontend "days left"
+implementations (`utils/format.ts#daysLeftUntil`,
+`use-projects-filter.ts#getDaysLeft`, ad-hoc checks in
+`public-campaign-view.tsx`) remain unconsolidated — a known, deliberately
+out-of-scope limitation (this task specifies a **database** predicate/helper,
+not a frontend one).
+
+### Verification
+
+`tests/database/deadline-and-lifecycle.test.ts` (8 cases): the exact
+Asia/Tashkent conversion is verified against a hand-computed expected UTC
+instant; `is_campaign_open` is proven true one second before and false one
+second after a deadline; an expired-but-active campaign rejects a reservation
+while one open until tomorrow still accepts one; an illegal admin transition
+(`draft→active`) and a founder's self-approval attempt (direct
+`submitted→active` write) both fail; a legal admin approval succeeds and
+writes an `admin_audit_log` row; the economic-term lock still holds under the
+new conversion; and the full return-to-draft → edit → resubmit → re-approve
+cycle works end to end. Exploit-first: reconstructing `create_reservation`'s
+body introduced three real transcription bugs, all caught before evidence
+collection — a wrong snapshot column name
+(`reward_tier_amount_snapshot` vs. the real
+`reward_tier_amount_uzs_snapshot`, breaking every reservation call in 5 of
+the 8 test files), two dropped `on conflict do update set` columns
+(`reward_tier_description_snapshot`, `reward_tier_estimated_delivery_snapshot`,
+plus the `updated_at = now()` bump), and a wrong `RETURNING` clause that
+would have returned a phantom freshly-generated `reservation_ref` instead of
+the row's actual (preserved-on-conflict) ref — all fixed by diffing character-
+for-character against the original 0031 definition rather than trusting the
+rewrite. Separately, temporarily removing the new `and c.deadline > now()`
+check from `create_reservation` reproduced exactly one expected failure,
+confirming it does real work. Two of Step 7's existing test fixtures
+constructed deadlines with the old UTC-midnight convention, which no longer
+round-trips under the new conversion — fixed in the test fixture (not the
+migration) once identified. Final clean-stack suite: 8 files / 76 database
+tests. Applied to linked DEV (schema lint clean on the first attempt); a
+preflight read confirmed all 7 existing campaigns matched the old convention
+exactly before the push, and a post-push read confirmed each shifted by
+exactly 19 hours with no status changes. A live check against two real DEV
+campaigns naturally expired-but-`active` as of this review
+(`quantumsecure`, `greenmobility`) confirmed `is_campaign_open` returns
+`false` and a real supporter session's `create_reservation` call is rejected
+with "campaign is not open for reservations."
