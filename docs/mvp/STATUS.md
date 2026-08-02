@@ -5,16 +5,53 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A/1B/1C/1D complete, PR 1E next
+- Current phase: Phase 1 (Authorization and database security) in progress; PR 1A/1B/1C/1D/1E complete — Phase 1 acceptance criteria met; Phase 2 next
 - Current review date: 2026-08-02
-- Latest existing migration observed: `0032_disable_legacy_finance.sql`
-- Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths now revoked at the database boundary, not just the UI flag
-- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, and legacy-finance boundaries hardened in DEV
+- Latest existing migration observed: `0033_storage_hardening.sql`
+- Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
+- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, and Storage boundaries hardened in DEV
 
 ## Latest completed PR
 
+- PR/branch: `codex/step-5-storage-hardening`
+- Commit: this status record ships in the verified Step 5 branch commit; use branch HEAD
+- Date: 2026-08-02
+- Summary: Completed Step 5 / PR 1E Storage policy hardening.
+  - Audited all four active buckets (`campaign-images`, `campaign-videos`,
+    `avatars` public; `kyc-documents` private) against every STORAGE-\*
+    invariant. Role/active-status/ownership enforcement was already closed by
+    0031; the one remaining gap was that `allowed_mime_types` validates the
+    _declared_ Content-Type header, not the object's file extension, so a
+    direct API call could declare an allowed type while naming the object
+    anything.
+  - `0033_storage_hardening.sql` adds an extension allowlist to the
+    insert/update policies of the three **public** buckets only
+    (`campaign-images` → jpg/jpeg/png/webp, `campaign-videos` → mp4/webm/ogg,
+    `avatars` → jpg/jpeg/png/webp). `kyc-documents` is deliberately excluded —
+    private bucket, no browser-rendering risk, and its path intentionally
+    preserves the user's original filename.
+  - Confirmed (rather than assumed) two known limitations stay accepted and
+    out of this PR's scope per its own exclusion list ("media redesign"):
+    object-to-campaign linkage, and full private delivery for the public
+    buckets. Verified object names are cryptographically random (non-
+    enumerable) and no bucket grants anonymous list/select, so STORAGE-006's
+    "predictable object URLs" clause is satisfied even though an already-known
+    public URL remains fetchable post-takedown — proven live, not just stated.
+  - Added `tests/database/storage-hardening.test.ts` (8 cases). Exploit-first:
+    temporarily reverting `0033`'s policy bodies reproduces exactly one
+    failure (the extension-mismatch case), confirming the migration — not
+    pre-existing 0031/0024 coverage — is what closes it. Final clean-stack
+    suite: 5 files / 56 database tests.
+  - Applied only `0033` to the documented linked DEV project, regenerated
+    types (no diff), and ran a live check against DEV with a real seeded
+    founder session (anon list is RLS-filtered to empty, extension mismatch
+    rejected, valid upload/delete round trip still succeeds); staging and
+    production were not changed.
+
+## Previous PR — Step 4 / PR 1D disable legacy finance
+
 - PR/branch: `codex/step-4-disable-legacy-finance`
-- Commit: this status record ships in the verified Step 4 branch commit; use branch HEAD
+- Commit: `5a76744`
 - Date: 2026-08-02
 - Summary: Completed Step 4 / PR 1D disable legacy finance.
   - Dropped the ordinary-client `pledges_insert` policy (no replacement — RLS
@@ -165,16 +202,16 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0032_disable_legacy_finance.sql`
-- Migration applied locally: Yes; full `0001`–`0032` reset passed with no seed
-- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0032` aligned
+- Latest migration: `0033_storage_hardening.sql`
+- Migration applied locally: Yes; full `0001`–`0033` reset passed with no seed
+- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0033` aligned
 - Migration applied staging: No
 - Migration applied production: No
-- Generated types current: Yes; regenerated from the linked DEV schema after `0032` (no diff)
+- Generated types current: Yes; regenerated from the linked DEV schema after `0033` (no diff)
 
 ## Verification
 
-All commands below were executed on branch `codex/step-4-disable-legacy-finance`
+All commands below were executed on branch `codex/step-5-storage-hardening`
 and passed. Exit codes were captured explicitly, not inferred from output text.
 
 - Typecheck (`npx tsc --noEmit`): Pass (exit 0)
@@ -182,32 +219,27 @@ and passed. Exit codes were captured explicitly, not inferred from output text.
   `baseline-browser-mapping` data notice
 - Format check (`npx prettier --check .`): Pass (exit 0)
 - Message check (`node scripts/check-messages.mjs`): Pass (1875 EN keys, uz/ru full parity)
-- Unit tests (`npx vitest run`): Pass — 10 files, 119 tests (117 prior + the 2
-  new `xazna-checkout-gate` cases)
-- Database tests (`npm run test:db`): Pass — 4 files, 48 tests. The runner reset
-  the full `0001`–`0032` chain and stopped the disposable stack afterward.
-  Exploit-first: against the pre-`0032` schema, 5 of the 7 new
-  `legacy-finance-shutdown` cases failed (direct pledge insert, `create_pledge`,
-  `create_xazna_invoice`, status/`txn_ref` manipulation, and the aggregate-
-  inflation check all succeeded when they should not have). After `0032`
-  landed, 2 of those 7 still failed — both traced to test-harness bugs, not the
-  migration: the local Docker stack's `service_role` lacked grants on
-  `pledges`/`xazna_invoices`/`campaign_interest_stats` (same class of gap 0031
-  already documented and worked around for other tables; extended
-  `scripts/test-database.mjs`'s fixture-grant block to cover them), and one
-  assertion wrongly expected a zero-row update instead of the correct hard
-  permission error (no UPDATE grant exists on `pledges` for `authenticated` at
-  all, which is stricter than the RLS-only pattern used elsewhere). Both fixes
-  were to the test harness/assertions; the migration itself was not changed
-  after the exploit-first run. The other 3 files (41 tests: profile privacy,
-  campaign visibility, role/status/ownership) pass unchanged.
-- Linked DEV migration: Pass — dry run listed only `0032`; applied cleanly.
+- Unit tests (`npx vitest run`): Pass — 10 files, 119 tests (unchanged this PR)
+- Database tests (`npm run test:db`): Pass — 5 files, 56 tests. The runner reset
+  the full `0001`–`0033` chain and stopped the disposable stack afterward.
+  Exploit-first: temporarily reverting `0033`'s policy bodies to a no-op and
+  re-running `storage-hardening.test.ts` reproduces exactly one failure — the
+  extension-mismatch case — confirming that specific check is what `0033`
+  closes; every other case in that file (anonymous list is RLS-filtered to
+  empty, disallowed MIME type, oversized upload, no-folder-path, KYC
+  owner/admin/peer/anon scoping, campaign-visibility-gated discovery, owner
+  round trip) was already correctly enforced by 0012/0016/0021/0024/0031 and
+  is regression coverage. Two of my own test assertions were wrong on the
+  first run and corrected before any of this evidence was collected (an
+  RLS-filtered-empty read mistaken for an error; both fixed in the test, not
+  the migration). The other 4 files (48 tests: profile privacy, campaign
+  visibility, role/status/ownership, legacy-finance shutdown) pass unchanged.
+- Linked DEV migration: Pass — dry run listed only `0033`; applied cleanly.
 - Linked DEV schema lint (`supabase db lint --linked --schema public`):
   Pass — no schema errors found
-- Linked DEV live verification: Pass — a real seeded supporter session
-  (`investor@example.com`) and an anonymous client both received
-  `permission denied` for `create_pledge`, `create_xazna_invoice`, a direct
-  `pledges` insert, and `xazna_apply_payment`.
+- Linked DEV live verification: Pass — a real seeded founder session
+  (`founder2@example.com`) got an RLS-filtered empty list as anon, a rejected
+  extension-mismatch upload, and a successful valid upload/delete round trip.
 - Build (`npx next build`): Pass — 39 static pages generated (unchanged)
 - E2E (`npx playwright test`): Pass — 10/10 Playwright smoke specs
 - Independent read-only review: Not run this PR — no second reviewing session
@@ -285,10 +317,11 @@ Closed by this PR:
   the admin-only settlement/payout/refund RPCs' behavior once a campaign
   actually reaches `successful` — out of scope for PR 1D, tracked under
   campaign lifecycle/transactional-write work.
-- Deployed profile, campaign-visibility, role/status/ownership, and legacy-
-  finance migrations and their consumers are now audited through PR 1D.
-  Complete Storage linkage/delivery hardening and lifecycle invariants remain
-  later work.
+- Deployed profile, campaign-visibility, role/status/ownership, legacy-finance,
+  and Storage-hardening migrations and their consumers are now audited through
+  PR 1E — Phase 1's acceptance criteria in `03-engineering-roadmap.md` are met.
+  Object-to-campaign linkage, private delivery for public buckets, and
+  campaign lifecycle/transactional-write invariants remain later work (Phase 2).
 
 ## Decisions added
 
@@ -297,21 +330,29 @@ supporter-owned reservation writes, KYC/admin/AAL2 rules, notification and
 Storage mutation boundaries, and the rollout preflight posture. ADR-011 records
 revoking (rather than redesigning) `create_pledge` and `create_xazna_invoice`,
 and the reasoning for leaving `xazna_apply_payment` and admin-only settlement
-RPCs untouched.
+RPCs untouched. ADR-012 records the Storage bucket/path/role matrix, the
+extension-validation fix, and why object-to-campaign linkage and private
+delivery stay explicitly deferred rather than attempted in PR 1E.
 
 ## Known limitations
 
 - **Deployment is DEV-only.** Staging and production still require the reviewed
-  `0027`–`0031` migration chain before these boundaries are live there.
+  `0027`–`0033` migration chain before these boundaries are live there.
 - **Historical backfill uses the best values available at rollout time.** DEV's
   6 existing reservations all belong to active campaigns, so no private edited
   label was frozen there. Before staging/production rollout, audit any existing
   reservation attached to a cancelled or previously edited campaign; original
   terms that were never stored cannot be reconstructed by `0030`.
-- **Known public Storage URLs remain directly fetchable.** Database RLS now
-  prevents discovering draft/cancelled media URLs through campaign rows and
-  `0031` restricts mutations by role/status/owner folder, but the public buckets
-  still require object-to-campaign linkage and private-delivery hardening.
+- **Known public Storage URLs remain directly fetchable (confirmed, not just
+  assumed).** `0029` gates discovery of a URL through the campaign row;
+  `storage-hardening.test.ts` proves live against DEV that an anonymous caller
+  cannot list any bucket (RLS-filtered to empty) and that object names are
+  cryptographically random, so a URL cannot be enumerated — but a URL already
+  captured while public remains directly fetchable after takedown (proven, not
+  just documented, in the same test). Object-to-campaign linkage and moving
+  the public buckets to signed-URL private delivery remain deliberately
+  deferred (ADR-012) — both are a media/delivery redesign, explicitly out of
+  `06-storage-hardening.md`'s scope.
 - **`create_xazna_invoice` is revoked, not fixed.** It never gained the
   `is_supporter()` check `create_reservation` has; Step 4 closed the RPC
   entirely rather than adding that check, since re-enabling any payment path is
@@ -343,19 +384,21 @@ RPCs untouched.
 
 ## Current task
 
-None — Step 4 / PR 1D disable legacy finance is implemented, deployed to DEV,
-and verified. Step 5 must start only when explicitly requested.
+None — Step 5 / PR 1E Storage policy hardening is implemented, deployed to
+DEV, and verified. Phase 1 (Authorization and database security) is complete.
+Step 6 must start only when explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/06-storage-hardening.md
+docs/mvp/prompts/07-transactional-campaign-create.md
 ```
 
-PR 1E — Storage policy hardening: enforce authenticated active users, role, and
-ownership on protected Storage writes; preserve private KYC storage; test
-direct object access. (Phase 1 acceptance criteria remain the target — see
-`03-engineering-roadmap.md` §"Phase 1 acceptance criteria".)
+PR 2A — Phase 2 begins: transactional campaign creation. Replace the current
+multi-request create flow (`services/campaign-service.ts`) with a single
+atomic `create_campaign_v1`-style RPC (validate → collision-safe slug →
+insert campaign + rewards + milestones + team + audit event, full rollback on
+any failure) per ADR-005 and `03-engineering-roadmap.md` PR 2A.
 
 ## Blockers
 

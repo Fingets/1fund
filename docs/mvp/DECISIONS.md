@@ -458,3 +458,109 @@ checkout URL while `PAYMENTS_ENABLED` is off. A live read-only/negative-write
 check against linked DEV (anon and a real seeded supporter session) confirmed
 `permission denied` for `create_pledge` (anon and authenticated),
 `create_xazna_invoice`, direct pledge insert, and `xazna_apply_payment`.
+
+---
+
+## ADR-012 — Storage hardening closes path validation, not bucket privacy model
+
+- Status: Accepted
+- Date: 2026-08-02
+- Owners: Engineering
+- Related PR/migration: `codex/step-5-storage-hardening` / `0033_storage_hardening.sql`
+
+### Context
+
+Bucket inventory audited for this PR:
+
+| Bucket            | Public | Writer                               | Path convention                     |
+| ----------------- | ------ | ------------------------------------ | ----------------------------------- |
+| `campaign-images` | yes    | active founder, own folder           | `<uid>/<ts>-<uuid>.<ext>`           |
+| `campaign-videos` | yes    | active founder, own folder           | `<uid>/<ts>-<uuid>.<ext>`           |
+| `avatars`         | yes    | any active user, own folder          | `<uid>/<ts>-<uuid>.<ext>`           |
+| `kyc-documents`   | no     | active founder/supporter, own folder | `<uid>/<ts>-<type>-<original name>` |
+
+0031 already closed role/active-status enforcement on every write across all
+four buckets (`is_founder()` for campaign media, `is_active_user()` for
+avatars, `is_founder()-or-is_supporter()` for KYC) and folder-based ownership
+was already enforced since 0012/0016/0021/0024. Auditing against
+`04-security-invariants.md`'s STORAGE-\* invariants found the remaining gap
+narrow: `allowed_mime_types`/`file_size_limit` at the bucket level validate
+the _declared_ `Content-Type` header, not the object's file extension, and no
+policy tied the two together. A direct API call (bypassing the app's own
+extension-from-MIME derivation) could declare an allowed Content-Type while
+naming the object anything — including an extension a browser might treat
+differently than the declared type suggests.
+
+### Decision
+
+Add an extension allowlist regex (`name ~* '\.(...)$'`) to the `insert`/
+`update` `with check` clauses of the three **public** buckets only
+(`campaign-images`, `campaign-videos`, `avatars`). `kyc-documents` is
+deliberately excluded: it is private (no public URL, so no browser-rendering
+risk from a mismatched name) and its path intentionally preserves the user's
+original filename (`services/kyc-document-service.ts`), which legitimately
+varies from the declared MIME type — forcing a pattern match there would
+reject legitimate uploads for no security benefit.
+
+Two things are explicitly _not_ attempted here, both raised repeatedly in
+prior STATUS.md entries as "the Storage roadmap task" but excluded by name
+from `06-storage-hardening.md`'s own scope ("media redesign"):
+
+- **Object-to-campaign linkage.** No object is tied to a specific
+  `campaign_id` in the database; a founder's own folder can accumulate
+  objects unattached to any real campaign. This is a data-hygiene/quota
+  concern, not an authorization bypass (STORAGE-\* invariants are about who
+  can write where, not orphan cleanup), and closing it means a path-scheme or
+  schema change, which is a redesign.
+- **Private delivery for public buckets.** These three buckets are `public:
+true` by product design (promo media, avatars) — a public-URL fetch bypasses
+  Postgres RLS entirely. A URL a client captured while a campaign was public
+  remains directly fetchable after takedown. This is mitigated, not solved:
+  object names are `<uid>/<timestamp>-<uuid>.<ext>` (cryptographically random,
+  confirmed non-enumerable), and no bucket grants anonymous `list`/`select`
+  (confirmed: anonymous callers get an RLS-filtered empty result, not a
+  directory listing), so the only way to obtain a URL is to have legitimately
+  seen it while the parent campaign was public — discovery, not enumeration.
+  STORAGE-006 ("does not reveal private draft content through _predictable_
+  object URLs") is satisfied on that reading; full private delivery
+  (signed URLs, bucket flipped private) is a delivery-model redesign.
+
+### Rationale
+
+The task's own exclusion list ("media redesign; image processing pipeline
+unless required for a security invariant") makes object-to-campaign linkage
+and private delivery out of bounds for this PR. Extension validation is
+in-bounds ("validate object path conventions" is explicitly listed), costs
+nothing for legitimate use (the app already derives the extension
+deterministically from its accepted-MIME map), and closes a concrete
+declared-type-vs-actual-name mismatch a direct API caller could otherwise
+exploit.
+
+### Consequences
+
+No legitimate upload path changes behavior. A direct Data API call naming an
+object with a non-allowlisted extension for `campaign-images`/`campaign-
+videos`/`avatars` is rejected regardless of a spoofed Content-Type header.
+Object-to-campaign linkage and private delivery remain open, tracked
+limitations for a future, explicitly-scoped Storage delivery task — not
+silently accepted; both are re-documented in `STATUS.md`.
+
+### Verification
+
+Exploit-first: temporarily reverting `0033`'s policy bodies and re-running
+`tests/database/storage-hardening.test.ts` reproduces exactly one failure —
+the extension-mismatch case — proving the migration is what closes it (every
+other case in that file was already correctly enforced by 0012/0016/0021/0024/
+0031 and is regression coverage, not new behavior). The full suite
+(`tests/database/storage-hardening.test.ts`, 8 cases) proves: anonymous
+listing is RLS-filtered to empty (not errored) on all four buckets; extension
+mismatch, disallowed MIME type, and oversized upload are all rejected;
+insert with no owner-folder segment is rejected; KYC document reads are
+scoped to the owner and an admin reviewer, and denied to a non-owner peer and
+an anonymous caller; discovery of a draft campaign's media is gated through
+the (unchanged) campaign-visibility boundary while a directly-known public URL
+remains fetchable (documented limitation, proven live rather than assumed);
+and the owner upload/list/delete round trip still works. A live check against
+linked DEV with a real seeded founder session confirmed the same
+extension-mismatch rejection and anonymous-empty-list behavior, and that a
+valid upload/delete round trip still succeeds.
