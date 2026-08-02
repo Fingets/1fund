@@ -13,6 +13,16 @@ import { createClient } from "@/utils/supabase/client";
 import type { TeamMember, Milestone } from "../../../_types/project.types";
 
 export interface EditProjectInitial {
+  /** campaigns.id — the update_campaign_v1 target, not derived from slug. */
+  id: string;
+  /**
+   * campaigns.updated_at exactly as returned by the API (no Date round-trip,
+   * which would lose precision) — echoed back as update_campaign_v1's
+   * optimistic-concurrency token.
+   */
+  updatedAt: string;
+  /** Raw campaigns.status — drives the economic-term edit lock (ADR-006). */
+  status: string;
   name: string;
   shortDescription: string;
   fullDescription: string;
@@ -31,7 +41,7 @@ export interface EditProjectInitial {
 
 const EDIT_SELECT = `
   id, name, short_description, full_description, category, funding_goal,
-  deadline, video_url, image_urls, tags, risks,
+  deadline, video_url, image_urls, tags, risks, updated_at, status,
   team_members ( name, role, description, image_url, twitter_url, linkedin_url, sort_order ),
   campaign_milestones ( id, title, description, completion, deadline, sort_order )
 `;
@@ -65,6 +75,8 @@ type CampaignRow = {
   image_urls: unknown;
   tags: unknown;
   risks: string | null;
+  updated_at: string;
+  status: string;
   team_members: TeamRow[] | null;
   campaign_milestones: MilestoneRow[] | null;
 };
@@ -107,6 +119,9 @@ export function useEditProjectData(slug: string): {
       }
 
       const seed: EditProjectInitial = {
+        id: c.id,
+        updatedAt: c.updated_at,
+        status: c.status,
         name: c.name,
         shortDescription: c.short_description,
         fullDescription: c.full_description ?? "",

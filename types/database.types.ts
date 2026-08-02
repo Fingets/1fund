@@ -1662,6 +1662,14 @@ export type Database = {
           reward_tier_telegram_link: string
         }[]
       }
+      update_campaign_v1: {
+        Args: { payload: Json }
+        Returns: {
+          campaign_id: string
+          slug: string
+          updated_at: string
+        }[]
+      }
       xazna_apply_payment: {
         Args: {
           p_amount_minor: number

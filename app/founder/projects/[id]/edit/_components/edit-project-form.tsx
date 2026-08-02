@@ -40,6 +40,7 @@ export function EditProjectForm({
   const {
     formData,
     milestones,
+    isEconomicFieldsLocked,
     newTeamMember,
     setNewTeamMember,
     newMilestone,
@@ -230,6 +231,11 @@ export function EditProjectForm({
             {t("steps.fundingSetup")}
           </h2>
           <div className="space-y-6">
+            {isEconomicFieldsLocked && (
+              <p className="text-xs text-muted rounded-lg border border-border bg-surface px-3 py-2">
+                {tEdit("economicFieldsLocked")}
+              </p>
+            )}
             <Input
               label={t("step4.fundingGoal.label")}
               type="number"
@@ -237,6 +243,7 @@ export function EditProjectForm({
               onChange={(value) => handleInputChange("fundingGoal", value)}
               placeholder={t("step4.fundingGoal.placeholder")}
               required
+              disabled={isEconomicFieldsLocked}
             />
 
             <div className="grid md:grid-cols-2 gap-4">
@@ -251,7 +258,8 @@ export function EditProjectForm({
                   onChange={(e) =>
                     handleInputChange("campaignDeadline", e.target.value)
                   }
-                  className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none"
+                  disabled={isEconomicFieldsLocked}
+                  className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:border-[var(--accent)] focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed"
                   required
                 />
                 <p className="text-xs text-muted mt-1.5">

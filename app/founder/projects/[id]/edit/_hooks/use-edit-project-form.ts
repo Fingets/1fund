@@ -15,7 +15,11 @@ import type {
   TeamMember,
   Milestone,
 } from "../../../_types/project.types";
-import { updateCampaign } from "@/services/campaign-service";
+import {
+  updateCampaign,
+  CampaignValidationError,
+  CampaignConflictError,
+} from "@/services/campaign-service";
 import {
   MAX_VIDEO_MB,
   deleteCampaignVideo,
@@ -69,6 +73,13 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
     rewardTiers: [],
   });
   const [milestones, setMilestones] = useState<Milestone[]>(initial.milestones);
+  // Optimistic-concurrency token: the exact updated_at last read from the
+  // database, echoed back on save; refreshed from each save's own result so
+  // a second save in the same session (without reloading) still succeeds.
+  const [expectedUpdatedAt, setExpectedUpdatedAt] = useState(initial.updatedAt);
+  // Economic-term lock (ADR-006): funding goal / deadline are editable only
+  // while the campaign is still a draft.
+  const isEconomicFieldsLocked = initial.status !== "draft";
   const [newTeamMember, setNewTeamMember] =
     useState<TeamMember>(emptyTeamMember);
   const [newMilestone, setNewMilestone] = useState<Milestone>(emptyMilestone);
@@ -240,19 +251,31 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
           return;
         }
       }
-      await updateCampaign(slug, { ...formData, videoURL }, milestones);
+      const result = await updateCampaign(
+        initial.id,
+        expectedUpdatedAt,
+        { ...formData, videoURL },
+        milestones,
+      );
       // The save succeeded — clean up a replaced/removed upload of ours
       // (no-op for external links or URLs another campaign still references;
       // never fails the save).
       if (initial.videoURL && initial.videoURL !== videoURL) {
         void deleteCampaignVideo(initial.videoURL);
       }
+      setExpectedUpdatedAt(result.updatedAt);
       toast.success(tEdit("updated"));
       router.push(`/founder/projects/${slug}`);
-    } catch {
+    } catch (err) {
       // Don't leave this attempt's upload orphaned in the bucket.
       if (uploadedURL) void deleteCampaignVideo(uploadedURL);
-      toast.error(tEdit("updateFailed"));
+      if (err instanceof CampaignConflictError) {
+        toast.error(tEdit("updateConflict"));
+      } else if (err instanceof CampaignValidationError) {
+        toast.error(tEdit("updateValidationFailed"));
+      } else {
+        toast.error(tEdit("updateFailed"));
+      }
     } finally {
       setSaving(false);
     }
@@ -265,6 +288,7 @@ export function useEditProjectForm(slug: string, initial: EditProjectInitial) {
   return {
     formData,
     milestones,
+    isEconomicFieldsLocked,
     newTeamMember,
     setNewTeamMember,
     newMilestone,

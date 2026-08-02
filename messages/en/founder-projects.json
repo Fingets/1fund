@@ -48,13 +48,16 @@
     "save": "Save changes",
     "saving": "Saving…",
     "cancel": "Cancel",
+    "economicFieldsLocked": "The funding goal and deadline can no longer be changed once a campaign is submitted for review.",
     "notFound": {
       "title": "Project not found",
       "back": "← Back to projects"
     },
     "toasts": {
       "updated": "Project updated",
-      "updateFailed": "Couldn’t save your changes. Please try again."
+      "updateFailed": "Couldn’t save your changes. Please try again.",
+      "updateValidationFailed": "Some project details are invalid — please review and try again",
+      "updateConflict": "This project was updated elsewhere. Reload the page and try again."
     }
   },
   "create": {

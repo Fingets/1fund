@@ -682,3 +682,128 @@ collision-safe slug loop produced distinct suffixed slugs
 (`browser-verify-campaign`, then `-65959141`, `-53d633c0`, `-b1c308e8`,
 `-30f8faa5`) for five submissions sharing one name; all five were cleaned up
 after verification.
+
+---
+
+## ADR-014 — Transactional campaign update: `updated_at` as the concurrency token, and closing the economic-term-lock gap
+
+- Status: Accepted
+- Date: 2026-08-02
+- Owners: Engineering
+- Related PR/migration: `codex/step-7-transactional-campaign-update` / `0035_transactional_campaign_update.sql`
+
+### Context
+
+`services/campaign-service.ts#updateCampaign` did a campaign `UPDATE`, then a
+`team_members` `DELETE`+`INSERT`, then a `campaign_milestones` `DELETE`+
+`INSERT` — four separate requests with no transaction and no concurrency
+check. Two founders' tabs (or a slow request racing a fast one) could silently
+overwrite each other with no error. Separately, the campaign `UPDATE` wrote
+`funding_goal` and `deadline` unconditionally regardless of campaign status —
+exactly the gap ADR-006 already decided should not exist ("Material economic
+fields are immutable after submission"), but ADR-006's own Verification
+section marked it "Pending the lifecycle and reservation-hardening roadmap
+tasks." This PR's own required test ("submitted/active protected fields
+follow the current approved policy") made implementing that already-accepted,
+previously-unenforced policy squarely in scope here.
+
+### Contract
+
+- **Input**: `update_campaign_v1(payload jsonb)`. `campaign_id` (uuid) and
+  `expected_updated_at` (the exact `updated_at` string last read from the
+  API, echoed back unchanged — no `Date` round-trip, which would lose
+  precision) are required; the rest mirrors `create_campaign_v1`'s campaign
+  fields minus `reward_tiers` (untouched by this RPC, per the existing
+  Rewards-tab-owns-tiers design), plus `milestones`/`team_members` arrays
+  (milestones additionally carry an optional `completion` 0–100).
+- **Output**: `table (campaign_id uuid, slug text, updated_at timestamptz)`.
+  The returned `updated_at` is the new concurrency token for a subsequent
+  save in the same session.
+- **Concurrency mechanism**: reuses `campaigns.updated_at` (already
+  trigger-maintained by `set_updated_at()`) rather than adding a new integer
+  version column — one less schema change, and the token is already exactly
+  what every read of the row already returns. The row is locked with
+  `SELECT … FOR UPDATE` before comparing `expected_updated_at`, so two
+  concurrent callers cannot both observe the same "current" value and both
+  proceed — the second blocks until the first's transaction commits, then
+  correctly sees the new `updated_at` and conflicts.
+- **Economic-term lock**: `funding_goal`/`deadline` may change only while
+  `status = 'draft'`. Outside draft, a _different_ submitted value is
+  rejected outright (`validation: …`), not silently coerced back to the
+  stored value — an explicit rejection surfaces a stale UI or a bypass
+  attempt instead of masking it. An _unchanged_ value in the payload always
+  succeeds (the UI now disables those two inputs once the campaign leaves
+  draft, so the normal path never sends a changed value at all).
+- **Error taxonomy**: `forbidden: …` (not authenticated / not an active
+  founder / not the owner / campaign not found — the last two deliberately
+  merged so a direct API probe can't distinguish "doesn't exist" from
+  "exists but isn't yours"), `validation: …` (payload/business-rule
+  failure, including the economic lock), `conflict: …` (stale
+  `expected_updated_at`), anything else unexpected. `services/campaign-
+service.ts` throws `CampaignValidationError`/`CampaignConflictError`
+  (the latter new this PR) so `use-edit-project-form.ts` shows a distinct
+  toast for each; every other failure keeps the existing generic toast.
+- **Ownership/role/status checks**: `auth.uid()` non-null, `is_founder()`
+  (role + active status), and row ownership checked together with the
+  `FOR UPDATE` lock in one query — no separate existence probe.
+- **Compatibility plan**: `updateCampaign`'s TypeScript signature changed
+  (`(campaignId, expectedUpdatedAt, formData, milestones)` instead of
+  `(slug, formData, milestones)`) since the new inputs didn't previously
+  exist in the contract — unlike create, preserving the old signature
+  wasn't possible. `EditProjectInitial` gained `id`, `updatedAt`, `status`;
+  `use-edit-project-data.ts`'s `EDIT_SELECT` now reads `updated_at, status`
+  alongside the existing columns. The edit page's UI changed only enough to
+  support the new lock (disable two inputs + one helper line) and the new
+  error categories (two new toast keys) — no broader redesign.
+
+### Rationale
+
+`updated_at` as the concurrency token avoids a schema change for a value the
+API already returns on every read. Rejecting rather than silently dropping a
+locked-field change is consistent with `INPUT-004`/`SQL-006` (errors specific
+enough to distinguish validation/authorization/conflict, not swallowed).
+Merging "not found" and "not yours" into one `forbidden:` message avoids
+using this RPC as an existence oracle for campaign UUIDs.
+
+### Consequences
+
+A team wipe can no longer outlive a failed milestone insert (or vice versa) —
+atomicity is inherent to the function's writes being part of the calling
+transaction. Two simultaneous edits can no longer silently overwrite each
+other; the loser gets an explicit, actionable conflict instead. Founders can
+no longer change a campaign's funding goal or deadline once it leaves draft,
+closing a previously-open P0-adjacent finding from the original static
+review. Reward-tier editing, campaign lifecycle transitions, and deadline
+`Asia/Tashkent` normalization (ADR-004) remain separate, later work.
+
+### Verification
+
+`tests/database/transactional-campaign-update.test.ts` (5 cases): an active
+founder's draft edit succeeds end-to-end (campaign fields, milestone
+`completion`, and team all verified) including changing the economic fields
+while still draft; a non-owner, a supporter, and a suspended founder are all
+rejected with `forbidden:` and the row is confirmed unchanged; an invalid
+milestone rolls back the whole update (row confirmed byte-for-byte unchanged,
+including `updated_at`); a stale `expected_updated_at` is rejected with
+`conflict:` and the first (correct) edit's data is confirmed to survive; and
+the economic lock rejects a changed `funding_goal` or `deadline` on a
+`submitted` campaign while allowing a content-only edit that round-trips the
+same stored values. Exploit-first, two real bugs caught before any of this
+evidence was collected: (1) `returns table (campaign_id uuid, …)` auto-
+declares `campaign_id` as a PL/pgSQL variable for the whole function body, so
+the bare `where campaign_id = v_campaign_id` in the `team_members`/
+`campaign_milestones` deletes was ambiguous between that variable and the
+column — fixed by qualifying the column (`team_members.campaign_id`); (2) a
+test fixture used a non-midnight-UTC deadline, so a "send back the same date"
+edit didn't actually round-trip to the same `timestamptz` — fixed in the test
+fixture, not the migration. Separately, temporarily removing the economic-
+lock check reproduced exactly one failure (a changed `funding_goal` silently
+succeeding), confirming the lock does real work. Applied to linked DEV
+cleanly (`db lint`: no errors); types regenerated. A live browser session
+against a real seeded founder account (`founder2@example.com`) opened the
+edit page for their one real `ended`-status campaign, confirmed both economic
+fields were rendered disabled with the correct stored values and the lock
+note showed, changed only the short description, saved, and confirmed via a
+service-role read that the description changed, `funding_goal`/`deadline`
+were byte-for-byte unchanged, and `updated_at` advanced — then reverted the
+description to its original value.

@@ -48,13 +48,16 @@
     "save": "Oʻzgarishlarni saqlash",
     "saving": "Saqlanmoqda…",
     "cancel": "Bekor qilish",
+    "economicFieldsLocked": "Kampaniya koʻrib chiqishga yuborilgach, mablagʻ maqsadi va muddatini oʻzgartirib boʻlmaydi.",
     "notFound": {
       "title": "Loyiha topilmadi",
       "back": "← Loyihalarga qaytish"
     },
     "toasts": {
       "updated": "Loyiha yangilandi",
-      "updateFailed": "Oʻzgarishlarni saqlab boʻlmadi. Qaytadan urinib koʻring."
+      "updateFailed": "Oʻzgarishlarni saqlab boʻlmadi. Qaytadan urinib koʻring.",
+      "updateValidationFailed": "Loyiha tafsilotlari notoʻgʻri kiritilgan — tekshirib, qayta urinib koʻring",
+      "updateConflict": "Bu loyiha boshqa joyda yangilangan. Sahifani qayta yuklab, qayta urinib koʻring."
     }
   },
   "create": {

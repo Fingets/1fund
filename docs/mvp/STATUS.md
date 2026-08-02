@@ -5,16 +5,64 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 1 complete (PR 1A–1E); Phase 2 (Campaign domain hardening) in progress — PR 2A done, PR 2B next
+- Current phase: Phase 1 complete (PR 1A–1E); Phase 2 (Campaign domain hardening) in progress — PR 2A/2B done, PR 2C next
 - Current review date: 2026-08-02
-- Latest existing migration observed: `0034_transactional_campaign_create.sql`
+- Latest existing migration observed: `0035_transactional_campaign_update.sql`
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
-- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, and Storage boundaries hardened in DEV; campaign creation is now transactional
+- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, and Storage boundaries hardened in DEV; campaign creation and editing are now transactional and version-checked
 
 ## Latest completed PR
 
+- PR/branch: `codex/step-7-transactional-campaign-update`
+- Commit: this status record ships in the verified Step 7 branch commit; use branch HEAD
+- Date: 2026-08-02
+- Summary: Completed Step 7 / PR 2B transactional campaign editing and concurrency.
+  - Replaced the multi-request `updateCampaign` client flow (campaign
+    `UPDATE`, then `team_members` `DELETE`+`INSERT`, then `campaign_
+milestones` `DELETE`+`INSERT`, no transaction, no concurrency check) with
+    `update_campaign_v1(payload jsonb)`, a single SECURITY DEFINER RPC. Full
+    contract recorded in ADR-014.
+  - Optimistic concurrency reuses `campaigns.updated_at` (already trigger-
+    maintained) as the version token instead of adding a new column. The row
+    is locked with `SELECT … FOR UPDATE` before comparing, so two concurrent
+    edits cannot both pass the check.
+  - Closed a previously-open, already-decided gap: `funding_goal`/`deadline`
+    were writable regardless of campaign status before this PR, contradicting
+    ADR-006 ("Material economic fields are immutable after submission"),
+    whose own Verification section had marked this "Pending." Now enforced:
+    outside `draft`, a _changed_ value is rejected outright
+    (`validation:`), not silently coerced. The edit UI now disables both
+    inputs once the campaign leaves draft, with an explanatory note.
+  - New `CampaignConflictError` (alongside the existing
+    `CampaignValidationError`) lets `use-edit-project-form.ts` show a
+    distinct toast for a stale-version conflict vs. a validation failure vs.
+    an unexpected error (`updateConflict`/`updateValidationFailed` added to
+    EN/UZ/RU).
+  - Added `tests/database/transactional-campaign-update.test.ts` (5 cases).
+    Exploit-first, two real bugs caught before evidence collection: (1)
+    `returns table (campaign_id uuid, …)` auto-declares `campaign_id` as a
+    PL/pgSQL variable for the whole function, making the bare `where
+campaign_id = v_campaign_id` in the team/milestone deletes ambiguous —
+    fixed by qualifying the column; (2) a test fixture used a non-midnight-
+    UTC deadline, so a "send back the same date" edit didn't actually
+    round-trip — fixed in the test, not the migration. Separately,
+    temporarily removing the economic-lock check reproduced exactly one
+    failure (a changed funding goal silently succeeding), confirming the
+    lock does real work. Final clean-stack suite: 7 files / 68 database
+    tests.
+  - Applied `0035` to linked DEV (clean `db lint` on the first attempt this
+    time), regenerated types, and drove the real edit page through a real
+    browser session against founder2's one real (`ended`-status) campaign:
+    confirmed both economic fields render disabled with correct values and
+    the lock note shows, changed only the short description, saved, and
+    verified via a service-role read that the description changed while
+    `funding_goal`/`deadline` stayed byte-for-byte identical and `updated_at`
+    advanced — then reverted the description. Staging/production unchanged.
+
+## Previous PR — Step 6 / PR 2A transactional campaign creation
+
 - PR/branch: `codex/step-6-transactional-campaign-create`
-- Commit: this status record ships in the verified Step 6 branch commit; use branch HEAD
+- Commit: `ebb7c8b`
 - Date: 2026-08-02
 - Summary: Completed Step 6 / PR 2A transactional campaign creation.
   - Replaced the multi-request `createCampaign` client flow (separate
@@ -249,58 +297,55 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0034_transactional_campaign_create.sql`
-- Migration applied locally: Yes; full `0001`–`0034` reset passed with no seed
-- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0034` aligned
+- Latest migration: `0035_transactional_campaign_update.sql`
+- Migration applied locally: Yes; full `0001`–`0035` reset passed with no seed
+- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0035` aligned
 - Migration applied staging: No
 - Migration applied production: No
-- Generated types current: Yes; regenerated from the linked DEV schema after `0034`
+- Generated types current: Yes; regenerated from the linked DEV schema after `0035`
 
 ## Verification
 
-All commands below were executed on branch `codex/step-6-transactional-campaign-create`
+All commands below were executed on branch `codex/step-7-transactional-campaign-update`
 and passed. Exit codes were captured explicitly, not inferred from output text.
 
-- Typecheck (`npx tsc --noEmit`): Pass (exit 0) — required narrowing
-  `create_campaign_v1`'s generated `campaign_status` return to `"active" |
-"submitted"` at runtime in `campaign-service.ts`
+- Typecheck (`npx tsc --noEmit`): Pass (exit 0) — `update_campaign_v1`'s
+  generated return type needed no runtime narrowing (`updated_at` maps
+  directly to `string`, unlike create's enum-narrowing case)
 - Lint (`npx eslint .`): Pass (exit 0); emitted only the existing stale
   `baseline-browser-mapping` data notice
 - Format check (`npx prettier --check .`): Pass (exit 0)
-- Message check (`node scripts/check-messages.mjs`): Pass (1876 EN keys, uz/ru full parity)
+- Message check (`node scripts/check-messages.mjs`): Pass (1879 EN keys, uz/ru full parity)
 - Unit tests (`npx vitest run`): Pass — 10 files, 119 tests (unchanged this PR)
-- Database tests (`npm run test:db`): Pass — 6 files, 63 tests. The runner reset
-  the full `0001`–`0034` chain and stopped the disposable stack afterward.
-  Exploit-first, two rounds: (1) the first `jsonb_to_recordset(...) WITH
-ORDINALITY AS t(cols)` attempt is invalid Postgres syntax and failed
-  immediately with a clear parser error — fixed to `ROWS FROM
-(jsonb_to_recordset(...) AS (cols)) WITH ORDINALITY`; (2) temporarily
-  commenting out the milestone-title validation reproduced exactly the
-  expected single test failure (an empty-title milestone silently inserted —
-  no table-level constraint would have caught it), confirming the validation
-  layer does real work rather than duplicating an existing guarantee. The
-  other 5 files (56 tests: profile privacy, campaign visibility,
-  role/status/ownership, legacy-finance shutdown, storage hardening) pass
-  unchanged.
-- Linked DEV migration: Pass — dry run listed only `0034`; applied cleanly.
-  `supabase db lint` then flagged one real warning (implicit `text →
-campaign_status` assignment cast) — fixed in the migration file and
-  re-applied to DEV via `supabase migration repair --status reverted 0034`
-  - `db push` (safe here only because the first push was minutes earlier in
-    this same uncommitted PR, not a released migration — ADR-007's
-    immutability rule applies to merged/deployed history, not same-PR
-    in-progress work).
+- Database tests (`npm run test:db`): Pass — 7 files, 68 tests. The runner reset
+  the full `0001`–`0035` chain and stopped the disposable stack afterward.
+  Exploit-first, two rounds before evidence collection: (1) `returns table
+(campaign_id uuid, …)` auto-declares `campaign_id` as a PL/pgSQL variable
+  for the whole function, making the bare `where campaign_id = v_campaign_id`
+  in the team/milestone deletes ambiguous (`42702`) — fixed by qualifying the
+  column; (2) a test fixture used a non-midnight-UTC deadline, so a
+  "send back the same date" edit didn't actually round-trip to the same
+  `timestamptz` — fixed in the test fixture, not the migration. Separately,
+  temporarily removing the economic-term-lock check reproduced exactly one
+  expected failure (a changed funding goal silently succeeding with no
+  error), confirming the lock does real work rather than duplicating an
+  existing guarantee. The other 6 files (63 tests: profile privacy, campaign
+  visibility, role/status/ownership, legacy-finance shutdown, storage
+  hardening, transactional campaign create) pass unchanged.
+- Linked DEV migration: Pass — dry run listed only `0035`; applied cleanly on
+  the first attempt.
 - Linked DEV schema lint (`supabase db lint --linked --schema public`):
-  Pass — no schema errors found (after the fix above)
+  Pass — no schema errors found
 - Linked DEV live verification: Pass — a real browser session signed in as
-  the seeded founder `founder2@example.com` and submitted the actual
-  create-campaign wizard five times. All five real RPC calls succeeded
-  (confirmed via `performance.getEntriesByType('resource')`, since the
-  browser tool's network-request reader did not surface the cross-origin
-  Supabase calls), reward tiers attached correctly, and the collision-safe
-  slug loop produced five distinct slugs for one shared name
-  (`browser-verify-campaign`, `-65959141`, `-53d633c0`, `-b1c308e8`,
-  `-30f8faa5`). All five test campaigns were deleted afterward.
+  the seeded founder `founder2@example.com`, opened the edit page for their
+  one real campaign (`ended` status), confirmed via direct DOM inspection
+  that the funding-goal and deadline inputs were both `disabled` with the
+  correct stored values and the lock note rendered, changed only the short
+  description, saved (confirmed via `performance.getEntriesByType`, since
+  the browser tool's network reader doesn't surface cross-origin calls), and
+  verified via a service-role read that the description changed while
+  `funding_goal`/`deadline` were byte-for-byte unchanged and `updated_at`
+  advanced. Reverted the description afterward.
 - Build (`npx next build`): Pass — 39 static pages generated (unchanged)
 - E2E (`npx playwright test`): Pass — 10/10 Playwright smoke specs
 - Independent read-only review: Not run this PR — no second reviewing session
@@ -333,12 +378,23 @@ Three of its claims did not hold and should not be carried forward:
 Still open (Phase 2+):
 
 - deadlines not enforced consistently in write paths;
-- core campaign terms editable after activation;
-- campaign **edit** operations are still non-transactional (`updateCampaign`
-  was explicitly out of scope for PR 2A — see PR 2B).
+- campaign lifecycle transitions themselves (draft/submitted/active/…) are
+  unchanged by PR 2A/2B — only the create/edit write paths were made atomic.
 
 Closed by this PR:
 
+- ~~campaign **edit** operations are non-transactional~~ —
+  `0035_transactional_campaign_update.sql` / `update_campaign_v1` locks the
+  campaign row, checks optimistic concurrency against `updated_at`, and
+  updates the campaign plus replaces team members and milestones atomically,
+  replacing the old four-separate-request client flow with no concurrency
+  protection. Reward-tier editing is unchanged (still direct writes, still
+  out of scope — it has its own dedicated Rewards-tab flow).
+- ~~core campaign terms (funding goal, deadline) editable after
+  activation~~ — `update_campaign_v1` rejects a changed `funding_goal`/
+  `deadline` outside `draft` status (ADR-006, previously accepted but
+  unimplemented). The edit UI disables both inputs once the campaign leaves
+  draft.
 - ~~campaign **create** operations are non-transactional~~ —
   `0034_transactional_campaign_create.sql` / `create_campaign_v1` inserts the
   campaign plus reward tiers, milestones, and team members atomically, with
@@ -385,12 +441,11 @@ Closed by this PR:
   actually reaches `successful` — out of scope for PR 1D, tracked under
   campaign lifecycle/transactional-write work.
 - Deployed profile, campaign-visibility, role/status/ownership, legacy-finance,
-  Storage-hardening, and now transactional-campaign-create migrations and
-  their consumers are audited through PR 2A — Phase 1's acceptance criteria
-  are met and Phase 2 (Campaign domain hardening) is underway. Object-to-
-  campaign linkage, private delivery for public buckets, transactional
-  campaign **editing**, deadline normalization, and lifecycle-transition
-  hardening remain later work.
+  Storage-hardening, transactional-campaign-create, and now transactional-
+  campaign-update migrations and their consumers are audited through PR 2B.
+  Object-to-campaign linkage, private delivery for public buckets, deadline
+  `Asia/Tashkent` normalization, and lifecycle-transition hardening remain
+  later work.
 
 ## Decisions added
 
@@ -406,27 +461,31 @@ records the `create_campaign_v1` contract (input/output schema, error
 taxonomy, transaction contents, ownership checks, compatibility plan) and two
 deliberate non-additions: direct campaign/child INSERT grants stay reachable
 (still needed by the out-of-scope edit flow), and no new founder-action audit
-table was introduced.
+table was introduced. ADR-014 records the `update_campaign_v1` contract,
+reusing `campaigns.updated_at` as the optimistic-concurrency token instead of
+a new version column, and finally implementing ADR-006's economic-term lock
+(previously accepted but unenforced).
 
 ## Known limitations
 
 - **Deployment is DEV-only.** Staging and production still require the reviewed
-  `0027`–`0034` migration chain before these boundaries are live there.
-- **Campaign editing is still non-transactional and unvalidated in the
-  database.** `updateCampaign` (`services/campaign-service.ts`) still does
-  separate campaign/team/milestone writes with no atomicity and no
-  server-side business-rule validation — explicitly out of scope for PR 2A;
-  it is PR 2B (`08-transactional-campaign-update.md`).
-- **Direct `campaigns`/`reward_tiers`/`campaign_milestones`/`team_members`
-  INSERT grants remain reachable, bypassing `create_campaign_v1`'s
-  validation and atomicity.** This is unchanged from before PR 2A (a founder
-  inserting their own campaign directly was already RLS-safe) and is a
-  deliberate non-decision, not an oversight — see ADR-013. A future PR could
-  choose to revoke these grants now that the atomic path exists, but that
-  needs to be reconciled with the edit flow's continued direct writes first.
-- **No founder-action audit trail exists.** Campaign creation is traceable
-  only via the row's own `owner_id`/`created_at`; this repo's only audit log
-  (`admin_audit_log`) is admin-action-scoped by design (ADR-013).
+  `0027`–`0035` migration chain before these boundaries are live there.
+- **Direct `campaigns`/`campaign_milestones`/`team_members` write grants are
+  now unused by any app code path, but still reachable.** As of this PR,
+  `create_campaign_v1`/`update_campaign_v1` are the only app-code writers of
+  those three tables (confirmed by an audit of every `.from("campaigns"|
+"team_members"|"campaign_milestones")` call site — the remaining ones are
+  all `.select()`). A direct Data API call bypassing both RPCs can still
+  insert/update those tables (RLS-safe per-row, but with none of the RPCs'
+  validation, atomicity, or economic-term lock) — unchanged from before PR 2A
+  and a deliberate non-decision (ADR-013/ADR-014), not an oversight. Revoking
+  those now-dead grants is a candidate for a future, explicitly-scoped PR.
+  `reward_tiers` direct writes remain genuinely needed (the Rewards tab still
+  owns tier editing) and are unaffected.
+- **No founder-action audit trail exists.** Campaign creation/editing is
+  traceable only via the row's own `owner_id`/`created_at`/`updated_at`; this
+  repo's only audit log (`admin_audit_log`) is admin-action-scoped by design
+  (ADR-013).
 - **Historical backfill uses the best values available at rollout time.** DEV's
   6 existing reservations all belong to active campaigns, so no private edited
   label was frozen there. Before staging/production rollout, audit any existing
@@ -456,9 +515,12 @@ table was introduced.
 - **KYC metadata does not prove the Storage object exists.** Submission still
   requires a metadata row, but object-existence/provider lifecycle hardening is
   a later KYC/operations concern.
-- **Campaign lifecycle and economic-term edits are not solved here.** Direct
-  post-submission mutation, transactional create/update, deadline, and complete
-  reservation term snapshots remain their dedicated roadmap steps.
+- **Campaign lifecycle transitions and deadline normalization are not solved
+  here.** Transactional create/update and the post-submission economic-term
+  lock are done (PR 2A/2B); `Asia/Tashkent` deadline normalization (ADR-004),
+  explicit lifecycle-transition validation beyond the existing moderation
+  RPC, and complete reservation term snapshots remain their dedicated
+  roadmap steps.
 - **Immediate takedowns trade cache efficiency for freshness.** Landing,
   campaign detail, and sitemap routes render dynamically until an audited
   on-demand invalidation design replaces that posture.
@@ -473,23 +535,20 @@ table was introduced.
 
 ## Current task
 
-None — Step 6 / PR 2A transactional campaign creation is implemented,
-deployed to DEV, and verified. Step 7 must start only when explicitly
-requested.
+None — Step 7 / PR 2B transactional campaign editing and concurrency is
+implemented, deployed to DEV, and verified. Step 8 must start only when
+explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/08-transactional-campaign-update.md
+docs/mvp/prompts/09-deadline-and-lifecycle.md
 ```
 
-PR 2B — transactional campaign editing and concurrency: an
-`update_campaign_v1`-style RPC that locks the campaign, verifies ownership and
-state, checks optimistic concurrency (a version/`expected_updated_at`
-argument), updates allowed fields and child collections atomically, and
-returns a specific conflict on a stale version — replacing
-`services/campaign-service.ts#updateCampaign`'s current separate
-update/delete/insert calls with no concurrency protection.
+PR 2C — deadline and lifecycle: normalize the campaign deadline to the
+documented `Asia/Tashkent` business-date rule (ADR-004) behind one canonical
+open-campaign check, and harden explicit lifecycle transitions per
+`03-engineering-roadmap.md` PR 2C/2D.
 
 ## Blockers
 

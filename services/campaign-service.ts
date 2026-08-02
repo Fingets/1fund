@@ -93,22 +93,39 @@ export async function createCampaign(
 }
 
 /**
- * Update a campaign's core details (the founder's edit).
+ * Thrown when `update_campaign_v1` rejects the save because
+ * `expected_updated_at` no longer matches the stored row — the campaign was
+ * edited elsewhere since this form was loaded. Callers should prompt a
+ * reload rather than retry blindly (retrying would silently discard
+ * whatever the other edit changed).
+ */
+export class CampaignConflictError extends Error {}
+
+/**
+ * Update a campaign's core details (the founder's edit, PR 2B — now atomic
+ * and version-checked).
  *
- * Resolves the campaign by slug scoped to the logged-in owner, updates the row
- * in place — the slug, status, and ownership never change — then replaces the
- * team + milestones wholesale. Both are display-only with no inbound foreign
- * keys, so a delete + re-insert is safe; milestone `completion` is carried
- * through so progress isn't reset. Reward tiers are intentionally NOT touched
- * here — they carry claimed-slot accounting and pledge references and are
- * edited on the Rewards tab. RLS (campaigns_write / team_write /
- * milestones_write) permits all of this because owner_id = auth.uid().
+ * Calls the `update_campaign_v1` SECURITY DEFINER RPC, which locks the
+ * campaign row, checks `expectedUpdatedAt` against the row's actual
+ * `updated_at` (optimistic concurrency — reuses the existing trigger-
+ * maintained column rather than a new version number), validates the whole
+ * payload, enforces the economic-term lock (funding goal / deadline are
+ * immutable once the campaign leaves `draft`, per ADR-006), and then updates
+ * the campaign plus replaces team members and milestones wholesale — all in
+ * one transaction, so a mid-way failure can never leave the team wiped with
+ * no milestones re-inserted. Reward tiers are intentionally NOT touched here
+ * — they're edited separately on the Rewards tab.
+ *
+ * Returns the new `slug` (unchanged, but kept for API symmetry with create)
+ * and the row's new `updatedAt`, which the caller should use as the next
+ * `expectedUpdatedAt` if it saves again without reloading.
  */
 export async function updateCampaign(
-  slug: string,
+  campaignId: string,
+  expectedUpdatedAt: string,
   formData: CreateProjectFormData,
   milestones: Milestone[],
-): Promise<{ slug: string }> {
+): Promise<{ slug: string; updatedAt: string }> {
   const supabase = createClient();
 
   const {
@@ -116,73 +133,51 @@ export async function updateCampaign(
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
-  const { data: campaign } = await supabase
-    .from("campaigns")
-    .select("id")
-    .eq("slug", slug)
-    .eq("owner_id", user.id)
-    .maybeSingle();
-  if (!campaign) throw new Error("Campaign not found");
-  const campaignId = campaign.id;
+  const payload = {
+    campaign_id: campaignId,
+    expected_updated_at: expectedUpdatedAt,
+    name: formData.name,
+    short_description: formData.shortDescription,
+    full_description: formData.fullDescription || null,
+    category: formData.category || null,
+    funding_goal: Number(formData.fundingGoal),
+    deadline: formData.campaignDeadline,
+    video_url: formData.videoURL || null,
+    image_urls: formData.images,
+    tags: formData.tags,
+    risks: formData.risks || null,
+    milestones: milestones.map((m) => ({
+      title: m.title,
+      description: m.description || null,
+      deadline: m.deadline,
+      completion: m.completion ?? 0,
+    })),
+    team_members: formData.team.map((tm) => ({
+      name: tm.name,
+      role: tm.role,
+      description: tm.description || null,
+      image_url: tm.image ?? null,
+      twitter_url: tm.twitter ?? null,
+      linkedin_url: tm.linkedin ?? null,
+    })),
+  };
 
-  const { error: ue } = await supabase
-    .from("campaigns")
-    .update({
-      name: formData.name,
-      short_description: formData.shortDescription,
-      full_description: formData.fullDescription || null,
-      category: formData.category || null,
-      funding_goal: Number(formData.fundingGoal),
-      deadline: `${formData.campaignDeadline}T00:00:00Z`,
-      video_url: formData.videoURL || null,
-      image_urls: formData.images,
-      tags: formData.tags,
-      risks: formData.risks || null,
-    })
-    .eq("id", campaignId);
-  if (ue) throw ue;
-
-  // Team — replace wholesale (no inbound FKs, nothing to preserve).
-  const { error: tde } = await supabase
-    .from("team_members")
-    .delete()
-    .eq("campaign_id", campaignId);
-  if (tde) throw tde;
-  if (formData.team.length) {
-    const { error: tie } = await supabase.from("team_members").insert(
-      formData.team.map((tm, i) => ({
-        campaign_id: campaignId,
-        name: tm.name,
-        role: tm.role,
-        description: tm.description || null,
-        image_url: tm.image ?? null,
-        twitter_url: tm.twitter ?? null,
-        linkedin_url: tm.linkedin ?? null,
-        sort_order: i,
-      })),
-    );
-    if (tie) throw tie;
+  const { data, error } = await supabase.rpc("update_campaign_v1", {
+    payload,
+  });
+  if (error) {
+    if (error.message?.startsWith("validation:")) {
+      throw new CampaignValidationError(error.message);
+    }
+    if (error.message?.startsWith("conflict:")) {
+      throw new CampaignConflictError(error.message);
+    }
+    throw error;
   }
 
-  // Milestones — replace wholesale, carrying completion so progress survives.
-  const { error: mde } = await supabase
-    .from("campaign_milestones")
-    .delete()
-    .eq("campaign_id", campaignId);
-  if (mde) throw mde;
-  if (milestones.length) {
-    const { error: mie } = await supabase.from("campaign_milestones").insert(
-      milestones.map((m, i) => ({
-        campaign_id: campaignId,
-        title: m.title,
-        description: m.description || null,
-        completion: m.completion ?? 0,
-        deadline: m.deadline,
-        sort_order: i,
-      })),
-    );
-    if (mie) throw mie;
+  const row = Array.isArray(data) ? data[0] : data;
+  if (!row?.slug || !row?.updated_at) {
+    throw new Error("Campaign update returned an unexpected result");
   }
-
-  return { slug };
+  return { slug: row.slug, updatedAt: row.updated_at };
 }
