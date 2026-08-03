@@ -1,34 +1,17 @@
-"use client";
+import { requireSupporter } from "@/utils/supabase/require-role";
+import SupporterLayoutClient from "./_components/supporter-layout-client";
 
-import { usePathname } from "next/navigation";
-import SupporterShell from "@/components/ui/supporter-shell";
-
-export default function SupporterLayout({
+// Server Component: runs requireSupporter() before any protected UI
+// (including the client shell below) is ever sent to the browser. Session
+// refresh and the unauthenticated gate stay in proxy.ts/middleware.ts; this
+// adds the role + active-status check middleware doesn't perform. The
+// existing client-side check in SupporterShell is kept as defense-in-depth
+// (ADR-002).
+export default async function SupporterLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-
-  // List of known protected routes that should use the shell
-  const protectedRoutes = [
-    "/supporter/dashboard",
-    "/supporter/projects",
-    "/supporter/rewards",
-    "/supporter/history",
-    "/supporter/notifications",
-    "/supporter/settings",
-    "/supporter/profile",
-  ];
-
-  // Check if current path is a protected route or starts with a protected route
-  const isProtectedRoute = protectedRoutes.some(
-    (route) => pathname === route || pathname?.startsWith(`${route}/`),
-  );
-
-  if (!isProtectedRoute) {
-    return <>{children}</>;
-  }
-
-  return <SupporterShell>{children}</SupporterShell>;
+  await requireSupporter();
+  return <SupporterLayoutClient>{children}</SupporterLayoutClient>;
 }

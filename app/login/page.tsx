@@ -29,14 +29,18 @@ export default function LoginPage() {
   const [captchaKey, setCaptchaKey] = useState(0);
   const router = useRouter();
 
-  // A shell signs a suspended account out and lands here with ?suspended=1;
-  // /auth/confirm lands here with ?confirmed=1 (email confirmed) or
-  // ?error=confirm_failed (invalid/expired confirmation link).
-  // window.location (not useSearchParams) keeps the page statically
-  // prerenderable without a Suspense boundary; the effect is client-only.
+  // A shell (or the server-side requireActiveUser() route guard, which
+  // cannot mutate cookies during render) lands a suspended account here with
+  // ?suspended=1. Sign out unconditionally on arrival so both paths end in
+  // the same fully-signed-out state; /auth/confirm lands here with
+  // ?confirmed=1 (email confirmed) or ?error=confirm_failed (invalid/expired
+  // confirmation link). window.location (not useSearchParams) keeps the page
+  // statically prerenderable without a Suspense boundary; the effect is
+  // client-only.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("suspended") === "1") {
+      void createClient().auth.signOut();
       toast.error(t("suspendedToast"));
       router.replace("/login");
     } else if (params.get("confirmed") === "1") {

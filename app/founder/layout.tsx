@@ -1,38 +1,16 @@
-"use client";
+import { requireFounder } from "@/utils/supabase/require-role";
+import FounderLayoutClient from "./_components/founder-layout-client";
 
-import { usePathname } from "next/navigation";
-import FounderShell from "@/components/ui/founder-shell";
-
-export default function FounderLayout({
+// Server Component: runs requireFounder() before any protected UI (including
+// the client shell below) is ever sent to the browser. Session refresh and
+// the unauthenticated gate stay in proxy.ts/middleware.ts; this adds the
+// role + active-status check middleware doesn't perform. The existing
+// client-side check in FounderShell is kept as defense-in-depth (ADR-002).
+export default async function FounderLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-
-  // List of known protected routes that should use the shell
-  const protectedRoutes = [
-    "/founder/dashboard",
-    "/founder/projects",
-    "/founder/supporters",
-    "/founder/analytics",
-    "/founder/notifications",
-    "/founder/settings",
-    "/founder/profile",
-  ];
-
-  // Check if current path is a protected route or starts with a protected route
-  const isProtectedRoute = protectedRoutes.some(
-    (route) => pathname === route || pathname?.startsWith(`${route}/`),
-  );
-
-  // Campaign preview renders the supporter-facing view in a new tab,
-  // without the founder shell chrome
-  const isPreviewRoute = pathname?.endsWith("/preview");
-
-  if (!isProtectedRoute || isPreviewRoute) {
-    return <>{children}</>;
-  }
-
-  return <FounderShell>{children}</FounderShell>;
+  await requireFounder();
+  return <FounderLayoutClient>{children}</FounderLayoutClient>;
 }

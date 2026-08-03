@@ -1,39 +1,19 @@
-"use client";
+import { requireAdmin } from "@/utils/supabase/require-role";
+import AdminLayoutClient from "./_components/admin-layout-client";
 
-import { usePathname } from "next/navigation";
-import AdminShell from "@/components/ui/admin-shell";
-
-export default function AdminLayout({
+// Server Component: runs requireAdmin() before any protected UI (including
+// the client shell below) is ever sent to the browser. Session refresh, the
+// unauthenticated gate, and admin-host isolation stay in
+// proxy.ts/middleware.ts; this adds the role + active-status check
+// middleware doesn't perform. AAL2/MFA enforcement stays in AdminMfaGate
+// (client-side UX; the real backstop is is_admin() in the database) and the
+// existing client-side role check in AdminShell is kept as defense-in-depth
+// (ADR-002).
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const pathname = usePathname();
-
-  // List of known protected routes that should use the shell
-  const protectedRoutes = [
-    "/admin/dashboard",
-    "/admin/users",
-    "/admin/kyc",
-    "/admin/campaigns",
-    "/admin/testimonials",
-    "/admin/settings",
-    "/admin/pledges",
-    "/admin/payouts",
-    "/admin/refunds",
-    "/admin/analytics",
-    "/admin/announcements",
-    "/admin/audit",
-  ];
-
-  // Check if current path is a protected route or starts with a protected route
-  const isProtectedRoute = protectedRoutes.some(
-    (route) => pathname === route || pathname?.startsWith(`${route}/`),
-  );
-
-  if (!isProtectedRoute) {
-    return <>{children}</>;
-  }
-
-  return <AdminShell>{children}</AdminShell>;
+  await requireAdmin();
+  return <AdminLayoutClient>{children}</AdminLayoutClient>;
 }

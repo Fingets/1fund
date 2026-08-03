@@ -5,13 +5,78 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 3 (Reservation system stabilization) complete; Phase 4 (Server-side route protection) next
+- Current phase: Phase 4 (Server-side route protection) complete; Phase 5 (Critical frontend workflows) next
 - Current review date: 2026-08-03
 - Latest existing migration observed: `0036_deadline_and_lifecycle.sql` (unchanged this PR — no new migration)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
-- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, campaign create/edit/deadline, and reservation-lifecycle boundaries hardened in DEV (reservation boundary verified this PR, not newly built)
+- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, campaign create/edit/deadline, reservation-lifecycle, and server-side route-protection boundaries hardened (route protection is UX/defense-in-depth — the database boundary is unchanged this PR)
 
 ## Latest completed PR
+
+- PR/branch: `codex/step-10-server-route-protection`
+- Commit: this status record ships in the verified Step 10 branch commit; use branch HEAD
+- Date: 2026-08-03
+- Summary: Completed Step 10 / Phase 4 server-side route protection.
+  - Audited proxy.ts/middleware.ts (session-refresh + session-presence gate
+    only, unchanged), the three role shells (client-only role/status checks,
+    `null` while pending — a blank-screen flash, not a spinner), the three
+    role layouts (client pathname-based chrome selection, no auth of their
+    own), `utils/supabase/server.ts` (one prior caller, a Route Handler,
+    never used to gate a layout), and `utils/supabase/admin.ts` (confirmed
+    exactly 2 importers, both server-only).
+  - Added `utils/supabase/require-role.ts`:
+    `requireUser`/`requireActiveUser`/`requireFounder`/`requireSupporter`/
+    `requireAdmin`, server helpers built on the existing SSR client.
+    `app/founder/layout.tsx`, `app/supporter/layout.tsx`, and
+    `app/admin/layout.tsx` became async Server Components calling the
+    matching helper before rendering anything; the previous client-side
+    chrome-selection logic moved unchanged into a new
+    `_components/*-layout-client.tsx` child, rendered only after the server
+    check passes. Full contract and rationale in ADR-017.
+  - Kept every existing client-side shell check as defense-in-depth (none
+    removed) — the conservative reading of "remove redundant client checks
+    only when safe," since Next.js does not guarantee the server layout
+    re-runs on every client-side `<Link>` navigation within a segment.
+  - Fixed a real, pre-existing inconsistency found during the audit:
+    `AdminShell` folded suspension into the generic wrong-role redirect (no
+    sign-out, no toast), unlike the founder/supporter shells. Aligned it to
+    the same `/login?suspended=1` + sign-out pattern.
+  - Since a Server Component cannot mutate cookies during render, the new
+    server-side suspended redirect cannot itself sign the account out;
+    `/login`'s existing `?suspended=1` handler now calls
+    `supabase.auth.signOut()` on arrival, so both the shell-driven and the
+    new server-driven paths converge on the same fully-signed-out state.
+  - `requireUser`/`requireActiveUser` treat any thrown error resolving the
+    session or profile (e.g. an unreachable/misconfigured Supabase project)
+    as "not authenticated" and redirect to `/login`, matching
+    `updateSession`'s existing missing-env fallback rather than 500ing.
+  - Added `tests/unit/require-role.test.ts` (12 cases, mocked SSR
+    client/`next/navigation`): no session, wrong role, suspended, correct
+    role, and the error-becomes-redirect fallback, for all five helpers.
+    Exploit-first: temporarily disabling `requireFounder`'s role comparison
+    made exactly the wrong-role test fail; restored and reconfirmed.
+  - Added `tests/e2e/route-protection.spec.ts` (4 cases, dummy-Supabase-env-
+    safe): unauthenticated redirect for the three previously-uncovered
+    dashboard routes, proven at the HTTP layer (`maxRedirects: 0` surfaces
+    the raw 307 — rules out a client-side bounce/flash); and a static scan
+    of every built client chunk for `SUPABASE_SERVICE_ROLE_KEY`/
+    `createAdminClient` (BOUNDARY-001), finding none.
+  - No migration, no schema/RPC change — `proxy.ts`, `middleware.ts`, and
+    `AdminMfaGate` were not modified.
+  - Live-verified against the linked DEV project with a real browser session
+    (not just the dummy-env e2e suite): a real founder session hitting
+    `/supporter/dashboard` and `/admin/dashboard` both produced a genuine
+    307 in the dev-server log; the same account's `profiles.status` was
+    flipped to `suspended` via the service-role client, `/founder/dashboard`
+    then 307'd to `/login?suspended=1` and the login page rendered the real
+    sign-in form (confirming an actual sign-out, not just a redirect), and
+    the account was restored to `active` immediately after; a real admin
+    login rendered the live `/admin/dashboard` (200, real data, no MFA
+    challenge — correct with `NEXT_PUBLIC_ADMIN_MFA_REQUIRED` off in dev).
+    Final clean-stack suite: 9 files / 86 database tests (unchanged). Unit:
+    11 files / 131 tests. E2E: 16/16 Playwright specs.
+
+## Previous PR — Step 9 / Phase 3 reservation lifecycle stabilization
 
 - PR/branch: `codex/step-9-reservation-hardening`
 - Commit: this status record ships in the verified Step 9 branch commit; use branch HEAD
@@ -400,34 +465,36 @@ with one exception that turned out to be **not implementable**:
 
 ## Verification
 
-All commands below were executed on branch `codex/step-9-reservation-hardening`
+All commands below were executed on branch `codex/step-10-server-route-protection`
 and passed. Exit codes were captured explicitly, not inferred from output text.
 
 - Typecheck (`npx tsc --noEmit`): Pass (exit 0)
-- Lint (`npx eslint .`): Pass (exit 0); emitted only the existing stale
+- Lint (`npm run lint`): Pass (exit 0); emitted only the existing stale
   `baseline-browser-mapping` data notice
-- Format check (`npx prettier --check .`): Pass (exit 0)
-- Message check (`node scripts/check-messages.mjs`): Pass (1879 EN keys, uz/ru full parity)
-- Unit tests (`npx vitest run`): Pass — 10 files, 119 tests (unchanged this PR)
-- Database tests (`npm run test:db`): Pass — 9 files, 86 tests. The runner reset
-  the full `0001`–`0036` chain and stopped the disposable stack afterward.
-  Exploit-first (test-bug class): a new fixture campaign's deadline wasn't in
-  the canonical Asia/Tashkent form (the same lesson Step 8 already hit twice),
-  so `update_campaign_v1`'s economic-term lock correctly rejected an
-  "unchanged" edit in the campaign-edit-snapshot test — fixed by giving every
-  fixture campaign in the new file a canonical default deadline and echoing
-  the row's actual stored values in the edit payload. No migration changed
-  (there was none to fix). The other 8 files (76 tests) pass unchanged.
+- Format check (`npm run format:check`): Pass (exit 0) — after running
+  `prettier --write` on the one new file it initially flagged
+  (`tests/e2e/route-protection.spec.ts`)
+- Message check (`npm run check:messages`): Pass (1879 EN keys, uz/ru full
+  parity — unchanged, no message-file edits this PR)
+- Unit tests (`npm test`): Pass — 11 files, 131 tests (12 new, in
+  `tests/unit/require-role.test.ts`). Exploit-first: temporarily disabling
+  `requireFounder`'s role check reproduced exactly one failure (the
+  wrong-role test); restored and reconfirmed 131/131.
+- Database tests (`npm run test:db`): Pass — 9 files, 86 tests, unchanged.
+  The runner reset the full `0001`–`0036` chain and stopped the disposable
+  stack afterward. No migration this PR, so no schema-level regression risk
+  was expected; run anyway as the standard regression gate.
 - Linked DEV migration: N/A — no new migration this PR.
 - Linked DEV schema lint: N/A — no schema change this PR.
-- Live verification: Not run against DEV this PR — no new database behavior
-  to verify live (the RPCs verified were already deployed and previously
-  live-checked in Steps 4/8).
-- Build (`npx next build`): Pass — 39 static pages generated (unchanged)
-- E2E (`npx playwright test`): Pass — 12/12 Playwright smoke specs (2 new).
-  The new FAQ spec was proven non-vacuous: temporarily reverted the copy fix,
-  rebuilt, confirmed the spec fails exactly as expected, then restored the
-  fix, rebuilt again, and reconfirmed a clean 12/12.
+- Live verification: Run against the linked DEV project with a real browser
+  session (dev server on `.env.local`) rather than a script — see the Latest
+  completed PR summary above for the exact sequence (wrong-role 307s for a
+  real founder session, a real suspend/redirect/sign-out/restore cycle, and
+  a real admin login rendering `/admin/dashboard`).
+- Build (`npx next build`, dummy Supabase env matching CI): Pass — 39 routes
+  generated, same route set as before this PR.
+- E2E (`npx playwright test`, dummy Supabase env matching CI): Pass — 16/16
+  Playwright specs (4 new, `tests/e2e/route-protection.spec.ts`).
 - Independent read-only review: Not run this PR — no second reviewing session
   was requested.
 - Secret scan: Not run locally; gitleaks is not installed. CI must rerun the
@@ -455,7 +522,7 @@ Three of its claims did not hold and should not be carried forward:
 
 ## Known launch blockers from review
 
-Still open (Phase 3+):
+Still open (Phase 4+):
 
 - campaign lifecycle transitions themselves (submitted→active/draft,
   active→cancelled, cancelled→active) are unchanged from before Phase 2 —
@@ -464,6 +531,19 @@ Still open (Phase 3+):
   no founder-facing resubmit UI exists (deliberately deferred, ADR-015).
 
 Closed by this PR:
+
+- ~~role/status enforcement for founder/supporter/admin routes lived only in
+  a client component, rendering a blank screen while it round-tripped to
+  Supabase before redirecting~~ — `utils/supabase/require-role.ts` plus
+  Server Component role layouts (ADR-017) now reject an unauthenticated,
+  wrong-role, or suspended request before any protected UI ships, for every
+  route under `/founder`, `/supporter`, and `/admin` (including the founder
+  campaign-preview route, which previously had no auth check of its own).
+  PostgreSQL/RLS remains unchanged and is still the final authorization
+  boundary (ADR-002) — this closes the UX/defense-in-depth gap, not a
+  database gap.
+
+Closed by Step 9:
 
 - ~~reservation lifecycle unverified against the full required contract~~ —
   audited `create_reservation`/`cancel_reservation` and every founder-facing
@@ -543,14 +623,22 @@ Closed by this PR:
   campaign lifecycle/transactional-write work.
 - Deployed profile, campaign-visibility, role/status/ownership, legacy-finance,
   Storage-hardening, transactional-campaign-create/update, deadline/
-  lifecycle, and now reservation-lifecycle boundaries are all audited and
-  test-evidenced through Phase 3. Object-to-campaign linkage, private
-  delivery for public buckets, a founder-facing resubmit UI, and
-  server-side route protection (Phase 4) remain later work.
+  lifecycle, reservation-lifecycle, and now server-side route-protection
+  boundaries are all audited and test-evidenced through Phase 4. Object-to-
+  campaign linkage, private delivery for public buckets, and a founder-facing
+  resubmit UI remain later work.
 
 ## Decisions added
 
-ADR-010 records canonical active-role helpers, founder-owned campaign writes,
+ADR-017 records the server-side route-protection helpers
+(`requireUser`/`requireActiveUser`/`requireFounder`/`requireSupporter`/
+`requireAdmin`), converting the three role layouts to Server Components that
+call them before rendering, the decision to keep every existing client-side
+shell check as defense-in-depth rather than remove any, aligning
+`AdminShell`'s suspended handling with the founder/supporter pattern, and
+moving the suspended account's actual sign-out to `/login`'s arrival handler
+(a Server Component cannot mutate cookies during render). ADR-010 records
+canonical active-role helpers, founder-owned campaign writes,
 supporter-owned reservation writes, KYC/admin/AAL2 rules, notification and
 Storage mutation boundaries, and the rollout preflight posture. ADR-011 records
 revoking (rather than redesigning) `create_pledge` and `create_xazna_invoice`,
@@ -577,6 +665,24 @@ without campaign-level settlement automation to drive them.
 
 ## Known limitations
 
+- **Server-side route protection is UX/defense-in-depth, not a new
+  authorization boundary.** PostgreSQL RLS and the SECURITY DEFINER RPCs are
+  unchanged and remain the final authority (ADR-002); a caller that bypasses
+  the Next.js app entirely (direct Data API/RPC calls) is governed exactly as
+  before this PR.
+- **Client-side shell checks were kept, not removed.** `FounderShell`/
+  `SupporterShell`/`AdminShell` still independently re-verify session/role/
+  status; this is deliberate (Next.js does not guarantee the server layout
+  re-runs on every client-side `<Link>` navigation within a segment) but does
+  mean the same check now runs twice on a fresh page load.
+- **No dedicated authenticated-session e2e harness exists yet.** CI's e2e
+  suite builds against a dummy Supabase project (no real sessions are
+  possible there), so wrong-role/suspended/correct-role-render coverage for
+  Phase 4 lives in `tests/unit/require-role.test.ts` (mocked SSR client) plus
+  a one-time live/manual verification against the linked DEV project — not a
+  repeatable, CI-enforced authenticated e2e test. Building that harness is
+  still tracked as Phase 7 work (`STATUS.md`'s prior "Authenticated-session
+  coverage needs DB fixtures" note, carried forward from Step 3).
 - **Deployment is DEV-only.** Staging and production still require the reviewed
   `0027`–`0036` migration chain before these boundaries are live there
   (unchanged this PR — no new migration).
@@ -662,23 +768,23 @@ without campaign-level settlement automation to drive them.
 
 ## Current task
 
-None — Step 9 / Phase 3 reservation lifecycle stabilization is implemented
-and verified (no DEV deployment needed — no schema/RPC change). Phase 3 is
-complete. Step 10 must start only when explicitly requested.
+None — Step 10 / Phase 4 server-side route protection is implemented and
+verified (no DEV deployment needed — no schema/RPC change). Phase 4 is
+complete. Step 11 must start only when explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/11-server-route-protection.md
+docs/mvp/prompts/12-critical-frontend-workflows.md
 ```
 
-Phase 4 — server-side route protection: server helpers
-(`requireUser`/`requireActiveUser`/`requireFounder`/`requireSupporter`/
-`requireAdmin`), protecting `/founder/*`, `/supporter/*`, `/admin/*` in
-server layouts (defense in depth — database authorization remains the final
-boundary, unchanged), a dedicated suspended-account experience, and
-confirming service-role utilities stay out of client bundles, per
-`03-engineering-roadmap.md` Phase 4.
+Phase 5 — critical frontend workflows: finish the founder, supporter, and
+administrator primary journeys per `03-engineering-roadmap.md` Phase 5
+(dashboard, draft/create/edit/preview/submit, moderation feedback and
+resubmission, KYC state, reservation-interest summary, campaign updates for
+founders; browse/reserve/update/cancel/history for supporters; MFA-gated
+queue/decision/user-management/audit for admins), removing dead payment
+navigation/placeholders, and ensuring EN/UZ/RU parity for any new copy.
 
 ## Blockers
 

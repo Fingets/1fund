@@ -1090,3 +1090,119 @@ them. Final clean-stack suite: 9 files / 86 database tests. E2E: 12/12
 Playwright specs, including the 2 new ones; the FAQ spec was proven
 non-vacuous by temporarily reverting the copy fix and confirming it fails
 exactly as expected, then restoring it and reconfirming a clean 12/12.
+
+---
+
+## ADR-017 — Server-side route protection layer added above unchanged database authorization
+
+- Status: Accepted
+- Date: 2026-08-03
+- Owners: Engineering
+- Related PR/migration: `codex/step-10-server-route-protection` / no migration (no schema/RPC change)
+
+### Context
+
+Every founder/supporter/admin route was gated only by proxy.ts's session
+check (present vs. absent — no role or status) and, after that, a client
+component (`FounderShell`/`SupporterShell`/`AdminShell`) that ran an
+async `useEffect` to fetch the session and profile, then redirected on
+failure. Until that effect resolved, the shell rendered `null` — a blank
+screen while the browser round-tripped to Supabase. `AdminShell` additionally
+had no separate suspended-account branch (it folded suspension into the
+generic wrong-role `/login` redirect, with no sign-out and no toast),
+unlike the founder/supporter shells. `utils/supabase/server.ts` (the
+cookie-aware SSR client) existed but had exactly one caller — a Route
+Handler — and had never been used to gate a layout.
+
+### Decision
+
+Added `utils/supabase/require-role.ts`: `requireUser`, `requireActiveUser`,
+`requireFounder`, `requireSupporter`, `requireAdmin` — async server helpers
+built on the existing SSR client, each calling `redirect()` (Next.js
+`next/navigation`) before returning. `app/founder/layout.tsx`,
+`app/supporter/layout.tsx`, and `app/admin/layout.tsx` became async Server
+Components that call the matching helper first; the previous pathname-based
+chrome-selection logic (deciding whether to wrap a route in the shell UI)
+moved unchanged into a new client child component (`_components/*-layout-
+client.tsx`) rendered only after the server check passes. No client-side
+check was removed — `FounderShell`/`SupporterShell`/`AdminShell` keep their
+own independent session/role/status verification as defense-in-depth,
+consistent with ADR-002 ("Server layouts provide defense in depth and
+better UX only"). `AdminShell`'s suspended handling was aligned with the
+founder/supporter pattern (separate branch, sign-out, `/login?suspended=1`)
+as a small, in-scope consistency fix, not a redesign. Because a Server
+Component cannot mutate cookies during render, `requireActiveUser()`
+redirects a suspended account to `/login?suspended=1` without first calling
+`signOut()`; `/login`'s existing `?suspended=1` handler now calls
+`supabase.auth.signOut()` itself on arrival, so both the old (shell-driven)
+and new (server-driven) paths converge on the same fully-signed-out state.
+Any error while resolving the session or profile (e.g. an unreachable or
+misconfigured Supabase project) is treated as "not authenticated" — the
+helper redirects to `/login` rather than throwing, matching the fallback
+posture `utils/supabase/middleware.ts` already uses when Supabase env vars
+are absent. `proxy.ts`, `utils/supabase/middleware.ts` (session refresh,
+the unauthenticated gate, admin-host isolation), and
+`components/ui/admin-mfa-gate.tsx` (AAL2, backed by the DB's `is_admin()`)
+were not modified.
+
+### Rationale
+
+Middleware and the new layout-level helpers now cleanly separate concerns:
+middleware answers "is there a session at all" (already correct, unchanged);
+the layout answers "is this session allowed on this specific role's UI"
+(previously answered only client-side, after render). This closes the actual
+gap named by the roadmap task — a flash of a blank/loading shell before a
+client-side redirect — without touching PostgreSQL/RLS, which remains the
+final authorization boundary per ADR-002. Keeping the existing client checks
+rather than deleting them is the conservative reading of the task's "remove
+redundant client checks only when safe": Next.js layouts are not guaranteed
+to re-run the server check on every client-side (`<Link>`) navigation within
+the same segment the way a full server round trip does, so the client check
+still has a legitimate, distinct defense-in-depth role.
+
+### Consequences
+
+An unauthenticated, wrong-role, or suspended request to a founder/supporter/
+admin route is now rejected at the server layer before any protected HTML or
+client JS ships, for every route under that layout (including the founder
+campaign-preview route, which previously had no client-side auth check at
+all because the old layout skipped the shell there). A misconfigured/
+unreachable Supabase project degrades to the same `/login` redirect the rest
+of the app already falls back to, rather than a 500. `AdminShell` now shows
+the same suspended toast/sign-out UX the founder/supporter shells already
+had. No RLS policy, RPC, or grant changed.
+
+### Verification
+
+`tests/unit/require-role.test.ts` (12 cases, mocking the SSR client and
+`next/navigation`) covers all four personas from `05-testing-strategy.md`'s
+role-enforcement suite reachable without a live database — no session, wrong
+role, suspended, correct role — for every one of the five helpers, plus the
+network/DB-error-becomes-redirect fallback. Exploit-first: temporarily
+disabling `requireFounder`'s role comparison was confirmed to make exactly
+the wrong-role test fail, then the check was restored and the suite
+reconfirmed green. `tests/e2e/route-protection.spec.ts` (4 cases, dummy-
+Supabase-env-safe) proves the unauthenticated redirect for the three
+previously-uncovered dashboard routes happens at the HTTP layer
+(`maxRedirects: 0` surfaces the raw 307, ruling out a client-side bounce),
+and statically scans every built client chunk for
+`SUPABASE_SERVICE_ROLE_KEY`/`createAdminClient` (BOUNDARY-001), finding
+none. Authenticated-persona coverage (wrong-role, suspended, correct-role
+render) was additionally verified live against the linked DEV project using
+a real browser session and the real `founder2@example.com`/`admin@example.com`
+demo accounts: a real founder session hitting `/supporter/dashboard` and
+`/admin/dashboard` both produced a genuine 307 (confirmed in the dev-server
+request log), landing on `/login` where the pre-existing role-based auto-
+redirect bounced the still-valid founder session back to
+`/founder/dashboard` (expected, unrelated to this change); the same
+account's `profiles.status` was flipped to `suspended` via the service-role
+client, after which `/founder/dashboard` produced a 307 to
+`/login?suspended=1` and the login page rendered the real sign-in form
+(confirming the session was actually cleared, not just redirected), and the
+account was restored to `active` immediately after; a real admin login
+rendered the live `/admin/dashboard` (real data, 200, no MFA challenge —
+correct for `NEXT_PUBLIC_ADMIN_MFA_REQUIRED` off in dev) with no code
+changes to `AdminMfaGate` or the admin-host logic in `proxy.ts`. Full
+clean-stack suite: 9 files / 86 database tests (unchanged — no
+migration this PR). Unit: 12 files / 143 tests. E2E: 16/16 Playwright
+specs (4 new).
