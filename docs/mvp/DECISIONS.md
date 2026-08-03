@@ -957,3 +957,136 @@ campaigns naturally expired-but-`active` as of this review
 (`quantumsecure`, `greenmobility`) confirmed `is_campaign_open` returns
 `false` and a real supporter session's `create_reservation` call is rejected
 with "campaign is not open for reservations."
+
+---
+
+## ADR-016 — Reservation lifecycle stabilization: verified, not rebuilt
+
+- Status: Accepted
+- Date: 2026-08-03
+- Owners: Product and Engineering
+- Related PR/migration: `codex/step-9-reservation-hardening` (no new migration)
+
+### Context
+
+`10-reservation-hardening.md` asks for versioned create/update/cancel
+reservation RPCs enforcing role, active account, campaign state, deadline,
+non-self-reservation, reward ownership, amount rules, and a duplicate
+policy; term snapshots; defined states/transitions; a founder aggregate
+using only valid active reservations; and E2E coverage that the UI states no
+payment is collected. A repo-wide audit (not the earlier static review) found
+essentially all of this was already implemented and correct across 0021,
+0022, 0030, 0031, and 0036 — `create_reservation` already checks supporter
+role + active status, `is_campaign_open` (status + deadline, added in
+Step 8), non-self-reservation, reward-tier-belongs-to-campaign, and a
+tier-amount floor; the upsert on a partial unique index
+`(campaign_id, supporter_id) WHERE status = 'active'` is the duplicate
+policy; `capture_reservation_display_snapshot()` (0030) freezes campaign/
+reward terms at reservation time, refreshed only on explicit re-reservation;
+`cancel_reservation` verifies ownership via its own `WHERE` clause and soft-
+cancels (preserves history); and `campaign_interest_stats` and every direct
+founder-facing query already filter to `status = 'active'`.
+
+### Required contract (as verified against the current schema, not redesigned)
+
+- **create_reservation(p_campaign_id, p_intended_amount, p_reward_tier_id,
+  p_note) → (reservation_ref, reservation_id, reward_tier_id)**. Acts as both
+  create and update: a second call for the same (campaign, supporter) pair
+  refreshes amount/tier/note/snapshot in place and returns the _same_
+  `reservation_id`/`reservation_ref` — there is no separate "update" RPC
+  because the upsert already is one.
+- **cancel_reservation(p_reservation_id) → campaign_reservations row**.
+  Owner-only (its `WHERE supporter_id = auth.uid()` _is_ the ownership
+  check); soft-cancels (`status = 'cancelled'`, `cancelled_at` set), never
+  deletes.
+- **Duplicate policy**: exactly one `active` reservation per
+  (campaign, supporter); re-reserving refreshes the existing row rather than
+  creating a second one.
+- **Amount limits**: `> 0` and `≤ 10,000,000,000` always; `≥` the selected
+  tier's `amount_uzs` when a tier is chosen. No separate platform-wide
+  minimum for a custom (no-tier) amount exists, and none was added — the
+  product has never specified one, and inventing a number here would be a
+  business decision outside this PR's scope, not a security gap.
+- **Snapshot fields**: `campaign_slug/name/category/funding_goal_snapshot`
+  and `reward_tier_id/name/description/estimated_delivery/amount_uzs
+_snapshot`, captured by a `BEFORE INSERT` trigger and frozen except on an
+  explicit re-reservation (0030) — unchanged, reaffirmed correct.
+- **State transitions**: `active → cancelled` only. `expired`/`converted`
+  (mentioned only in the roadmap doc, never implemented) remain deliberately
+  unimplemented — no settlement/auto-close job exists yet for campaigns
+  either (ADR-015), and a reservation-level expiry mechanism without a
+  campaign-level one would be inconsistent, premature automation belonging
+  to the same future payment-phase program (ADR-001).
+- **Founder-visible/private supporter fields**: unchanged from ADR-003 —
+  founders see reservation supporter `id`/`name` for their own campaigns
+  only (a relationship-scoped projection, not a public directory); amounts
+  are visible per-reservation to the owning founder and aggregated
+  platform-wide via `campaign_interest_stats`.
+- **Error taxonomy**: unchanged plain-message `raise exception` strings (no
+  structured prefix convention here, unlike the newer `create_campaign_v1`/
+  `update_campaign_v1` — this RPC predates that convention and was not
+  retrofitted, since none of its call sites need to distinguish error
+  categories beyond "show a generic failure toast").
+
+### Decision
+
+Do not rewrite any RPC. Instead: (1) fix one real, narrow copy defect — the
+landing FAQ's "missed goal" answer claimed a reservation "simply lapses,"
+which is false (no expiry mechanism exists); reworded to state plainly that
+nothing happens automatically and the supporter can cancel any time; (2)
+add `tests/database/reservation-hardening.test.ts`, a comprehensive
+contract test covering every required scenario (several were previously
+implemented-but-unverified: a reward tier from a different campaign, an
+amount below a tier's floor, a data-anomaly self-reservation case, and the
+aggregate correctly excluding a cancelled reservation); (3) add the program's
+first reservation-related E2E coverage (`tests/e2e/smoke.spec.ts`): the
+reservation-history page requires a session, and the FAQ states the
+corrected no-payment/no-auto-lapse copy — both dummy-Supabase-env-safe per
+the existing smoke-test constraints (no DB-backed content assertions).
+
+### Rationale
+
+ADR-008 (one bounded PR per roadmap task) argues against rewriting working,
+already-audited code merely because a roadmap document describes the desired
+end state in RPC-design language. The actual gap here was evidentiary (are
+these invariants _proven_, not just present) and one copy defect, not a
+missing capability. Building `expired`/`converted` reservation states before
+any campaign-level settlement automation exists would be premature — a
+half-finished lifecycle nobody can drive end to end.
+
+### Consequences
+
+Every required-test scenario in `10-reservation-hardening.md` now has direct,
+passing database evidence, several for the first time. The FAQ no longer
+makes a claim the system doesn't back up. Reservation-adjacent E2E coverage
+exists for the first time (previously zero). `expired`/`converted` states,
+platform-wide custom-amount minimums, and any RPC-level error-taxonomy
+retrofit remain explicitly open, undecided follow-ups — not silently
+dropped.
+
+### Verification
+
+`tests/database/reservation-hardening.test.ts` (10 cases): a valid
+supporter reservation is created, its campaign-term snapshot verified
+against the live campaign row, then cancelled with history preserved
+(status + `cancelled_at`, row not deleted); a founder and a suspended
+supporter are both rejected; a data-anomaly self-owned campaign (constructed
+via service-role insert, since a supporter can never legitimately own a
+campaign — roles are immutable, 0014) is rejected by the dedicated owner
+guard; a draft campaign and an expired active campaign are both rejected; a
+reward tier belonging to a different campaign is rejected; an amount below
+the selected tier's floor is rejected; re-reserving refreshes the same row
+in place (confirmed by row count, not just a returned ID); a non-owner
+cannot cancel; the snapshot survives a founder's later campaign edit
+(re-verified here independently of the equivalent Step 1B-era coverage); and
+`campaign_interest_stats` drops a cancelled reservation's amount/count while
+keeping the other supporter's. Exploit-first (test-bug class, same lesson as
+Step 8 twice already): the campaign-edit-snapshot fixture's deadline wasn't
+in the canonical Asia/Tashkent form, so `update_campaign_v1`'s economic-term
+lock correctly rejected the "unchanged" edit — fixed by giving every fixture
+campaign in this file a canonical default deadline, and by echoing the row's
+actual stored values back in the edit payload rather than reconstructing
+them. Final clean-stack suite: 9 files / 86 database tests. E2E: 12/12
+Playwright specs, including the 2 new ones; the FAQ spec was proven
+non-vacuous by temporarily reverting the copy fix and confirming it fails
+exactly as expected, then restoring it and reconfirming a clean 12/12.

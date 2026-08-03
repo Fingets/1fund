@@ -178,3 +178,35 @@ test("xazna checkout route is not reachable while payments are off", async ({
   expect(response?.status()).toBe(200);
   expect(new URL(page.url()).pathname).not.toContain("/checkout");
 });
+
+test("supporter reservation history is unreachable without a session", async ({
+  page,
+}) => {
+  // proxy.ts gates /supporter/* — an unauthenticated visitor to the
+  // reservation-history page (where cancelled/active reservations would be
+  // listed) must land on /login, never see any supporter's data.
+  const response = await page.goto("/supporter/history");
+  expect(response?.status()).toBe(200); // final response after the redirect
+  expect(new URL(page.url()).pathname).toBe("/login");
+  await expect(page.locator('input[type="email"]')).toBeVisible();
+});
+
+test("FAQ states no payment is collected and describes a missed goal accurately", async ({
+  page,
+}) => {
+  // PAY-005 evidence: the FAQ answer must not claim reservations "lapse"
+  // automatically — no expiry/settlement job exists yet (0036), so that
+  // claim would be false. It must also keep stating plainly that reserving
+  // is free and nothing is ever charged without confirmation.
+  await page.goto("/");
+  await page.getByRole("button", { name: /reach\s+its\s+goal/i }).click();
+
+  const faq = page.locator("#faq");
+  await expect(faq).toContainText(/never\s+charged/i);
+  await expect(faq).not.toContainText(/lapses/i);
+
+  await page
+    .getByRole("button", { name: /pay\s+anything\s+when\s+I\s+support/i })
+    .click();
+  await expect(faq).toContainText(/no\s+money\s+is\s+collected/i);
+});

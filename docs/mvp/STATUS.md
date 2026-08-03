@@ -5,16 +5,58 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 2 (Campaign domain hardening) complete — this repo's prompt sequence merges roadmap PR 2C (deadlines) and PR 2D (lifecycle/economic terms) into one task (`09-deadline-and-lifecycle.md`), now done; Phase 3 (Reservation system stabilization) next
+- Current phase: Phase 3 (Reservation system stabilization) complete; Phase 4 (Server-side route protection) next
 - Current review date: 2026-08-03
-- Latest existing migration observed: `0036_deadline_and_lifecycle.sql`
+- Latest existing migration observed: `0036_deadline_and_lifecycle.sql` (unchanged this PR — no new migration)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
-- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, and campaign create/edit/deadline boundaries hardened in DEV
+- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, campaign create/edit/deadline, and reservation-lifecycle boundaries hardened in DEV (reservation boundary verified this PR, not newly built)
 
 ## Latest completed PR
 
+- PR/branch: `codex/step-9-reservation-hardening`
+- Commit: this status record ships in the verified Step 9 branch commit; use branch HEAD
+- Date: 2026-08-03
+- Summary: Completed Step 9 / Phase 3 reservation lifecycle stabilization.
+  - Audited `create_reservation`/`cancel_reservation` (0021/0022/0030/0031/ 0036) and every founder-facing reservation aggregate against the full
+    required contract (role, active account, campaign state, deadline,
+    non-self-reservation, reward ownership, amount rules, duplicate policy,
+    term snapshots, cancellation history, active-only aggregates) and found
+    it **already correct** — no new migration this PR. Full contract
+    recorded in ADR-016, including the deliberate decision not to add
+    `expired`/`converted` reservation states (premature without campaign-
+    level settlement automation, which stays payment-phase territory per
+    ADR-001/ADR-015).
+  - Fixed one real copy defect: the landing FAQ's "missed goal" answer
+    claimed a reservation "simply lapses" — false, since no expiry mechanism
+    exists (confirmed by 0036's own comment). Reworded in EN/UZ/RU to state
+    plainly that nothing happens automatically and the supporter can cancel
+    any time.
+  - Added `tests/database/reservation-hardening.test.ts` (10 cases) covering
+    every required scenario, several previously implemented-but-unverified
+    anywhere: a reward tier from a different campaign, an amount below a
+    tier's floor, a data-anomaly self-reservation case (a supporter can
+    never legitimately own a campaign, so the guard was constructed via a
+    service-role insert to actually exercise it), and the aggregate
+    correctly excluding a cancelled reservation's amount/count.
+  - Added the program's first reservation-related E2E coverage
+    (`tests/e2e/smoke.spec.ts`, now 12 specs): `/supporter/history` requires
+    a session, and the FAQ states the corrected copy — both dummy-Supabase-
+    env-safe. The FAQ spec was proven non-vacuous by temporarily reverting
+    the copy fix and confirming it fails exactly as expected.
+  - Exploit-first (test-bug class, same lesson as Step 8): a fixture
+    campaign's deadline wasn't in the canonical Asia/Tashkent form, so
+    `update_campaign_v1`'s economic-term lock correctly rejected an
+    "unchanged" edit in one new test — fixed in the fixture (canonical
+    default deadline + echoing the row's real stored values), not the
+    migration (there was none to fix).
+  - No migration to apply to DEV, no type regeneration needed (no schema/RPC
+    change). Final clean-stack suite: 9 files / 86 database tests; 12/12
+    E2E specs.
+
+## Previous PR — Step 8 / PR 2C deadline and lifecycle
+
 - PR/branch: `codex/step-8-deadline-and-lifecycle`
-- Commit: this status record ships in the verified Step 8 branch commit; use branch HEAD
+- Commit: `b0d8f75`
 - Date: 2026-08-03
 - Summary: Completed Step 8 / PR 2C deadline normalization and lifecycle enforcement.
   - Implemented ADR-004 (accepted 2026-07-31, never implemented): campaign
@@ -349,16 +391,16 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0036_deadline_and_lifecycle.sql`
+- Latest migration: `0036_deadline_and_lifecycle.sql` (unchanged this PR)
 - Migration applied locally: Yes; full `0001`–`0036` reset passed with no seed
-- Migration applied DEV: Yes; linked project reports local/remote `0001`–`0036` aligned
+- Migration applied DEV: Yes (from prior PR); no new migration to apply this PR
 - Migration applied staging: No
 - Migration applied production: No
-- Generated types current: Yes; regenerated from the linked DEV schema after `0036`
+- Generated types current: Yes; unchanged this PR (no schema/RPC change)
 
 ## Verification
 
-All commands below were executed on branch `codex/step-8-deadline-and-lifecycle`
+All commands below were executed on branch `codex/step-9-reservation-hardening`
 and passed. Exit codes were captured explicitly, not inferred from output text.
 
 - Typecheck (`npx tsc --noEmit`): Pass (exit 0)
@@ -367,43 +409,25 @@ and passed. Exit codes were captured explicitly, not inferred from output text.
 - Format check (`npx prettier --check .`): Pass (exit 0)
 - Message check (`node scripts/check-messages.mjs`): Pass (1879 EN keys, uz/ru full parity)
 - Unit tests (`npx vitest run`): Pass — 10 files, 119 tests (unchanged this PR)
-- Database tests (`npm run test:db`): Pass — 8 files, 76 tests. The runner reset
+- Database tests (`npm run test:db`): Pass — 9 files, 86 tests. The runner reset
   the full `0001`–`0036` chain and stopped the disposable stack afterward.
-  Exploit-first: reconstructing `create_reservation`'s body to add the
-  deadline check introduced three real transcription bugs, all caught before
-  evidence collection by diffing character-for-character against the
-  original 0031 definition — a wrong snapshot column name
-  (`reward_tier_amount_snapshot` vs. the real
-  `reward_tier_amount_uzs_snapshot`, which broke every `create_reservation`
-  call and cascaded failures into 5 of the 8 test files), two silently
-  dropped `on conflict do update set` columns plus the `updated_at` bump, and
-  a wrong `RETURNING` clause that would have returned a phantom freshly-
-  generated `reservation_ref` on re-reserve instead of the row's real
-  (preserved) one. Separately, temporarily removing the new
-  `and c.deadline > now()` check reproduced exactly one expected failure,
-  confirming it does real work. Two of Step 7's existing test fixtures used
-  the pre-ADR-004 UTC-midnight deadline convention, which stopped round-
-  tripping under the new conversion — fixed in the fixtures, not the
-  migration. One transient flake observed in a single run (immediately
-  reproduced clean on two subsequent full runs; not investigated further
-  given the pattern). The other 7 files (68 tests: profile privacy, campaign
-  visibility, role/status/ownership, legacy-finance shutdown, storage
-  hardening, transactional campaign create/update) pass unchanged.
-- Linked DEV migration: Pass — dry run listed only `0036`; applied cleanly on
-  the first attempt. A preflight service-role read confirmed all 7 existing
-  campaigns matched the old UTC-midnight convention exactly before the push;
-  a postflight read confirmed each shifted by exactly 19 hours (same
-  calendar date) with no status changes.
-- Linked DEV schema lint (`supabase db lint --linked --schema public`):
-  Pass — no schema errors found
-- Linked DEV live verification: Pass — a live check against two real DEV
-  campaigns naturally expired-but-`active` as of this review
-  (`quantumsecure`, `greenmobility`) confirmed `is_campaign_open` returns
-  `false` for both, and a real seeded supporter session's
-  `create_reservation` call against one of them was rejected with "campaign
-  is not open for reservations."
+  Exploit-first (test-bug class): a new fixture campaign's deadline wasn't in
+  the canonical Asia/Tashkent form (the same lesson Step 8 already hit twice),
+  so `update_campaign_v1`'s economic-term lock correctly rejected an
+  "unchanged" edit in the campaign-edit-snapshot test — fixed by giving every
+  fixture campaign in the new file a canonical default deadline and echoing
+  the row's actual stored values in the edit payload. No migration changed
+  (there was none to fix). The other 8 files (76 tests) pass unchanged.
+- Linked DEV migration: N/A — no new migration this PR.
+- Linked DEV schema lint: N/A — no schema change this PR.
+- Live verification: Not run against DEV this PR — no new database behavior
+  to verify live (the RPCs verified were already deployed and previously
+  live-checked in Steps 4/8).
 - Build (`npx next build`): Pass — 39 static pages generated (unchanged)
-- E2E (`npx playwright test`): Pass — 10/10 Playwright smoke specs
+- E2E (`npx playwright test`): Pass — 12/12 Playwright smoke specs (2 new).
+  The new FAQ spec was proven non-vacuous: temporarily reverted the copy fix,
+  rebuilt, confirmed the spec fails exactly as expected, then restored the
+  fix, rebuilt again, and reconfirmed a clean 12/12.
 - Independent read-only review: Not run this PR — no second reviewing session
   was requested.
 - Secret scan: Not run locally; gitleaks is not installed. CI must rerun the
@@ -441,6 +465,18 @@ Still open (Phase 3+):
 
 Closed by this PR:
 
+- ~~reservation lifecycle unverified against the full required contract~~ —
+  audited `create_reservation`/`cancel_reservation` and every founder-facing
+  aggregate against role/status/deadline/self-reservation/reward-ownership/
+  amount/duplicate-policy/snapshot/history requirements; all were already
+  correct (ADR-016). Added `tests/database/reservation-hardening.test.ts`
+  (10 cases) proving several scenarios that had zero prior coverage anywhere.
+- ~~zero reservation-related E2E coverage~~ — added 2 specs
+  (`tests/e2e/smoke.spec.ts`): reservation history requires a session, and
+  the FAQ states accurate no-payment/no-auto-lapse copy.
+- ~~FAQ claimed reservations "lapse" with no expiry mechanism to back it
+  up~~ — reworded in EN/UZ/RU; the false claim would have violated PAY-005
+  if left uncorrected.
 - ~~deadlines not enforced consistently in write paths~~ —
   `0036_deadline_and_lifecycle.sql` adds the canonical `is_campaign_open`
   predicate (status + deadline) and uses it in `create_reservation`
@@ -506,11 +542,11 @@ Closed by this PR:
   actually reaches `successful` — out of scope for PR 1D, tracked under
   campaign lifecycle/transactional-write work.
 - Deployed profile, campaign-visibility, role/status/ownership, legacy-finance,
-  Storage-hardening, transactional-campaign-create/update, and now deadline/
-  lifecycle migrations and their consumers are audited through PR 2C. Phase 2
-  (Campaign domain hardening) is complete. Object-to-campaign linkage,
-  private delivery for public buckets, a founder-facing resubmit UI, and
-  reservation-system hardening (Phase 3) remain later work.
+  Storage-hardening, transactional-campaign-create/update, deadline/
+  lifecycle, and now reservation-lifecycle boundaries are all audited and
+  test-evidenced through Phase 3. Object-to-campaign linkage, private
+  delivery for public buckets, a founder-facing resubmit UI, and
+  server-side route protection (Phase 4) remain later work.
 
 ## Decisions added
 
@@ -533,11 +569,27 @@ a new version column, and finally implementing ADR-006's economic-term lock
 deadline conversion, the canonical `is_campaign_open` predicate, the
 (unchanged) transition matrix, and the decision not to build a new
 founder-facing resubmit RPC/UI or founder-action audit trail in this PR.
+ADR-016 records the full reservation-lifecycle contract (create/update/
+cancel, duplicate policy, amount limits, snapshot fields, state matrix,
+visibility, error taxonomy) as verified against the existing implementation,
+and the decision not to build `expired`/`converted` reservation states
+without campaign-level settlement automation to drive them.
 
 ## Known limitations
 
 - **Deployment is DEV-only.** Staging and production still require the reviewed
-  `0027`–`0036` migration chain before these boundaries are live there.
+  `0027`–`0036` migration chain before these boundaries are live there
+  (unchanged this PR — no new migration).
+- **No platform-wide minimum for a custom (no-tier) reservation amount.**
+  Only `> 0` is enforced server-side beyond the general sanity cap; a tier
+  selection raises the floor to that tier's price. No product minimum has
+  ever been specified — not a gap introduced or found this PR, just
+  confirmed absent (ADR-016).
+- **`expired`/`converted` reservation states remain unimplemented.**
+  Mentioned only in the roadmap document, never built. Building them without
+  campaign-level settlement automation (itself deferred, ADR-001/ADR-015)
+  would be a half-finished lifecycle nobody can drive end to end — a
+  deliberate non-decision (ADR-016), not an oversight.
 - **Direct `campaigns`/`campaign_milestones`/`team_members` write grants are
   now unused by any app code path, but still reachable.**
   `create_campaign_v1`/`update_campaign_v1` are the only app-code writers of
@@ -610,21 +662,23 @@ founder-facing resubmit RPC/UI or founder-action audit trail in this PR.
 
 ## Current task
 
-None — Step 8 / PR 2C deadline normalization and lifecycle enforcement is
-implemented, deployed to DEV, and verified. Phase 2 (Campaign domain
-hardening) is complete. Step 9 must start only when explicitly requested.
+None — Step 9 / Phase 3 reservation lifecycle stabilization is implemented
+and verified (no DEV deployment needed — no schema/RPC change). Phase 3 is
+complete. Step 10 must start only when explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/10-reservation-hardening.md
+docs/mvp/prompts/11-server-route-protection.md
 ```
 
-Phase 3 — reservation system stabilization: harden `create_reservation_v1`
-further (snapshot completeness beyond the existing display snapshot),
-controlled update/cancellation RPCs, duplicate-active-reservation policy
-review, and replacing payment language across any remaining UI/copy per
-`03-engineering-roadmap.md` Phase 3.
+Phase 4 — server-side route protection: server helpers
+(`requireUser`/`requireActiveUser`/`requireFounder`/`requireSupporter`/
+`requireAdmin`), protecting `/founder/*`, `/supporter/*`, `/admin/*` in
+server layouts (defense in depth — database authorization remains the final
+boundary, unchanged), a dedicated suspended-account experience, and
+confirming service-role utilities stay out of client bundles, per
+`03-engineering-roadmap.md` Phase 4.
 
 ## Blockers
 

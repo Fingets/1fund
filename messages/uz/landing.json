@@ -175,7 +175,7 @@
       },
       "missedGoal": {
         "question": "Kampaniya maqsadiga erishmasa nima boʻladi?",
-        "answer": "Siz hech narsa yoʻqotmaysiz — sizdan pul olinmagan. Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: loyiha muddatgacha yetarlicha qoʻllab-quvvatlov toʻplasagina moliyalashtirish tomon harakatlanadi. Aks holda band qilganingiz shunchaki bekor boʻladi va boshqa loyihalarni qoʻllab-quvvatlashingiz mumkin."
+        "answer": "Siz hech narsa yoʻqotmaysiz — sizdan pul olinmagan. Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: loyiha muddatgacha yetarlicha qoʻllab-quvvatlov toʻplasagina moliyalashtirish tomon harakatlanadi. Aks holda avtomatik ravishda hech narsa sodir boʻlmaydi — sizdan hech qachon pul yechilmagan va istalgan vaqtda bandlovingizni bekor qilib, boshqa loyihalarni qoʻllab-quvvatlashingiz mumkin."
       },
       "verification": {
         "question": "Mualliflar qanday tekshiriladi?",
