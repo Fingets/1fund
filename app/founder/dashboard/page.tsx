@@ -27,6 +27,7 @@ import {
 import LoadingState from "@/components/ui/loading-state";
 import {
   DashboardHeader,
+  NextActionBanner,
   FundingProgressChart,
   QuickActions,
   RecentActivitySection,
@@ -64,6 +65,12 @@ export default function FounderDashboard() {
     <div className="space-y-6">
       {/* Page Header */}
       <DashboardHeader />
+
+      {/* Next Action — only rendered when a campaign needs attention */}
+      <NextActionBanner
+        needsAttention={dashboardData.needsAttention}
+        delay={0.1}
+      />
 
       {/* Summary Cards */}
       <SummaryCards summary={dashboardData.summary} />

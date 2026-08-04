@@ -45,6 +45,9 @@
       "subtitle": "Barcha loyihalaringiz boʻyicha jami bron qilingan summani vaqt davomida kuzating",
       "datasetLabel": "Bron qilingan summa"
     },
+    "nextAction": {
+      "title": "{count, plural, one {Bitta kampaniya diqqatingizni talab qiladi} other {# ta kampaniya diqqatingizni talab qiladi}}"
+    },
     "recentActivity": {
       "title": "Soʻnggi faollik",
       "subtitle": "Loyihalaringizdagi soʻnggi yangiliklar",

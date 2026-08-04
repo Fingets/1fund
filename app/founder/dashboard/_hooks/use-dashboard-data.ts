@@ -20,11 +20,12 @@ import type {
   DashboardSummary,
   FundingProgressDataPoint,
   RecentActivity,
+  NeedsAttentionCampaign,
 } from "../_types/dashboard.types";
 
 const RECENT_ACTIVITY_LIMIT = 6;
 
-type CampaignRow = { id: string; status: string };
+type CampaignRow = { id: string; status: string; name: string; slug: string };
 type ReservationRow = {
   id: string;
   intended_amount: number;
@@ -47,6 +48,7 @@ interface DashboardState {
   summary: DashboardSummary;
   fundingProgress: FundingProgressDataPoint[];
   activity: ActivityFact[];
+  needsAttention: NeedsAttentionCampaign[];
   loading: boolean;
 }
 
@@ -77,6 +79,7 @@ export function useDashboardData(): FounderDashboardData & {
     summary: EMPTY_SUMMARY,
     fundingProgress: [],
     activity: [],
+    needsAttention: [],
     loading: true,
   });
   const [failure, setFailure] = useState<Error | null>(null);
@@ -99,11 +102,18 @@ export function useDashboardData(): FounderDashboardData & {
 
         const { data: campaignData, error: campaignError } = await supabase
           .from("campaigns")
-          .select("id, status")
+          .select("id, status, name, slug")
           .eq("owner_id", user.id);
         if (campaignError) throw campaignError;
         const campaigns = (campaignData ?? []) as unknown as CampaignRow[];
         const campaignIds = campaigns.map((c) => c.id);
+        // Draft only ever happens via an admin sending a submitted campaign
+        // back for changes (the create wizard never produces a draft) — so
+        // every draft campaign is, by construction, one the founder needs to
+        // act on next.
+        const needsAttention: NeedsAttentionCampaign[] = campaigns
+          .filter((c) => c.status === "draft")
+          .map((c) => ({ slug: c.slug, name: c.name }));
 
         const [statsResult, reservationResult] = await Promise.all([
           campaignIds.length
@@ -193,7 +203,13 @@ export function useDashboardData(): FounderDashboardData & {
           }));
 
         if (active) {
-          setState({ summary, fundingProgress, activity, loading: false });
+          setState({
+            summary,
+            fundingProgress,
+            activity,
+            needsAttention,
+            loading: false,
+          });
         }
       } catch (error) {
         if (!active) return;
@@ -201,6 +217,7 @@ export function useDashboardData(): FounderDashboardData & {
           summary: EMPTY_SUMMARY,
           fundingProgress: [],
           activity: [],
+          needsAttention: [],
           loading: false,
         });
         setFailure(
@@ -234,6 +251,7 @@ export function useDashboardData(): FounderDashboardData & {
     analytics: ZERO_ANALYTICS,
     fundingProgress: state.fundingProgress,
     recentActivity,
+    needsAttention: state.needsAttention,
     loading: state.loading,
   };
 }

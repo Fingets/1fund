@@ -19,6 +19,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
   ProjectDetailHeader,
+  ModerationStatusBanner,
   ProjectStatsCards,
   ProjectFundingProgress,
   ProjectTeam,
@@ -52,11 +53,20 @@ export default function ProjectDetailPage() {
   const t = useTranslations("founderProjectDetail.notFound");
   const params = useParams();
   const projectId = params?.id as string;
-  const { project, loading: projectLoading } = useFounderProject(projectId);
+  const {
+    project,
+    loading: projectLoading,
+    refetch,
+  } = useFounderProject(projectId);
   const [activeTab, setActiveTab] = useState<ProjectTab>("overview");
   const [showPostUpdateModal, setShowPostUpdateModal] = useState(false);
-  const { updates, loading, posting, postUpdate } =
-    useProjectUpdates(projectId);
+  const {
+    updates,
+    loading,
+    error: updatesError,
+    posting,
+    postUpdate,
+  } = useProjectUpdates(projectId);
 
   if (projectLoading) {
     return <LoadingState />;
@@ -82,6 +92,10 @@ export default function ProjectDetailPage() {
 
   return (
     <div className="space-y-6">
+      {/* Moderation status (draft/submitted/cancelled only — nothing renders
+          for active/successful/ended) */}
+      <ModerationStatusBanner project={project} onResubmitted={refetch} />
+
       {/* Header */}
       <ProjectDetailHeader
         project={project}
@@ -111,6 +125,7 @@ export default function ProjectDetailPage() {
             project={project}
             updates={updates}
             updatesLoading={loading}
+            updatesError={updatesError}
           />
         )}
 

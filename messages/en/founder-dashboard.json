@@ -45,6 +45,9 @@
       "subtitle": "Track total reserved support across all projects over time",
       "datasetLabel": "Reserved Amount"
     },
+    "nextAction": {
+      "title": "{count, plural, one {A campaign needs your attention} other {# campaigns need your attention}}"
+    },
     "recentActivity": {
       "title": "Recent Activity",
       "subtitle": "Latest updates from your projects",

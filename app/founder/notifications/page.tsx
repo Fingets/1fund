@@ -12,6 +12,7 @@ export default function NotificationsPage() {
   const t = useTranslations("founderMisc.notifications");
   const {
     loading,
+    error,
     filterRead,
     setFilterRead,
     filteredNotifications,
@@ -40,6 +41,7 @@ export default function NotificationsPage() {
         projectBasePath="/founder/projects"
         onMarkAsRead={handleMarkAsRead}
         loading={loading}
+        error={error}
       />
     </div>
   );

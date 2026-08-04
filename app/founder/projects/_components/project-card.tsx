@@ -54,6 +54,12 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 {t("inReview")}
               </span>
             )}
+            {project.storedStatus === "draft" && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-3 py-1 text-xs font-medium text-amber-700">
+                <Icon name="alert-circle" size={12} />
+                {t("needsChanges")}
+              </span>
+            )}
             {project.storedStatus === "cancelled" && (
               <span className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-red-600">
                 <Icon name="alert-circle" size={12} />

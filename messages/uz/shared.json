@@ -98,6 +98,7 @@
       "unreadCount": "({count} ta oʻqilmagan)"
     },
     "list": {
+      "loadError": "Bildirishnomalaringizni yuklab boʻlmadi. Qaytadan urinib koʻring.",
       "emptyTitle": "Bildirishnomalar yoʻq",
       "emptyDescription": "Hammasi koʻrib chiqildi! Yangi bildirishnomalar yoʻq.",
       "loading": "Bildirishnomalar yuklanmoqda…"

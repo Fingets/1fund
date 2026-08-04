@@ -16,6 +16,18 @@
       "reward": "reward"
     }
   },
+  "moderation": {
+    "inReview": "Your campaign is submitted and waiting for admin review. You’ll get a notification as soon as it’s approved.",
+    "needsChangesTitle": "Changes requested",
+    "needsChangesFallback": "An admin sent this campaign back for changes.",
+    "takenDownTitle": "Campaign taken down",
+    "takenDownFallback": "An admin took this campaign down.",
+    "decidedOn": "Decided on {date}",
+    "resubmitButton": "Resubmit for review",
+    "resubmitting": "Resubmitting…",
+    "resubmitSuccess": "Campaign resubmitted",
+    "resubmitFailed": "Couldn’t resubmit your campaign. Please try again."
+  },
   "stats": {
     "fundingGoal": "Funding Goal",
     "totalSupporters": "Total Supporters",
@@ -89,6 +101,7 @@
   "updates": {
     "title": "Campaign Updates",
     "loading": "Loading updates…",
+    "loadError": "Couldn’t load your updates. Please try again.",
     "empty": "No updates posted yet. Supporters expect at least one update per month — use the Post Update button to share your progress.",
     "toastPosted": "Update posted to your supporters",
     "toastPostFailed": "Failed to post update. Please try again."

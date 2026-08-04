@@ -1206,3 +1206,128 @@ changes to `AdminMfaGate` or the admin-host logic in `proxy.ts`. Full
 clean-stack suite: 9 files / 86 database tests (unchanged — no
 migration this PR). Unit: 12 files / 143 tests. E2E: 16/16 Playwright
 specs (4 new).
+
+---
+
+## ADR-018 — Founder moderation feedback and resubmission reuse existing database capability
+
+- Status: Accepted
+- Date: 2026-08-04
+- Owners: Product and Engineering
+- Related PR/migration: `codex/step-11-founder-critical-workflow` / no migration (no schema/RPC change)
+
+### Context
+
+`12-critical-frontend-workflows.md` covers three roles and explicitly permits
+splitting into separate founder/supporter/administrator PRs. An audit of the
+current repository found the administrator surface essentially complete
+(moderation queue with required reasons, KYC decisions, suspend/reactivate,
+audit log, announcements — all live and DB-backed) and the supporter surface
+complete except for reservation _update_ discoverability. The founder surface
+had the one genuinely blocking gap in the whole program, already flagged as
+open in `STATUS.md` since Step 8 (ADR-015):
+
+A founder whose submitted campaign an admin sends back to `draft` had **no
+in-app path forward**. The rejection reason existed only inside a
+`notifications` row's free-text message (constructed by
+`admin_set_campaign_status`, migration 0017); the campaign detail page never
+selected `status` at all, so it rendered a returned-for-changes campaign
+identically to a live one; `project-card.tsx` badged `submitted` and
+`cancelled` but not `draft`; and no app code anywhere performed the
+`draft→submitted` transition. The founder was stuck.
+
+### Decision
+
+Scope this PR to the **founder** journey only; supporter and administrator
+remain separate follow-up PRs (per the prompt's own splitting guidance and
+ADR-008). Within that scope:
+
+1. **Surface the moderation decision from the existing notification row**
+   rather than adding a `rejection_reason` column and a migration.
+   `admin_set_campaign_status` already writes an owner-scoped, admin-authored,
+   reason-bearing `campaign_status` notification, and RLS already scopes
+   `notifications` to the recipient. A new column would duplicate that data
+   with no new capability, and would need backfilling for existing rows. The
+   hook fetches it **only** when the campaign is `draft` or `cancelled` — the
+   two states where it explains something — so live campaigns pay no extra
+   query.
+2. **Resubmit via the transition the database already permits**, not a new
+   RPC. `enforce_campaign_status_by_owner` (0017, re-affirmed 0031) already
+   allows exactly `draft→submitted` (gate on) and `draft→active` (gate off)
+   for the owning founder and rejects every other status change. Adding an
+   RPC would re-implement a check the trigger already enforces. `services/
+campaign-service.ts#resubmitCampaign` reads the same `review_gate_enabled()`
+   the create wizard uses to pick which target applies, then issues the
+   ordinary owner-scoped UPDATE.
+3. **Treat a zero-row UPDATE as an error, not success.** An owner-scoped
+   UPDATE whose WHERE clause matches nothing the caller owns is a silent
+   no-op under PostgREST — `error` is null and no exception is raised. Without
+   a guard, a non-owner (or a stale slug) would produce a cheerful "Campaign
+   resubmitted" toast having changed nothing. `resubmitCampaign` therefore
+   `.select("id").maybeSingle()`s the row back and throws when it is absent.
+   This was confirmed live, not assumed (see Verification).
+
+Also in scope, as directly-related defects found during the same audit: the
+missing `draft` badge on the founder project card; the absent dashboard
+"next action" guidance (a founder had no prompt pointing them at a
+returned campaign); and two silent-swallow error paths that made a genuine
+Supabase failure indistinguishable from "no data"
+(`use-project-updates.ts`, which said so in its own comment, and the shared
+`hooks/use-notifications.ts`, which had no `catch` at all).
+
+### Deliberate non-changes
+
+- **No new migration.** Every capability used here already exists at the
+  database boundary; this PR is frontend-only, consistent with Phase 5 being
+  a frontend phase.
+- **Payout/payment surfaces left as they are.** `PayoutStatusTracker`,
+  founder/supporter payment settings tabs, and the admin pledges/payouts/
+  refunds pages are all already `PAYMENTS_ENABLED`-gated (verified by reading
+  each gate, not assumed) and are correctly invisible in the reservation MVP.
+- **`platform-fee-card.tsx` on `/admin/settings` left ungated.** It edits a
+  real setting consumed only by the dormant settlement RPC. Gating or
+  relabelling it is an administrator-scope decision belonging to that PR.
+- **Supporter reservation-update discoverability left open.** A supporter can
+  today only change a reservation by reopening the reserve modal, which
+  silently overwrites the prior one with no "you already reserved X" state.
+  Real gap, supporter-scope, next PR.
+
+### Consequences
+
+The founder journey in `00-mvp-objective.md` §4 ("receive approval or
+requested changes → publish approved campaign") is completable in-product for
+the first time. Because the resubmit path rides the existing trigger rather
+than a new RPC, its authorization story is exactly the one already tested by
+`deadline-and-lifecycle.test.ts` and `role-enforcement.test.ts` — no new
+database surface to secure. The moderation banner is presentation over data
+the owner could already read, so it grants no new visibility.
+
+### Verification
+
+Live against the linked DEV project with **real authenticated sessions**
+(admin, owning founder, and a second non-owning founder) driving the exact
+queries the new code issues, under real RLS — 9/9 checks passed: an admin
+`admin_set_campaign_status(... 'draft', reason)` succeeded; the owner's
+campaign read returned `status='draft'`; the hook's notification query
+resolved the admin's reason verbatim; **a non-owner founder's identical
+resubmit UPDATE returned no row and left the status untouched** (the case the
+select-back guard converts into an error); `review_gate_enabled()` returned
+`true`; the owner's resubmit returned the row and moved the campaign to
+`submitted`; and the post-resubmit status correctly falls outside the
+feedback-fetch branch. The temporary fixture campaign used for this is
+flagged for cleanup in `STATUS.md` — the delete was not authorized in-session.
+
+`tests/unit/resubmit-campaign.test.ts` (5 cases) covers gate-on, gate-off,
+the zero-row guard, a gate-lookup failure (must not guess a status), and an
+update failure. Exploit-first: removing the `if (!data) throw` guard
+reproduces exactly one failure, and the assertion output shows it returning
+`{status: "submitted"}` — a false success — for a campaign the caller does
+not own; restored and reconfirmed 136/136 unit tests.
+
+**Not verified:** visual rendering of the two new components in a browser.
+The Browser pane was unavailable for most of the session (not compositing
+frames), and once available, repeated sign-in attempts tripped GoTrue rate
+limiting; the same credentials authenticate from Node against the same
+project, confirming the blocker is environmental rather than an app defect.
+Compilation is covered by `tsc --noEmit` and the production build; the data
+they render is covered by the live verification above.

@@ -13,6 +13,7 @@ import type { CampaignUpdate } from "../../_types/project.types";
 interface UpdatesTimelineProps {
   updates: CampaignUpdate[];
   loading: boolean;
+  error?: boolean;
 }
 
 function formatUpdateDate(iso: string): string {
@@ -25,7 +26,11 @@ function formatUpdateDate(iso: string): string {
   });
 }
 
-export function UpdatesTimeline({ updates, loading }: UpdatesTimelineProps) {
+export function UpdatesTimeline({
+  updates,
+  loading,
+  error,
+}: UpdatesTimelineProps) {
   const t = useTranslations("founderProjectDetail.updates");
   return (
     <motion.div
@@ -38,6 +43,8 @@ export function UpdatesTimeline({ updates, loading }: UpdatesTimelineProps) {
 
       {loading ? (
         <LoadingState label={t("loading")} className="py-8" />
+      ) : error ? (
+        <p className="text-sm text-red-600">{t("loadError")}</p>
       ) : updates.length === 0 ? (
         <p className="text-sm text-muted">{t("empty")}</p>
       ) : (

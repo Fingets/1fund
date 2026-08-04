@@ -100,7 +100,8 @@
     "list": {
       "emptyTitle": "No notifications",
       "emptyDescription": "You’re all caught up! No new notifications.",
-      "loading": "Loading notifications…"
+      "loading": "Loading notifications…",
+      "loadError": "Couldn’t load your notifications. Please try again."
     },
     "item": {
       "viewProject": "View Project →",

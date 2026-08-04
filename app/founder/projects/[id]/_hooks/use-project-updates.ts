@@ -23,11 +23,13 @@ export function useProjectUpdates(projectId: string) {
   const [campaignId, setCampaignId] = useState<string | null>(null);
   const [updates, setUpdates] = useState<CampaignUpdate[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [posting, setPosting] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
+    setError(false);
     (async () => {
       const supabase = createClient();
       const { data: campaign } = await supabase
@@ -45,7 +47,9 @@ export function useProjectUpdates(projectId: string) {
         const list = await listCampaignUpdates(campaign.id);
         if (!cancelled) setUpdates(list);
       } catch {
-        // leave the timeline empty on read failure
+        // A real read failure is distinguished from "no updates yet" via the
+        // error flag below, rather than left indistinguishable as an empty list.
+        if (!cancelled) setError(true);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -74,5 +78,5 @@ export function useProjectUpdates(projectId: string) {
     [campaignId, t],
   );
 
-  return { updates, loading, posting, postUpdate };
+  return { updates, loading, error, posting, postUpdate };
 }

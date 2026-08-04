@@ -9,7 +9,7 @@
  * route token is the campaign slug (not a mock id).
  */
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { Project } from "../../_types/project.types";
 
@@ -84,9 +84,12 @@ const bySort = <T extends { sort_order: number | null }>(a: T, b: T) =>
 export function useFounderProject(slug: string): {
   project: Project | null;
   loading: boolean;
+  refetch: () => void;
 } {
   const [project, setProject] = useState<Project | null>(null);
   const [loading, setLoading] = useState(true);
+  const [version, setVersion] = useState(0);
+  const refetch = useCallback(() => setVersion((v) => v + 1), []);
 
   useEffect(() => {
     const supabase = createClient();
@@ -126,6 +129,28 @@ export function useFounderProject(slug: string): {
         reserved_interest_amount: number | null;
         reservers_count: number | null;
       } | null;
+
+      // The most recent moderation decision, only meaningful (and only
+      // fetched) for the pre-live states it applies to — an active/
+      // successful/ended campaign has nothing to explain here.
+      let moderationFeedback: Project["moderationFeedback"];
+      if (c.status === "draft" || c.status === "cancelled") {
+        const { data: feedbackRow } = await supabase
+          .from("notifications")
+          .select("message, created_at")
+          .eq("project_id", c.id)
+          .eq("type", "campaign_status")
+          .order("created_at", { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        const f = feedbackRow as {
+          message: string;
+          created_at: string;
+        } | null;
+        if (f) {
+          moderationFeedback = { message: f.message, createdAt: f.created_at };
+        }
+      }
 
       const tiers = [...(c.reward_tiers ?? [])].sort(bySort);
       const rewardTiers = tiers.map((t) => ({
@@ -185,6 +210,8 @@ export function useFounderProject(slug: string): {
           : undefined,
         rewardsAvailable: rewardTiers.length,
         rewardTiersClaimed: tiers.filter((t) => t.slots_taken > 0).length,
+        storedStatus: c.status,
+        moderationFeedback,
       };
 
       if (active) {
@@ -195,7 +222,7 @@ export function useFounderProject(slug: string): {
     return () => {
       active = false;
     };
-  }, [slug]);
+  }, [slug, version]);
 
-  return { project, loading };
+  return { project, loading, refetch };
 }

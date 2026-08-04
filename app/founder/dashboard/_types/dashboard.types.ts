@@ -34,9 +34,16 @@ export interface RecentActivity {
   projectName: string;
 }
 
+/** A draft campaign (sent back by an admin) the founder should act on next. */
+export interface NeedsAttentionCampaign {
+  slug: string;
+  name: string;
+}
+
 export interface FounderDashboardData {
   summary: DashboardSummary;
   analytics: DashboardAnalytics;
   fundingProgress: FundingProgressDataPoint[];
   recentActivity: RecentActivity[];
+  needsAttention: NeedsAttentionCampaign[];
 }

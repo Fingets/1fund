@@ -16,6 +16,18 @@
       "reward": "mukofot"
     }
   },
+  "moderation": {
+    "inReview": "Kampaniyangiz yuborilgan va admin koʻrib chiqishini kutmoqda. Tasdiqlangach, sizga bildirishnoma yuboriladi.",
+    "needsChangesTitle": "Oʻzgartirish talab qilinadi",
+    "needsChangesFallback": "Admin ushbu kampaniyani oʻzgartirish uchun qaytardi.",
+    "takenDownTitle": "Kampaniya olib tashlandi",
+    "takenDownFallback": "Admin ushbu kampaniyani olib tashladi.",
+    "decidedOn": "{date} sanasida qaror qabul qilindi",
+    "resubmitButton": "Qayta koʻrib chiqishga yuborish",
+    "resubmitting": "Yuborilmoqda…",
+    "resubmitSuccess": "Kampaniya qayta yuborildi",
+    "resubmitFailed": "Kampaniyangizni qayta yuborib boʻlmadi. Qaytadan urinib koʻring."
+  },
   "stats": {
     "fundingGoal": "Maqsadli summa",
     "totalSupporters": "Jami homiylar",
@@ -73,6 +85,7 @@
   "updates": {
     "title": "Kampaniya yangiliklari",
     "loading": "Yangiliklar yuklanmoqda…",
+    "loadError": "Yangiliklaringizni yuklab boʻlmadi. Qaytadan urinib koʻring.",
     "empty": "Hozircha yangiliklar e’lon qilinmagan. Homiylar oyiga kamida bitta yangilik kutadi — ishlar jarayonini ulashish uchun “Yangilik joylash” tugmasidan foydalaning.",
     "toastPosted": "Yangilik homiylaringizga e’lon qilindi",
     "toastPostFailed": "Yangilikni joylab boʻlmadi. Qaytadan urinib koʻring."

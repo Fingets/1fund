@@ -38,6 +38,15 @@ export interface Project {
    * states the review gate introduced (submitted/draft/cancelled).
    */
   storedStatus?: string;
+  /**
+   * The most recent admin moderation decision affecting this campaign
+   * (campaign_status notification), surfaced to the owner when the campaign
+   * is draft (sent back for changes) or cancelled (taken down). There is no
+   * separate stored reason column — this is the same message the owner
+   * already receives in their notification feed, read directly so the
+   * campaign page itself explains what happened.
+   */
+  moderationFeedback?: { message: string; createdAt: string };
 }
 
 export interface TeamMember {

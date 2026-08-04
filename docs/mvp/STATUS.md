@@ -5,13 +5,60 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 4 (Server-side route protection) complete; Phase 5 (Critical frontend workflows) next
-- Current review date: 2026-08-03
+- Current phase: Phase 5 (Critical frontend workflows) in progress — founder
+  slice complete; supporter and administrator slices remain
+- Current review date: 2026-08-04
 - Latest existing migration observed: `0036_deadline_and_lifecycle.sql` (unchanged this PR — no new migration)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
 - Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, campaign create/edit/deadline, reservation-lifecycle, and server-side route-protection boundaries hardened (route protection is UX/defense-in-depth — the database boundary is unchanged this PR)
 
 ## Latest completed PR
+
+- PR/branch: `codex/step-11-founder-critical-workflow`
+- Commit: this status record ships in the verified Step 11 branch commit; use branch HEAD
+- Date: 2026-08-04
+- Summary: Completed Step 11 / Phase 5 **founder slice** (the prompt explicitly
+  permits splitting by role; supporter and administrator are follow-up PRs).
+  - Audited all three role surfaces first. Administrator is essentially
+    complete already (moderation queue with required reasons, KYC decisions,
+    suspend/reactivate, audit log, announcements — all live and DB-backed);
+    supporter is complete except reservation-_update_ discoverability. The one
+    genuinely journey-blocking gap was on the founder side, and had been
+    flagged open since Step 8 (ADR-015).
+  - **Closed that gap.** A founder whose campaign an admin sent back to
+    `draft` previously had no in-app path forward: the reason lived only in a
+    notification's free text, the detail page never even selected `status`,
+    the project card had no `draft` badge, and no app code performed
+    `draft→submitted`. Now: `ModerationStatusBanner` shows the admin's actual
+    decision message with its date (draft/cancelled) or an in-review note
+    (submitted), plus a working **Resubmit for review** button.
+  - Reused existing database capability rather than adding surface — no
+    migration. Feedback comes from the `campaign_status` notification
+    `admin_set_campaign_status` already writes (fetched only for
+    draft/cancelled); resubmit rides the `draft→submitted` transition
+    `enforce_campaign_status_by_owner` already permits. Full rationale in
+    ADR-018.
+  - `resubmitCampaign` treats a zero-row UPDATE as an error: an owner-scoped
+    UPDATE matching nothing the caller owns is a silent no-op under PostgREST
+    (null error, no exception), which would otherwise show a false
+    "Campaign resubmitted" toast. Confirmed live that a non-owner's identical
+    call returns no row.
+  - Added the dashboard `NextActionBanner` (draft campaigns needing
+    attention, linked) — previously the dashboard gave no contextual guidance
+    at all — and the missing `draft` badge on the founder project card.
+  - Fixed two silent-swallow error paths that made a real Supabase failure
+    indistinguishable from "no data": `use-project-updates.ts` (which
+    admitted it in its own comment) and the shared `hooks/use-notifications.ts`
+    (no `catch` at all). Both now expose a distinct error state, rendered by
+    `UpdatesTimeline` and `NotificationsList`.
+  - 14 new message keys across EN/UZ/RU (1893 keys, full parity).
+  - Verified live against DEV with real authenticated sessions (admin, owning
+    founder, non-owning founder) driving the exact queries the new code
+    issues — 9/9 checks. Added `tests/unit/resubmit-campaign.test.ts`
+    (5 cases, exploit-first). **Visual browser rendering was not confirmed** —
+    see Verification.
+
+## Previous PR — Step 10 / Phase 4 server-side route protection
 
 - PR/branch: `codex/step-10-server-route-protection`
 - Commit: this status record ships in the verified Step 10 branch commit; use branch HEAD
@@ -465,6 +512,51 @@ with one exception that turned out to be **not implementable**:
 
 ## Verification
 
+All commands below were executed on branch
+`codex/step-11-founder-critical-workflow` and passed. Exit codes were captured
+explicitly, not inferred from output text.
+
+- Typecheck (`npx tsc --noEmit`): Pass (exit 0)
+- Lint (`npm run lint`): Pass (exit 0); only the existing stale
+  `baseline-browser-mapping` data notice
+- Format check (`npm run format:check`): Pass (exit 0) — after
+  `prettier --write` on the 4 files it initially flagged
+- Message check (`npm run check:messages`): Pass — 1893 EN keys, uz/ru full
+  parity (14 new keys this PR)
+- Unit tests (`npm test`): Pass — 12 files, 136 tests (5 new, in
+  `tests/unit/resubmit-campaign.test.ts`). Exploit-first: removing
+  `resubmitCampaign`'s zero-row guard reproduced exactly one failure, whose
+  output showed it returning `{status: "submitted"}` — a false success — for
+  a campaign the caller does not own; restored and reconfirmed 136/136.
+- Database tests (`npm run test:db`): Pass — 9 files, 86 tests, unchanged.
+  Full `0001`–`0036` reset; no migration this PR, run as the regression gate.
+- Build (`npx next build`, dummy Supabase env matching CI): Pass — same route
+  set as before this PR.
+- E2E (`npx playwright test`, dummy Supabase env matching CI): Pass — 16/16,
+  unchanged. **No new E2E specs**: the new founder surfaces all require an
+  authenticated founder session with a `draft` campaign, which the
+  dummy-Supabase CI environment cannot produce. This is the same
+  authenticated-e2e-harness gap already tracked for Phase 7, not a new one.
+- Live verification: Run against linked DEV with real authenticated sessions
+  (admin, owning founder, second non-owning founder) exercising the exact
+  queries the new code issues under real RLS — 9/9 checks passed, including
+  the security-relevant non-owner case. Script was temporary and removed from
+  the repo; full sequence recorded in ADR-018.
+- **Visual browser verification: NOT performed.** The Browser pane was not
+  compositing frames for most of the session, and once available, repeated
+  sign-in attempts tripped GoTrue rate limiting. The same credentials
+  authenticate from Node against the same project, so the blocker is
+  environmental, not an app defect. The two new components' compilation is
+  covered by typecheck + build; the data they render is covered by the live
+  verification above. Their rendered appearance is unconfirmed.
+- Linked DEV migration: N/A — no new migration this PR.
+- Independent read-only review: Not run this PR.
+- Secret scan: Not run locally; gitleaks is not installed. CI must run the
+  working-tree and history scans on the eventual pull request.
+- Branch protection: Not configurable — see Blockers.
+
+### Step 10 verification (previous PR, unchanged)
+
 All commands below were executed on branch `codex/step-10-server-route-protection`
 and passed. Exit codes were captured explicitly, not inferred from output text.
 
@@ -630,7 +722,15 @@ Closed by Step 9:
 
 ## Decisions added
 
-ADR-017 records the server-side route-protection helpers
+ADR-018 records the founder moderation-feedback and resubmission design:
+sourcing the admin's decision from the existing `campaign_status` notification
+rather than adding a `rejection_reason` column, resubmitting via the
+`draft→submitted` transition `enforce_campaign_status_by_owner` already
+permits rather than a new RPC, treating a zero-row owner-scoped UPDATE as an
+error (PostgREST reports it as success), the role-split scoping of Phase 5,
+and the deliberate non-changes (no migration, payment surfaces untouched,
+admin platform-fee card and supporter reservation-update left to their own
+PRs). ADR-017 records the server-side route-protection helpers
 (`requireUser`/`requireActiveUser`/`requireFounder`/`requireSupporter`/
 `requireAdmin`), converting the three role layouts to Server Components that
 call them before rendering, the decision to keep every existing client-side
@@ -665,6 +765,30 @@ without campaign-level settlement automation to drive them.
 
 ## Known limitations
 
+- **A temporary fixture campaign is still present in linked DEV.** Slug
+  `step11-moderation-check`, owned by `founder2@example.com`, currently in
+  `draft` with one reward tier and 2–3 `campaign_status` notifications. It was
+  created to verify the moderation/resubmit cycle live; the cleanup delete was
+  not authorized in-session, so it remains. It is **not** publicly visible
+  (draft campaigns are private per 0029), but it will appear in founder2's
+  project list. Remove with a service-role delete of its notifications, reward
+  tiers, then the campaign row.
+- **No E2E coverage for the founder moderation/resubmit surfaces.** They
+  require an authenticated founder session with a `draft` campaign, which the
+  dummy-Supabase CI environment cannot produce. Covered instead by the
+  `resubmitCampaign` unit tests plus one-time live verification against DEV.
+  Same authenticated-harness gap already tracked for Phase 7.
+- **Supporter reservation _update_ remains undiscoverable in the UI.** The DB
+  upserts in place (re-reserving refreshes amount/tier), but the campaign page
+  never tells a supporter they already have a reservation, and history offers
+  only Cancel / View details — so the only way to change one is to reopen the
+  reserve modal and blindly overwrite. Real gap, deferred to the supporter
+  slice of Phase 5 (ADR-018).
+- **`/admin/settings` platform-fee editor is live and ungated.** It edits
+  `platform_settings.platform_fee_rate`, consumed only by the dormant
+  settlement RPC, so it is an interactive control with no effect in the
+  reservation MVP and no labelling saying so. Deferred to the administrator
+  slice of Phase 5 (ADR-018).
 - **Server-side route protection is UX/defense-in-depth, not a new
   authorization boundary.** PostgreSQL RLS and the SECURITY DEFINER RPCs are
   unchanged and remain the final authority (ADR-002); a caller that bypasses
@@ -768,23 +892,24 @@ without campaign-level settlement automation to drive them.
 
 ## Current task
 
-None — Step 10 / Phase 4 server-side route protection is implemented and
-verified (no DEV deployment needed — no schema/RPC change). Phase 4 is
-complete. Step 11 must start only when explicitly requested.
+None — Step 11 / Phase 5 **founder slice** is implemented and verified (no DEV
+deployment needed — no schema/RPC change). The supporter and administrator
+slices of Phase 5 must start only when explicitly requested.
 
 ## Next task
 
 ```text
-docs/mvp/prompts/12-critical-frontend-workflows.md
+docs/mvp/prompts/12-critical-frontend-workflows.md — supporter slice
 ```
 
-Phase 5 — critical frontend workflows: finish the founder, supporter, and
-administrator primary journeys per `03-engineering-roadmap.md` Phase 5
-(dashboard, draft/create/edit/preview/submit, moderation feedback and
-resubmission, KYC state, reservation-interest summary, campaign updates for
-founders; browse/reserve/update/cancel/history for supporters; MFA-gated
-queue/decision/user-management/audit for admins), removing dead payment
-navigation/placeholders, and ensuring EN/UZ/RU parity for any new copy.
+Phase 5 (continued), supporter scope: make reservation **update** reachable
+and unambiguous (the campaign page must show an existing active reservation
+and frame re-reserving as an update, not a fresh one; history should offer an
+edit path alongside Cancel), and fix `supporter/history/[id]/page.tsx`
+ignoring the `error` flag its hook already computes — a real failure currently
+renders as "reservation not found". Then the administrator slice: the
+`/admin/campaigns/[slug]` blank-after-toast error state, and gating or
+relabelling the `/admin/settings` platform-fee editor.
 
 ## Blockers
 

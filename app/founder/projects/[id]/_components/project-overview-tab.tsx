@@ -14,12 +14,14 @@ interface ProjectOverviewTabProps {
   project: Project;
   updates: CampaignUpdate[];
   updatesLoading: boolean;
+  updatesError?: boolean;
 }
 
 export function ProjectOverviewTab({
   project,
   updates,
   updatesLoading,
+  updatesError,
 }: ProjectOverviewTabProps) {
   const t = useTranslations("founderProjectDetail.overview");
   return (
@@ -77,7 +79,11 @@ export function ProjectOverviewTab({
       </motion.div>
 
       {/* Campaign Updates Timeline */}
-      <UpdatesTimeline updates={updates} loading={updatesLoading} />
+      <UpdatesTimeline
+        updates={updates}
+        loading={updatesLoading}
+        error={updatesError}
+      />
     </div>
   );
 }

@@ -181,3 +181,46 @@ export async function updateCampaign(
   }
   return { slug: row.slug, updatedAt: row.updated_at };
 }
+
+/**
+ * Resubmit a draft campaign (Phase 5 — closes the previously-open gap where a
+ * founder sent back to draft had no in-app way forward).
+ *
+ * `draft→submitted` (review gate on) and `draft→active` (gate off) are
+ * already legal direct-client transitions — `enforce_campaign_status_by_owner`
+ * (migration 0017/0031) permits exactly these two, and no other status
+ * change, for the owning founder. This reads the same `review_gate_enabled()`
+ * RPC the create wizard already uses to resolve which of the two applies, then
+ * performs the ordinary owner-scoped UPDATE; no new RPC or migration is
+ * needed for a transition the database already allows.
+ *
+ * Takes the campaign's slug (the token the detail page already has) rather
+ * than its internal id, and requires the update to actually return the
+ * updated row: `campaigns_write` RLS scopes the UPDATE to the owner, so an
+ * update whose WHERE clause doesn't match a row you own is a silent no-op —
+ * not an error — under the ordinary Postgres/PostgREST contract. Selecting
+ * the row back and checking it exists turns that silent-no-op case into an
+ * explicit thrown error instead of a false "success" toast.
+ */
+export async function resubmitCampaign(
+  slug: string,
+): Promise<{ status: "submitted" | "active" }> {
+  const supabase = createClient();
+
+  const { data: gateOn, error: gateError } = await supabase.rpc(
+    "review_gate_enabled",
+  );
+  if (gateError) throw gateError;
+
+  const status: "submitted" | "active" = gateOn ? "submitted" : "active";
+  const { data, error } = await supabase
+    .from("campaigns")
+    .update({ status })
+    .eq("slug", slug)
+    .select("id")
+    .maybeSingle();
+  if (error) throw error;
+  if (!data) throw new Error("Campaign not found or not owned by you");
+
+  return { status };
+}

@@ -14,6 +14,7 @@
   },
   "card": {
     "inReview": "In review",
+    "needsChanges": "Needs changes",
     "takenDown": "Taken down",
     "fundingProgress": "Reservation Progress",
     "raised": "{amount} reserved",
