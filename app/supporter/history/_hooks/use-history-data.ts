@@ -44,8 +44,8 @@ export function useHistoryData(): {
   useEffect(() => {
     const supabase = createClient();
     let active = true;
-    setError(false);
     (async () => {
+      if (active) setError(false);
       const {
         data: { user },
       } = await supabase.auth.getUser();
