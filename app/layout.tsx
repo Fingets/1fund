@@ -10,6 +10,7 @@ import {
   SITE_DESCRIPTION,
   OG_IMAGE,
 } from "@/constants/site";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -74,6 +75,7 @@ export default function RootLayout({
           <Toaster richColors position="top-right" />
           <AnalyticsConsent />
         </LocaleProvider>
+        <SpeedInsights />
       </body>
     </html>
   );
