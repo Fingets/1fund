@@ -28,7 +28,7 @@ export async function getPublicCampaign(slug: string) {
   if (!hasSupabaseEnv()) return null;
   const supabase = createPublicClient();
 
-  const { data: campaign } = await supabase
+  const { data: campaign, error } = await supabase
     .from("campaigns")
     .select(CAMPAIGN_SELECT)
     .eq("slug", slug)
@@ -37,12 +37,17 @@ export async function getPublicCampaign(slug: string) {
     // preview route uses the supporter resolver, not this one.
     .in("status", ["active", "successful", "ended"])
     .maybeSingle();
+  // THE 2026-08-08 incident line: this exact query once discarded a 42501
+  // via `const { data } = …`, so every campaign page soft-404ed while the
+  // database was merely denying the read. A failed read must throw — "not
+  // found" is reserved for a query that succeeded and matched nothing.
+  if (error) throw error;
   if (!campaign) return null;
 
   // No-payment launch: numbers come from campaign_interest_stats
   // (reservations) — fundsRaised/backersCount/progress carry reserved
   // interest, not money.
-  const [{ data: stats }, publicProfiles] = await Promise.all([
+  const [statsRes, publicProfiles] = await Promise.all([
     supabase
       .from("campaign_interest_stats")
       .select("reserved_interest_amount, reservers_count")
@@ -50,6 +55,10 @@ export async function getPublicCampaign(slug: string) {
       .maybeSingle(),
     getPublicProfilesById(supabase, [campaign.owner_id]),
   ]);
+  // Same rule for the aggregate: a failed stats read must not render as
+  // "0 soʻm reserved" — that is a misleading number, not missing data.
+  if (statsRes.error) throw statsRes.error;
+  const stats = statsRes.data;
   const founder = publicProfiles.get(campaign.owner_id);
 
   const tiers = [...(campaign.reward_tiers ?? [])].sort(

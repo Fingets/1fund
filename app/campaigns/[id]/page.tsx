@@ -33,6 +33,15 @@ export async function generateMetadata({
   const url = `${SITE_URL}/campaigns/${campaign.slug}`;
   const ogTitle = `${campaign.name} · ${SITE_NAME}`;
 
+  // The campaign's own imagery makes the share card (Telegram is the primary
+  // share channel here); the generic site image is only the fallback.
+  // Gallery images are absolute Supabase Storage URLs; OG_IMAGE is a local
+  // asset resolved against metadataBase.
+  const gallery = Array.isArray(campaign.image_urls)
+    ? (campaign.image_urls as string[]).filter((u) => typeof u === "string")
+    : [];
+  const ogImage = gallery[0] ?? campaign.thumbnail_url ?? OG_IMAGE;
+
   return {
     title: campaign.name,
     description,
@@ -43,13 +52,13 @@ export async function generateMetadata({
       url,
       title: ogTitle,
       description,
-      images: [{ url: OG_IMAGE }],
+      images: [{ url: ogImage, alt: campaign.name }],
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description,
-      images: [OG_IMAGE],
+      images: [ogImage],
     },
   };
 }
