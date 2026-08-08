@@ -88,6 +88,15 @@
   },
   "detail": {
     "back": "Back to campaigns",
+    "loadError": {
+      "title": "Couldn’t load this campaign",
+      "description": "Something went wrong while loading. This may be temporary.",
+      "retry": "Try again"
+    },
+    "notFoundState": {
+      "title": "Campaign not found",
+      "description": "No campaign matches this address. It may have been removed."
+    },
     "goal": "Goal",
     "raised": "Reserved",
     "backers": "Interested supporters",

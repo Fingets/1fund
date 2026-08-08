@@ -88,6 +88,15 @@
   },
   "detail": {
     "back": "Kampaniyalarga qaytish",
+    "loadError": {
+      "title": "Kampaniyani yuklab boʻlmadi",
+      "description": "Yuklashda xatolik yuz berdi. Bu vaqtinchalik boʻlishi mumkin.",
+      "retry": "Qaytadan urinish"
+    },
+    "notFoundState": {
+      "title": "Kampaniya topilmadi",
+      "description": "Bu manzilga mos kampaniya yoʻq. U oʻchirilgan boʻlishi mumkin."
+    },
     "goal": "Maqsad",
     "raised": "Bron qilingan",
     "backers": "Qiziqish bildirgan homiylar",

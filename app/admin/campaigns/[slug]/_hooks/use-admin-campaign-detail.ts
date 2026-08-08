@@ -34,6 +34,10 @@ export function useAdminCampaignDetail(slug: string) {
   tRef.current = t;
   const [data, setData] = useState<AdminCampaignDetail | null>(null);
   const [loading, setLoading] = useState(true);
+  // Distinct terminal states: a failed load must not render like a campaign
+  // that genuinely does not exist (the blank-after-toast defect, ADR-018 kin).
+  const [error, setError] = useState(false);
+  const [notFound, setNotFound] = useState(false);
   const [fetchIndex, setFetchIndex] = useState(0);
   const dataRef = useRef(data);
   dataRef.current = data;
@@ -45,6 +49,8 @@ export function useAdminCampaignDetail(slug: string) {
     const supabase = createClient();
     let active = true;
     setLoading(true);
+    setError(false);
+    setNotFound(false);
     (async () => {
       try {
         const { data: campaign, error } = await supabase
@@ -61,7 +67,15 @@ export function useAdminCampaignDetail(slug: string) {
           .eq("slug", slug)
           .maybeSingle();
         if (error) throw error;
-        if (!campaign) throw new Error("Campaign not found");
+        if (!campaign) {
+          // The query succeeded and matched nothing — a real "not found",
+          // not an outage. No toast; the page renders it in place.
+          if (active) {
+            setData(null);
+            setNotFound(true);
+          }
+          return;
+        }
 
         const [statsRes, kycRes, telegramRes] = await Promise.all([
           supabase
@@ -161,6 +175,7 @@ export function useAdminCampaignDetail(slug: string) {
       } catch {
         if (!active) return;
         setData(null);
+        setError(true);
         toast.error(tRef.current("toasts.loadFailed"));
       } finally {
         if (active) setLoading(false);
@@ -213,6 +228,8 @@ export function useAdminCampaignDetail(slug: string) {
   return {
     data,
     loading,
+    error,
+    notFound,
     refresh,
     applyStatus,
     applyTelegramLink,
