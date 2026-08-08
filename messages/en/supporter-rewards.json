@@ -68,6 +68,7 @@
       "actions": "Actions"
     },
     "viewDetails": "View Details",
+    "updateAction": "Update",
     "cancel": {
       "action": "Cancel",
       "confirmTitle": "Cancel this reservation?",
@@ -148,6 +149,11 @@
     "notFound": {
       "title": "Reservation Not Found",
       "description": "The reservation you’re looking for doesn’t exist or has been removed.",
+      "backToHistory": "Back to Support History"
+    },
+    "loadError": {
+      "title": "Couldn’t Load This Reservation",
+      "description": "Something went wrong while loading. This may be temporary — please try again in a moment.",
       "backToHistory": "Back to Support History"
     }
   }

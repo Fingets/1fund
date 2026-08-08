@@ -131,6 +131,15 @@ export function useTransactionColumns({
           const transaction = row.original;
           return (
             <div className="flex items-center gap-3">
+              {/* Update rides the campaign page's reserve flow, which now
+                  recognises the existing reservation and edits it in place. */}
+              {transaction.status === "Active" && transaction.projectSlug && (
+                <Link href={`/supporter/projects/${transaction.projectSlug}`}>
+                  <span className="text-sm text-accent hover:underline cursor-pointer">
+                    {t("updateAction")}
+                  </span>
+                </Link>
+              )}
               {/* Cancel is only offered for active reservations — no money
                   moved, so cancelling simply releases the reserved interest. */}
               {transaction.status === "Active" && onCancelRequest && (

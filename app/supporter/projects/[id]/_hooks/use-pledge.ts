@@ -14,14 +14,23 @@ import { toast } from "sonner";
 import posthog from "posthog-js";
 import type { Project, PledgeStatus } from "../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
+import type { MyReservation } from "./use-my-reservation";
 import { parsePledgeAmount } from "../_utils/parse-pledge-amount";
 import { createReservation } from "@/services/reservation-service";
 import { PAYMENTS_ENABLED } from "@/constants/features";
 
 /**
- * Hook to manage pledge state and logic
+ * Hook to manage pledge state and logic.
+ *
+ * When the supporter already holds an active reservation (`myReservation`),
+ * the flow is an UPDATE: the modal opens prefilled with the current
+ * amount/tier and the copy says so. The database side is unchanged — the
+ * create_reservation RPC has always upserted in place (ADR-016).
  */
-export function usePledge(project: Project) {
+export function usePledge(
+  project: Project,
+  myReservation?: MyReservation | null,
+) {
   const router = useRouter();
   const t = useTranslations("supporterProjectDetail.pledgeModal");
   // Captured once on mount so render stays pure (react-hooks/purity)
@@ -54,12 +63,23 @@ export function usePledge(project: Project) {
     };
   }, []);
 
-  /** Generic "Support this campaign" — no tier; server auto-matches by amount. */
+  /**
+   * Generic "Support this campaign" — no tier; server auto-matches by amount.
+   * With an existing reservation this becomes "update": prefill the current
+   * amount and reselect the reserved tier (if it still exists).
+   */
   const handlePledge = () => {
     if (campaignEnded) return;
     abortedRef.current = false;
-    setSelectedTier(null);
-    setPledgeAmount("");
+    if (myReservation) {
+      const reservedTier =
+        project.rewardTiers?.find((t) => t.id === myReservation.tierId) ?? null;
+      setSelectedTier(reservedTier);
+      setPledgeAmount(String(myReservation.amount));
+    } else {
+      setSelectedTier(null);
+      setPledgeAmount("");
+    }
     setShowPledgeModal(true);
     setPledgeStatus(null);
   };
@@ -125,6 +145,7 @@ export function usePledge(project: Project) {
           campaign: project.id,
           amount: parsedAmount,
           tier: selectedTier?.name ?? null,
+          is_update: Boolean(myReservation),
         });
       }
       // The confirmation page reads the reservation row itself (by ref, RLS
@@ -161,5 +182,7 @@ export function usePledge(project: Project) {
     handleConfirmPledge,
     handleBackToAmountInput,
     isPledgeDisabled,
+    /** True when confirming will update an existing reservation, not create one */
+    isUpdate: Boolean(myReservation),
   };
 }

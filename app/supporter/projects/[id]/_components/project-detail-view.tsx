@@ -25,8 +25,10 @@ import { UpdatesSection } from "./updates-section";
 import { RisksSection } from "./risks-section";
 import { PledgeModal } from "./pledge-modal";
 import { TelegramChannelSection } from "./telegram-channel-section";
+import { ExistingReservationCard } from "./existing-reservation-card";
 import { usePledge } from "../_hooks/use-pledge";
 import { useCampaignTelegram } from "../_hooks/use-campaign-telegram";
+import { useMyReservation } from "../_hooks/use-my-reservation";
 import type { SupporterCampaignContent } from "../_hooks/use-supporter-campaign";
 import type { Project } from "../../_types/project.types";
 
@@ -37,6 +39,12 @@ export function ProjectDetailView({
   project: Project;
   content: SupporterCampaignContent;
 }) {
+  // The viewer's own active reservation here (null for a first-time visitor).
+  // Re-reserving has always been an in-place update (ADR-016); this makes it
+  // visible and lets the flow say "update" instead of silently overwriting.
+  const { reservation: myReservation, refresh: refreshMyReservation } =
+    useMyReservation(project.campaignId);
+
   // Pledge state and logic (the modal + handlers power the in-app supporter view)
   const {
     pledgeAmount,
@@ -50,7 +58,8 @@ export function ProjectDetailView({
     handleModalOpenChange,
     handleConfirmPledge,
     handleBackToAmountInput,
-  } = usePledge(project);
+    isUpdate,
+  } = usePledge(project, myReservation);
 
   // Returns a link only when the viewer already has an active reservation
   // (enforced by RLS, not here).
@@ -72,7 +81,17 @@ export function ProjectDetailView({
           tags={content.tags}
           campaignEnded={campaignEnded}
           onSupportClick={handlePledge}
+          hasReservation={Boolean(myReservation)}
         />
+
+        {myReservation && !campaignEnded && (
+          <ExistingReservationCard
+            reservation={myReservation}
+            campaignName={project.name}
+            onUpdate={handlePledge}
+            onCancelled={refreshMyReservation}
+          />
+        )}
 
         <TelegramChannelSection inviteLink={telegramLink} />
 
@@ -112,6 +131,8 @@ export function ProjectDetailView({
         minimumPledge={minimumPledge}
         onConfirmPledge={handleConfirmPledge}
         onBackToAmountInput={handleBackToAmountInput}
+        isUpdate={isUpdate}
+        currentAmount={myReservation?.amount}
       />
     </>
   );

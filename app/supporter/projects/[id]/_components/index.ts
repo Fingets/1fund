@@ -16,4 +16,5 @@ export { ProjectTeamSection } from "./project-team-section";
 export { UpdatesSection } from "./updates-section";
 export { RisksSection } from "./risks-section";
 export { TelegramChannelSection } from "./telegram-channel-section";
+export { ExistingReservationCard } from "./existing-reservation-card";
 export { ProjectDetailView } from "./project-detail-view";

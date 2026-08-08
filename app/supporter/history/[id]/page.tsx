@@ -20,6 +20,7 @@ import {
   PaymentSection,
   RewardsSection,
   PledgeNotFound,
+  PledgeLoadError,
 } from "./_components";
 import { useTransactionDetails } from "./_hooks/use-transaction-details";
 
@@ -27,9 +28,12 @@ export default function PledgeDetailPage() {
   const params = useParams();
   const transactionId = params?.id as string;
 
-  const { transaction, loading } = useTransactionDetails(transactionId);
+  const { transaction, loading, error } = useTransactionDetails(transactionId);
 
   if (loading) return <LoadingState />;
+  // A failed lookup is not "not found" — render the error distinctly so an
+  // outage or RLS regression can't masquerade as a missing record.
+  if (error) return <PledgeLoadError />;
   if (!transaction) return <PledgeNotFound />;
 
   return (

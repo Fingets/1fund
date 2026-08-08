@@ -16,6 +16,8 @@ interface ProjectHeaderProps {
   tags: string[];
   campaignEnded: boolean;
   onSupportClick: () => void;
+  /** Viewer already holds an active reservation — the CTA reads "update" */
+  hasReservation?: boolean;
 }
 
 export function ProjectHeader({
@@ -23,6 +25,7 @@ export function ProjectHeader({
   tags,
   campaignEnded,
   onSupportClick,
+  hasReservation = false,
 }: ProjectHeaderProps) {
   const t = useTranslations("supporterProjectDetail.header");
 
@@ -49,7 +52,7 @@ export function ProjectHeader({
                 onClick={onSupportClick}
                 className="border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg whitespace-nowrap"
               >
-                {t("supportCampaign")}
+                {hasReservation ? t("updateReservation") : t("supportCampaign")}
               </button>
             )}
           </div>

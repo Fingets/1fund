@@ -9,3 +9,4 @@ export { DocumentsSection } from "./documents-section";
 export { ContractSection } from "./contract-section";
 export { RewardsSection } from "./rewards-section";
 export { PledgeNotFound } from "./pledge-not-found";
+export { PledgeLoadError } from "./pledge-load-error";

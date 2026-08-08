@@ -24,6 +24,11 @@ interface PledgeModalProps {
   minimumPledge: number;
   onConfirmPledge: () => void;
   onBackToAmountInput: () => void;
+  /** True when the supporter already holds an active reservation here — the
+      flow updates it in place (ADR-016) and the copy must say so. */
+  isUpdate?: boolean;
+  /** The existing reservation's amount, for the update note */
+  currentAmount?: number;
 }
 
 export function PledgeModal({
@@ -36,6 +41,8 @@ export function PledgeModal({
   minimumPledge,
   onConfirmPledge,
   onBackToAmountInput,
+  isUpdate = false,
+  currentAmount,
 }: PledgeModalProps) {
   const t = useTranslations("supporterProjectDetail.pledgeModal");
 
@@ -46,7 +53,7 @@ export function PledgeModal({
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title={t("title")}
+      title={isUpdate ? t("updateTitle") : t("title")}
       subtitle={project.name}
       size="lg"
     >
@@ -81,6 +88,12 @@ export function PledgeModal({
                   {t("belowMinimum", {
                     amount: formatCurrency(minimumPledge),
                   })}
+                </p>
+              )}
+
+              {isUpdate && currentAmount !== undefined && (
+                <p className="rounded-lg border border-[var(--accent)]/40 bg-[var(--accent)]/5 px-3 py-2 text-sm text-muted">
+                  {t("updatingNote", { amount: formatCurrency(currentAmount) })}
                 </p>
               )}
 
@@ -132,7 +145,7 @@ export function PledgeModal({
                 onClick={onConfirmPledge}
                 className="flex-1 border border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)] px-6 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-lg"
               >
-                {t("review.confirm")}
+                {isUpdate ? t("review.confirmUpdate") : t("review.confirm")}
               </button>
               <button
                 onClick={onBackToAmountInput}

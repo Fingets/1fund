@@ -5,7 +5,21 @@
   },
   "header": {
     "campaignEnded": "Campaign Ended",
-    "supportCampaign": "Support This Campaign"
+    "supportCampaign": "Support This Campaign",
+    "updateReservation": "Update Your Reservation"
+  },
+  "existingReservation": {
+    "title": "You’ve reserved {amount}",
+    "tierLine": "Reward: {tier}",
+    "customLine": "Custom amount",
+    "update": "Update reservation",
+    "cancel": "Cancel reservation",
+    "confirmTitle": "Cancel this reservation?",
+    "confirmBody": "You are cancelling reservation {ref} for “{campaign}”. No payment was taken — cancelling simply releases your reserved interest.",
+    "confirmCta": "Yes, cancel",
+    "keep": "Keep reservation",
+    "cancelSuccess": "Reservation cancelled",
+    "cancelError": "We couldn’t cancel your reservation. Please try again."
   },
   "stats": {
     "fundingGoal": "Funding Goal",
@@ -56,6 +70,8 @@
   },
   "pledgeModal": {
     "title": "Reserve Your Support",
+    "updateTitle": "Update Your Reservation",
+    "updatingNote": "You already reserved {amount}. Saving will update your existing reservation — it won’t create a second one.",
     "amountLabel": "Amount to Reserve (UZS)",
     "amountPlaceholder": "Enter amount",
     "minimumPledge": "Minimum amount:",
@@ -68,6 +84,7 @@
       "project": "Project",
       "noPaymentNote": "No payment is taken now. You are reserving your interest — if the project moves to funding, we’ll contact you before anything is charged.",
       "confirm": "Reserve Interest",
+      "confirmUpdate": "Update Reservation",
       "back": "Back"
     },
     "processing": {

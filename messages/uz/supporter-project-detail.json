@@ -5,7 +5,21 @@
   },
   "header": {
     "campaignEnded": "Kampaniya yakunlandi",
-    "supportCampaign": "Kampaniyani qoʻllab-quvvatlash"
+    "supportCampaign": "Kampaniyani qoʻllab-quvvatlash",
+    "updateReservation": "Broningizni yangilash"
+  },
+  "existingReservation": {
+    "title": "Siz {amount} bron qilgansiz",
+    "tierLine": "Mukofot: {tier}",
+    "customLine": "Erkin summa",
+    "update": "Bronni yangilash",
+    "cancel": "Bronni bekor qilish",
+    "confirmTitle": "Bu bronni bekor qilasizmi?",
+    "confirmBody": "Siz {campaign} loyihasidagi {ref} bronni bekor qilyapsiz. Hech qanday toʻlov olinmagan — bekor qilish band qilingan qiziqishingizni shunchaki olib tashlaydi.",
+    "confirmCta": "Ha, bekor qilish",
+    "keep": "Bronni qoldirish",
+    "cancelSuccess": "Bron bekor qilindi",
+    "cancelError": "Broningizni bekor qilib boʻlmadi. Qaytadan urinib koʻring."
   },
   "stats": {
     "fundingGoal": "Maqsadli summa",
@@ -56,6 +70,8 @@
   },
   "pledgeModal": {
     "title": "Qoʻllab-quvvatlashni bron qilish",
+    "updateTitle": "Broningizni yangilash",
+    "updatingNote": "Siz allaqachon {amount} bron qilgansiz. Saqlash mavjud broningizni yangilaydi — ikkinchi bron yaratilmaydi.",
     "amountLabel": "Bron summasi (soʻm)",
     "amountPlaceholder": "Summani kiriting",
     "minimumPledge": "Eng kam summa:",
@@ -68,6 +84,7 @@
       "project": "Loyiha",
       "noPaymentNote": "Hozir toʻlov olinmaydi. Siz qiziqishingizni bron qilyapsiz — loyiha moliyalashtirish bosqichiga oʻtsa, biror toʻlovdan oldin siz bilan bogʻlanamiz.",
       "confirm": "Qiziqishni bron qilish",
+      "confirmUpdate": "Bronni yangilash",
       "back": "Orqaga"
     },
     "processing": {

@@ -68,6 +68,7 @@
       "actions": "Amallar"
     },
     "viewDetails": "Batafsil",
+    "updateAction": "Yangilash",
     "cancel": {
       "action": "Bekor qilish",
       "confirmTitle": "Bu bronni bekor qilasizmi?",
@@ -148,6 +149,11 @@
     "notFound": {
       "title": "Bron topilmadi",
       "description": "Siz izlayotgan bron mavjud emas yoki oʻchirib yuborilgan.",
+      "backToHistory": "Homiylik tarixiga qaytish"
+    },
+    "loadError": {
+      "title": "Bronni yuklab boʻlmadi",
+      "description": "Yuklashda xatolik yuz berdi. Bu vaqtinchalik boʻlishi mumkin — birozdan soʻng qaytadan urinib koʻring.",
       "backToHistory": "Homiylik tarixiga qaytish"
     }
   }
