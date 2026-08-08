@@ -63,13 +63,32 @@ Order matters: push migrations **before** deploying code that depends on them
 Dashboard settings — not in-repo, must be set per project:
 
 - [ ] **Enable "Confirm email"** (dev auto-confirms; production must not).
-- [ ] **SMTP via Resend** (Auth → SMTP): sender = `RESEND_FROM` domain, so
-      confirmation/reset mail comes from our domain, not Supabase's. This is
-      **required before any multi-user test**, not just for branding: on the
-      built-in email service a handful of signups returns
-      `email rate limit exceeded` (roughly 2–4 messages/hour) and Supabase
-      states it is not for production use. Observed on 2026-08-08 with only a
-      couple of signup attempts.
+- [ ] **SMTP via Resend** (Auth → SMTP). **Required before any multi-user
+      test**, not just for branding: on Supabase's built-in sender a handful of
+      signups returns `email rate limit exceeded` (roughly 2–4 messages/hour)
+      and Supabase states it is not for production use. Observed 2026-08-08
+      after only a couple of signup attempts.
+
+      Verify `1fund.uz` in Resend (add its DKIM/SPF DNS records), then fill
+      Supabase Auth → SMTP:
+
+      ```text
+      Host:     smtp.resend.com
+      Port:     465
+      Username: resend
+      Password: <your Resend API key>     # the API key IS the SMTP password
+      Sender:   no-reply@1fund.uz
+      ```
+
+      > **Two independent email paths — do not confuse them.** Auth mail
+      > (signup confirmation, password recovery) is sent by **GoTrue**, so only
+      > the dashboard SMTP fields above affect the rate limit. The `RESEND_*`
+      > env vars drive `services/email-service.ts`, which uses Resend's HTTP API
+      > for future operational mail and **currently has zero importers** —
+      > setting `RESEND_API_KEY` on Vercel does nothing for signup email. Set
+      > the dashboard SMTP fields to fix signups; set the env vars only when
+      > something actually calls `sendOperationalEmail`.
+
 - [ ] **Minimum password length: 8** (matches the client-side register rule).
 - [ ] **CAPTCHA on auth endpoints** — Cloudflare Turnstile: enable captcha
       protection here with the Turnstile **secret** key AND set
@@ -78,11 +97,15 @@ Dashboard settings — not in-repo, must be set per project:
       enable them together (Supabase-side alone would reject all sign-ins).
 - [ ] **Enable MFA**; enforce it for all admin accounts before granting
       `role='admin'`.
-- [ ] **Site URL** = the canonical origin that serves **without a redirect**.
-      Since 2026-08-08 that is `https://www.1fund.uz` — the apex `1fund.uz`
-      307-redirects to `www`. (If the Vercel domain config is flipped so the
-      apex is canonical, change this to `https://1fund.uz` to match; see the
-      apex/www note in §1.)
+- [ ] **Site URL** = `https://1fund.uz`. The apex is the canonical host by
+      decision (2026-08-08): it matches `constants/site.ts` `SITE_URL`, which
+      feeds `metadataBase`, the sitemap and JSON-LD, and matches the `@1fund.uz`
+      support/legal addresses. **Vercel must be configured so `www` redirects to
+      the apex, not the reverse** — as of that date it was still serving `www`
+      as canonical with the apex 307-redirecting to it, which is backwards from
+      this decision. Either order works for auth in the meantime: a 307
+      preserves path and query, so an apex auth link survives the hop to `www`
+      (verified).
 - [ ] **Redirect URLs** allowlist — add every origin that can legitimately
       start an auth flow, in `/**` wildcard form:
 
