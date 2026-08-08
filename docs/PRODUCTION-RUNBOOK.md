@@ -5,11 +5,11 @@ Operator checklist for running 1fund beyond the dev project. Companion to
 
 ## 1. Environments
 
-| Env            | Database                                                                                             | Frontend            | Notes                                                   |
-| -------------- | ---------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------- |
+| Env            | Database                                                                                              | Frontend            | Notes                                                   |
+| -------------- | ----------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------- |
 | **local/dev**  | Hosted Supabase project `jgyxwxdazihmmlgvjhxh` (eu-central-1, org `xxdgowvlaojebjhmsgkx`, CLI-linked) | `npm run dev`       | Seedable (`npm run seed`); demo accounts, `password123` |
-| **staging**    | Separate Supabase project (hosted is fine)                                                           | Vercel preview      | Mirrors production settings; restore-drill target       |
-| **production** | Hosted Supabase project `oltqccakedllyiqvwilm` (eu-central-1, org `1fund-production`)                | Vercel (production) | Created 2026-08-09 (Phase 1 env split); never seeded    |
+| **staging**    | Separate Supabase project (hosted is fine)                                                            | Vercel preview      | Mirrors production settings; restore-drill target       |
+| **production** | Hosted Supabase project `oltqccakedllyiqvwilm` (eu-central-1, org `1fund-production`)                 | Vercel (production) | Created 2026-08-09 (Phase 1 env split); never seeded    |
 
 The production project lives in its **own** Supabase org (`1fund-production`,
 slug `xummlxkpmatjiafdxedf`) so it can be upgraded to Pro (no auto-pausing,
@@ -69,9 +69,9 @@ Order matters: push migrations **before** deploying code that depends on them
 Dashboard settings — not in-repo, must be set per project:
 
 - [x] **Enable "Confirm email"** (dev auto-confirms; production must not).
-      _Done for prod `oltqccakedllyiqvwilm` — verified `mailer_autoconfirm:
-      false` via `GET /auth/v1/settings`, 2026-08-09 (the new-project default;
-      left untouched)._
+      Done for prod `oltqccakedllyiqvwilm` — verified 2026-08-09 via
+      `GET /auth/v1/settings` (`mailer_autoconfirm` false, the new-project
+      default; left untouched).
 - [ ] **SMTP via Resend** (Auth → SMTP). **Required before any multi-user
       test**, not just for branding: on Supabase's built-in sender a handful of
       signups returns `email rate limit exceeded` (roughly 2–4 messages/hour)

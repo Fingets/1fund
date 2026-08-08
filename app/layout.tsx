@@ -21,7 +21,9 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const SITE_TITLE = "1fund — Uzbekistan's Reward-Based Crowdfunding Platform";
+// UZ-first: matches <html lang="uz"> and what crawlers index (see
+// constants/site.ts note). Campaign pages compose their own titles from data.
+const SITE_TITLE = "1fund — Oʻzbekistonning mukofotli kraudfanding platformasi";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,13 +35,15 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   keywords: [
     "1fund",
+    "kraudfanding",
     "crowdfunding",
+    "Oʻzbekiston",
     "Uzbekistan",
-    "reward crowdfunding",
-    "local projects",
-    "creators",
-    "supporters",
-    "startups",
+    "mukofotli kraudfanding",
+    "mahalliy loyihalar",
+    "startaplar",
+    "краудфандинг",
+    "Узбекистан",
   ],
   openGraph: {
     type: "website",
