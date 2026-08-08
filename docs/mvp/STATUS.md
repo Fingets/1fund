@@ -9,12 +9,59 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   slice complete; supporter and administrator slices remain. One
   product-requested feature (per-campaign Telegram channel) landed outside the
   roadmap sequence as an accepted scope change (ADR-019).
-- Current review date: 2026-08-08
+- Current review date: 2026-08-09
 - Latest existing migration observed: `0037_campaign_telegram_channel.sql` (applied to the linked project 2026-08-08; schema lint clean, generated types confirmed drift-free)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
 - Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, campaign create/edit/deadline, reservation-lifecycle, and server-side route-protection boundaries hardened
+- Environment state: **dev and production are separate Supabase projects as of
+  2026-08-09** (release-plan Phase 1). Older entries below that say "the linked
+  project _is_ production" describe the world before that date.
 
-## Latest completed PR — per-campaign Telegram channel
+## Latest completed work — Phase 1 environment split (2026-08-09, infrastructure, no PR)
+
+Executed from the release plan agreed 2026-08-09 (Phase 1: secure the
+operating foundation). No application code changed; docs only in the repo.
+
+- **New production Supabase project**: `1fund-prod`, ref `oltqccakedllyiqvwilm`,
+  eu-central-1, in a **new dedicated org `1fund-production`**
+  (slug `xummlxkpmatjiafdxedf`) so it can be upgraded to Pro without paying for
+  dev. The old project `jgyxwxdazihmmlgvjhxh` is now **dev-only** and keeps the
+  demo/seed data; the repo stays CLI-linked to dev.
+- **Full migration chain `0001`–`0037` applied** to prod via
+  `db push --db-url` (clean run, idempotent-drop NOTICEs only). **Never
+  seeded** — prod starts with zero users/campaigns by decision (demo data stays
+  in dev; real content arrives in Phase 7).
+- **Boundary verification on prod, 6/6 passed**: anon `campaigns` select
+  returns `200 []`; anon `profiles` select denied `42501`; anon `pledges`
+  insert denied; `platform_settings` rows present (`review_gate_enabled` true,
+  `platform_fee_rate` 0.07); all four storage buckets exist; auth settings
+  reachable with `mailer_autoconfirm: false` (confirm-email ON).
+- **Auth URL config applied to prod via Management API** and verified with
+  `generate_link` per the runbook (allowed apex redirect preserved; disallowed
+  localhost redirect replaced by the Site URL; throwaway verification user
+  deleted afterwards — prod back to zero users). Site URL `https://1fund.uz`;
+  allowlist = apex + www + `1fund-chi.vercel.app` wildcards, **no localhost**.
+- **Dev DB password rotated** (the credential exposed in the July hand-zip)
+  via the Management API; `.env.local` updated; new password verified with
+  `supabase migration list`. **Service-role/JWT rotation on dev is deliberately
+  deferred** until Vercel flips to prod — rotating now would take down the
+  live site, which still runs on dev keys.
+- **Prod credentials** live only in the gitignored `.env.prod-credentials`
+  (URL, anon key, service key, DB password) — freshly minted, never exposed.
+- Runbook updated: §1 environments table (two-project layout), §3 auth
+  checklist items marked done for prod with per-project allowlists, §9
+  rotation status.
+
+**Still open to finish Phase 1 (owner actions):** upgrade org
+`1fund-production` to Pro (kills auto-pausing, enables daily backups); switch
+the three Supabase env vars on Vercel's Production environment to the
+`.env.prod-credentials` values and redeploy (site will show an empty
+marketplace by decision); after that switch, rotate dev's JWT/service key from
+the dashboard; buy GitHub Pro, then required checks get configured on `main`;
+register the real admin account on prod and promote it via service role; run a
+backup-restore rehearsal once Pro is active.
+
+## Previous PR — per-campaign Telegram channel
 
 - PR/branch: `feat/campaign-telegram-channel` (committed and merged to `main`)
 - Commit: `14ab377`
@@ -1137,22 +1184,24 @@ each campaign, create the channel by hand, then call
 session (or paste the link into the approval modal for campaigns approved from
 now on).
 
-**Credential rotation — owner action, outside source control.** Required because
+**Credential rotation — partially closed 2026-08-09.** Required because
 `.env.local` left the trusted channel inside a hand-made ZIP. Git history is
 clean, so no history rewrite is needed.
 
-- `SUPABASE_SERVICE_ROLE_KEY` — **rotate**. Bypasses all RLS; highest severity.
-- `SUPABASE_DB_PASSWORD` — **rotate**. Direct Postgres access.
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — public by design; only rotates via JWT-secret
-  rotation, which invalidates every live session. Not recommended pre-launch.
+- `SUPABASE_DB_PASSWORD` (dev project) — **ROTATED 2026-08-09** via the
+  Management API; `.env.local` updated and verified.
+- `SUPABASE_SERVICE_ROLE_KEY` (dev project) — **still open, deliberately
+  sequenced**: rotate from the dashboard immediately **after** Vercel
+  production switches to the new prod project, because the live site still
+  runs on this key until then. Production itself now uses freshly minted,
+  never-exposed keys (`.env.prod-credentials`).
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (dev) — public by design; rotates with the
+  JWT secret above; sessions invalidated are dev-only after the switch.
 - `.vercel/project.json` `projectId`/`orgId` — identifiers, not credentials. No action.
 - Xazna / Resend / PostHog / Sentry — were **not** present in `.env.local`. Nothing exposed.
 
-After rotating: update `.env.local`, redeploy Vercel (env changes require a
-redeploy), and re-run `node --env-file=.env.local scripts/verify-reservations.mjs`.
-Procedure and blast-radius table: `docs/PRODUCTION-RUNBOOK.md` §9.
-
-This blocker does not prevent Phase 1 work from continuing.
+Procedure and blast-radius table: `docs/PRODUCTION-RUNBOOK.md` §9 (updated with
+the 2026-08-09 status).
 
 **Branch protection unavailable — owner decision, outside source control.**
 `main` cannot require the `ci` / `secret-scan` / `e2e-smoke` checks: the

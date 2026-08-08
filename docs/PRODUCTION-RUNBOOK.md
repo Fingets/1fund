@@ -5,14 +5,20 @@ Operator checklist for running 1fund beyond the dev project. Companion to
 
 ## 1. Environments
 
-| Env            | Database                                                                  | Frontend            | Notes                                                      |
-| -------------- | ------------------------------------------------------------------------- | ------------------- | ---------------------------------------------------------- |
-| **local/dev**  | Hosted Supabase project `jgyxwxdazihmmlgvjhxh` (eu-central-1, CLI-linked) | `npm run dev`       | Seedable (`npm run seed`); demo accounts, `password123`    |
-| **staging**    | Separate Supabase project (hosted is fine)                                | Vercel preview      | Mirrors production settings; restore-drill target          |
-| **production** | **Self-hosted Supabase-compatible stack in Uzbekistan**                   | Vercel (production) | Personal data must be localized in UZ — Lex.uz act 4831939 |
+| Env            | Database                                                                                             | Frontend            | Notes                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------- |
+| **local/dev**  | Hosted Supabase project `jgyxwxdazihmmlgvjhxh` (eu-central-1, org `xxdgowvlaojebjhmsgkx`, CLI-linked) | `npm run dev`       | Seedable (`npm run seed`); demo accounts, `password123` |
+| **staging**    | Separate Supabase project (hosted is fine)                                                           | Vercel preview      | Mirrors production settings; restore-drill target       |
+| **production** | Hosted Supabase project `oltqccakedllyiqvwilm` (eu-central-1, org `1fund-production`)                | Vercel (production) | Created 2026-08-09 (Phase 1 env split); never seeded    |
 
-Next.js stays on Vercel in all environments; only the Supabase backend moves
-in-country for production.
+The production project lives in its **own** Supabase org (`1fund-production`,
+slug `xummlxkpmatjiafdxedf`) so it can be upgraded to Pro (no auto-pausing,
+daily backups) without paying for the dev project. Production credentials live
+in the gitignored `.env.prod-credentials` at the repo root — the repo stays
+CLI-linked to **dev**; every `db push` to production must pass the prod
+`--db-url` explicitly. **Self-hosting in Uzbekistan remains the eventual legal
+target for personal-data localization (Lex.uz act 4831939)** — deferred by
+decision on 2026-08-09, revisit before real personal data accumulates.
 
 **What must differ per environment** (never share values):
 
@@ -62,7 +68,10 @@ Order matters: push migrations **before** deploying code that depends on them
 
 Dashboard settings — not in-repo, must be set per project:
 
-- [ ] **Enable "Confirm email"** (dev auto-confirms; production must not).
+- [x] **Enable "Confirm email"** (dev auto-confirms; production must not).
+      _Done for prod `oltqccakedllyiqvwilm` — verified `mailer_autoconfirm:
+      false` via `GET /auth/v1/settings`, 2026-08-09 (the new-project default;
+      left untouched)._
 - [ ] **SMTP via Resend** (Auth → SMTP). **Required before any multi-user
       test**, not just for branding: on Supabase's built-in sender a handful of
       signups returns `email rate limit exceeded` (roughly 2–4 messages/hour)
@@ -97,7 +106,8 @@ Dashboard settings — not in-repo, must be set per project:
       enable them together (Supabase-side alone would reject all sign-ins).
 - [ ] **Enable MFA**; enforce it for all admin accounts before granting
       `role='admin'`.
-- [ ] **Site URL** = `https://1fund.uz`. The apex is the canonical host by
+- [x] **Site URL** = `https://1fund.uz`. _Done for prod `oltqccakedllyiqvwilm`
+      via the Management API, 2026-08-09._ The apex is the canonical host by
       decision (2026-08-08): it matches `constants/site.ts` `SITE_URL`, which
       feeds `metadataBase`, the sitemap and JSON-LD, and matches the `@1fund.uz`
       support/legal addresses. **Vercel must be configured so `www` redirects to
@@ -106,13 +116,18 @@ Dashboard settings — not in-repo, must be set per project:
       this decision. Either order works for auth in the meantime: a 307
       preserves path and query, so an apex auth link survives the hop to `www`
       (verified).
-- [ ] **Redirect URLs** allowlist — add every origin that can legitimately
-      start an auth flow, in `/**` wildcard form:
+- [x] **Redirect URLs** allowlist — add every origin that can legitimately
+      start an auth flow, in `/**` wildcard form. Since the 2026-08-09 env
+      split the list is **per project** — production deliberately excludes
+      localhost (local dev signs up against the dev project, never prod):
 
       ```text
-      https://www.1fund.uz/**
+      # prod (oltqccakedllyiqvwilm) — applied + generate_link-verified 2026-08-09
       https://1fund.uz/**
+      https://www.1fund.uz/**
       https://1fund-chi.vercel.app/**
+
+      # dev (jgyxwxdazihmmlgvjhxh) — Site URL stays http://localhost:3000
       http://localhost:3000/**
       ```
 
@@ -250,6 +265,21 @@ Both are env-gated no-ops until keys are set; no code change needed to enable.
   infra accounts).
 
 ## 9. Credential exposure and rotation
+
+**Rotation status for the 2026-07 archive exposure** (dev project
+`jgyxwxdazihmmlgvjhxh`), updated 2026-08-09:
+
+- `SUPABASE_DB_PASSWORD` — **rotated 2026-08-09** via the Management API;
+  `.env.local` updated; new-password connection verified with
+  `supabase migration list`.
+- `SUPABASE_SERVICE_ROLE_KEY` / JWT secret — **deliberately deferred** until
+  Vercel production points at the new prod project (`oltqccakedllyiqvwilm`):
+  rotating it earlier would take down the live site, which still runs on the
+  dev project's keys. Rotate immediately after the Vercel env switch; the only
+  consumers left will be `.env.local` scripts and dev sessions.
+- The new production project's credentials were freshly minted on 2026-08-09
+  and have never left `.env.prod-credentials` / the Vercel dashboard — no
+  rotation debt.
 
 ### 9.1 Standing rotation list
 
