@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { formatCurrency, daysLeftUntil } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
@@ -20,7 +20,6 @@ export default function FeaturedCampaign({
   campaign: LandingCampaign | null;
 }) {
   const t = useTranslations("landing.featuredCampaign");
-  const router = useRouter();
   // Captured once on mount so render stays pure (react-hooks/purity)
   const [now] = useState(() => Date.now());
 
@@ -105,23 +104,20 @@ export default function FeaturedCampaign({
             <AllOrNothingBadge />
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <motion.button
-                onClick={() => router.push(`/campaigns/${campaign.slug}`)}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="bg-[var(--foreground)] text-[var(--background)] px-8 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-sm"
+              <Link
+                href={`/campaigns/${campaign.slug}`}
+                className="bg-[var(--foreground)] text-[var(--background)] px-8 py-3 text-sm font-normal hover:opacity-90 transition-all hover:scale-[1.02] active:scale-[0.98] rounded-sm"
               >
                 {t("supportThisCampaign")}
-              </motion.button>
-              <button
-                onClick={() => {
-                  const el = document.querySelector("#campaigns");
-                  if (el) el.scrollIntoView({ behavior: "smooth" });
-                }}
+              </Link>
+              {/* Browse-all now goes to the real catalogue page instead of a
+                  scroll target — crawlable and reachable from anywhere */}
+              <Link
+                href="/campaigns"
                 className="border border-[var(--foreground)] bg-transparent text-foreground px-8 py-3 text-sm font-normal hover:opacity-90 transition-opacity rounded-sm"
               >
                 {t("browseAll")}
-              </button>
+              </Link>
             </div>
           </div>
         </motion.div>

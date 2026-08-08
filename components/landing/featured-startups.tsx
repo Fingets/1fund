@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
@@ -208,7 +208,6 @@ export default function FeaturedStartups({
 }) {
   const t = useTranslations("landing.featured");
   const tCategories = useTranslations("landing.categories");
-  const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
   // Captured once on mount so render stays pure (react-hooks/purity)
   const [now] = useState(() => Date.now());
@@ -293,14 +292,11 @@ export default function FeaturedStartups({
                         isEven ? "" : "md:grid-flow-dense"
                       }`}
                     >
-                      {/* Image Panel */}
-                      <motion.button
-                        onClick={() =>
-                          router.push(`/campaigns/${project.slug}`)
-                        }
-                        whileHover={{ scale: 1.02 }}
-                        whileTap={{ scale: 0.98 }}
-                        className={`relative text-left ${
+                      {/* Image Panel — a real link so the card is crawlable
+                          and middle-click/new-tab work */}
+                      <Link
+                        href={`/campaigns/${project.slug}`}
+                        className={`relative block text-left transition-transform hover:scale-[1.02] active:scale-[0.98] ${
                           isEven ? "" : "md:col-start-2"
                         }`}
                       >
@@ -313,7 +309,7 @@ export default function FeaturedStartups({
                             </div>
                           </div>
                         </div>
-                      </motion.button>
+                      </Link>
 
                       {/* Content Panel */}
                       <div
@@ -332,14 +328,12 @@ export default function FeaturedStartups({
                         )}
 
                         {/* Project Name */}
-                        <motion.button
-                          onClick={() =>
-                            router.push(`/campaigns/${project.slug}`)
-                          }
-                          className="text-4xl md:text-5xl font-bold text-foreground underline decoration-2 underline-offset-8 text-left cursor-pointer hover:opacity-80 transition-opacity"
+                        <Link
+                          href={`/campaigns/${project.slug}`}
+                          className="block text-4xl md:text-5xl font-bold text-foreground underline decoration-2 underline-offset-8 text-left cursor-pointer hover:opacity-80 transition-opacity"
                         >
                           {project.name}
-                        </motion.button>
+                        </Link>
 
                         {/* Description */}
                         <p className="text-base md:text-lg text-foreground leading-relaxed">

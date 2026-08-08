@@ -3,12 +3,14 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { LanguageToggle } from "@/components/ui/language-toggle";
 
 export default function TopNavbar() {
   const t = useTranslations("landing.navbar");
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -21,7 +23,9 @@ export default function TopNavbar() {
   }, []);
 
   const navLinks = [
-    { label: t("links.campaigns"), href: "#campaigns" },
+    // The catalogue is a real page now — a crawlable browse surface, not a
+    // scroll target on the landing.
+    { label: t("links.campaigns"), href: "/campaigns" },
     { label: t("links.howItWorks"), href: "#how-it-works" },
     { label: t("links.about"), href: "#about" },
     { label: t("links.faq"), href: "#faq" },
@@ -32,8 +36,12 @@ export default function TopNavbar() {
       const element = document.querySelector(href);
       if (element) {
         element.scrollIntoView({ behavior: "smooth" });
-        setMobileMenuOpen(false);
+      } else {
+        // Off-landing pages (e.g. /campaigns) have no section anchors —
+        // navigate home and let the hash scroll there.
+        router.push(`/${href}`);
       }
+      setMobileMenuOpen(false);
     }
   };
 

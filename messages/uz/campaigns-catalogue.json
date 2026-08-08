@@ -1,0 +1,14 @@
+{
+  "title": "Kampaniyalarni kashf eting",
+  "subtitle": "1fund platformasidagi barcha faol va yakunlangan kampaniyalar. Bron bosqichida toʻlov olinmaydi — siz qiziqishingizni bron qilasiz va aniq roziligingizsiz hech narsa yechilmaydi.",
+  "filterAll": "Barcha kategoriyalar",
+  "status": {
+    "active": "Faol",
+    "successful": "Muvaffaqiyatli",
+    "ended": "Yakunlangan"
+  },
+  "daysLeft": "{count, plural, other {# kun qoldi}}",
+  "reservedOfGoal": "{goal} dan {reserved} bron qilindi",
+  "supporters": "{count, plural, other {# homiy}}",
+  "empty": "Hozircha kampaniyalar yoʻq — tez orada qaytib koʻring."
+}

@@ -13,6 +13,7 @@
 
 import enCommon from "./en/common.json";
 import enLanding from "./en/landing.json";
+import enCampaignsCatalogue from "./en/campaigns-catalogue.json";
 import enShared from "./en/shared.json";
 import enAuth from "./en/auth.json";
 import enFounderShell from "./en/founder-shell.json";
@@ -45,6 +46,7 @@ import enAdminAudit from "./en/admin-audit.json";
 
 import uzCommon from "./uz/common.json";
 import uzLanding from "./uz/landing.json";
+import uzCampaignsCatalogue from "./uz/campaigns-catalogue.json";
 import uzShared from "./uz/shared.json";
 import uzAuth from "./uz/auth.json";
 import uzFounderShell from "./uz/founder-shell.json";
@@ -77,6 +79,7 @@ import uzAdminAudit from "./uz/admin-audit.json";
 
 import ruCommon from "./ru/common.json";
 import ruLanding from "./ru/landing.json";
+import ruCampaignsCatalogue from "./ru/campaigns-catalogue.json";
 import ruShared from "./ru/shared.json";
 import ruAuth from "./ru/auth.json";
 import ruFounderShell from "./ru/founder-shell.json";
@@ -132,6 +135,7 @@ type Messages = Record<string, unknown>;
 function buildCatalog(fragments: {
   common: Messages;
   landing: Messages;
+  campaignsCatalogue: Messages;
   shared: Messages;
   auth: Messages;
   founderShell: Messages;
@@ -168,6 +172,7 @@ function buildCatalog(fragments: {
 const en = buildCatalog({
   common: enCommon,
   landing: enLanding,
+  campaignsCatalogue: enCampaignsCatalogue,
   shared: enShared,
   auth: enAuth,
   founderShell: enFounderShell,
@@ -202,6 +207,7 @@ const en = buildCatalog({
 const uz = buildCatalog({
   common: uzCommon,
   landing: uzLanding,
+  campaignsCatalogue: uzCampaignsCatalogue,
   shared: uzShared,
   auth: uzAuth,
   founderShell: uzFounderShell,
@@ -236,6 +242,7 @@ const uz = buildCatalog({
 const ru = buildCatalog({
   common: ruCommon,
   landing: ruLanding,
+  campaignsCatalogue: ruCampaignsCatalogue,
   shared: ruShared,
   auth: ruAuth,
   founderShell: ruFounderShell,

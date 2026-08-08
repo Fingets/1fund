@@ -1,0 +1,14 @@
+{
+  "title": "Discover Campaigns",
+  "subtitle": "Browse every live and completed campaign on 1fund. No payment is collected at the reservation stage — you reserve your interest, and nothing is charged without your explicit confirmation.",
+  "filterAll": "All categories",
+  "status": {
+    "active": "Active",
+    "successful": "Successful",
+    "ended": "Ended"
+  },
+  "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+  "reservedOfGoal": "{reserved} of {goal} reserved",
+  "supporters": "{count, plural, one {# supporter} other {# supporters}}",
+  "empty": "No campaigns here yet — check back soon."
+}
