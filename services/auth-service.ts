@@ -70,8 +70,16 @@ export async function signIn(
 /**
  * Register a new account. Role + name go into user metadata; the handle_new_user
  * DB trigger creates the matching profile. `needsConfirmation` is true when the
- * project requires email confirmation (no session yet) — until E3 wires email,
- * the project is set to auto-confirm so this is false.
+ * project requires email confirmation (no session yet).
+ *
+ * `emailRedirectTo` is REQUIRED, not optional polish: without it GoTrue falls
+ * back to the dashboard's Site URL, so a confirmation email sent from
+ * production lands the user on whatever that field happens to say (it said
+ * `http://localhost:3000`, which is a dead link for a real signup). Passing it
+ * explicitly — same as `resetPassword` already does — makes the link return to
+ * the host the user actually signed up on. The value must appear in the
+ * project's Redirect URL allowlist or GoTrue silently falls back to Site URL
+ * again.
  */
 export async function signUpUser(
   name: string,
@@ -84,7 +92,11 @@ export async function signUpUser(
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
-    options: { data: { name, role }, captchaToken },
+    options: {
+      data: { name, role },
+      captchaToken,
+      emailRedirectTo: `${getAppOrigin()}/auth/confirm?type=signup`,
+    },
   });
   if (error) throw error;
   return { needsConfirmation: !data.session, role };
