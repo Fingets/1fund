@@ -8,6 +8,7 @@
  */
 
 import { createClient } from "@/utils/supabase/client";
+import { revalidatePublicCampaignSurfaces } from "@/app/_actions/revalidate-public";
 
 /** Moderation transitions (settlement transitions live in A4's settle RPC). */
 export type ModerationStatus = "active" | "draft" | "cancelled";
@@ -35,6 +36,10 @@ export async function setCampaignStatus(
     ...(telegramLink !== undefined ? { p_telegram_link: telegramLink } : {}),
   });
   if (error) throw error;
+  // Purge the cached public surfaces so the transition (especially a
+  // takedown) is visible on the next request (ADR-020). Await it — the toast
+  // should mean "done everywhere".
+  await revalidatePublicCampaignSurfaces();
   return Array.isArray(data) ? data[0] : data;
 }
 
@@ -64,6 +69,8 @@ export async function deleteCampaignUpdate(updateId: string, reason: string) {
     p_reason: reason,
   });
   if (error) throw error;
+  // Updates render on the cached public campaign page — purge it.
+  await revalidatePublicCampaignSurfaces();
 }
 
 export type PlatformSettingKey = "review_gate_enabled" | "platform_fee_rate";
@@ -103,6 +110,8 @@ export async function createTestimonial(input: TestimonialInput) {
     .select()
     .single();
   if (error) throw error;
+  // Published testimonials render on the cached landing page.
+  await revalidatePublicCampaignSurfaces();
   return data;
 }
 
@@ -118,6 +127,7 @@ export async function updateTestimonial(
     .select()
     .single();
   if (error) throw error;
+  await revalidatePublicCampaignSurfaces();
   return data;
 }
 
@@ -125,4 +135,5 @@ export async function deleteTestimonial(id: string) {
   const supabase = createClient();
   const { error } = await supabase.from("testimonials").delete().eq("id", id);
   if (error) throw error;
+  await revalidatePublicCampaignSurfaces();
 }

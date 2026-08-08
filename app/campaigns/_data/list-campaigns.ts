@@ -12,12 +12,7 @@
  */
 
 import { createPublicClient } from "@/utils/supabase/public";
-
-const hasSupabaseEnv = () =>
-  Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  );
+import { hasUsableSupabaseEnv } from "@/utils/supabase/public-env";
 
 export type CatalogueCampaign = {
   id: string;
@@ -38,7 +33,7 @@ export type CatalogueCampaign = {
 };
 
 export async function listCatalogueCampaigns(): Promise<CatalogueCampaign[]> {
-  if (!hasSupabaseEnv()) return [];
+  if (!hasUsableSupabaseEnv()) return [];
   const supabase = createPublicClient();
 
   const [campaignsRes, interestRes] = await Promise.all([

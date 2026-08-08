@@ -1,4 +1,5 @@
 import { createPublicClient } from "@/utils/supabase/public";
+import { hasUsableSupabaseEnv } from "@/utils/supabase/public-env";
 import { getPublicProfilesById } from "@/services/profile-lookup-service";
 
 /**
@@ -10,12 +11,6 @@ import { getPublicProfilesById } from "@/services/profile-lookup-service";
  * short-circuit instead of throwing; the route renders once the env is set.
  */
 
-const hasSupabaseEnv = () =>
-  Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  );
-
 const CAMPAIGN_SELECT = `
   id, owner_id, slug, name, short_description, full_description, category, funding_goal,
   deadline, status, thumbnail_url, video_url, image_urls, tags, mission, vision, problem, solution, risks,
@@ -25,7 +20,7 @@ const CAMPAIGN_SELECT = `
 `;
 
 export async function getPublicCampaign(slug: string) {
-  if (!hasSupabaseEnv()) return null;
+  if (!hasUsableSupabaseEnv()) return null;
   const supabase = createPublicClient();
 
   const { data: campaign, error } = await supabase

@@ -1,24 +1,21 @@
 import { createPublicClient } from "@/utils/supabase/public";
+import { hasUsableSupabaseEnv } from "@/utils/supabase/public-env";
 import type { LandingStats } from "@/constants/landing-stats";
 
 /**
  * Server-side reads for the public landing page (anon RLS, cookie-less client).
- * `app/page.tsx` renders dynamically so campaign takedowns are immediate.
+ * `app/page.tsx` renders via ISR; admin moderation writes revalidate it
+ * on-demand so takedowns stay immediate (ADR-020).
  *
  * Reservation-era semantics: no money is collected, so every "progress"
  * number here is RESERVED SUPPORTER INTEREST (the `campaign_interest_stats`
  * view over `campaign_reservations`), never "funds raised".
  *
- * Guarded against a missing Supabase env (same pattern as
- * `app/campaigns/[id]/_data/get-campaign.ts`): reads short-circuit to empty
- * data instead of throwing, so `next build` doesn't hard-fail.
+ * Guarded by hasUsableSupabaseEnv(): dummy-env builds short-circuit to empty
+ * data; with usable env a failed read THROWS — under ISR a throwing
+ * revalidation keeps serving the last good page instead of publishing an
+ * empty marketplace.
  */
-
-const hasSupabaseEnv = () =>
-  Boolean(
-    process.env.NEXT_PUBLIC_SUPABASE_URL &&
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
-  );
 
 export type LandingCampaign = {
   id: string;
@@ -72,15 +69,15 @@ const EMPTY: LandingData = {
 };
 
 export async function getLandingData(): Promise<LandingData> {
-  if (!hasSupabaseEnv()) return EMPTY;
+  if (!hasUsableSupabaseEnv()) return EMPTY;
   const supabase = createPublicClient();
 
   const [
-    { data: activeCampaigns },
-    { data: interestRows },
-    { data: testimonialRows },
-    { data: supportersCount },
-    { data: publicRefs },
+    campaignsRes,
+    interestRes,
+    testimonialsRes,
+    supportersRes,
+    publicRefsRes,
   ] = await Promise.all([
     supabase
       .from("campaigns")
@@ -102,6 +99,22 @@ export async function getLandingData(): Promise<LandingData> {
       .select("slug, name")
       .in("status", ["active", "successful", "ended"]),
   ]);
+  // A failed read throws (never renders as an empty landing) — ISR keeps
+  // serving the previous good render while revalidation fails.
+  for (const res of [
+    campaignsRes,
+    interestRes,
+    testimonialsRes,
+    supportersRes,
+    publicRefsRes,
+  ]) {
+    if (res.error) throw res.error;
+  }
+  const activeCampaigns = campaignsRes.data;
+  const interestRows = interestRes.data;
+  const testimonialRows = testimonialsRes.data;
+  const supportersCount = supportersRes.data;
+  const publicRefs = publicRefsRes.data;
 
   const interestByCampaign = new Map(
     (interestRows ?? []).map((r) => [
@@ -191,7 +204,7 @@ export async function getLandingData(): Promise<LandingData> {
  * the public /campaigns/[slug] page will actually render) for the sitemap.
  */
 export async function listPublicCampaignSlugs(): Promise<string[]> {
-  if (!hasSupabaseEnv()) return [];
+  if (!hasUsableSupabaseEnv()) return [];
   const supabase = createPublicClient();
   const { data, error } = await supabase
     .from("campaigns")

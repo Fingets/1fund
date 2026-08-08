@@ -14,11 +14,10 @@ import { SITE_URL, SITE_NAME, OG_IMAGE } from "@/constants/site";
 import { listCatalogueCampaigns } from "./_data/list-campaigns";
 import { CampaignsCatalogue } from "./_components/campaigns-catalogue";
 
-// Match the current public-surface posture: campaign takedowns must disappear
-// on the next request (0029/ADR-009). The cached-rendering + on-demand
-// revalidation change lands for all public routes together (release-plan
-// Phase 3, caching step).
-export const dynamic = "force-dynamic";
+// ISR with on-demand invalidation (ADR-020): admin moderation writes call
+// revalidatePublicCampaignSurfaces(), keeping takedowns immediate; the time
+// window is the safety net for founder edits and new-campaign drift.
+export const revalidate = 300;
 
 const TITLE = "Kampaniyalar katalogi";
 const DESCRIPTION =

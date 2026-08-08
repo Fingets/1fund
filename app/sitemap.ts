@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/constants/site";
 import { listPublicCampaignSlugs } from "@/app/_data/landing";
 
-// Metadata routes are cached by default. Recompute this one so a campaign
-// takedown disappears from discovery on the next sitemap request.
-export const dynamic = "force-dynamic";
+// ISR with on-demand invalidation (ADR-020): admin moderation writes
+// revalidate /sitemap.xml, so a takedown leaves discovery on the next
+// request; the hourly window is only drift control.
+export const revalidate = 3600;
 
 /**
  * Sitemap — public, indexable URLs only. The auth-gated dashboards

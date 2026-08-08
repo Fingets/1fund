@@ -17,9 +17,11 @@ import StructuredData from "@/components/landing/structured-data";
 import SmoothScrollProvider from "@/components/layout/smooth-scroll-provider";
 import { getLandingData } from "@/app/_data/landing";
 
-// Campaign takedowns and privacy transitions must be reflected immediately;
-// do not retain campaign cards or media URLs in an ISR response.
-export const dynamic = "force-dynamic";
+// ISR with on-demand invalidation (ADR-020): admin moderation writes call
+// revalidatePublicCampaignSurfaces(), so a takedown disappears on the next
+// request; the time window below is only the safety net for founder content
+// edits and drift.
+export const revalidate = 300;
 
 // The payment-partners marquee (components/landing/partners-section.tsx) is
 // intentionally NOT rendered: payments are not integrated yet, so advertising

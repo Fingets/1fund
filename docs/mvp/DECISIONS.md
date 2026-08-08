@@ -1449,3 +1449,94 @@ leaves the stored value intact.
 `t.me.evil.com`, `evil.com/t.me/`, `nott.me`, a `t.me` URL in a query string,
 scheme-less and `javascript:` input, and the normalizer's refusal to rescue a
 hostile string by prefixing `https://`.
+
+---
+
+## ADR-020 — Public catalogue, and cached public surfaces with admin-fired revalidation
+
+- Status: Accepted
+- Date: 2026-08-09
+- Owners: Product and Engineering
+- Related PR/migration: `codex/phase-3-public-discovery` / no migration
+
+### Context
+
+Two problems from the 2026-08-09 full project review (release-plan Phase 3):
+
+1. **Anonymous visitors could not browse campaigns.** Discovery was limited to
+   the landing page's featured sections; the real browse UI sits behind the
+   supporter login, and landing cards navigated via `router.push` in onClick —
+   invisible to crawlers, no middle-click. `02-mvp-scope.md` §2 lists a public
+   "campaign catalogue" as included MVP functionality, but none existed. This
+   is a **scope addition** recorded per §10: it validates supporter demand
+   (the browse → detail → register-at-intent funnel) and materially grows the
+   crawlable surface from ~10 URLs; no security/privacy implications beyond
+   existing 0029 anon visibility; no schedule displacement (queued Phase 5
+   slices completed first).
+2. **Every public surface rendered `force-dynamic`** (ADR-009) so takedowns
+   would be immediate — paying a live Supabase round trip on every request of
+   every visitor, against a database that free-tier pauses. The takedown
+   requirement is real; always-dynamic rendering was just the bluntest way to
+   satisfy it.
+
+### Decision
+
+- **`/campaigns`** is a server-rendered public catalogue: cookie-less anon
+  client, public lifecycle states only (0029 enforces this — the page adds no
+  filtering of its own beyond status), client-side category filter,
+  open-campaigns-first ordering, real `<Link>` cards, reserved-interest
+  labelling throughout (PAY-005). Landing card navigation became real links;
+  the navbar "Campaigns" item points at the catalogue.
+- **Public surfaces are ISR-cached with on-demand invalidation**: landing,
+  catalogue, and campaign detail at `revalidate = 300`, sitemap at `3600`.
+  `services/admin-campaigns-service` calls the
+  `revalidatePublicCampaignSurfaces()` server action after every successful
+  moderation write (status transition, update takedown, testimonial
+  curation), purging `/`, `/campaigns`, every `/campaigns/[id]` page, and
+  `/sitemap.xml`. **A takedown therefore still disappears on the next
+  request** — the ISR windows are only drift control for founder content
+  edits (which have no server-side hook today; 5 minutes of staleness is the
+  accepted cost, and ADR-009's immediacy guarantee is preserved where it
+  matters, on moderation actions).
+- The server action verifies the caller is an active admin (server actions
+  are public HTTP endpoints) and no-ops otherwise. This gate protects the
+  cache lever only; the moderation writes themselves remain authorized by
+  `is_admin()` in the database (ADR-002) — the action grants nothing.
+- **Failed public reads now throw instead of rendering empty.** Under ISR
+  this is strictly better than the old behavior: a throwing revalidation
+  keeps serving the last good page, and a throwing first render surfaces the
+  error boundary instead of an empty marketplace or — the 0028 incident — a
+  soft-404. `get-campaign.ts`'s exact incident line now checks its error.
+- **`hasUsableSupabaseEnv()`** (`utils/supabase/public-env.ts`) replaces the
+  three per-file env guards: CI/e2e's documented dummy env
+  (`example.supabase.co` / anon key `dummy`) short-circuits to empty data so
+  dummy-env builds still prerender, while a usable env fails loudly. The
+  dummy values are now a contract shared with `.github/workflows/ci.yml` and
+  `playwright.config.ts`.
+- **Per-campaign OG images**: `/campaigns/[slug]` share cards use the
+  campaign's first gallery image (thumbnail, then generic fallback) —
+  Telegram being the primary share channel here.
+
+### Consequences
+
+Public pages are CDN-cacheable; the paused-database failure mode degrades to
+stale-but-correct content instead of an error page on every request. New
+campaigns and founder edits propagate within 5 minutes (or instantly when an
+admin action fires). A future founder-edit hook could call the same action
+for instant propagation if 5 minutes proves too slow. The catalogue's
+client-side category filter deliberately keeps one cacheable URL; per-category
+SEO landing pages remain a possible later addition.
+
+### Verification
+
+`npm run check:messages` (1946 keys, parity), `tsc --noEmit`, `npm run lint`,
+and a dummy-env `next build` — which now actually PRERENDERS the four public
+routes (they appear as static/ISR in the build output rather than ƒ dynamic).
+Live against dev: the catalogue renders with category filtering and real
+links; a no-image campaign falls back to the generic og:image while a
+temporarily attached gallery URL surfaces in og:image/twitter:image
+(reverted); admin not-found/detail regression checks passed. The
+admin-transition purge path is exercised by code review + typecheck (driving
+a real takedown against dev was not done — reverting a live campaign's
+status for a cache test would rewrite real dev state; the action is a thin
+composition of framework primitives).
