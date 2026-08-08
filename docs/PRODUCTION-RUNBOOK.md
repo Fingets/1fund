@@ -78,9 +78,21 @@ Dashboard settings — not in-repo, must be set per project:
       enable them together (Supabase-side alone would reject all sign-ins).
 - [ ] **Enable MFA**; enforce it for all admin accounts before granting
       `role='admin'`.
-- [ ] **Site URL** = the real app origin (e.g. `https://1fund-chi.vercel.app`),
-      and **Redirect URLs** allowlist must contain that origin plus
-      `http://localhost:3000/**` for development. Use the `/**` wildcard form.
+- [ ] **Site URL** = the canonical origin that serves **without a redirect**.
+      Since 2026-08-08 that is `https://www.1fund.uz` — the apex `1fund.uz`
+      307-redirects to `www`. (If the Vercel domain config is flipped so the
+      apex is canonical, change this to `https://1fund.uz` to match; see the
+      apex/www note in §1.)
+- [ ] **Redirect URLs** allowlist — add every origin that can legitimately
+      start an auth flow, in `/**` wildcard form:
+
+      ```text
+      https://www.1fund.uz/**
+      https://1fund.uz/**
+      https://1fund-chi.vercel.app/**
+      http://localhost:3000/**
+      ```
+
       **This is not cosmetic and it fails silently:** GoTrue replaces an
       `emailRedirectTo` / `redirect_to` that is absent from the allowlist with
       the Site URL and reports no error. Confirmed with
@@ -89,6 +101,12 @@ Dashboard settings — not in-repo, must be set per project:
       `redirect_to=http://localhost:3000`, which is exactly how real signup
       emails ended up pointing at a dead localhost link. Re-verify with
       `generate_link` after changing these fields; do not trust the UI alone.
+
+- [ ] **Leave `NEXT_PUBLIC_APP_URL` unset** on Vercel. `getAppOrigin()` falls
+      back to `window.location.origin`, so auth emails self-reference whichever
+      origin the user is actually on — correct for localhost and production at
+      the same time. Setting it to the production URL makes local dev signups
+      email production links.
 - [ ] **Confirm signup email template** — prefer the token-hash form:
 
       ```text
