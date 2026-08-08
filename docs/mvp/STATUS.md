@@ -5,10 +5,13 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 ## Program state
 
 - Current program: Reservation MVP hardening
-- Current phase: Phase 5 (Critical frontend workflows) in progress — founder
-  slice complete; supporter and administrator slices remain. One
-  product-requested feature (per-campaign Telegram channel) landed outside the
-  roadmap sequence as an accepted scope change (ADR-019).
+- Current phase: Phase 5 (Critical frontend workflows) **complete** — the
+  founder (Step 11), supporter, and administrator slices are all done as of
+  2026-08-09. Delivery now follows the 7-phase release plan agreed 2026-08-09
+  (see the release-plan memory / conversation record): its Phase 1
+  (environment split) and Phase 2 (this PR) are done; next is its Phase 3,
+  public discovery (public /campaigns catalogue, per-campaign OG images,
+  revalidateTag instead of force-dynamic).
 - Current review date: 2026-08-09
 - Latest existing migration observed: `0037_campaign_telegram_channel.sql` (applied to the linked project 2026-08-08; schema lint clean, generated types confirmed drift-free)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
@@ -17,7 +20,71 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   2026-08-09** (release-plan Phase 1). Older entries below that say "the linked
   project _is_ production" describe the world before that date.
 
-## Latest completed work — Phase 1 environment split (2026-08-09, infrastructure, no PR)
+## Latest completed PR — Phase 5 supporter + administrator slices (release-plan Phase 2)
+
+- PR/branch: `codex/phase-2-product-gaps` (3 scoped commits + 1 lint fix)
+- Commits: `7635206` (supporter), `d13471a` (admin), `9f450b8` + `4922194` (error handling)
+- Date: 2026-08-09
+- Summary: Completed the two remaining Phase 5 role slices queued in this
+  file's "Next task", plus the error-swallow cleanup both of them depended on.
+  No migration; frontend + services only.
+  - **Supporter slice.** The campaign page now reads the viewer's own ACTIVE
+    reservation (`use-my-reservation`, RLS-scoped) and renders an
+    `ExistingReservationCard` (amount, tier, ref, Update + Cancel with
+    confirmation); the reserve modal and header CTA reframe as an update when
+    a reservation exists (prefilled amount + reselected tier — the RPC has
+    always upserted in place per ADR-016, the UI finally says so); the
+    history table gains an Update action for active rows; the history detail
+    page renders a distinct load-error state instead of "reservation not
+    found".
+  - **Administrator slice.** `/admin/campaigns/[slug]` no longer renders
+    blank after a load-failure toast — the hook separates `error` (in-place
+    retry card) from `notFound` (its own card); `/admin/settings` hides the
+    platform-fee editor behind `PAYMENTS_ENABLED` (it edits a setting only
+    the dormant settlement RPC reads — the ADR-018 deferral, now resolved).
+  - **Error handling.** The remaining live `const { data } =` swallow sites
+    are fixed: sitemap slugs throw instead of serving an empty sitemap (an
+    SEO deindex signal); `getMyProfile`/`getMyPreferences` throw instead of
+    answering blanks/defaults a later save would persist (profile pages
+    block the form behind a shared `LoadErrorState` with retry; settings
+    surfaces toast that shown toggles may be defaults); history/rewards/
+    founder-edit hooks expose distinct error states their pages render. The
+    dormant Xazna route and payout tracker keep their swallows deliberately
+    (PAYMENTS_ENABLED-gated, payment-phase scope). `reservation-service` no
+    longer guesses a campaign by re-slugifying its NAME when `campaignId` is
+    missing (wrong for collision-suffixed slugs) — it refuses instead.
+  - 29 new message keys across EN/UZ/RU (1936 keys, full parity).
+
+### Verification — Phase 2 slices (2026-08-09)
+
+- Typecheck (`npx tsc --noEmit`): Pass (exit 0)
+- Lint (`npm run lint`): Pass — the new `react-hooks/set-state-in-effect`
+  rule flagged two synchronous error resets, fixed in `4922194`
+- Format check (prettier over changed paths): Pass
+- Message check (`npm run check:messages`): Pass — 1936 EN keys, uz/ru parity
+- Unit tests (`npm test`): Pass — 14 files, 156 tests (no new units: the new
+  logic is thin hook/RLS-read wiring; the underlying upsert/cancel behavior
+  is covered by `tests/database/reservation-hardening.test.ts`)
+- Database tests (`npm run test:db`): Pass — 10 files, 99 tests, full
+  `0001`–`0037` disposable-stack reset (no migration this PR; run as the
+  standard regression gate)
+- Build (`npx next build`, dummy Supabase env): Pass (exit 0)
+- Live browser verification against dev (real `investor@example.com` and
+  `admin@example.com` sessions): existing-reservation card renders on
+  `quantumsecure` with the correct amount/tier/ref and the update-framed CTA;
+  history shows Update+Cancel on active rows only and the detail page still
+  resolves `RSV-4E70D317F5`; `/admin/settings` shows only the review-gate
+  card; `/admin/campaigns/no-such-campaign-xyz` renders the new not-found
+  card in place; `/admin/campaigns/quantumsecure` still renders fully.
+- **Limitation:** the reserve modal's update framing could not be _painted_
+  in the Browser pane — the pane wasn't compositing frames, so the Modal
+  component's `requestAnimationFrame` mount never fires (same environment
+  artifact recorded in the Step 11 session; `open=true` propagation was
+  verified via the body scroll-lock side effect). The error states
+  (LoadErrorState branches) were not exercised live — they require inducing
+  DB failures; covered by typecheck and code review.
+
+## Previous work — Phase 1 environment split (2026-08-09, infrastructure, no PR)
 
 Executed from the release plan agreed 2026-08-09 (Phase 1: secure the
 operating foundation). No application code changed; docs only in the repo.
@@ -1027,17 +1094,14 @@ without campaign-level settlement automation to drive them.
   dummy-Supabase CI environment cannot produce. Covered instead by the
   `resubmitCampaign` unit tests plus one-time live verification against DEV.
   Same authenticated-harness gap already tracked for Phase 7.
-- **Supporter reservation _update_ remains undiscoverable in the UI.** The DB
-  upserts in place (re-reserving refreshes amount/tier), but the campaign page
-  never tells a supporter they already have a reservation, and history offers
-  only Cancel / View details — so the only way to change one is to reopen the
-  reserve modal and blindly overwrite. Real gap, deferred to the supporter
-  slice of Phase 5 (ADR-018).
-- **`/admin/settings` platform-fee editor is live and ungated.** It edits
-  `platform_settings.platform_fee_rate`, consumed only by the dormant
-  settlement RPC, so it is an interactive control with no effect in the
-  reservation MVP and no labelling saying so. Deferred to the administrator
-  slice of Phase 5 (ADR-018).
+- ~~**Supporter reservation _update_ remains undiscoverable in the UI.**~~
+  Closed 2026-08-09 (Phase 2 slices PR): the campaign page shows the viewer's
+  active reservation with Update/Cancel, the modal reframes as an update, and
+  history offers an Update action.
+- ~~**`/admin/settings` platform-fee editor is live and ungated.**~~ Closed
+  2026-08-09: hidden behind `PAYMENTS_ENABLED` with the other payment
+  surfaces. (The `admin_update_setting` RPC itself remains admin-callable at
+  the DB level — an authorized-admin surface, not a security boundary gap.)
 - **Server-side route protection is UX/defense-in-depth, not a new
   authorization boundary.** PostgreSQL RLS and the SECURITY DEFINER RPCs are
   unchanged and remain the final authority (ADR-002); a caller that bypasses
@@ -1141,29 +1205,26 @@ without campaign-level settlement automation to drive them.
 
 ## Current task
 
-None in progress. The per-campaign Telegram channel (ADR-019) is implemented
-and verified locally, but **`0037` still needs to be applied to the linked
-project** in the order given under Blockers, followed by `npm run gen:types`
-and the channel backfill for already-active campaigns.
-
-Step 11 / Phase 5 **founder slice** remains complete. The supporter and
-administrator slices of Phase 5 are untouched and must start only when
-explicitly requested.
+None in progress. `codex/phase-2-product-gaps` (the Phase 5 supporter +
+administrator slices) is implemented and verified but **not yet merged to
+`main`** — merging auto-deploys production, and the owner controls that
+window. (The stale note in an older revision of this section claiming `0037`
+was still unapplied was wrong at the time of writing — the Database state
+section correctly records it applied 2026-08-08.)
 
 ## Next task
 
-```text
-docs/mvp/prompts/12-critical-frontend-workflows.md — supporter slice
-```
+Release-plan Phase 3 — public discovery:
 
-Phase 5 (continued), supporter scope: make reservation **update** reachable
-and unambiguous (the campaign page must show an existing active reservation
-and frame re-reserving as an update, not a fresh one; history should offer an
-edit path alongside Cancel), and fix `supporter/history/[id]/page.tsx`
-ignoring the `error` flag its hook already computes — a real failure currently
-renders as "reservation not found". Then the administrator slice: the
-`/admin/campaigns/[slug]` blank-after-toast error state, and gating or
-relabelling the `/admin/settings` platform-fee editor.
+- public `/campaigns` catalogue page (server-rendered, category filter,
+  real `<Link>` cards; anonymous browsing exists today only via the landing
+  sections) — a scope addition, record it in `DECISIONS.md` per
+  `02-mvp-scope.md` §10 when started;
+- landing card navigation `router.push` → real links;
+- per-campaign OG images (first `image_urls` entry, generic fallback);
+- replace `force-dynamic` on landing/campaign/sitemap with cached rendering +
+  `revalidateTag` fired from the admin status-transition path;
+- Uzbek landing metadata to match `<html lang="uz">`.
 
 ## Blockers
 
