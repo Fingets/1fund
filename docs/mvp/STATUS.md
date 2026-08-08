@@ -9,9 +9,11 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   founder (Step 11), supporter, and administrator slices are all done as of
   2026-08-09. Delivery now follows the 7-phase release plan agreed 2026-08-09
   (see the release-plan memory / conversation record): its Phase 1
-  (environment split) and Phase 2 (this PR) are done; next is its Phase 3,
-  public discovery (public /campaigns catalogue, per-campaign OG images,
-  revalidateTag instead of force-dynamic).
+  (environment split), Phase 2 (product gaps), and Phase 3 (public
+  discovery — catalogue, OG images, ISR + revalidation, ADR-020) are done;
+  next is its Phase 4, conversion polish (form-controls accessibility,
+  reserve-modal semantics, locale-aware dates, Cyrillic font subset,
+  reservation/moderation emails via Resend).
 - Current review date: 2026-08-09
 - Latest existing migration observed: `0037_campaign_telegram_channel.sql` (applied to the linked project 2026-08-08; schema lint clean, generated types confirmed drift-free)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
@@ -20,7 +22,62 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   2026-08-09** (release-plan Phase 1). Older entries below that say "the linked
   project _is_ production" describe the world before that date.
 
-## Latest completed PR — Phase 5 supporter + administrator slices (release-plan Phase 2)
+## Latest completed PR — public discovery (release-plan Phase 3)
+
+- PR/branch: `codex/phase-3-public-discovery` (4 scoped commits)
+- Commits: `f0cd49e` (catalogue + links), `02254c1` (OG images + incident-line
+  fix), `d7c43e2` (ISR + revalidation, ADR-020), `002fd15` (UZ metadata)
+- Date: 2026-08-09
+- Summary: The anonymous discovery funnel now exists, share links carry
+  campaign imagery, and the public surfaces are cached without giving up
+  immediate takedowns. No migration; frontend + one server action.
+  - **Public catalogue `/campaigns`** (scope addition per `02-mvp-scope.md`
+    §10, recorded in ADR-020): server-fetched with the cookie-less anon
+    client, public lifecycle states only, client-side category filter,
+    open-campaigns-first ordering, reserved-interest labelling, real `<Link>`
+    cards. Navbar "Campaigns" points at it; landing spotlight/featured cards
+    swapped `router.push` onClick for real links; sitemap includes it.
+  - **Per-campaign OG images**: `/campaigns/[slug]` share cards use the
+    campaign's first gallery image (thumbnail, then generic fallback).
+    `get-campaign.ts` also stops discarding read errors — the exact line that
+    turned 0028's `42501` into the production-wide soft-404; failed reads
+    throw, "not found" is reserved for a successful empty match.
+  - **ISR + on-demand revalidation (ADR-020)**: landing/catalogue/detail at
+    `revalidate = 300` (detail is SSG via `generateStaticParams`), sitemap at 3600. Every successful admin moderation write (status transitions, update
+    takedowns, testimonial curation) fires the admin-verified
+    `revalidatePublicCampaignSurfaces()` server action, so takedowns still
+    disappear on the next request. Public reads throw on failure — under ISR
+    a failing revalidation keeps serving the last good page. Dummy-env CI
+    builds keep working through the shared `hasUsableSupabaseEnv()` guard.
+  - **Uzbek default metadata**: site title/description/keywords now match
+    `<html lang="uz">` (what crawlers actually index); per-locale metadata
+    stays deferred until a cookie/segment locale exists.
+
+### Verification — Phase 3 (2026-08-09)
+
+- Typecheck / Lint / Format check / Message check: Pass (1946 EN keys, uz/ru
+  parity — one new fragment `campaignsCatalogue`)
+- Unit tests (`npm test`): Pass — 14 files, 156 tests
+- Build: Pass with dummy CI env (public routes prerender: `/` and
+  `/campaigns` static, `/campaigns/[id]` SSG) **and** with real env (all 7
+  slugs prerendered)
+- E2E (`npx playwright test`): 16/16 — run against the local dev server
+  (port 3000 reuse), not a dummy-env production build; CI remains the
+  authoritative dummy-env gate on push
+- Cache behavior verified on a real-env production build (`next start`):
+  `x-nextjs-cache: HIT` + `s-maxage=300, stale-while-revalidate` on `/` and
+  `/campaigns/[slug]`; HIT on `/sitemap.xml` (14 URLs)
+- Live against dev: catalogue renders with UZ copy, translated category
+  pills, open-first ordering, working filter (Ta’lim → EduLearn VR only),
+  per-card links; per-campaign og:image verified by temporarily attaching a
+  gallery URL to `quantumsecure` (restored to `[]` afterwards)
+- **Not verified live:** the admin-transition → cache-purge path (driving a
+  real takedown against dev would rewrite real campaign state); it is a thin
+  composition of framework primitives, covered by typecheck + review
+- Database tests: not run this PR — no migration, no RPC/grant change, and
+  the Phase 2 run (10 files / 99 tests) is hours old on the same chain
+
+## Previous PR — Phase 5 supporter + administrator slices (release-plan Phase 2)
 
 - PR/branch: `codex/phase-2-product-gaps` (3 scoped commits + 1 lint fix)
 - Commits: `7635206` (supporter), `d13471a` (admin), `9f450b8` + `4922194` (error handling)
@@ -1205,26 +1262,26 @@ without campaign-level settlement automation to drive them.
 
 ## Current task
 
-None in progress. `codex/phase-2-product-gaps` (the Phase 5 supporter +
-administrator slices) is implemented and verified but **not yet merged to
-`main`** — merging auto-deploys production, and the owner controls that
-window. (The stale note in an older revision of this section claiming `0037`
-was still unapplied was wrong at the time of writing — the Database state
-section correctly records it applied 2026-08-08.)
+None in progress. `codex/phase-2-product-gaps` is merged and deployed
+(`d3b4627` on `main`). `codex/phase-3-public-discovery` (catalogue, OG
+images, ISR + revalidation, UZ metadata — ADR-020) is implemented and
+verified but **not yet merged** — merging auto-deploys production, and the
+owner controls that window.
 
 ## Next task
 
-Release-plan Phase 3 — public discovery:
+Release-plan Phase 4 — conversion polish, accessibility, and email:
 
-- public `/campaigns` catalogue page (server-rendered, category filter,
-  real `<Link>` cards; anonymous browsing exists today only via the landing
-  sections) — a scope addition, record it in `DECISIONS.md` per
-  `02-mvp-scope.md` §10 when started;
-- landing card navigation `router.push` → real links;
-- per-campaign OG images (first `image_urls` entry, generic fallback);
-- replace `force-dynamic` on landing/campaign/sitemap with cached rendering +
-  `revalidateTag` fired from the admin status-transition path;
-- Uzbek landing metadata to match `<html lang="uz">`.
+- `components/ui/form-controls.tsx` accessibility (useId/htmlFor/
+  aria-invalid/aria-describedby — one file, fixes every form);
+- reserve-modal semantics (label association, `inputMode="numeric"`, show
+  the selected tier's terms in the review step);
+- locale-aware dates (the 14 `toLocaleDateString("en-US")` sites) and the
+  `$`-prefixed chart formatters;
+- Cyrillic subset for the Geist font;
+- reservation-confirmation + moderation-decision emails through the
+  existing `services/email-service.ts` Resend boundary (needs `RESEND_*`
+  env; the email service is a safe no-op until then).
 
 ## Blockers
 
