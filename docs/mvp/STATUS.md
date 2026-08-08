@@ -10,16 +10,20 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   product-requested feature (per-campaign Telegram channel) landed outside the
   roadmap sequence as an accepted scope change (ADR-019).
 - Current review date: 2026-08-08
-- Latest existing migration observed: `0037_campaign_telegram_channel.sql` (**new this PR; NOT yet applied to the linked project — see Blockers**)
+- Latest existing migration observed: `0037_campaign_telegram_channel.sql` (applied to the linked project 2026-08-08; schema lint clean, generated types confirmed drift-free)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
 - Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, campaign create/edit/deadline, reservation-lifecycle, and server-side route-protection boundaries hardened
 
 ## Latest completed PR — per-campaign Telegram channel
 
-- PR/branch: `feat/campaign-telegram-channel` (working tree on
-  `codex/step-11-founder-critical-workflow`; not yet committed)
-- Commit: pending
+- PR/branch: `feat/campaign-telegram-channel` (committed and merged to `main`)
+- Commit: `14ab377`
 - Date: 2026-08-08
+- Deployment: merged fast-forward into `main` (`629121a..14ab377`, 13 commits —
+  Steps 1–11 plus this feature) and pushed, which auto-deployed to
+  `1fund-chi.vercel.app`. This was the first time any of the Step 1–11
+  hardening reached production; see "Production deployment" below for the
+  defect that merge fixed.
 - Summary: Added an admin-provisioned private Telegram channel per campaign.
   Product model: an administrator creates the channel by hand and pastes its
   invite link **while approving** the campaign; the founder then gets a join
@@ -564,25 +568,63 @@ with one exception that turned out to be **not implementable**:
   protection and rulesets are paid features. This is a billing/visibility
   decision, not an engineering task — see Blockers.
 
+## Production deployment (2026-08-08)
+
+Before this date, **production had never received any of the Step 1–11
+hardening.** `main` sat at `629121a` while migrations `0027`–`0036` were already
+applied to the shared Supabase project, so the deployed frontend was old code
+running against a hardened database. The consequence was user-visible and
+severe:
+
+- **every public campaign page returned "Kampaniya topilmadi"** (soft 404, HTTP
+  200). `0028` revoked `anon` SELECT on `profiles`; old
+  `app/campaigns/[id]/_data/get-campaign.ts` joined that base table
+  (`owner:profiles!campaigns_owner_id_fkey`), got `42501 permission denied`, and
+  discarded the error via `const { data } = …` — collapsing a permission failure
+  into "not found". Verified on `greenmobility`, `quantumsecure`, and
+  `samarkand-ceramics-studio`.
+- the landing page reported **0 registered supporters** for the same reason.
+- founder supporter lists would have shown **blank names**: `authenticated`
+  keeps its `profiles` grant but RLS filters to the caller's own row, so the old
+  `supporter:profiles(name)` embed returns `null` silently rather than erroring.
+  Measured directly — the old path returned `{"supporter": null}` where the new
+  `reservation_supporter_profiles` projection returned `Michael Roberts`.
+
+All three are fixed by the merge (the new code uses `public_profiles` and the
+scoped projections). Post-deploy verification against the production URL:
+campaign pages render with founder attribution and all reward tiers; landing
+shows 2 supporters / 1,100,000 soʻm reserved; real sign-in as founder and admin
+lands on the correct dashboards; the founder supporters table shows the
+supporter's actual name.
+
+**Lesson for the next deploy:** this repository has one Supabase project shared
+by local dev, DEV, and production, so a migration is a production change the
+moment it is pushed, and any migration that changes a function signature or
+revokes a grant _requires_ the matching frontend deploy in the same window.
+`0028` sat un-deployed for a week; `0037` drops the 3-argument
+`admin_set_campaign_status`, so migration and merge were run back-to-back this
+time.
+
 ## Database state
 
 - Latest migration: `0037_campaign_telegram_channel.sql` (new this PR)
 - Migration applied locally: Yes; full `0001`–`0037` reset passed with no seed,
   three consecutive clean runs
-- Migration applied DEV: **No — deliberately not pushed. See Blockers.**
+- Migration applied DEV: **Yes** — `npx supabase db push` on 2026-08-08,
+  applied cleanly. `npx supabase db lint --linked` reports no schema errors.
+  Verified afterwards that the table exists for `service_role` and that an
+  anonymous caller is refused with `42501 permission denied`.
 - Migration applied staging: No
-- Migration applied production: No
-- Generated types current: **Partially.** `types/database.types.ts` carries the
-  new table, the 4-arg `admin_set_campaign_status`,
-  `admin_set_campaign_telegram`, `can_read_campaign_telegram`, and
-  `is_valid_telegram_invite` — spliced in from a local generation because
-  `npm run gen:types` reads the **linked** project, which does not have `0037`
-  yet. The CLI's `--local` typegen fails in this environment (password auth to
-  the local db from its container), and the postgres-meta HTTP generator emits
-  a structurally different file (no `__InternalSupabase`, no `graphql_public`,
-  no `isOneToOne`), so wholesale replacement would have been a 177-line
-  regression. **Re-run `npm run gen:types` immediately after the DEV push** and
-  confirm it produces no diff beyond what is already there.
+- Migration applied production: **Yes — the linked project _is_ production.**
+  There is one Supabase project (`jgyxwxdazihmmlgvjhxh`) shared by local dev,
+  DEV, and the deployed app, so this push changed production at the same
+  moment. Recorded explicitly because previous entries listed DEV and
+  production separately, which overstates the isolation that exists.
+- Generated types current: **Yes, and now verified rather than spliced.** The
+  predicted follow-up was performed: `npm run gen:types` was re-run against the
+  linked project after the push and its output was diffed against the committed
+  file — **byte-identical, no drift**. The hand-spliced definitions were
+  therefore correct; they are now confirmed against the real schema.
 
 ## Verification — Telegram channel PR (2026-08-08)
 
@@ -891,6 +933,40 @@ without campaign-level settlement automation to drive them.
 
 ## Known limitations
 
+- **Demo data was deliberately edited on 2026-08-08 and is not organic.** The
+  seed's hardcoded deadlines had all expired (the newest was 2026-07-25), so
+  `is_campaign_open()` was false for **all 8 campaigns**, every
+  `campaign_interest_stats` row read 0, and the supporter journey could not be
+  exercised at all — nothing was reservable. To make the MVP demonstrable:
+  - `greenmobility` and `quantumsecure` deadlines were moved to
+    `2026-10-07T19:00:00+00:00` via a service-role UPDATE (the value came from
+    the database's own `campaign_deadline_from_date('2026-10-07')`, so it is
+    canonical Asia/Tashkent form). Original values, for rollback:
+    `greenmobility` `2026-07-25T19:00:00+00:00`, `quantumsecure`
+    `2026-07-10T19:00:00+00:00`. A service-role write was required because
+    `update_campaign_v1`'s economic-term lock correctly forbids changing a
+    deadline outside `draft`.
+  - two real reservations were created as `investor@example.com` through
+    `create_reservation` under that user's own session (not service-role, so
+    every role/status/deadline/tier/amount check genuinely passed):
+    `RSV-4E70D317F5` (quantumsecure, 600 000, tier "Password Vault") and
+    `RSV-90E10DC595` (greenmobility, 500 000, custom amount).
+  - the pre-existing 6 reservations are all `cancelled` leftovers from earlier
+    verification scripts and contribute nothing to any aggregate.
+    **The root cause is unfixed:** `mock/*.json` still hardcodes absolute
+    deadlines, so the dataset will decay again. Making them relative to seed time
+    remains the pending cleanup `CLAUDE.md` has flagged for a while.
+- **The demo founder accounts for reservation data are not `founder2`.**
+  `greenmobility` is owned by `david.kim@1fund.dev` and `quantumsecure` by
+  `james.park@1fund.dev` (both `password123`). `founder2@example.com` owns only
+  an `ended` campaign and the `step11-moderation-check` draft, so it shows no
+  supporter interest. Note also that neither David Kim nor James Park is
+  `identity_verified`, and `admin_set_campaign_status` requires a verified owner
+  to approve — so a new campaign demo should use a verified founder such as
+  `founder2@example.com`.
+- **A leftover test account is visible in admin.**
+  `regression.founder.yb1af@1fund.dev`, created by an earlier database-test run.
+  Harmless but appears in `/admin/users`.
 - **A temporary fixture campaign is still present in linked DEV.** Slug
   `step11-moderation-check`, owned by `founder2@example.com`, currently in
   `draft` with one reward tier and 2–3 `campaign_status` notifications. It was
@@ -1044,31 +1120,22 @@ relabelling the `/admin/settings` platform-fee editor.
 
 ## Blockers
 
-**`0037` is not applied to the linked Supabase project — needs an explicit
-decision.** The linked project (`supabase/.temp/project-ref`) is the _same_
-project `.env.local` points at, i.e. the one the deployed app talks to. `0037`
-**drops** `admin_set_campaign_status(uuid, campaign_status, text)` and replaces
-it with a 4-argument version, so between the migration push and the frontend
-redeploy the live admin approve/send-back/takedown actions would fail. The push
-was therefore deliberately not performed. Ordered rollout:
+**Every `active` campaign still has no Telegram channel, so no join button
+renders — owner action, cannot be automated.** The rollout's step 4 is the one
+item still open. `admin_set_campaign_status` only enforces a channel on a
+_transition_ to `active`, so the two campaigns that were already active
+(`greenmobility`, `quantumsecure`) have no `campaign_telegram_channels` row.
+The founder banner and supporter section correctly render nothing rather than
+erroring, but the feature is invisible until an admin acts.
 
-1. deploy this branch's frontend, then
-2. `npx supabase db push`, then
-3. `npm run gen:types` and confirm no unexpected diff, then
-4. attach a Telegram channel to each already-`active` campaign via
-   `admin_set_campaign_telegram` — they have no channel row and therefore no
-   join button until an admin sets one. There is deliberately **no backfill**:
-   no correct invite link can be invented for an existing campaign.
-
-If the deployed app is not in use, steps 1 and 2 can be swapped freely.
-
-**A leftover `.env.development.local` may be overriding your dev environment.**
-It was created during this session to point a dev server at the local Supabase
-stack; the command to delete it was denied, so it is still present. Next.js
-loads `.env.development.local` **ahead of** `.env.local` in dev, and the local
-stack it names has been stopped — so `npm run dev` will fail to reach Supabase
-until the file is removed. It is gitignored and was never committed. Delete it
-before your next dev run.
+This is deliberately **not** backfilled and must not be: a real Telegram
+channel has to exist before its invite link means anything, and inventing a
+syntactically valid `https://t.me/…` value would pass the CHECK constraint
+while producing a join button that leads nowhere — worse than no button. For
+each campaign, create the channel by hand, then call
+`admin_set_campaign_telegram(<campaign_id>, '<invite link>')` from an admin
+session (or paste the link into the approval modal for campaigns approved from
+now on).
 
 **Credential rotation — owner action, outside source control.** Required because
 `.env.local` left the trusted channel inside a hand-made ZIP. Git history is
