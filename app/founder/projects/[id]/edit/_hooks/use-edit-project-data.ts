@@ -87,9 +87,11 @@ const bySort = <T extends { sort_order: number | null }>(a: T, b: T) =>
 export function useEditProjectData(slug: string): {
   initial: EditProjectInitial | null;
   loading: boolean;
+  error: boolean;
 } {
   const [initial, setInitial] = useState<EditProjectInitial | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     const supabase = createClient();
@@ -103,12 +105,21 @@ export function useEditProjectData(slug: string): {
         return;
       }
 
-      const { data } = await supabase
+      const { data, error: err } = await supabase
         .from("campaigns")
         .select(EDIT_SELECT)
         .eq("owner_id", user.id)
         .eq("slug", slug)
         .maybeSingle();
+      // A failed read must not render as "campaign not found" — the editor
+      // would look deleted during an outage or RLS regression.
+      if (err) {
+        if (active) {
+          setError(true);
+          setLoading(false);
+        }
+        return;
+      }
       const c = data as unknown as CampaignRow | null;
       if (!c) {
         if (active) {
@@ -161,5 +172,5 @@ export function useEditProjectData(slug: string): {
     };
   }, [slug]);
 
-  return { initial, loading };
+  return { initial, loading, error };
 }

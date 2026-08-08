@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
@@ -20,6 +20,10 @@ import { PaymentTabContent } from "./_components";
 export default function SupporterSettingsPage() {
   const t = useTranslations("supporterMisc.settings");
   const tPolicy = useTranslations("auth.passwordPolicy");
+  const tLoadError = useTranslations("common.loadError");
+  // Latest t for the one-shot load effect without a reactive dependency
+  const tLoadErrorRef = useRef(tLoadError);
+  tLoadErrorRef.current = tLoadError;
   const [activeTab, setActiveTab] = useState<
     "security" | "verification" | "payment" | "preferences"
   >("security");
@@ -36,8 +40,14 @@ export default function SupporterSettingsPage() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const prefs = await getMyPreferences();
-      if (!cancelled && prefs) setEmailNotifications(prefs.emailNotifications);
+      try {
+        const prefs = await getMyPreferences();
+        if (!cancelled && prefs)
+          setEmailNotifications(prefs.emailNotifications);
+      } catch {
+        // Defaults stay visible but the user is told they may not be theirs.
+        if (!cancelled) toast.error(tLoadErrorRef.current("preferencesToast"));
+      }
     })();
     return () => {
       cancelled = true;

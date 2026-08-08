@@ -20,6 +20,7 @@ import { useCallback, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import LoadingState from "@/components/ui/loading-state";
+import LoadErrorState from "@/components/ui/load-error-state";
 import ConfirmationModal from "@/components/ui/confirmation-modal";
 import { cancelReservation } from "@/services/reservation-service";
 import { HistoryHeader, TransactionsTable } from "./_components";
@@ -41,7 +42,7 @@ export default function SupportHistoryPage() {
   const t = useTranslations("supporterRewards.history");
 
   // Data layer - the logged-in supporter's reservations from Supabase
-  const { transactions, loading, refresh } = useHistoryData();
+  const { transactions, loading, error, refresh } = useHistoryData();
 
   // Cancel-reservation flow (active reservations only — no money moved)
   const [pendingCancel, setPendingCancel] = useState<Transaction | null>(null);
@@ -70,6 +71,11 @@ export default function SupportHistoryPage() {
 
   if (loading) {
     return <LoadingState />;
+  }
+
+  // A failed load is not an empty history — offer a retry instead.
+  if (error) {
+    return <LoadErrorState onRetry={refresh} />;
   }
 
   return (

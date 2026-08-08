@@ -3,7 +3,7 @@
  * Encapsulates all settings state management and submission logic
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import {
@@ -30,6 +30,10 @@ const initialPreferencesSettings: PreferencesSettings = {
 
 export function useSettingsForms() {
   const t = useTranslations("founderSettings");
+  const tLoadError = useTranslations("common.loadError");
+  // Latest t for the one-shot load effect without a reactive dependency
+  const tLoadErrorRef = useRef(tLoadError);
+  tLoadErrorRef.current = tLoadError;
   const [activeTab, setActiveTab] = useState<SettingsTab>("security");
   const [securitySettings, setSecuritySettings] = useState<SecuritySettings>(
     initialSecuritySettings,
@@ -47,16 +51,26 @@ export function useSettingsForms() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const prefs = await getMyPreferences();
-      if (cancelled) return;
-      if (prefs) {
-        setSecuritySettings((s) => ({ ...s, loginAlerts: prefs.loginAlerts }));
-        setPreferencesSettings((p) => ({
-          ...p,
-          emailNotifications: prefs.emailNotifications,
-        }));
+      try {
+        const prefs = await getMyPreferences();
+        if (cancelled) return;
+        if (prefs) {
+          setSecuritySettings((s) => ({
+            ...s,
+            loginAlerts: prefs.loginAlerts,
+          }));
+          setPreferencesSettings((p) => ({
+            ...p,
+            emailNotifications: prefs.emailNotifications,
+          }));
+        }
+      } catch {
+        // Defaults stay visible but the user is told they may not be theirs —
+        // silently showing defaults invites saving them over stored values.
+        if (!cancelled) toast.error(tLoadErrorRef.current("preferencesToast"));
+      } finally {
+        if (!cancelled) setInitialLoading(false);
       }
-      setInitialLoading(false);
     })();
     return () => {
       cancelled = true;

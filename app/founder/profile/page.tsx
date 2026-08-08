@@ -15,6 +15,7 @@
 
 import { useTranslations } from "next-intl";
 import LoadingState from "@/components/ui/loading-state";
+import LoadErrorState from "@/components/ui/load-error-state";
 import Modal from "@/components/ui/modal";
 import {
   ProfileBanner,
@@ -38,6 +39,8 @@ export default function FounderProfilePage() {
     personalInfo,
     setPersonalInfo,
     initialLoading,
+    loadError,
+    retryLoad,
     loading,
     avatarUploading,
     isEditing,
@@ -49,6 +52,12 @@ export default function FounderProfilePage() {
 
   if (initialLoading) {
     return <LoadingState />;
+  }
+
+  // A failed load blocks the form — saving an empty form would overwrite the
+  // real profile with blanks.
+  if (loadError) {
+    return <LoadErrorState onRetry={retryLoad} />;
   }
 
   return (

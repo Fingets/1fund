@@ -31,10 +31,12 @@ type Row = {
 export function useHistoryData(): {
   transactions: Transaction[];
   loading: boolean;
+  error: boolean;
   refresh: () => void;
 } {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   const [fetchIndex, setFetchIndex] = useState(0);
 
   const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
@@ -42,6 +44,7 @@ export function useHistoryData(): {
   useEffect(() => {
     const supabase = createClient();
     let active = true;
+    setError(false);
     (async () => {
       const {
         data: { user },
@@ -50,12 +53,20 @@ export function useHistoryData(): {
         if (active) setLoading(false);
         return;
       }
-      const { data } = await supabase
+      const { data, error: err } = await supabase
         .from("supporter_reservation_display")
         .select(
           "reservation_id, reservation_ref, intended_amount, reservation_created_at, reservation_status, campaign_name, campaign_slug, reward_tier_name",
         )
         .order("reservation_created_at", { ascending: false });
+      // A failed read is not an empty history — surface it distinctly.
+      if (err) {
+        if (active) {
+          setError(true);
+          setLoading(false);
+        }
+        return;
+      }
 
       const txns: Transaction[] = ((data ?? []) as unknown as Row[]).map(
         (r) => ({
@@ -95,5 +106,5 @@ export function useHistoryData(): {
     };
   }, [fetchIndex]);
 
-  return { transactions, loading, refresh };
+  return { transactions, loading, error, refresh };
 }

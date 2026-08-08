@@ -1,12 +1,6 @@
 import { createClient } from "@/utils/supabase/client";
 import type { Project } from "@/app/supporter/projects/_types/project.types";
 
-const slugify = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
 /**
  * Reserve interest in a campaign without collecting money.
  *
@@ -28,16 +22,12 @@ export async function createReservation(
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
-  let campaignId = project.campaignId;
-  if (!campaignId) {
-    const { data: campaign } = await supabase
-      .from("campaigns")
-      .select("id")
-      .eq("slug", slugify(project.name))
-      .maybeSingle();
-    if (!campaign) throw new Error("Campaign not found");
-    campaignId = campaign.id;
-  }
+  // The resolver (use-supporter-campaign) always carries the campaign uuid.
+  // The old fallback re-derived a slug from the campaign NAME, which broke for
+  // collision-suffixed slugs (`…-65959141`) and renamed campaigns — a wrong
+  // guess here targets the wrong campaign, so refuse instead.
+  const campaignId = project.campaignId;
+  if (!campaignId) throw new Error("Campaign id missing from project");
 
   const { data, error } = await supabase.rpc("create_reservation", {
     p_campaign_id: campaignId,

@@ -193,9 +193,13 @@ export async function getLandingData(): Promise<LandingData> {
 export async function listPublicCampaignSlugs(): Promise<string[]> {
   if (!hasSupabaseEnv()) return [];
   const supabase = createPublicClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("campaigns")
     .select("slug")
     .in("status", ["active", "successful", "ended"]);
+  // A failed read must NOT serve an empty sitemap — dropping every campaign
+  // URL reads as a deindex signal to crawlers. Throw so the sitemap request
+  // 500s and the crawler retries later instead.
+  if (error) throw error;
   return (data ?? []).map((r) => r.slug);
 }

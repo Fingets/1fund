@@ -46,11 +46,27 @@ export function useProfileForms() {
   const [loading, setLoading] = useState(false);
   const [avatarUploading, setAvatarUploading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
+  // A failed profile load blocks the form entirely: rendering empty fields
+  // would invite a save that overwrites the real profile with blanks.
+  const [loadError, setLoadError] = useState(false);
+  const [fetchIndex, setFetchIndex] = useState(0);
+  const retryLoad = () => setFetchIndex((i) => i + 1);
 
   useEffect(() => {
     let cancelled = false;
+    setInitialLoading(true);
+    setLoadError(false);
     (async () => {
-      const p = await getMyProfile();
+      let p: Awaited<ReturnType<typeof getMyProfile>>;
+      try {
+        p = await getMyProfile();
+      } catch {
+        if (!cancelled) {
+          setLoadError(true);
+          setInitialLoading(false);
+        }
+        return;
+      }
       if (cancelled || !p) {
         if (!cancelled) setInitialLoading(false);
         return;
@@ -77,7 +93,7 @@ export function useProfileForms() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [fetchIndex]);
 
   const handleEditClick = () => {
     setOriginalPersonalInfo({ ...personalInfo });
@@ -153,6 +169,8 @@ export function useProfileForms() {
     personalInfo,
     setPersonalInfo,
     initialLoading,
+    loadError,
+    retryLoad,
     loading,
     avatarUploading,
     isEditing,

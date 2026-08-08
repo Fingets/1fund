@@ -17,6 +17,7 @@ import { useParams } from "next/navigation";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import LoadingState from "@/components/ui/loading-state";
+import LoadErrorState from "@/components/ui/load-error-state";
 import { EditProjectForm } from "./_components";
 import { useEditProjectData } from "./_hooks/use-edit-project-data";
 
@@ -24,10 +25,16 @@ export default function EditProjectPage() {
   const t = useTranslations("founderProjects.edit");
   const params = useParams();
   const slug = params?.id as string;
-  const { initial, loading } = useEditProjectData(slug);
+  const { initial, loading, error } = useEditProjectData(slug);
 
   if (loading) {
     return <LoadingState />;
+  }
+
+  // A failed load is not a missing campaign — don't tell the founder their
+  // campaign doesn't exist during an outage.
+  if (error) {
+    return <LoadErrorState />;
   }
 
   if (!initial) {

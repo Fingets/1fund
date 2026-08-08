@@ -10,7 +10,7 @@
  * is PAYMENTS_ENABLED-gated in page.tsx).
  */
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/utils/supabase/client";
 import type { PledgedReward } from "../_types/rewards.types";
 
@@ -52,13 +52,20 @@ export function useRewardsData(): {
   rewards: PledgedReward[];
   refunds: PledgedReward[];
   loading: boolean;
+  error: boolean;
+  refresh: () => void;
 } {
   const [rewards, setRewards] = useState<PledgedReward[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [fetchIndex, setFetchIndex] = useState(0);
+
+  const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
     const supabase = createClient();
     let active = true;
+    setError(false);
     (async () => {
       const {
         data: { user },
@@ -67,7 +74,7 @@ export function useRewardsData(): {
         if (active) setLoading(false);
         return;
       }
-      const { data } = await supabase
+      const { data, error: err } = await supabase
         .from("supporter_reservation_display")
         .select(
           "reservation_id, intended_amount, reservation_created_at, reservation_ref, campaign_slug, campaign_name, campaign_category, campaign_status, reward_tier_name, reward_tier_estimated_delivery",
@@ -75,6 +82,14 @@ export function useRewardsData(): {
         .eq("reservation_status", "active")
         .not("reward_tier_id", "is", null)
         .order("reservation_created_at", { ascending: false });
+      // A failed read is not "no rewards" — surface it distinctly.
+      if (err) {
+        if (active) {
+          setError(true);
+          setLoading(false);
+        }
+        return;
+      }
 
       const mapped = ((data ?? []) as unknown as ReservationRow[]).map(
         toPledgedReward,
@@ -87,8 +102,8 @@ export function useRewardsData(): {
     return () => {
       active = false;
     };
-  }, []);
+  }, [fetchIndex]);
 
   // No refunds pre-payments — nothing was paid, so nothing can be refunded.
-  return { rewards, refunds: EMPTY_REFUNDS, loading };
+  return { rewards, refunds: EMPTY_REFUNDS, loading, error, refresh };
 }

@@ -51,13 +51,16 @@ export async function getMyProfile(): Promise<ProfileData | null> {
   } = await supabase.auth.getUser();
   if (!user) return null;
 
-  const { data } = await supabase
+  // A failed read must throw, not fall through to an empty profile: rendering
+  // an empty form here invites the user to "save" blanks over their real data.
+  const { data, error } = await supabase
     .from("profiles")
     .select(
       "name, phone, location, bio, avatar_url, banner_url, website, username, social_links",
     )
     .eq("id", user.id)
     .maybeSingle();
+  if (error) throw error;
 
   const p = (data ?? {}) as {
     name?: string;
@@ -146,11 +149,14 @@ export async function getMyPreferences(): Promise<Preferences | null> {
   } = await supabase.auth.getUser();
   if (!user) return null;
 
-  const { data } = await supabase
+  // Throw on failure rather than answering with defaults — a later save would
+  // quietly overwrite the user's stored preferences with those defaults.
+  const { data, error } = await supabase
     .from("profiles")
     .select("email_notifications, login_alerts")
     .eq("id", user.id)
     .maybeSingle();
+  if (error) throw error;
 
   return {
     emailNotifications: data?.email_notifications ?? true,

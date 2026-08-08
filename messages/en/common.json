@@ -9,6 +9,12 @@
     "label": "Language"
   },
   "playVideo": "Play video",
+  "loadError": {
+    "title": "Couldn’t load this page",
+    "description": "Something went wrong while loading your data. This may be temporary — please try again.",
+    "retry": "Try again",
+    "preferencesToast": "Couldn’t load your saved preferences — the toggles may show defaults."
+  },
   "currencyToggle": {
     "label": "Display currency",
     "options": {

@@ -17,15 +17,21 @@ import { useTranslations } from "next-intl";
 import { RewardsHeader, RewardCard, RefundCard } from "./_components";
 import { SupportContact } from "@/components/ui/support-contact";
 import LoadingState from "@/components/ui/loading-state";
+import LoadErrorState from "@/components/ui/load-error-state";
 import { PAYMENTS_ENABLED } from "@/constants/features";
 import { useRewardsData } from "./_hooks/use-rewards-data";
 
 export default function MyRewardsPage() {
   const t = useTranslations("supporterRewards.rewardsPage");
-  const { rewards, refunds, loading } = useRewardsData();
+  const { rewards, refunds, loading, error, refresh } = useRewardsData();
 
   if (loading) {
     return <LoadingState />;
+  }
+
+  // A failed load is not "no rewards yet" — offer a retry instead.
+  if (error) {
+    return <LoadErrorState onRetry={refresh} />;
   }
 
   return (

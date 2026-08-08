@@ -9,6 +9,12 @@
     "label": "Til"
   },
   "playVideo": "Videoni koʻrish",
+  "loadError": {
+    "title": "Sahifani yuklab boʻlmadi",
+    "description": "Maʼlumotlaringizni yuklashda xatolik yuz berdi. Bu vaqtinchalik boʻlishi mumkin — qaytadan urinib koʻring.",
+    "retry": "Qaytadan urinish",
+    "preferencesToast": "Saqlangan sozlamalaringizni yuklab boʻlmadi — tugmalar standart holatda koʻrinishi mumkin."
+  },
   "currencyToggle": {
     "label": "Koʻrsatiladigan valyuta",
     "options": {
