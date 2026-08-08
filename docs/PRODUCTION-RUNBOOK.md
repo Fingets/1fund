@@ -64,7 +64,12 @@ Dashboard settings — not in-repo, must be set per project:
 
 - [ ] **Enable "Confirm email"** (dev auto-confirms; production must not).
 - [ ] **SMTP via Resend** (Auth → SMTP): sender = `RESEND_FROM` domain, so
-      confirmation/reset mail comes from our domain, not Supabase's.
+      confirmation/reset mail comes from our domain, not Supabase's. This is
+      **required before any multi-user test**, not just for branding: on the
+      built-in email service a handful of signups returns
+      `email rate limit exceeded` (roughly 2–4 messages/hour) and Supabase
+      states it is not for production use. Observed on 2026-08-08 with only a
+      couple of signup attempts.
 - [ ] **Minimum password length: 8** (matches the client-side register rule).
 - [ ] **CAPTCHA on auth endpoints** — Cloudflare Turnstile: enable captcha
       protection here with the Turnstile **secret** key AND set
@@ -73,8 +78,33 @@ Dashboard settings — not in-repo, must be set per project:
       enable them together (Supabase-side alone would reject all sign-ins).
 - [ ] **Enable MFA**; enforce it for all admin accounts before granting
       `role='admin'`.
-- [ ] **Site URL** = `NEXT_PUBLIC_APP_URL`; **redirect URLs** allowlist =
-      `NEXT_PUBLIC_APP_URL/auth/*` (confirmation + password-recovery landing).
+- [ ] **Site URL** = the real app origin (e.g. `https://1fund-chi.vercel.app`),
+      and **Redirect URLs** allowlist must contain that origin plus
+      `http://localhost:3000/**` for development. Use the `/**` wildcard form.
+      **This is not cosmetic and it fails silently:** GoTrue replaces an
+      `emailRedirectTo` / `redirect_to` that is absent from the allowlist with
+      the Site URL and reports no error. Confirmed with
+      `POST /auth/v1/admin/generate_link` on 2026-08-08 — a request for
+      `https://1fund-chi.vercel.app/auth/confirm?type=signup` came back as
+      `redirect_to=http://localhost:3000`, which is exactly how real signup
+      emails ended up pointing at a dead localhost link. Re-verify with
+      `generate_link` after changing these fields; do not trust the UI alone.
+- [ ] **Confirm signup email template** — prefer the token-hash form:
+
+      ```text
+      {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=signup
+      ```
+
+      The default `{{ .ConfirmationURL }}` template sends a PKCE `?code=`
+      instead. `app/auth/confirm/route.ts` handles both, but the code flow needs
+      the PKCE verifier cookie that `@supabase/ssr` wrote when signup started —
+      so it only works in the **same browser**. Someone who signs up on a laptop
+      and opens mail on their phone cannot confirm. The token-hash form has no
+      such constraint. (Substituting `{{ .RedirectTo }}` for `{{ .SiteURL }}`
+      also honours the origin the user actually signed up on, which is handy
+      when testing against localhost; it requires that origin to be
+      allowlisted.)
+
 - [ ] No demo/seed accounts exist (production is never seeded — §5).
 
 ## 4. Backups
