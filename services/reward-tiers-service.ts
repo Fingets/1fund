@@ -1,3 +1,13 @@
+/**
+ * Reward tiers for the founder's own campaign.
+ *
+ * Telegram is no longer a per-tier concern: migration 0037 moved it to one
+ * admin-provisioned channel per campaign, so this service neither reads nor
+ * writes `reward_tiers.telegram_link`. The column and its historical values
+ * are deliberately left in place — writes below omit it rather than nulling
+ * it, so retiring the feature destroys no data and stays reversible.
+ */
+
 import { createClient } from "@/utils/supabase/client";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
@@ -11,7 +21,6 @@ type Row = {
   slots_taken: number;
   sort_order: number | null;
   is_popular: boolean;
-  telegram_link: string | null;
 };
 
 const toTier = (r: Row): RewardTier => ({
@@ -27,40 +36,24 @@ const toTier = (r: Row): RewardTier => ({
       ? Math.max(0, r.quantity_limit - r.slots_taken)
       : undefined,
   isPopular: r.is_popular,
-  telegramLink: r.telegram_link ?? undefined,
 });
 
-/** Owner-visible reward tiers, including relationship-private invite links. */
+/** Owner-visible reward tiers. */
 export async function getRewardTiers(
   campaignId: string,
 ): Promise<RewardTier[]> {
   const supabase = createClient();
-  const [{ data, error }, privateFields] = await Promise.all([
-    supabase
-      .from("reward_tiers")
-      .select(
-        "id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular",
-      )
-      .eq("campaign_id", campaignId)
-      .order("sort_order", { ascending: true, nullsFirst: false })
-      .order("amount_uzs", { ascending: true }),
-    supabase
-      .from("reward_tier_private_details")
-      .select("tier_id, telegram_link")
-      .eq("campaign_id", campaignId),
-  ]);
+  const { data, error } = await supabase
+    .from("reward_tiers")
+    .select(
+      "id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular",
+    )
+    .eq("campaign_id", campaignId)
+    .order("sort_order", { ascending: true, nullsFirst: false })
+    .order("amount_uzs", { ascending: true });
   if (error) throw error;
-  if (privateFields.error) throw privateFields.error;
 
-  const telegramByTier = new Map(
-    (privateFields.data ?? []).map((row) => [row.tier_id, row.telegram_link]),
-  );
-  return (data ?? []).map((row) =>
-    toTier({
-      ...(row as Omit<Row, "telegram_link">),
-      telegram_link: telegramByTier.get(row.id) ?? null,
-    }),
-  );
+  return (data ?? []).map((row) => toTier(row as Row));
 }
 
 /**
@@ -122,7 +115,8 @@ export async function saveRewardTiers(
       estimated_delivery: tier.estimatedDelivery,
       quantity_limit: tier.quantityLimit ?? null,
       is_popular: tier.isPopular ?? false,
-      telegram_link: tier.telegramLink ?? null,
+      // telegram_link is intentionally absent: the campaign-level channel
+      // replaced it, and writing null here would erase historical values.
       sort_order: i,
     };
     if (dbIds.has(tier.id)) {

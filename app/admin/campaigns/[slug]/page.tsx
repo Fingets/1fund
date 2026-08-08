@@ -9,6 +9,7 @@ import {
   CampaignSummary,
   ModerationPanel,
   OwnerCard,
+  TelegramChannelCard,
   UpdatesModerationList,
 } from "./_components";
 
@@ -16,7 +17,7 @@ export default function AdminCampaignDetailPage() {
   const params = useParams<{ slug: string }>();
   const slug = params?.slug ?? "";
   const t = useTranslations("adminCampaigns");
-  const { data, loading, applyStatus, removeUpdate } =
+  const { data, loading, applyStatus, applyTelegramLink, removeUpdate } =
     useAdminCampaignDetail(slug);
 
   return (
@@ -49,7 +50,12 @@ export default function AdminCampaignDetailPage() {
               <ModerationPanel
                 status={data.status}
                 name={data.name}
+                telegramLink={data.telegramLink}
                 onApply={applyStatus}
+              />
+              <TelegramChannelCard
+                telegramLink={data.telegramLink}
+                onApply={applyTelegramLink}
               />
             </div>
           </div>

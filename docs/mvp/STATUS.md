@@ -6,13 +6,76 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 
 - Current program: Reservation MVP hardening
 - Current phase: Phase 5 (Critical frontend workflows) in progress — founder
-  slice complete; supporter and administrator slices remain
-- Current review date: 2026-08-04
-- Latest existing migration observed: `0036_deadline_and_lifecycle.sql` (unchanged this PR — no new migration)
+  slice complete; supporter and administrator slices remain. One
+  product-requested feature (per-campaign Telegram channel) landed outside the
+  roadmap sequence as an accepted scope change (ADR-019).
+- Current review date: 2026-08-08
+- Latest existing migration observed: `0037_campaign_telegram_channel.sql` (**new this PR; NOT yet applied to the linked project — see Blockers**)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
-- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, campaign create/edit/deadline, reservation-lifecycle, and server-side route-protection boundaries hardened (route protection is UX/defense-in-depth — the database boundary is unchanged this PR)
+- Repository state: sanitized; verification baseline green; profile, campaign visibility, role/status/ownership, legacy-finance, Storage, campaign create/edit/deadline, reservation-lifecycle, and server-side route-protection boundaries hardened
 
-## Latest completed PR
+## Latest completed PR — per-campaign Telegram channel
+
+- PR/branch: `feat/campaign-telegram-channel` (working tree on
+  `codex/step-11-founder-critical-workflow`; not yet committed)
+- Commit: pending
+- Date: 2026-08-08
+- Summary: Added an admin-provisioned private Telegram channel per campaign.
+  Product model: an administrator creates the channel by hand and pastes its
+  invite link **while approving** the campaign; the founder then gets a join
+  button on their campaign page, and a supporter gets one once they hold an
+  active reservation. Full rationale and the rejected alternatives are in
+  ADR-019. **This is a scope change** relative to `03-engineering-roadmap.md`
+  (Phase 5's supporter/administrator slices were next) — recorded per
+  `02-mvp-scope.md` §10. Neither queued slice was touched.
+  - `0037_campaign_telegram_channel.sql` adds `campaign_telegram_channels`
+    (campaign_id PK, invite_link, set_by, timestamps). A **separate table, not
+    a `campaigns` column**: 0029 grants `anon` table-level SELECT on
+    `campaigns` (the invite would be world-readable) and 0031 grants
+    `authenticated` table-level UPDATE (the owning founder could overwrite an
+    admin-controlled value). PostgreSQL cannot subtract one column from either
+    grant.
+  - The table carries **no insert/update/delete grant for browser roles at
+    all**, so a direct PostgREST write fails at the privilege layer before RLS
+    — same posture as `kyc_verifications`/`transactions`. Writes exist only
+    through two `is_admin()`-gated SECURITY DEFINER RPCs, both audited.
+  - Read access is `can_read_campaign_telegram()`: campaign owner, authorized
+    admin, or a supporter with an **active** reservation on a campaign in a
+    public lifecycle state — mirroring the rule 0030 already applies to the
+    tier invite. Cancelling a reservation or taking a campaign down withdraws
+    access on the next read. No component decides visibility; they render what
+    RLS returned.
+  - `admin_set_campaign_status` is **replaced with a 4-argument version**
+    (`p_telegram_link`); the 3-arg signature is dropped. Approving and
+    reinstating store the link and flip the status in one transaction, so no
+    campaign can reach `active` without a channel. A link on a send-back or
+    takedown is rejected, not ignored (SQL-006).
+  - **Caught a real regression mid-implementation**: the first draft of the
+    replacement RPC was rebuilt from 0017's body, but 0031 — not 0017 — is the
+    current definition. That silently dropped 0031's active/verified-founder-
+    owner checks, its `for update of c / for share of p` lock, and
+    `search_path = ''`. Rebuilt on 0031 verbatim, and added a dedicated
+    regression test so the same mistake cannot recur silently.
+  - Link validation is host-anchored at both layers (`is_valid_telegram_invite`
+    CHECK constraint + `utils/telegram-link.ts`): `https://t.me/…` or
+    `https://telegram.me/…` only, so `t.me.evil.com` and `evil.com/t.me/` are
+    rejected (INPUT-001). The constraint is the authority; the TS mirror only
+    improves the operator's error message (INPUT-003).
+  - UI: admin approve/reinstate now goes through a required-link modal, plus a
+    channel card for rotating the link out of band; the founder gets a banner
+    on their campaign detail page; the supporter gets a join button on the
+    reservation confirmation and on the campaign page. One shared
+    `TelegramJoinButton`.
+  - **The per-tier `reward_tiers.telegram_link` (0009) is retired from the
+    UI, not deleted from the data.** Removed from the create wizard, rewards
+    tab, `reward-tiers-service.ts`, and the supporter reward card. The column,
+    migration 0009, and both projections (0029/0030) are untouched, and
+    `saveRewardTiers` now **omits** the column from its write payload rather
+    than sending `null` — so no stored value is destroyed and the change is
+    reversible.
+  - 24 new message keys across EN/UZ/RU, 9 retired (1908 keys, full parity).
+
+## Previous PR
 
 - PR/branch: `codex/step-11-founder-critical-workflow`
 - Commit: this status record ships in the verified Step 11 branch commit; use branch HEAD
@@ -503,14 +566,69 @@ with one exception that turned out to be **not implementable**:
 
 ## Database state
 
-- Latest migration: `0036_deadline_and_lifecycle.sql` (unchanged this PR)
-- Migration applied locally: Yes; full `0001`–`0036` reset passed with no seed
-- Migration applied DEV: Yes (from prior PR); no new migration to apply this PR
+- Latest migration: `0037_campaign_telegram_channel.sql` (new this PR)
+- Migration applied locally: Yes; full `0001`–`0037` reset passed with no seed,
+  three consecutive clean runs
+- Migration applied DEV: **No — deliberately not pushed. See Blockers.**
 - Migration applied staging: No
 - Migration applied production: No
-- Generated types current: Yes; unchanged this PR (no schema/RPC change)
+- Generated types current: **Partially.** `types/database.types.ts` carries the
+  new table, the 4-arg `admin_set_campaign_status`,
+  `admin_set_campaign_telegram`, `can_read_campaign_telegram`, and
+  `is_valid_telegram_invite` — spliced in from a local generation because
+  `npm run gen:types` reads the **linked** project, which does not have `0037`
+  yet. The CLI's `--local` typegen fails in this environment (password auth to
+  the local db from its container), and the postgres-meta HTTP generator emits
+  a structurally different file (no `__InternalSupabase`, no `graphql_public`,
+  no `isOneToOne`), so wholesale replacement would have been a 177-line
+  regression. **Re-run `npm run gen:types` immediately after the DEV push** and
+  confirm it produces no diff beyond what is already there.
 
-## Verification
+## Verification — Telegram channel PR (2026-08-08)
+
+Every command below was executed and passed; exit codes were captured
+explicitly, not inferred from output text.
+
+- Typecheck (`npx tsc --noEmit`): Pass (exit 0)
+- Lint (`npm run lint`): Pass (exit 0); only the pre-existing stale
+  `baseline-browser-mapping` data notice
+- Format check (`npm run format:check`): Pass (exit 0), after
+  `prettier --write` on the new files
+- Message check (`npm run check:messages`): Pass — 1908 EN keys, uz/ru full
+  parity
+- Unit tests (`npm test`): Pass — 13 files, 143 tests (7 new in
+  `tests/unit/telegram-link.test.ts`)
+- Database tests (`npm run test:db`): Pass — 10 files, 99 tests (13 new in
+  `tests/database/campaign-telegram.test.ts`), full `0001`–`0037` reset.
+  Run three consecutive times, green each time.
+- Exploit-first: removing the campaign-public-state clause from
+  `can_read_campaign_telegram`'s reservation arm reproduced **exactly one**
+  failure — a supporter still reading the invite after a takedown — proving
+  the test is non-vacuous. Restored and reconfirmed 99/99. Separately, the
+  0031-owner-checks regression described above was caught by an existing
+  suite before any evidence was collected, and now has its own test.
+- Build (`npx next build`, dummy Supabase env matching CI): Pass (exit 0)
+- E2E (`npx playwright test`, dummy Supabase env matching CI): Pass — 16/16,
+  unchanged. No new E2E specs: every new surface needs an authenticated
+  session plus an approved campaign with a channel, which the dummy-Supabase
+  CI environment cannot produce (the same Phase 7 harness gap already
+  tracked).
+- Linked DEV migration: **Not applied — see Blockers.**
+- **Visual browser verification: attempted and NOT completed.** A dev server
+  was pointed at the local Supabase stack (the only database with `0037`),
+  but the app's CSP allows `connect-src` only for `https://*.supabase.co`, so
+  the browser refused every request to `http://127.0.0.1:54321` and login
+  could not complete. This is a pre-existing dev-experience limitation of the
+  single environment-independent CSP in `next.config.ts`, not something this
+  PR introduced, and the CSP was deliberately **not** weakened to work around
+  it. The new components' compilation is covered by typecheck + build; their
+  data and authorization are covered by the 13 database tests. Their rendered
+  appearance is unconfirmed.
+- Independent read-only review: Not run this PR.
+- Secret scan: Not run locally; gitleaks is not installed. CI must run the
+  working-tree and history scans on the eventual pull request.
+
+## Verification — Step 11 (previous PR, unchanged)
 
 All commands below were executed on branch
 `codex/step-11-founder-critical-workflow` and passed. Exit codes were captured
@@ -722,6 +840,14 @@ Closed by Step 9:
 
 ## Decisions added
 
+ADR-019 records the per-campaign Telegram channel: the separate table (rather
+than a `campaigns` column, which 0029's anon SELECT grant and 0031's
+authenticated UPDATE grant both make unsafe), the no-client-write-grant
+posture, the owner/admin/active-reserver read rule, activation requiring a
+channel in the same transaction as the status change, host-anchored link
+validation at both layers, and the retirement — without data loss — of the
+per-tier `reward_tiers.telegram_link` from 0009.
+
 ADR-018 records the founder moderation-feedback and resubmission design:
 sourcing the admin's decision from the existing `campaign_status` notification
 rather than adding a `rejection_reason` column, resubmitting via the
@@ -892,9 +1018,14 @@ without campaign-level settlement automation to drive them.
 
 ## Current task
 
-None — Step 11 / Phase 5 **founder slice** is implemented and verified (no DEV
-deployment needed — no schema/RPC change). The supporter and administrator
-slices of Phase 5 must start only when explicitly requested.
+None in progress. The per-campaign Telegram channel (ADR-019) is implemented
+and verified locally, but **`0037` still needs to be applied to the linked
+project** in the order given under Blockers, followed by `npm run gen:types`
+and the channel backfill for already-active campaigns.
+
+Step 11 / Phase 5 **founder slice** remains complete. The supporter and
+administrator slices of Phase 5 are untouched and must start only when
+explicitly requested.
 
 ## Next task
 
@@ -912,6 +1043,32 @@ renders as "reservation not found". Then the administrator slice: the
 relabelling the `/admin/settings` platform-fee editor.
 
 ## Blockers
+
+**`0037` is not applied to the linked Supabase project — needs an explicit
+decision.** The linked project (`supabase/.temp/project-ref`) is the _same_
+project `.env.local` points at, i.e. the one the deployed app talks to. `0037`
+**drops** `admin_set_campaign_status(uuid, campaign_status, text)` and replaces
+it with a 4-argument version, so between the migration push and the frontend
+redeploy the live admin approve/send-back/takedown actions would fail. The push
+was therefore deliberately not performed. Ordered rollout:
+
+1. deploy this branch's frontend, then
+2. `npx supabase db push`, then
+3. `npm run gen:types` and confirm no unexpected diff, then
+4. attach a Telegram channel to each already-`active` campaign via
+   `admin_set_campaign_telegram` — they have no channel row and therefore no
+   join button until an admin sets one. There is deliberately **no backfill**:
+   no correct invite link can be invented for an existing campaign.
+
+If the deployed app is not in use, steps 1 and 2 can be swapped freely.
+
+**A leftover `.env.development.local` may be overriding your dev environment.**
+It was created during this session to point a dev server at the local Supabase
+stack; the command to delete it was denied, so it is still present. Next.js
+loads `.env.development.local` **ahead of** `.env.local` in dev, and the local
+stack it names has been stopped — so `npm run dev` will fail to reach Supabase
+until the file is removed. It is gitignored and was never committed. Delete it
+before your next dev run.
 
 **Credential rotation — owner action, outside source control.** Required because
 `.env.local` left the trusted channel inside a hand-made ZIP. Git history is

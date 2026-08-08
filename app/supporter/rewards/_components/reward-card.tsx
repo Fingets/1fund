@@ -10,7 +10,6 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { formatDelivery } from "@/utils/format";
-import { Icon } from "@/utils/icon-mapping";
 import { useCurrency } from "@/hooks/use-currency";
 import type { PledgedReward, RewardStatus } from "../_types/rewards.types";
 
@@ -47,13 +46,6 @@ interface RewardCardProps {
 export function RewardCard({ reward, index }: RewardCardProps) {
   const t = useTranslations("supporterRewards.rewardCard");
   const { format } = useCurrency();
-
-  const tg = reward.telegramLink?.trim();
-  const telegramHref = tg
-    ? tg.startsWith("http")
-      ? tg
-      : `https://${tg}`
-    : null;
 
   return (
     <motion.div
@@ -112,28 +104,11 @@ export function RewardCard({ reward, index }: RewardCardProps) {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-2 mt-auto pt-1">
+      {/* The per-tier Telegram invite was replaced by one admin-provisioned
+          channel per campaign (migration 0037); it lives on the campaign page
+          and the reservation confirmation, both reachable from here. */}
+      <div className="mt-auto pt-1">
         <span className="text-xs text-muted">{reward.txnId}</span>
-        {telegramHref ? (
-          <a
-            href={telegramHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-medium border border-border rounded-lg px-3 py-1.5 hover:bg-background transition-colors"
-          >
-            <Icon name="speech" size={14} />
-            {t("joinTelegram")}
-          </a>
-        ) : (
-          <span
-            aria-disabled="true"
-            title={t("groupComingSoonHint")}
-            className="inline-flex items-center gap-1.5 text-xs font-medium border border-border rounded-lg px-3 py-1.5 text-muted opacity-60 cursor-not-allowed"
-          >
-            <Icon name="speech" size={14} />
-            {t("groupComingSoon")}
-          </span>
-        )}
       </div>
     </motion.div>
   );

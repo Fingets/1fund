@@ -27,7 +27,6 @@ type ReservationRow = {
   campaign_status: string;
   reward_tier_name: string | null;
   reward_tier_estimated_delivery: string | null;
-  reward_tier_telegram_link: string | null;
 };
 
 function toPledgedReward(r: ReservationRow): PledgedReward {
@@ -46,7 +45,6 @@ function toPledgedReward(r: ReservationRow): PledgedReward {
     // Fulfillment starts only when payments launch — reservations are Pending.
     rewardStatus: "Pending",
     txnId: r.reservation_ref,
-    telegramLink: r.reward_tier_telegram_link ?? undefined,
   };
 }
 
@@ -72,7 +70,7 @@ export function useRewardsData(): {
       const { data } = await supabase
         .from("supporter_reservation_display")
         .select(
-          "reservation_id, intended_amount, reservation_created_at, reservation_ref, campaign_slug, campaign_name, campaign_category, campaign_status, reward_tier_name, reward_tier_estimated_delivery, reward_tier_telegram_link",
+          "reservation_id, intended_amount, reservation_created_at, reservation_ref, campaign_slug, campaign_name, campaign_category, campaign_status, reward_tier_name, reward_tier_estimated_delivery",
         )
         .eq("reservation_status", "active")
         .not("reward_tier_id", "is", null)

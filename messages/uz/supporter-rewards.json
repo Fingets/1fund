@@ -29,10 +29,7 @@
       "creative": "Ijod"
     },
     "pledgedLine": "Bron: {amount} · {date}",
-    "expectedDelivery": "Taxminiy yetkazib berish sanasi:",
-    "joinTelegram": "Telegram guruhiga qoʻshilish",
-    "groupComingSoon": "Guruh havolasi tez orada",
-    "groupComingSoonHint": "Muallif hali bu mukofot uchun Telegram guruhini yaratmagan."
+    "expectedDelivery": "Taxminiy yetkazib berish sanasi:"
   },
   "refundCard": {
     "status": {

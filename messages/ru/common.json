@@ -38,5 +38,8 @@
     "uploadFailed": "Не удалось загрузить фото. Попробуйте ещё раз.",
     "unsupportedType": "Формат изображения не поддерживается — используйте JPG, PNG или WebP",
     "tooLarge": "Изображение слишком большое — лимит {limit} МБ"
+  },
+  "telegramChannel": {
+    "joinButton": "Вступить в Telegram"
   }
 }

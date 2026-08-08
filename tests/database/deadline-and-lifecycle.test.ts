@@ -303,6 +303,8 @@ describe.sequential("deadline normalization and lifecycle enforcement", () => {
       p_campaign_id: submitted.id,
       p_new_status: "active",
       p_reason: null,
+      // 0037: activation requires the campaign's Telegram invite link.
+      p_telegram_link: "https://t.me/+DeadlineLifecycle1",
     });
     expect(approval.error).toBeNull();
 
@@ -420,6 +422,8 @@ describe.sequential("deadline normalization and lifecycle enforcement", () => {
       p_campaign_id: submitted.id,
       p_new_status: "active",
       p_reason: null,
+      // 0037: activation requires the campaign's Telegram invite link.
+      p_telegram_link: "https://t.me/+DeadlineLifecycle2",
     });
     expect(approve.error).toBeNull();
 

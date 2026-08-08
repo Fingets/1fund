@@ -1442,6 +1442,8 @@ describe.sequential("role and account-status database boundary", () => {
       p_campaign_id: moderationCampaignId,
       p_new_status: "active",
       p_reason: null,
+      // 0037: activation requires the campaign's Telegram invite link.
+      p_telegram_link: "https://t.me/+RoleEnforcement1",
     });
     expect(validActivation.error).toBeNull();
     expect(validActivation.data?.status).toBe("active");
@@ -1466,6 +1468,10 @@ describe.sequential("role and account-status database boundary", () => {
         p_campaign_id: supporterCampaignId,
         p_new_status: "active",
         p_reason: null,
+        // Supplied so this case still fails on the OWNER check (0031) rather
+        // than on 0037's missing-link check — the assertion below is about the
+        // malformed owner, not the channel.
+        p_telegram_link: "https://t.me/+RoleEnforcement2",
       },
     );
     const stored = await service

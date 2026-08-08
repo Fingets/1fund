@@ -4,6 +4,7 @@
 
 export { ProjectDetailHeader } from "./project-detail-header";
 export { ModerationStatusBanner } from "./moderation-status-banner";
+export { TelegramChannelBanner } from "./telegram-channel-banner";
 export { ProjectStatsCards } from "./project-stats-cards";
 export { ProjectFundingProgress } from "./project-funding-progress";
 export { ProjectDescription } from "./project-description";

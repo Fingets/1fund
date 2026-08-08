@@ -1331,3 +1331,121 @@ limiting; the same credentials authenticate from Node against the same
 project, confirming the blocker is environmental rather than an app defect.
 Compilation is covered by `tsc --noEmit` and the production build; the data
 they render is covered by the live verification above.
+
+---
+
+## ADR-019 — Per-campaign Telegram channel, admin-provisioned at approval
+
+- Status: Accepted
+- Date: 2026-08-08
+- Owners: Product and Engineering
+- Related PR/migration: `feat/campaign-telegram-channel` / `0037_campaign_telegram_channel.sql`
+
+### Context
+
+Founders and supporters had no shared communication channel per campaign. The
+only Telegram surface was `reward_tiers.telegram_link` (migration 0009): a
+founder-supplied, per-reward-tier invite, shown to a supporter on
+`/supporter/rewards` when they held an active reservation on that tier. It was
+optional, frequently empty (the reward card had a "Group link coming soon"
+placeholder for exactly that case), scoped to a tier rather than the project,
+and entirely founder-controlled — nobody verified the link pointed anywhere
+real.
+
+The requested product model is different: **one channel per campaign, created
+by hand by an administrator during approval**, whose link then unlocks a join
+button for the founder (their campaign is live) and for supporters (they have
+reserved).
+
+This is a scope change relative to `03-engineering-roadmap.md` — Phase 5's
+supporter and administrator slices were the queued work. It is recorded here
+per `02-mvp-scope.md` §10.
+
+### Decision
+
+**1. A dedicated table, not a column on `campaigns`.**
+Two existing grants make a `campaigns.telegram_link` column unsafe:
+`0029` grants table-level `SELECT` on `public.campaigns` to `anon`, so the
+invite would be readable by every anonymous visitor of a public campaign;
+`0031` grants table-level `UPDATE` to `authenticated`, so the owning founder
+could overwrite an admin-controlled value through the Data API. PostgreSQL
+grants cannot subtract a single column from either, so a column would have
+forced a rework of the whole campaigns ACL. `campaign_telegram_channels`
+(campaign_id PK, invite_link, set_by, timestamps) gets its own ACL instead.
+
+**2. No write grant for browser roles at all.**
+`SELECT` to `authenticated` only — never `anon` — and no
+`INSERT`/`UPDATE`/`DELETE` grant whatsoever. A direct PostgREST write fails at
+the privilege layer, before RLS is consulted. Writes exist only through two
+SECURITY DEFINER RPCs, both `is_admin()`-gated and both audited via
+`_log_admin_action`. This is the posture `kyc_verifications` and
+`transactions` already use.
+
+**3. Read access is the relationship, enforced in the database.**
+`can_read_campaign_telegram(campaign_id)`: the campaign owner, an authorized
+admin, or a supporter with an **active** reservation on a campaign in a public
+lifecycle state. The reservation arm deliberately mirrors the rule 0030
+already applies to the tier invite in `supporter_reservation_display_rows()`,
+so cancelling a reservation or taking a campaign down withdraws access on the
+next read. No frontend component decides who sees the link — they render what
+RLS returned.
+
+**4. Activation requires a channel, enforced in one transaction.**
+`admin_set_campaign_status` is replaced with a 4-argument version taking
+`p_telegram_link`. On `submitted→active` it stores the link and flips the
+status in the same transaction, so no campaign can reach `active` without a
+channel for its participants to join. Reinstating (`cancelled→active`) reuses
+the stored link unless a replacement is supplied. A link passed on a send-back
+or takedown is **rejected**, not ignored (SQL-006). The 3-argument signature is
+dropped rather than left as an overload: two overloads differing only by a
+defaulted trailing argument is an ambiguity waiting to resolve wrongly.
+`admin_set_campaign_telegram` is the separate out-of-band path for rotating an
+expired invite or attaching one to a campaign approved before this migration.
+
+**5. Link validation is host-anchored at both layers.**
+`is_valid_telegram_invite()` (a DB `CHECK` constraint) and
+`utils/telegram-link.ts` (the admin form's error message) both require
+`https://t.me/…` or `https://telegram.me/…`, anchored so `https://t.me.evil.com/x`
+and `https://evil.com/t.me/x` are rejected and only `https:` is accepted
+(INPUT-001). The database constraint is the authority; the TS mirror exists
+only so the operator learns of a rejection before the round trip (INPUT-003).
+
+**6. The per-tier invite is retired from the UI, not deleted from the data.**
+The field is removed from the founder create wizard and rewards tab, from
+`reward-tiers-service.ts`, and from the supporter reward card. The
+`reward_tiers.telegram_link` column, migration 0009, and both projections
+(0029/0030) are untouched, and `saveRewardTiers` now **omits** the column from
+its write payload rather than sending `null` — so retiring the feature
+destroys no existing value and is reversible by restoring the UI.
+
+### Consequences
+
+Every newly approved campaign has a Telegram channel by construction.
+Campaigns that were already `active` before this migration have no channel row
+and no join button until an admin sets one from the campaign detail page —
+a deliberate non-backfill, since no correct link can be invented for them.
+The supporter's join button appears on the reservation confirmation and on the
+campaign page; `/supporter/rewards` lost its tier button and gains no
+replacement, per the chosen surface set. When payments eventually ship, the
+post-payment moment reuses the same `TelegramJoinButton` and the same RLS rule
+— the reservation arm of `can_read_campaign_telegram` is what would need
+extending, not the UI.
+
+### Verification
+
+`tests/database/campaign-telegram.test.ts` (11 cases) under real authenticated
+identities: activation without a link is refused and leaves the status
+untouched; five malformed/lookalike/non-https links are each rejected; a valid
+approval stores the link, activates, and writes the audit row; a link on a
+send-back is rejected; reinstating reuses the stored link; founder, supporter,
+and anonymous callers are blocked from both write RPCs; direct PostgREST
+insert/update/delete against the table fails for founder, supporter, _and_
+admin; anonymous callers and unrelated users read nothing; owner and admin
+read the link; a supporter gains it on reservation and loses it on
+cancellation; a takedown withdraws it from a still-reserving supporter while
+the owner keeps it; and an admin can rotate it while an invalid rotation
+leaves the stored value intact.
+`tests/unit/telegram-link.test.ts` (7 cases) covers the validator, including
+`t.me.evil.com`, `evil.com/t.me/`, `nott.me`, a `t.me` URL in a query string,
+scheme-less and `javascript:` input, and the normalizer's refusal to rescue a
+hostile string by prefixing `https://`.

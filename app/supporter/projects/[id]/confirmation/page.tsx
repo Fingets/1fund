@@ -27,6 +27,7 @@ function ConfirmationContent() {
     amount,
     reservationRef,
     matchedTier,
+    telegramLink,
     loading,
   } = useConfirmationData();
 
@@ -57,6 +58,7 @@ function ConfirmationContent() {
       reservationRef={reservationRef}
       matchedTier={matchedTier}
       campaignAvailable={campaignAvailable}
+      telegramLink={telegramLink}
     />
   );
 }

@@ -47,6 +47,12 @@ export interface Project {
    * campaign page itself explains what happened.
    */
   moderationFeedback?: { message: string; createdAt: string };
+  /**
+   * The campaign's private Telegram channel, provisioned by an administrator
+   * when they approve the campaign (migration 0037). Undefined until one
+   * exists; the owner reads it through RLS, never from public campaign data.
+   */
+  telegramLink?: string;
 }
 
 export interface TeamMember {
@@ -84,8 +90,6 @@ export interface RewardTier {
   slotsLeft?: number;
   /** Founder-flagged "most popular" tier (≤1 per campaign); drives the badge */
   isPopular?: boolean;
-  /** Private Telegram group/channel invite link shown to backers of this tier */
-  telegramLink?: string;
 }
 
 /** String-typed tier fields while being edited in the create wizard form */
@@ -96,7 +100,6 @@ export interface RewardTierDraft {
   estimatedDelivery: string;
   quantityLimit: string;
   isPopular: boolean;
-  telegramLink: string;
 }
 
 export interface CreateProjectFormData {

@@ -29,10 +29,7 @@
       "creative": "Творчество"
     },
     "pledgedLine": "Зарезервировано {amount} · {date}",
-    "expectedDelivery": "Ориентировочная дата доставки:",
-    "joinTelegram": "Вступить в Telegram-группу",
-    "groupComingSoon": "Ссылка на группу скоро появится",
-    "groupComingSoonHint": "Создатель ещё не создал Telegram-группу для этой награды."
+    "expectedDelivery": "Ориентировочная дата доставки:"
   },
   "refundCard": {
     "status": {

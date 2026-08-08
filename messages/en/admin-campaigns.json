@@ -114,5 +114,21 @@
     "verified": "Verified",
     "rejected": "Rejected",
     "none": "Not submitted"
+  },
+  "telegram": {
+    "title": "Telegram channel",
+    "none": "No channel is linked to this campaign yet.",
+    "cardBody": "Create the campaign’s private Telegram channel first, then paste its invite link here.",
+    "label": "Telegram invite link",
+    "placeholder": "https://t.me/+…",
+    "helper": "Must be an https://t.me/ or https://telegram.me/ invite link.",
+    "validation": "Enter a valid https://t.me/ invite link.",
+    "setAction": "Set channel link",
+    "replaceAction": "Replace channel link",
+    "setTitle": "Set Telegram channel",
+    "replaceTitle": "Replace Telegram channel",
+    "save": "Save link",
+    "cancel": "Cancel",
+    "updated": "Telegram channel link updated"
   }
 }

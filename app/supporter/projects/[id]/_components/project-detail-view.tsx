@@ -24,7 +24,9 @@ import { ProjectTeamSection } from "./project-team-section";
 import { UpdatesSection } from "./updates-section";
 import { RisksSection } from "./risks-section";
 import { PledgeModal } from "./pledge-modal";
+import { TelegramChannelSection } from "./telegram-channel-section";
 import { usePledge } from "../_hooks/use-pledge";
+import { useCampaignTelegram } from "../_hooks/use-campaign-telegram";
 import type { SupporterCampaignContent } from "../_hooks/use-supporter-campaign";
 import type { Project } from "../../_types/project.types";
 
@@ -50,6 +52,10 @@ export function ProjectDetailView({
     handleBackToAmountInput,
   } = usePledge(project);
 
+  // Returns a link only when the viewer already has an active reservation
+  // (enforced by RLS, not here).
+  const { telegramLink } = useCampaignTelegram(project.campaignId);
+
   return (
     <>
       <div className="space-y-6">
@@ -67,6 +73,8 @@ export function ProjectDetailView({
           campaignEnded={campaignEnded}
           onSupportClick={handlePledge}
         />
+
+        <TelegramChannelSection inviteLink={telegramLink} />
 
         <ProjectStatsCards project={project} />
 

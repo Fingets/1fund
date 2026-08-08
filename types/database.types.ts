@@ -223,6 +223,52 @@ export type Database = {
           },
         ]
       }
+      campaign_telegram_channels: {
+        Row: {
+          campaign_id: string
+          created_at: string
+          invite_link: string
+          set_by: string | null
+          updated_at: string
+        }
+        Insert: {
+          campaign_id: string
+          created_at?: string
+          invite_link: string
+          set_by?: string | null
+          updated_at?: string
+        }
+        Update: {
+          campaign_id?: string
+          created_at?: string
+          invite_link?: string
+          set_by?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "campaign_telegram_channels_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: true
+            referencedRelation: "campaign_stats"
+            referencedColumns: ["campaign_id"]
+          },
+          {
+            foreignKeyName: "campaign_telegram_channels_campaign_id_fkey"
+            columns: ["campaign_id"]
+            isOneToOne: true
+            referencedRelation: "campaigns"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "campaign_telegram_channels_set_by_fkey"
+            columns: ["set_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaign_updates: {
         Row: {
           body: string
@@ -1375,6 +1421,7 @@ export type Database = {
           p_campaign_id: string
           p_new_status: Database["public"]["Enums"]["campaign_status"]
           p_reason?: string
+          p_telegram_link?: string
         }
         Returns: {
           category: string | null
@@ -1405,6 +1452,22 @@ export type Database = {
         SetofOptions: {
           from: "*"
           to: "campaigns"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      admin_set_campaign_telegram: {
+        Args: { p_campaign_id: string; p_invite_link: string }
+        Returns: {
+          campaign_id: string
+          created_at: string
+          invite_link: string
+          set_by: string | null
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "campaign_telegram_channels"
           isOneToOne: true
           isSetofReturn: false
         }
@@ -1507,6 +1570,10 @@ export type Database = {
         }[]
       }
       can_read_campaign: { Args: { p_campaign_id: string }; Returns: boolean }
+      can_read_campaign_telegram: {
+        Args: { p_campaign_id: string }
+        Returns: boolean
+      }
       cancel_reservation: {
         Args: { p_reservation_id: string }
         Returns: {
@@ -1591,6 +1658,7 @@ export type Database = {
       is_campaign_open: { Args: { p_campaign_id: string }; Returns: boolean }
       is_founder: { Args: never; Returns: boolean }
       is_supporter: { Args: never; Returns: boolean }
+      is_valid_telegram_invite: { Args: { p_link: string }; Returns: boolean }
       owns_campaign: { Args: { p_campaign_id: string }; Returns: boolean }
       public_profile_rows: {
         Args: never

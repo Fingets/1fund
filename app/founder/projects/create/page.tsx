@@ -689,14 +689,6 @@ export default function CreateProjectPage() {
                   placeholder={t("step6.quantityLimit.placeholder")}
                 />
               </div>
-              <Input
-                label={t("step6.telegramLink.label")}
-                value={newTier.telegramLink}
-                onChange={(value) =>
-                  setNewTier({ ...newTier, telegramLink: value })
-                }
-                placeholder={t("step6.telegramLink.placeholder")}
-              />
               <label className="flex items-center gap-2 text-sm text-foreground">
                 <input
                   type="checkbox"

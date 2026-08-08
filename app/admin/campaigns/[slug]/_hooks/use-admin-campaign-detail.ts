@@ -18,6 +18,7 @@ import { daysLeftUntil } from "@/utils/format";
 import {
   deleteCampaignUpdate,
   setCampaignStatus,
+  setCampaignTelegram,
   type ModerationStatus,
 } from "@/services/admin-campaigns-service";
 import type {
@@ -62,7 +63,7 @@ export function useAdminCampaignDetail(slug: string) {
         if (error) throw error;
         if (!campaign) throw new Error("Campaign not found");
 
-        const [statsRes, kycRes] = await Promise.all([
+        const [statsRes, kycRes, telegramRes] = await Promise.all([
           supabase
             .from("campaign_interest_stats")
             .select("reserved_interest_amount, reservers_count")
@@ -75,9 +76,15 @@ export function useAdminCampaignDetail(slug: string) {
                 .eq("profile_id", campaign.owner.id)
                 .maybeSingle()
             : Promise.resolve({ data: null, error: null }),
+          supabase
+            .from("campaign_telegram_channels")
+            .select("invite_link")
+            .eq("campaign_id", campaign.id)
+            .maybeSingle(),
         ]);
         if (statsRes.error) throw statsRes.error;
         if (kycRes.error) throw kycRes.error;
+        if (telegramRes.error) throw telegramRes.error;
 
         if (!active) return;
         setData({
@@ -149,6 +156,7 @@ export function useAdminCampaignDetail(slug: string) {
               : 0,
           daysLeft: daysLeftUntil(campaign.deadline, Date.now()),
           kycStatus: (kycRes.data?.status ?? "none") as OwnerKycStatus,
+          telegramLink: telegramRes.data?.invite_link ?? null,
         });
       } catch {
         if (!active) return;
@@ -163,12 +171,31 @@ export function useAdminCampaignDetail(slug: string) {
     };
   }, [slug, fetchIndex]);
 
-  /** Runs a legal moderation transition, then refetches. Throws on failure. */
+  /**
+   * Runs a legal moderation transition, then refetches. Throws on failure.
+   * Activating carries the campaign's Telegram invite link — the RPC stores it
+   * and flips the status in one transaction.
+   */
   const applyStatus = useCallback(
-    async (newStatus: ModerationStatus, reason?: string) => {
+    async (
+      newStatus: ModerationStatus,
+      reason?: string,
+      telegramLink?: string,
+    ) => {
       const current = dataRef.current;
       if (!current) return;
-      await setCampaignStatus(current.id, newStatus, reason);
+      await setCampaignStatus(current.id, newStatus, reason, telegramLink);
+      refresh();
+    },
+    [refresh],
+  );
+
+  /** Rotates the campaign's Telegram invite link, then refetches. */
+  const applyTelegramLink = useCallback(
+    async (inviteLink: string) => {
+      const current = dataRef.current;
+      if (!current) return;
+      await setCampaignTelegram(current.id, inviteLink);
       refresh();
     },
     [refresh],
@@ -183,5 +210,12 @@ export function useAdminCampaignDetail(slug: string) {
     [refresh],
   );
 
-  return { data, loading, refresh, applyStatus, removeUpdate };
+  return {
+    data,
+    loading,
+    refresh,
+    applyStatus,
+    applyTelegramLink,
+    removeUpdate,
+  };
 }

@@ -20,6 +20,12 @@ export interface ConfirmationData {
   amount: number;
   reservationRef: string;
   matchedTier: RewardTier | null;
+  /**
+   * The campaign's private Telegram channel. Readable here precisely because
+   * the reservation just created is active — RLS (0037) is what authorizes it,
+   * not this page.
+   */
+  telegramLink: string | null;
   loading: boolean;
 }
 
@@ -64,11 +70,13 @@ export function useConfirmationData(): ConfirmationData {
   const [amount, setAmount] = useState<number>(fallbackAmount);
   const [matchedTier, setMatchedTier] = useState<RewardTier | null>(null);
   const [snapshotProject, setSnapshotProject] = useState<Project | null>(null);
+  const [telegramLink, setTelegramLink] = useState<string | null>(null);
   const [reservationLoading, setReservationLoading] = useState(true);
 
   useEffect(() => {
     setSnapshotProject(null);
     setMatchedTier(null);
+    setTelegramLink(null);
     if (!reservationRef || reservationRef === "—") {
       setReservationLoading(false);
       return;
@@ -95,6 +103,17 @@ export function useConfirmationData(): ConfirmationData {
         if (row) {
           setAmount(Number(row.intended_amount));
           setSnapshotProject(toSnapshotProject(row));
+
+          // Authorized by the active reservation this page confirms. A missing
+          // row means no channel was provisioned — the button simply won't
+          // render; a genuine failure falls through to the catch below.
+          const { data: channel, error: channelError } = await supabase
+            .from("campaign_telegram_channels")
+            .select("invite_link")
+            .eq("campaign_id", row.campaign_id)
+            .maybeSingle();
+          if (channelError) throw channelError;
+          if (!cancelled) setTelegramLink(channel?.invite_link ?? null);
         }
         setMatchedTier(
           row?.reward_tier_name != null &&
@@ -114,6 +133,7 @@ export function useConfirmationData(): ConfirmationData {
         if (!cancelled) {
           setSnapshotProject(null);
           setMatchedTier(null);
+          setTelegramLink(null);
         }
       } finally {
         if (!cancelled) setReservationLoading(false);
@@ -139,6 +159,7 @@ export function useConfirmationData(): ConfirmationData {
     amount,
     reservationRef,
     matchedTier,
+    telegramLink,
     loading: loading || reservationLoading,
   };
 }

@@ -3,6 +3,10 @@
  * Current status plus the legal transitions for it: approve / send back
  * (submitted), take down (active), reinstate (cancelled). The RPC enforces
  * the matrix server-side; this panel only ever offers those four actions.
+ *
+ * Activating (approve / reinstate) additionally collects the campaign's
+ * Telegram invite link — the admin creates the channel by hand first, and the
+ * RPC refuses to activate without one (migration 0037).
  */
 
 "use client";
@@ -11,22 +15,22 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import ActionButton from "@/components/ui/action-button";
-import ConfirmationModal from "@/components/ui/confirmation-modal";
 import { cn } from "@/utils/class-names";
 import type { ModerationStatus } from "@/services/admin-campaigns-service";
 import { ReasonModal } from "./reason-modal";
+import { TelegramLinkModal } from "./telegram-link-modal";
 import {
   STATUS_LABEL_KEYS,
   STATUS_PILL_CLASSES,
   type CampaignStatus,
 } from "../../_types/admin-campaigns.types";
 
-type ConfirmAction = "approve" | "reinstate";
+type ActivateAction = "approve" | "reinstate";
 type ReasonAction = "sendBack" | "takedown";
 
 /** Toast key per action, matched to the RPC's target status. */
 const ACTIONS: Record<
-  ConfirmAction | ReasonAction,
+  ActivateAction | ReasonAction,
   { newStatus: ModerationStatus; toastKey: string }
 > = {
   approve: { newStatus: "active", toastKey: "approved" },
@@ -38,27 +42,38 @@ const ACTIONS: Record<
 type Props = {
   status: CampaignStatus;
   name: string;
+  /** Existing channel link, prefilled when reinstating a cancelled campaign. */
+  telegramLink?: string | null;
   /** Should run the transition and refetch; rejects (throws) on failure. */
-  onApply: (newStatus: ModerationStatus, reason?: string) => Promise<void>;
+  onApply: (
+    newStatus: ModerationStatus,
+    reason?: string,
+    telegramLink?: string,
+  ) => Promise<void>;
 };
 
-export function ModerationPanel({ status, name, onApply }: Props) {
+export function ModerationPanel({
+  status,
+  name,
+  telegramLink,
+  onApply,
+}: Props) {
   const t = useTranslations("adminCampaigns");
-  const [confirmAction, setConfirmAction] = useState<ConfirmAction | null>(
+  const [activateAction, setActivateAction] = useState<ActivateAction | null>(
     null,
   );
   const [reasonAction, setReasonAction] = useState<ReasonAction | null>(null);
   const [working, setWorking] = useState(false);
 
   const runAction = async (
-    action: ConfirmAction | ReasonAction,
-    reason?: string,
+    action: ActivateAction | ReasonAction,
+    { reason, link }: { reason?: string; link?: string } = {},
   ) => {
     setWorking(true);
     try {
-      await onApply(ACTIONS[action].newStatus, reason);
+      await onApply(ACTIONS[action].newStatus, reason, link);
       toast.success(t(`toasts.${ACTIONS[action].toastKey}`));
-      setConfirmAction(null);
+      setActivateAction(null);
       setReasonAction(null);
     } catch (e) {
       toast.error((e as Error).message);
@@ -67,8 +82,8 @@ export function ModerationPanel({ status, name, onApply }: Props) {
     }
   };
 
-  const confirmKey =
-    confirmAction === "approve" ? "confirmApprove" : "confirmReinstate";
+  const activateKey =
+    activateAction === "approve" ? "confirmApprove" : "confirmReinstate";
   const reasonKey =
     reasonAction === "sendBack" ? "reasonSendBack" : "reasonTakedown";
 
@@ -96,7 +111,7 @@ export function ModerationPanel({ status, name, onApply }: Props) {
             label={t("actions.approve")}
             icon="check"
             className="w-full justify-center"
-            onClick={() => setConfirmAction("approve")}
+            onClick={() => setActivateAction("approve")}
             disabled={working}
           />
           <ActionButton
@@ -121,21 +136,25 @@ export function ModerationPanel({ status, name, onApply }: Props) {
         <ActionButton
           label={t("actions.reinstate")}
           className="w-full justify-center"
-          onClick={() => setConfirmAction("reinstate")}
+          onClick={() => setActivateAction("reinstate")}
           disabled={working}
         />
       )}
-      {confirmAction && (
-        <ConfirmationModal
+      {activateAction && (
+        <TelegramLinkModal
           open
-          title={t(`${confirmKey}.title`)}
-          description={t(`${confirmKey}.body`, { name })}
-          confirmText={t(`${confirmKey}.confirm`)}
-          cancelText={t(`${confirmKey}.cancel`)}
+          title={t(`${activateKey}.title`)}
+          description={t(`${activateKey}.body`, { name })}
+          label={t("telegram.label")}
+          placeholder={t("telegram.placeholder")}
+          helperText={t("telegram.helper")}
+          validationMessage={t("telegram.validation")}
+          confirmText={t(`${activateKey}.confirm`)}
+          cancelText={t(`${activateKey}.cancel`)}
+          initialValue={telegramLink ?? ""}
           loading={working}
-          onConfirm={() => runAction(confirmAction)}
-          onCancel={() => setConfirmAction(null)}
-          iconName="check"
+          onConfirm={(link) => runAction(activateAction, { link })}
+          onCancel={() => setActivateAction(null)}
         />
       )}
       {reasonAction && (
@@ -148,7 +167,7 @@ export function ModerationPanel({ status, name, onApply }: Props) {
           confirmText={t(`${reasonKey}.confirm`)}
           cancelText={t(`${reasonKey}.cancel`)}
           loading={working}
-          onConfirm={(reason) => runAction(reasonAction, reason)}
+          onConfirm={(reason) => runAction(reasonAction, { reason })}
           onCancel={() => setReasonAction(null)}
         />
       )}

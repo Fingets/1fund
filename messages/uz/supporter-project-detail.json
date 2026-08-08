@@ -90,6 +90,12 @@
     "noPaymentNote": "Bu bosqichda 1fund pul qabul qilmaydi. Agar {name} moliyalashtirish bosqichiga oʻtsa, avval siz bilan bogʻlanamiz — aniq roziligingizsiz hech qanday toʻlov olinmaydi.",
     "shareTitle": "Men 1fund platformasida {name} kampaniyasini qoʻllab-quvvatladim — siz ham qoʻshiling!",
     "backToCampaign": "Kampaniyaga qaytish",
-    "browseMore": "Boshqa kampaniyalarni koʻrish"
+    "browseMore": "Boshqa kampaniyalarni koʻrish",
+    "telegramTitle": "Loyihaning Telegram kanaliga qoʻshiling",
+    "telegramDescription": "Bronigiz kampaniyaning yopiq kanaliga kirish huquqini beradi."
+  },
+  "telegram": {
+    "title": "Yopiq Telegram kanali",
+    "description": "Siz bu kampaniyani bron qildingiz, shuning uchun uning yopiq Telegram kanaliga qoʻshila olasiz."
   }
 }

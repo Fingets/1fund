@@ -147,10 +147,7 @@
       "saving": "Saving…",
       "updateTier": "Update Tier",
       "addTier": "Add Tier",
-      "cancel": "Cancel",
-      "telegramLabel": "Telegram Group Link",
-      "telegramOptional": "(optional)",
-      "telegramPlaceholder": "https://t.me/+..."
+      "cancel": "Cancel"
     },
     "deleteModal": {
       "title": "Remove reward tier?",
@@ -210,5 +207,9 @@
     "title": "Milestones",
     "complete": "{percent}% complete",
     "deadline": "Deadline: {date}"
+  },
+  "telegram": {
+    "title": "Private Telegram channel",
+    "description": "Your campaign’s channel is ready. Join it to reach the supporters who reserved."
   }
 }

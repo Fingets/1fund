@@ -38,5 +38,8 @@
     "uploadFailed": "Suratni yuklab boʻlmadi. Qaytadan urinib koʻring.",
     "unsupportedType": "Rasm formati qoʻllab-quvvatlanmaydi — JPG, PNG yoki WebP dan foydalaning",
     "tooLarge": "Rasm hajmi juda katta — chegara {limit} MB"
+  },
+  "telegramChannel": {
+    "joinButton": "Telegramga qoʻshilish"
   }
 }

@@ -15,4 +15,5 @@ export { MilestonesSection } from "./milestones-section";
 export { ProjectTeamSection } from "./project-team-section";
 export { UpdatesSection } from "./updates-section";
 export { RisksSection } from "./risks-section";
+export { TelegramChannelSection } from "./telegram-channel-section";
 export { ProjectDetailView } from "./project-detail-view";

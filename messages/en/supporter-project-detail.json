@@ -90,6 +90,12 @@
     "noPaymentNote": "1fund does not collect any money at this stage. If {name} moves to funding, we’ll contact you first — nothing is charged without your explicit confirmation.",
     "shareTitle": "I just reserved my support for {name} on 1fund — join me!",
     "backToCampaign": "Back to Campaign",
-    "browseMore": "Browse More Campaigns"
+    "browseMore": "Browse More Campaigns",
+    "telegramTitle": "Join the project’s Telegram channel",
+    "telegramDescription": "Your reservation gives you access to the campaign’s private channel."
+  },
+  "telegram": {
+    "title": "Private Telegram channel",
+    "description": "You reserved this campaign, so you can join its private Telegram channel."
   }
 }

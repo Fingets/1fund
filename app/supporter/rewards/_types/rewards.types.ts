@@ -24,8 +24,6 @@ export interface PledgedReward {
   estimatedDelivery: string;
   rewardStatus: RewardStatus;
   txnId: string;
-  /** Private Telegram group invite link for the claimed reward tier (if any) */
-  telegramLink?: string;
   /** Present only for failed (goal-not-reached) campaigns */
   refundStatus?: RefundStatus;
   refundExpectedDate?: string;

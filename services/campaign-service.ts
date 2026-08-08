@@ -56,7 +56,8 @@ export async function createCampaign(
       estimated_delivery: t.estimatedDelivery,
       quantity_limit: t.quantityLimit ?? null,
       is_popular: t.isPopular ?? false,
-      telegram_link: t.telegramLink ?? null,
+      // No per-tier telegram_link: one admin-provisioned channel per campaign
+      // replaced it (migration 0037). create_campaign_v1 defaults it to null.
     })),
     milestones: milestones.map((m) => ({
       title: m.title,

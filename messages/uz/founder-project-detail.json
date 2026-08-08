@@ -131,10 +131,7 @@
       "saving": "Saqlanmoqda…",
       "updateTier": "Darajani yangilash",
       "addTier": "Daraja qoʻshish",
-      "cancel": "Bekor qilish",
-      "telegramLabel": "Telegram guruh havolasi",
-      "telegramOptional": "(ixtiyoriy)",
-      "telegramPlaceholder": "https://t.me/+..."
+      "cancel": "Bekor qilish"
     },
     "deleteModal": {
       "title": "Mukofot darajasi olib tashlansinmi?",
@@ -210,5 +207,9 @@
       "updates": "Homiylar bilan muloqot",
       "rewards": "Mukofotlar sotilishi"
     }
+  },
+  "telegram": {
+    "title": "Yopiq Telegram kanali",
+    "description": "Kampaniyangiz kanali tayyor. Bron qilgan homiylar bilan bogʻlanish uchun qoʻshiling."
   }
 }

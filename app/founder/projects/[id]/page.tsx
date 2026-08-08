@@ -20,6 +20,7 @@ import { useTranslations } from "next-intl";
 import {
   ProjectDetailHeader,
   ModerationStatusBanner,
+  TelegramChannelBanner,
   ProjectStatsCards,
   ProjectFundingProgress,
   ProjectTeam,
@@ -95,6 +96,10 @@ export default function ProjectDetailPage() {
       {/* Moderation status (draft/submitted/cancelled only — nothing renders
           for active/successful/ended) */}
       <ModerationStatusBanner project={project} onResubmitted={refetch} />
+
+      {/* Private Telegram channel — appears once an admin provisions one at
+          approval; renders nothing before that */}
+      <TelegramChannelBanner inviteLink={project.telegramLink} />
 
       {/* Header */}
       <ProjectDetailHeader

@@ -114,5 +114,21 @@
     "verified": "Подтверждён",
     "rejected": "Отклонён",
     "none": "Не подан"
+  },
+  "telegram": {
+    "title": "Telegram-канал",
+    "none": "К этому проекту ещё не привязан канал.",
+    "cardBody": "Сначала создайте закрытый Telegram-канал проекта, затем вставьте сюда ссылку-приглашение.",
+    "label": "Ссылка-приглашение в Telegram",
+    "placeholder": "https://t.me/+…",
+    "helper": "Должна быть ссылка вида https://t.me/ или https://telegram.me/.",
+    "validation": "Введите корректную ссылку-приглашение https://t.me/.",
+    "setAction": "Указать ссылку на канал",
+    "replaceAction": "Заменить ссылку на канал",
+    "setTitle": "Указать Telegram-канал",
+    "replaceTitle": "Заменить Telegram-канал",
+    "save": "Сохранить ссылку",
+    "cancel": "Отмена",
+    "updated": "Ссылка на Telegram-канал обновлена"
   }
 }

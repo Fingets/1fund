@@ -15,17 +15,42 @@ export type ModerationStatus = "active" | "draft" | "cancelled";
 /**
  * approve: submitted→active · send back: submitted→draft (reason required) ·
  * takedown: active→cancelled (reason required) · reinstate: cancelled→active.
+ *
+ * Activating requires the campaign's Telegram invite link (migration 0037):
+ * pass it on first approval; a reinstate reuses the stored one unless a
+ * replacement is supplied. The RPC stores the link and flips the status in one
+ * transaction, so a campaign cannot go live without a channel.
  */
 export async function setCampaignStatus(
   campaignId: string,
   newStatus: ModerationStatus,
   reason?: string,
+  telegramLink?: string,
 ) {
   const supabase = createClient();
   const { data, error } = await supabase.rpc("admin_set_campaign_status", {
     p_campaign_id: campaignId,
     p_new_status: newStatus,
     ...(reason !== undefined ? { p_reason: reason } : {}),
+    ...(telegramLink !== undefined ? { p_telegram_link: telegramLink } : {}),
+  });
+  if (error) throw error;
+  return Array.isArray(data) ? data[0] : data;
+}
+
+/**
+ * Rotate or repair a campaign's Telegram invite link outside the approval
+ * flow — also the way to attach one to a campaign that went live before the
+ * channel requirement existed.
+ */
+export async function setCampaignTelegram(
+  campaignId: string,
+  inviteLink: string,
+) {
+  const supabase = createClient();
+  const { data, error } = await supabase.rpc("admin_set_campaign_telegram", {
+    p_campaign_id: campaignId,
+    p_invite_link: inviteLink,
   });
   if (error) throw error;
   return Array.isArray(data) ? data[0] : data;

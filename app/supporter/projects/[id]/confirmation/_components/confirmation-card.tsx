@@ -16,6 +16,7 @@ import { formatCurrency, formatDelivery } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import { ShareMenu } from "@/components/ui/share-menu";
 import { SupportContact } from "@/components/ui/support-contact";
+import { TelegramJoinButton } from "@/components/ui/telegram-join-button";
 import type { Project } from "../../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
@@ -25,6 +26,7 @@ interface ConfirmationCardProps {
   reservationRef: string;
   matchedTier: RewardTier | null;
   campaignAvailable: boolean;
+  telegramLink: string | null;
 }
 
 export function ConfirmationCard({
@@ -33,6 +35,7 @@ export function ConfirmationCard({
   reservationRef,
   matchedTier,
   campaignAvailable,
+  telegramLink,
 }: ConfirmationCardProps) {
   const t = useTranslations("supporterProjectDetail.confirmation");
 
@@ -88,6 +91,20 @@ export function ConfirmationCard({
               {t("yourReward")}
             </div>
             <p className="text-sm text-muted">{t("noTierFallback")}</p>
+          </div>
+        )}
+
+        {/* Private Telegram channel — the reservation just made is what
+            authorizes this link; absent when no channel is provisioned */}
+        {telegramLink && (
+          <div className="rounded-xl border border-border bg-background/50 p-4 space-y-3">
+            <div>
+              <div className="text-sm font-semibold text-foreground">
+                {t("telegramTitle")}
+              </div>
+              <p className="text-sm text-muted">{t("telegramDescription")}</p>
+            </div>
+            <TelegramJoinButton inviteLink={telegramLink} variant="solid" />
           </div>
         )}
 

@@ -130,4 +130,6 @@ export interface AdminCampaignDetail {
   /** Computed at fetch time (render must stay pure). */
   daysLeft: number;
   kycStatus: OwnerKycStatus;
+  /** Admin-provisioned private Telegram channel; null until one is set. */
+  telegramLink: string | null;
 }

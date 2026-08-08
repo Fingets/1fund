@@ -114,5 +114,21 @@
     "verified": "Tasdiqlangan",
     "rejected": "Rad etilgan",
     "none": "Topshirilmagan"
+  },
+  "telegram": {
+    "title": "Telegram kanali",
+    "none": "Bu kampaniyaga hali kanal ulanmagan.",
+    "cardBody": "Avval kampaniyaning yopiq Telegram kanalini yarating, soʻng taklif havolasini shu yerga joylashtiring.",
+    "label": "Telegram taklif havolasi",
+    "placeholder": "https://t.me/+…",
+    "helper": "https://t.me/ yoki https://telegram.me/ taklif havolasi boʻlishi kerak.",
+    "validation": "Toʻgʻri https://t.me/ taklif havolasini kiriting.",
+    "setAction": "Kanal havolasini belgilash",
+    "replaceAction": "Kanal havolasini almashtirish",
+    "setTitle": "Telegram kanalini belgilash",
+    "replaceTitle": "Telegram kanalini almashtirish",
+    "save": "Havolani saqlash",
+    "cancel": "Bekor qilish",
+    "updated": "Telegram kanali havolasi yangilandi"
   }
 }

@@ -152,6 +152,15 @@ export function useFounderProject(slug: string): {
         }
       }
 
+      // The campaign's Telegram channel, provisioned by an admin at approval.
+      // RLS scopes the row to the owner/admin/reserving supporter, so an
+      // absent row simply means "no channel yet" for this owner.
+      const { data: telegramRow } = await supabase
+        .from("campaign_telegram_channels")
+        .select("invite_link")
+        .eq("campaign_id", c.id)
+        .maybeSingle();
+
       const tiers = [...(c.reward_tiers ?? [])].sort(bySort);
       const rewardTiers = tiers.map((t) => ({
         id: t.id,
@@ -212,6 +221,7 @@ export function useFounderProject(slug: string): {
         rewardTiersClaimed: tiers.filter((t) => t.slots_taken > 0).length,
         storedStatus: c.status,
         moderationFeedback,
+        telegramLink: telegramRow?.invite_link ?? undefined,
       };
 
       if (active) {
