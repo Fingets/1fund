@@ -203,6 +203,32 @@ async function main() {
   // 3. Campaigns + children (merge the two datasets).
   const fpById = Object.fromEntries(founderProjects.map((f) => [f.id, f]));
   const now = new Date();
+
+  // Deadlines are SEED-RELATIVE, not the mock JSON's absolute dates — those
+  // all expired by mid-2026, decaying every reseed into an all-ended demo
+  // (the long-flagged CLAUDE.md gotcha). Offsets keep a stable mix: four
+  // open campaigns with varied urgency, three closed ones whose
+  // successful/ended split still derives from raised-vs-goal below.
+  const DEADLINE_OFFSET_DAYS = {
+    "EcoTech Solutions": -45,
+    "HealthAI Diagnostics": 30,
+    "FoodWaste Zero": 14,
+    QuantumSecure: 60,
+    "Samarkand Ceramics Studio": -30,
+    "EduLearn VR": -14,
+    GreenMobility: 45,
+  };
+  /**
+   * Canonical Asia/Tashkent deadline (migration 0036): "open through <date>"
+   * = start of the NEXT Tashkent day = <date>T19:00:00Z.
+   */
+  const seedDeadline = (name) => {
+    const offset = DEADLINE_OFFSET_DAYS[name] ?? 30;
+    const date = new Date(now.getTime() + offset * 86_400_000)
+      .toISOString()
+      .slice(0, 10);
+    return `${date}T19:00:00Z`;
+  };
   const campaignIdByMockId = {};
   const ownerIdByMockId = {}; // mock project id -> owner (founder) profile id
   const tierIdByKey = {}; // `${campaignId}::${tierName}` -> tier id
@@ -211,7 +237,8 @@ async function main() {
 
   for (const p of projects) {
     const fp = fpById[p.id];
-    const past = new Date(p.campaignEndDate) < now;
+    const deadline = seedDeadline(p.name);
+    const past = new Date(deadline) < now;
     const raised = p.fundsRaised ?? 0;
     const status = past
       ? raised >= p.fundingGoal
@@ -230,7 +257,7 @@ async function main() {
         category: p.category ?? null,
         funding_type: "reward",
         funding_goal: p.fundingGoal,
-        deadline: p.campaignEndDate,
+        deadline,
         status,
         thumbnail_url: p.thumbnailURL || null,
         video_url: fp?.videoURL ?? null,
