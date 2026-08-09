@@ -10,10 +10,10 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   2026-08-09. Delivery now follows the 7-phase release plan agreed 2026-08-09
   (see the release-plan memory / conversation record): its Phase 1
   (environment split), Phase 2 (product gaps), Phase 3 (public discovery),
-  and Phase 4 (conversion polish, accessibility, dormant emails) are done;
-  next is its Phase 5, cleanup + performance diet (delete mock payment UI,
-  docs graveyard → archive, real README, one chart lib + one animation lib,
-  per-locale message loading, seed-relative mock deadlines).
+  Phase 4 (conversion polish), and Phase 5 (cleanup + performance diet) are
+  done; next is its Phase 6, launch readiness — mostly owner actions (env
+  contract: Resend SMTP, Turnstile, Sentry, admin MFA) plus the Step-4
+  fee/refund copy audit and lawyer sign-off.
 - Current review date: 2026-08-09
 - Latest existing migration observed: `0037_campaign_telegram_channel.sql` (applied to the linked project 2026-08-08; schema lint clean, generated types confirmed drift-free)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
@@ -22,7 +22,58 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   2026-08-09** (release-plan Phase 1). Older entries below that say "the linked
   project _is_ production" describe the world before that date.
 
-## Latest completed PR — conversion polish, accessibility, email (release-plan Phase 4)
+## Latest completed PR — cleanup + performance diet (release-plan Phase 5)
+
+- PR/branch: `codex/phase-5-cleanup-perf` (4 scoped commits)
+- Commits: `4f4778d` (dead payment UI), `546fe9e` (docs/README/package),
+  `59e616b` (bundle diet), `4d36089` (seed-relative deadlines)
+- Date: 2026-08-09
+- Summary: No migration; deletions, docs, and packaging.
+  - **Mock payment UI deleted, not gated** (PAY-006 / scope §8): both
+    `payment-methods-section.tsx` files — the supporter one collected raw
+    card number + CVV into React state — are gone (913 lines); the payment
+    tabs keep their dormant history sections; real payment UI returns as
+    hosted/tokenized provider components in the payment phase. Also removed
+    the never-imported `coming-soon.tsx` and the empty `contexts/` dir.
+  - **Docs graveyard archived**: eight historical roadmaps moved to
+    `docs/archive/` with an index of what superseded each; the root README
+    now describes the product (stack, quick start, commands, doc map,
+    environments) instead of the agent execution pack, keeping Repository
+    hygiene verbatim; `package.json` renamed `admin` → `1fund-web`;
+    CLAUDE.md references updated.
+  - **Bundle diet**: `recharts` had ZERO importers (the CLAUDE.md "both
+    chart libs" note was stale) — removed; Lenis + GSAP served only the
+    landing smooth-scroll provider — removed with it (native
+    scrollIntoView + framer-motion remain); the RU message catalog
+    (~1/3 of the ~545KB raw catalog JSON) is code-split into
+    `messages/ru-catalog.ts`, dynamically imported by LocaleProvider only
+    when the stored locale is Russian (module-level cache; the default
+    catalog shows during the one chunk fetch — same accepted tradeoff as
+    stored-locale hydration). EN stays eager as the fallback-merge base.
+  - **Seed-relative deadlines**: `scripts/seed.mjs` now assigns
+    per-campaign offsets from the seed moment (4 open at +14/+30/+45/+60
+    days, 3 closed) in canonical 0036 form — the demo dataset stops
+    decaying. **Deliberately not executed against dev**: a reseed would
+    wipe the curated demo state (hand-moved deadlines, the two real
+    reservations); applies on the next intentional reseed.
+
+### Verification — Phase 5 (2026-08-09)
+
+- Typecheck / Lint / Format check: Pass
+- Message check: Pass — 1948 EN keys, uz/ru parity (the parity checker reads
+  the JSON fragments from disk, so the RU code-split does not affect it)
+- Unit tests: Pass — 15 files, 162 tests
+- Build: Pass with dummy CI env (`node --check` on the seed script;
+  the seed itself intentionally not run — see above)
+- E2E: 16/16
+- Live against dev: switching to RU renders the full Russian UI
+  (`lang="ru"`, lazy chunk loaded and applied); landing scrolls natively
+  with no console errors after the Lenis/GSAP removal
+- Not verified: real bundle-size numbers before/after (no bundle-analyzer
+  baseline was recorded pre-change; the wins are structural — three
+  dependencies gone and one locale catalog out of the eager graph)
+
+## Previous PR — conversion polish, accessibility, email (release-plan Phase 4)
 
 - PR/branch: `codex/phase-4-conversion-polish` (6 scoped commits)
 - Commits: `221e127` (form a11y), `7a40eac` (reserve modal), `46cf41b` +
@@ -1323,29 +1374,32 @@ without campaign-level settlement automation to drive them.
 
 ## Current task
 
-None in progress. Release-plan Phases 2 and 3 are merged and deployed
-(`19edb5d` on `main`). `codex/phase-4-conversion-polish` (form a11y,
-reserve-modal semantics, locale dates with the hand-rolled Uzbek path,
-Cyrillic font coverage, dormant operational emails) is implemented and
-verified but **not yet merged** — merging auto-deploys production, and the
-owner controls that window.
+None in progress. Release-plan Phases 2–4 are merged and deployed
+(`c45b910` on `main`). `codex/phase-5-cleanup-perf` (dead payment UI
+deleted, docs archived + real README, bundle diet, seed-relative
+deadlines) is implemented and verified but **not yet merged** — merging
+auto-deploys production, and the owner controls that window.
 
 ## Next task
 
-Release-plan Phase 5 — cleanup and performance diet:
+Release-plan Phase 6 — launch readiness. Mostly OWNER actions, with one
+engineering task:
 
-- delete the mock payment UI (both `payment-methods-section.tsx` files with
-  raw card/CVV fields — PAY-006; git history preserves them for the payment
-  phase) plus `components/ui/coming-soon.tsx` and the empty `contexts/` dir;
-- move the root plan graveyard (`PLAN.md`, `E2-PLAN.md`, `E3-PLAN.md`,
-  `LAUNCH-*.md`, `SOFT-LAUNCH-PLAN.md`, `IMPLEMENTATION-PLAN.md`, the
-  typo'd `docs/IPLEMENTATION-PLAN.md`) into `docs/archive/`; write a real
-  product README; rename `package.json` from "admin";
-- bundle diet: one chart library (Chart.js or recharts) and one animation
-  library (framer-motion or GSAP; drop Lenis); load only the active
-  locale's message catalog;
-- make `mock/*.json` deadlines relative to seed time (stops the demo-data
-  decay `CLAUDE.md` has flagged).
+- **Owner:** production env contract, executed and verified live — Resend
+  SMTP in the Supabase dashboard (signup breaks on built-in SMTP after a
+  couple of emails), Turnstile site+secret keys, Sentry DSNs,
+  `NEXT_PUBLIC_ADMIN_MFA_REQUIRED=true`, admin host isolation, plus the
+  still-pending Phase 1 actions (Supabase Pro for the prod org, GitHub Pro
+  - required checks, the Vercel env switch to `.env.prod-credentials`,
+    dev JWT rotation after the switch, prod admin registration+promotion,
+    backup restore drill).
+- **Engineering:** the Step-4 copy audit — replace current-tense 7% fee /
+  2% processing / refund promises in the FAQ, How It Works, and legal
+  pages with reservation-truthful copy (PAY-005), preserving clearly
+  labelled future-program terms for lawyer review; then run launch
+  checklist §§1–13 with evidence.
+- **External:** lawyer review of the legal pages (should already be
+  running — flagged at the start of Phase 1).
 
 ## Blockers
 
