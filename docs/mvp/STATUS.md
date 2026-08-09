@@ -10,10 +10,11 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   2026-08-09. Delivery now follows the 7-phase release plan agreed 2026-08-09
   (see the release-plan memory / conversation record): its Phase 1
   (environment split), Phase 2 (product gaps), Phase 3 (public discovery),
-  Phase 4 (conversion polish), and Phase 5 (cleanup + performance diet) are
-  done; next is its Phase 6, launch readiness — mostly owner actions (env
-  contract: Resend SMTP, Turnstile, Sentry, admin MFA) plus the Step-4
-  fee/refund copy audit and lawyer sign-off.
+  Phase 4 (conversion polish), Phase 5 (cleanup + performance diet), and
+  Phase 6's engineering slice (finance-copy audit + checklist evidence
+  pass) are done. What remains before Phase 7 (content + private beta +
+  launch) is almost entirely the OWNER env contract — see the checklist's
+  _(owner)_ items and Blockers.
 - Current review date: 2026-08-09
 - Latest existing migration observed: `0037_campaign_telegram_channel.sql` (applied to the linked project 2026-08-08; schema lint clean, generated types confirmed drift-free)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
@@ -22,7 +23,52 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   2026-08-09** (release-plan Phase 1). Older entries below that say "the linked
   project _is_ production" describe the world before that date.
 
-## Latest completed PR — cleanup + performance diet (release-plan Phase 5)
+## Latest completed PR — launch-readiness engineering slice (release-plan Phase 6)
+
+- PR/branch: `codex/phase-6-launch-copy` (2 commits)
+- Commits: `35b042a` (finance-copy audit), `873a163` (checklist evidence
+  pass + e2e port override)
+- Date: 2026-08-09
+- Summary: The engineering share of Phase 6; the remainder of the phase is
+  the owner env contract (see Blockers/Next task).
+  - **Step-4 finance-copy audit closed (PAY-005).** Full sweep of FAQ,
+    How It Works, catalogue, legal pages, and all three message catalogs.
+    Finding: earlier passes had already future-framed almost everything —
+    fee/refund terms (7% creator fee, 2% processing, all-or-nothing
+    refunds) all sit under explicit "when payments launch" wording,
+    preserved verbatim for lawyer review. Exactly two FALSE mechanism
+    claims survived, the same one ADR-016 removed from the FAQ: terms
+    §5.2 and the create-wizard deadline helper both said reservations
+    "simply lapse" at a missed deadline (no lapse mechanism exists). Both
+    now state nothing happens automatically, no money was collected, and
+    supporters can keep or cancel any time (EN/UZ/RU). Dormant
+    PAYMENTS-gated strings deliberately untouched. CLAUDE.md's
+    stale-finance-copy gotcha updated to the audited state.
+  - **Launch checklist evidence pass**: `06-launch-checklist.md` now
+    carries per-item evidence citations — 75/104 items checked against
+    migrations/tests/ADRs/STATUS; every unchecked item is labelled
+    _(owner)_ with its exact pending action or _(open)_ with the missing
+    verification. The open engineering items it surfaced: mobile QA,
+    dialog-focus/keyboard/reduced-motion/color audits, central URL
+    validation for founder-supplied links (review #20), storage-backup
+    note, rollback rehearsal, incident runbooks, staging.
+  - **E2E harness fix**: `PW_PORT` override in `playwright.config.ts` —
+    `reuseExistingServer` tested a FOREIGN app today (another session's
+    server on port 3000 answering `307 /ru/login`) and failed 15/16
+    specs; against this app on an override port the same suite is 16/16.
+    CI defaults unchanged.
+
+### Verification — Phase 6 (2026-08-09)
+
+- Typecheck / Format check: Pass; Message check: Pass (1948 keys, parity)
+- E2E: 16/16 via `PW_PORT=3200` against a fresh dummy-env build (the
+  initial 15/16-failed run is documented above — foreign server, not a
+  regression; reproduced, diagnosed via direct curl of both servers, and
+  fixed in the config)
+- The copy changes are text-only; the FAQ spec (which guards the ADR-016
+  wording) passes
+
+## Previous PR — cleanup + performance diet (release-plan Phase 5)
 
 - PR/branch: `codex/phase-5-cleanup-perf` (4 scoped commits)
 - Commits: `4f4778d` (dead payment UI), `546fe9e` (docs/README/package),
@@ -1374,32 +1420,35 @@ without campaign-level settlement automation to drive them.
 
 ## Current task
 
-None in progress. Release-plan Phases 2–4 are merged and deployed
-(`c45b910` on `main`). `codex/phase-5-cleanup-perf` (dead payment UI
-deleted, docs archived + real README, bundle diet, seed-relative
-deadlines) is implemented and verified but **not yet merged** — merging
-auto-deploys production, and the owner controls that window.
+None in progress. Release-plan Phases 2–5 are merged and deployed
+(`9560671` on `main`). `codex/phase-6-launch-copy` (finance-copy audit,
+checklist evidence pass, e2e port override) is implemented and verified
+but **not yet merged** — merging auto-deploys production, and the owner
+controls that window.
 
 ## Next task
 
-Release-plan Phase 6 — launch readiness. Mostly OWNER actions, with one
-engineering task:
+Complete release-plan Phase 6 (owner side), then Phase 7 — content,
+private beta, launch:
 
-- **Owner:** production env contract, executed and verified live — Resend
-  SMTP in the Supabase dashboard (signup breaks on built-in SMTP after a
-  couple of emails), Turnstile site+secret keys, Sentry DSNs,
-  `NEXT_PUBLIC_ADMIN_MFA_REQUIRED=true`, admin host isolation, plus the
-  still-pending Phase 1 actions (Supabase Pro for the prod org, GitHub Pro
-  - required checks, the Vercel env switch to `.env.prod-credentials`,
-    dev JWT rotation after the switch, prod admin registration+promotion,
-    backup restore drill).
-- **Engineering:** the Step-4 copy audit — replace current-tense 7% fee /
-  2% processing / refund promises in the FAQ, How It Works, and legal
-  pages with reservation-truthful copy (PAY-005), preserving clearly
-  labelled future-program terms for lawyer review; then run launch
-  checklist §§1–13 with evidence.
-- **External:** lawyer review of the legal pages (should already be
-  running — flagged at the start of Phase 1).
+- **Owner env contract** (each is an _(owner)_ item in
+  `06-launch-checklist.md`): Resend SMTP in the Supabase dashboard
+  (signup breaks on built-in SMTP after a couple of emails), Turnstile
+  site+secret keys, Sentry DSNs, `NEXT_PUBLIC_ADMIN_MFA_REQUIRED=true`,
+  plus the still-pending Phase 1 actions — Supabase Pro for the prod org,
+  GitHub Pro + required checks, the Vercel env switch to
+  `.env.prod-credentials`, dev JWT rotation after the switch, prod admin
+  registration + promotion, backup restore drill, and the Telegram-channel
+  backfill for the two pre-0037 active campaigns.
+- **External:** lawyer review of the legal pages (fold the privacy/KYC
+  copy-accuracy check into it).
+- **Engineering (from the checklist's _(open)_ items, schedulable
+  anytime):** mobile QA, dialog-focus/keyboard/reduced-motion/color
+  audits, central URL validation for founder-supplied links (review #20),
+  storage-backup note, rollback rehearsal, incident runbooks, staging
+  decision.
+- **Phase 7:** line up 3–5 real founder campaigns, run the §14 beta, get
+  §15 sign-offs, launch.
 
 ## Blockers
 
