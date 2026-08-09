@@ -9,11 +9,11 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   founder (Step 11), supporter, and administrator slices are all done as of
   2026-08-09. Delivery now follows the 7-phase release plan agreed 2026-08-09
   (see the release-plan memory / conversation record): its Phase 1
-  (environment split), Phase 2 (product gaps), and Phase 3 (public
-  discovery — catalogue, OG images, ISR + revalidation, ADR-020) are done;
-  next is its Phase 4, conversion polish (form-controls accessibility,
-  reserve-modal semantics, locale-aware dates, Cyrillic font subset,
-  reservation/moderation emails via Resend).
+  (environment split), Phase 2 (product gaps), Phase 3 (public discovery),
+  and Phase 4 (conversion polish, accessibility, dormant emails) are done;
+  next is its Phase 5, cleanup + performance diet (delete mock payment UI,
+  docs graveyard → archive, real README, one chart lib + one animation lib,
+  per-locale message loading, seed-relative mock deadlines).
 - Current review date: 2026-08-09
 - Latest existing migration observed: `0037_campaign_telegram_channel.sql` (applied to the linked project 2026-08-08; schema lint clean, generated types confirmed drift-free)
 - Payment posture: Disabled for MVP; legacy pledge/Xazna-invoice write paths revoked at the database boundary, not just the UI flag
@@ -22,7 +22,68 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   2026-08-09** (release-plan Phase 1). Older entries below that say "the linked
   project _is_ production" describe the world before that date.
 
-## Latest completed PR — public discovery (release-plan Phase 3)
+## Latest completed PR — conversion polish, accessibility, email (release-plan Phase 4)
+
+- PR/branch: `codex/phase-4-conversion-polish` (6 scoped commits)
+- Commits: `221e127` (form a11y), `7a40eac` (reserve modal), `46cf41b` +
+  `81faa6d` (locale dates + chart labels, then the Uzbek-ICU fix), `6a50cf2`
+  (Cyrillic font), `998d26b` (operational emails)
+- Date: 2026-08-09
+- Summary: No migration; frontend + two server actions.
+  - **Shared form controls are accessible** (open since the July review):
+    Input/Select/Textarea generate stable useId ids, labels use htmlFor, and
+    error/helper text is exposed via aria-describedby with
+    aria-invalid/aria-required — one file covers register/login/KYC/
+    campaign-create/settings forms. Verified in server-rendered HTML.
+  - **Reserve modal semantics**: label association, `inputMode="numeric"`,
+    aria-invalid on validation messages, and the review step now shows the
+    selected reward's name + estimated delivery (the terms RES-004
+    snapshots).
+  - **Dates follow the UI locale** across 13 live component/hook sites and
+    every live consumer of the shared date utils. **Load-bearing discovery:**
+    browser ICU is unreliable for `uz` — an embedded Chromium claimed `uz`
+    support while formatting with CLDR-root patterns ("2026 M08 8"), so
+    Uzbek dates are hand-rolled from uz-Latn month tables in the pure
+    `utils/date-locale.ts` (MONTHS_EN precedent); RU/EN use Intl.
+    `hooks/use-date-format.ts` exposes memoized named formatters; no raw
+    Intl-tag escape hatch survives. Verified live: UZ "8-avg, 2026", RU
+    "8 авг. 2026 г.". CSV export and dormant payment surfaces deliberately
+    stay locale-independent EN.
+  - **Chart.js money labels stop rendering dollars**: default tooltip uses
+    `formatCurrency`, axis ticks the new `formatCurrencyCompact`
+    ("15 mln soʻm" / "600 ming soʻm").
+  - **Cyrillic font coverage**: Geist ships no Cyrillic, so Inter's cyrillic
+    subset joins the stack — RU text stops falling back to system fonts
+    (verified: computed stack `Geist, Inter, …` and Cyrillic rendering).
+  - **Operational emails wired end-to-end but dormant**: two server actions
+    over the existing Resend boundary (logged no-op until `RESEND_*` env
+    exists — Phase 6 turns them on with env only). Reservation confirmation
+    goes to the caller's own session email; the moderation notice re-reads
+    the campaign under the acting admin's session and resolves the founder's
+    address via the `is_admin()`-gated `admin_user_emails` RPC. Bilingual
+    UZ+EN, reservation-truthful copy (PAY-005), fire-and-forget.
+
+### Verification — Phase 4 (2026-08-09)
+
+- Typecheck / Lint / Format check: Pass
+- Message check: Pass — 1948 EN keys, uz/ru parity (2 new keys)
+- Unit tests: Pass — 15 files, 162 tests (6 new in
+  `tests/unit/date-locale.test.ts`, including a guard that no locale ever
+  emits the CLDR-root "M08" fallback pattern)
+- Build: Pass with dummy CI env
+- E2E: 16/16
+- Live against dev (real supporter session): form-control label↔input
+  association present in SSR HTML; history dates render "8-avg, 2026" (UZ)
+  and "8 авг. 2026 г." (RU); font stack carries Inter after Geist. The
+  first date pass was CAUGHT WRONG by this live check (the "2026 M08 8"
+  ICU fallback) and fixed in `81faa6d` — the check did real work.
+- Not verified live: actual email delivery (no RESEND\_\* configured — the
+  no-op path logs and returns; delivery verification belongs to Phase 6
+  when the key exists) and the reserve modal's rendered appearance (the
+  Browser pane again stopped compositing frames — same environment
+  artifact as prior sessions; semantics verified in code + typecheck).
+
+## Previous PR — public discovery (release-plan Phase 3)
 
 - PR/branch: `codex/phase-3-public-discovery` (4 scoped commits)
 - Commits: `f0cd49e` (catalogue + links), `02254c1` (OG images + incident-line
@@ -1262,26 +1323,29 @@ without campaign-level settlement automation to drive them.
 
 ## Current task
 
-None in progress. `codex/phase-2-product-gaps` is merged and deployed
-(`d3b4627` on `main`). `codex/phase-3-public-discovery` (catalogue, OG
-images, ISR + revalidation, UZ metadata — ADR-020) is implemented and
+None in progress. Release-plan Phases 2 and 3 are merged and deployed
+(`19edb5d` on `main`). `codex/phase-4-conversion-polish` (form a11y,
+reserve-modal semantics, locale dates with the hand-rolled Uzbek path,
+Cyrillic font coverage, dormant operational emails) is implemented and
 verified but **not yet merged** — merging auto-deploys production, and the
 owner controls that window.
 
 ## Next task
 
-Release-plan Phase 4 — conversion polish, accessibility, and email:
+Release-plan Phase 5 — cleanup and performance diet:
 
-- `components/ui/form-controls.tsx` accessibility (useId/htmlFor/
-  aria-invalid/aria-describedby — one file, fixes every form);
-- reserve-modal semantics (label association, `inputMode="numeric"`, show
-  the selected tier's terms in the review step);
-- locale-aware dates (the 14 `toLocaleDateString("en-US")` sites) and the
-  `$`-prefixed chart formatters;
-- Cyrillic subset for the Geist font;
-- reservation-confirmation + moderation-decision emails through the
-  existing `services/email-service.ts` Resend boundary (needs `RESEND_*`
-  env; the email service is a safe no-op until then).
+- delete the mock payment UI (both `payment-methods-section.tsx` files with
+  raw card/CVV fields — PAY-006; git history preserves them for the payment
+  phase) plus `components/ui/coming-soon.tsx` and the empty `contexts/` dir;
+- move the root plan graveyard (`PLAN.md`, `E2-PLAN.md`, `E3-PLAN.md`,
+  `LAUNCH-*.md`, `SOFT-LAUNCH-PLAN.md`, `IMPLEMENTATION-PLAN.md`, the
+  typo'd `docs/IPLEMENTATION-PLAN.md`) into `docs/archive/`; write a real
+  product README; rename `package.json` from "admin";
+- bundle diet: one chart library (Chart.js or recharts) and one animation
+  library (framer-motion or GSAP; drop Lenis); load only the active
+  locale's message catalog;
+- make `mock/*.json` deadlines relative to seed time (stops the demo-data
+  decay `CLAUDE.md` has flagged).
 
 ## Blockers
 
