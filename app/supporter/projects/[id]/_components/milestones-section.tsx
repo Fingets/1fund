@@ -21,7 +21,7 @@ export function MilestonesSection({
   delay = 0.4,
 }: MilestonesSectionProps) {
   const t = useTranslations("supporterProjectDetail.milestones");
-  const { intlTag } = useDateFormat();
+  const { formatDate } = useDateFormat();
 
   return (
     <motion.div
@@ -73,11 +73,7 @@ export function MilestonesSection({
                 )}
               </div>
               <div className="text-xs text-muted">
-                {new Date(milestone.date).toLocaleDateString(intlTag, {
-                  month: "short",
-                  day: "numeric",
-                  year: "numeric",
-                })}
+                {formatDate(milestone.date)}
               </div>
             </div>
           </div>

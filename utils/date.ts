@@ -4,15 +4,15 @@
  */
 
 /**
- * Formats a date string to a readable format (e.g., "Jan 15, 2024")
+ * Formats a date string to a readable format (e.g., "Jan 15, 2024").
+ * Deliberately locale-INDEPENDENT: remaining callers are the CSV export and
+ * the dormant payment surfaces. UI dates follow the active locale through
+ * hooks/use-date-format.ts instead.
  * @param dateString - ISO date string
- * @param intlTag - BCP-47 locale tag; pass useDateFormat().intlTag from
- *   client components so dates follow the UI locale. Defaults to en-US for
- *   locale-independent output (CSV export, dormant payment surfaces).
  * @returns Formatted date string
  */
-export function formatDate(dateString: string, intlTag = "en-US"): string {
-  return new Date(dateString).toLocaleDateString(intlTag, {
+export function formatDate(dateString: string): string {
+  return new Date(dateString).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",

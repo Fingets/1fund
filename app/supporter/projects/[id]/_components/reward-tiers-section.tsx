@@ -15,7 +15,7 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useDateFormat } from "@/hooks/use-date-format";
-import { formatCurrency, formatDelivery } from "@/utils/format";
+import { formatCurrency } from "@/utils/format";
 import { cn } from "@/utils/class-names";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
@@ -73,7 +73,7 @@ function RewardTierCard({
   onSelect: (tier: RewardTier) => void;
 }) {
   const t = useTranslations("supporterProjectDetail.rewards");
-  const { intlTag } = useDateFormat();
+  const { formatMonthYear } = useDateFormat();
 
   const limited = tier.quantityLimit != null;
   const left = tier.slotsLeft ?? 0;
@@ -104,7 +104,7 @@ function RewardTierCard({
       <div className="mt-3 space-y-1 text-xs">
         <div className="text-muted">
           {t("delivery", {
-            date: formatDelivery(tier.estimatedDelivery, intlTag),
+            date: formatMonthYear(tier.estimatedDelivery),
           })}
         </div>
         <div

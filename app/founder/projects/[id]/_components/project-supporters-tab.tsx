@@ -13,7 +13,6 @@ import { Icon } from "@/utils/icon-mapping";
 import DataEmpty from "@/components/ui/data-empty";
 import LoadingState from "@/components/ui/loading-state";
 import { formatCurrency } from "@/utils/format";
-import { formatDate } from "@/utils/date";
 import { useProjectSupporters } from "../_hooks/use-project-supporters";
 import type { Project } from "../../_types/project.types";
 
@@ -28,7 +27,7 @@ const STATUS_KEYS: Record<string, string> = {
 
 export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
   const t = useTranslations("founderProjectDetail.supporters");
-  const { intlTag } = useDateFormat();
+  const { formatDate } = useDateFormat();
   // Real pledges for this campaign (resolved by slug, RLS-scoped to the owner)
   const { supporters: projectSupporters, loading } = useProjectSupporters(
     project.id,
@@ -176,7 +175,7 @@ export function ProjectSupportersTab({ project }: ProjectSupportersTabProps) {
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
-                    {formatDate(supporter.pledgeDate, intlTag)}
+                    {formatDate(supporter.pledgeDate)}
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">

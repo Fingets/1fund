@@ -24,22 +24,12 @@ interface ModerationStatusBannerProps {
   onResubmitted: () => void;
 }
 
-function formatDate(iso: string, intlTag: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString(intlTag, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
 export function ModerationStatusBanner({
   project,
   onResubmitted,
 }: ModerationStatusBannerProps) {
   const t = useTranslations("founderProjectDetail.moderation");
-  const { intlTag } = useDateFormat();
+  const { formatLongDate } = useDateFormat();
   const [resubmitting, setResubmitting] = useState(false);
 
   const status = project.storedStatus;
@@ -99,10 +89,7 @@ export function ModerationStatusBanner({
                 className={`text-xs ${isDraft ? "text-amber-700" : "text-red-700"}`}
               >
                 {t("decidedOn", {
-                  date: formatDate(
-                    project.moderationFeedback.createdAt,
-                    intlTag,
-                  ),
+                  date: formatLongDate(project.moderationFeedback.createdAt),
                 })}
               </p>
             </>

@@ -13,16 +13,6 @@ import type { CampaignUpdateFeedItem } from "../_types/dashboard.types";
 
 const MAX_ITEMS = 5;
 
-function formatFeedDate(iso: string, intlTag: string): string {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString(intlTag, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
 interface CampaignUpdatesFeedProps {
   feed: CampaignUpdateFeedItem[];
   delay?: number;
@@ -33,7 +23,7 @@ export function CampaignUpdatesFeed({
   delay = 0.5,
 }: CampaignUpdatesFeedProps) {
   const t = useTranslations("supporterDashboard.updatesFeed");
-  const { intlTag } = useDateFormat();
+  const { formatDate } = useDateFormat();
 
   return (
     <motion.div
@@ -63,7 +53,7 @@ export function CampaignUpdatesFeed({
                     {item.projectName}
                   </span>
                   <span className="text-xs text-muted">
-                    {formatFeedDate(item.createdAt, intlTag)}
+                    {formatDate(item.createdAt)}
                   </span>
                 </div>
                 <div className="font-semibold text-sm text-foreground group-hover:underline">

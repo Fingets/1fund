@@ -45,7 +45,7 @@ interface ProjectAnalyticsTabProps {
 
 export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
   const t = useTranslations("founderProjectDetail.analytics");
-  const { intlTag } = useDateFormat();
+  const { formatMonthYearShort } = useDateFormat();
   // Real pledges for this campaign (resolved by slug, RLS-scoped to the owner)
   const { supporters: projectSupporters } = useProjectSupporters(project.id);
 
@@ -65,29 +65,23 @@ export function ProjectAnalyticsTab({ project }: ProjectAnalyticsTabProps) {
         points.length > 0 ? points[points.length - 1].amount : 0;
       const date = new Date(inv.pledgeDate);
       points.push({
-        month: date.toLocaleDateString(intlTag, {
-          month: "short",
-          year: "numeric",
-        }),
+        month: formatMonthYearShort(date),
         amount: previousTotal + inv.pledgeAmount,
       });
     }
     return points;
-  }, [sortedSupporters, intlTag]);
+  }, [sortedSupporters, formatMonthYearShort]);
 
   // Supporters over time (cumulative count)
   const supportersOverTime = useMemo(() => {
     return sortedSupporters.map((inv, index) => {
       const date = new Date(inv.pledgeDate);
       return {
-        month: date.toLocaleDateString(intlTag, {
-          month: "short",
-          year: "numeric",
-        }),
+        month: formatMonthYearShort(date),
         count: index + 1,
       };
     });
-  }, [sortedSupporters, intlTag]);
+  }, [sortedSupporters, formatMonthYearShort]);
 
   // Reward tier breakdown (which tiers are most popular)
   const tierBreakdown = useMemo(() => {

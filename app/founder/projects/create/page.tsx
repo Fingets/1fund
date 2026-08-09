@@ -51,7 +51,7 @@ const CATEGORY_KEYS: Record<string, string> = {
 
 export default function CreateProjectPage() {
   const t = useTranslations("founderProjects.create");
-  const { intlTag } = useDateFormat();
+  const { formatMonthYear } = useDateFormat();
   const {
     currentStep,
     showSuccessModal,
@@ -759,12 +759,7 @@ export default function CreateProjectPage() {
                       </div>
                       <div className="text-xs text-muted mt-2">
                         {t("step6.list.estimatedDelivery", {
-                          date: new Date(
-                            `${tier.estimatedDelivery}T00:00:00`,
-                          ).toLocaleDateString(intlTag, {
-                            month: "long",
-                            year: "numeric",
-                          }),
+                          date: formatMonthYear(tier.estimatedDelivery),
                         })}{" "}
                         ·{" "}
                         {tier.quantityLimit

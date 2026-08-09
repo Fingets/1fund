@@ -85,7 +85,7 @@ interface PayoutStatusTrackerProps {
 
 export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
   const t = useTranslations("founderProjectDetail.payout");
-  const { intlTag } = useDateFormat();
+  const { formatLongDate } = useDateFormat();
   const { campaignEndDate, fundsRaised, fundingGoal } = project;
   // project.id carries the campaign slug (the route token everywhere)
   const payout = usePayoutRow(project.id);
@@ -96,11 +96,7 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
   }
 
   const goalReached = fundsRaised >= fundingGoal;
-  const endDateLabel = new Date(campaignEndDate).toLocaleDateString(intlTag, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const endDateLabel = formatLongDate(campaignEndDate);
 
   if (!goalReached) {
     return (

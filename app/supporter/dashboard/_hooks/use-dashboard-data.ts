@@ -56,7 +56,7 @@ const EMPTY: SupporterDashboard = {
 
 export function useSupporterDashboard(): SupporterDashboard {
   const [state, setState] = useState<SupporterDashboard>(EMPTY);
-  const { intlTag } = useDateFormat();
+  const { formatMonthShort } = useDateFormat();
   const [now] = useState(() => Date.now());
 
   useEffect(() => {
@@ -149,7 +149,7 @@ export function useSupporterDashboard(): SupporterDashboard {
         const d = new Date(p.reservation_created_at);
         const key = `${d.getFullYear()}-${d.getMonth()}`;
         const entry = months.get(key) ?? {
-          month: d.toLocaleDateString(intlTag, { month: "short" }),
+          month: formatMonthShort(d),
           count: 0,
           sort: d.getFullYear() * 12 + d.getMonth(),
         };
@@ -214,7 +214,7 @@ export function useSupporterDashboard(): SupporterDashboard {
     return () => {
       active = false;
     };
-  }, [now, intlTag]);
+  }, [now, formatMonthShort]);
 
   return state;
 }

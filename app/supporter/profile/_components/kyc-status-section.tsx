@@ -34,24 +34,9 @@ function getKYCStatusColor(status: KycStatusValue): string {
   }
 }
 
-/**
- * Formats verification date for display (handles null, uses long month format)
- */
-function formatVerificationDate(
-  dateString: string | null,
-  intlTag: string,
-): string {
-  if (!dateString) return "N/A";
-  return new Date(dateString).toLocaleDateString(intlTag, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
 export function KYCStatusSection() {
   const t = useTranslations("supporterMisc.profile.kyc");
-  const { intlTag } = useDateFormat();
+  const { formatLongDate } = useDateFormat();
   const { kyc, loading } = useKyc();
 
   return (
@@ -79,7 +64,7 @@ export function KYCStatusSection() {
             {kyc.status === "verified" && kyc.verifiedAt && (
               <span className="text-sm text-muted">
                 {t("verifiedOn", {
-                  date: formatVerificationDate(kyc.verifiedAt, intlTag),
+                  date: kyc.verifiedAt ? formatLongDate(kyc.verifiedAt) : "N/A",
                 })}
               </span>
             )}

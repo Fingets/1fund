@@ -76,7 +76,7 @@ export function useDashboardData(): FounderDashboardData & {
   loading: boolean;
 } {
   const t = useTranslations("founderDashboard.dashboard.recentActivity");
-  const { intlTag } = useDateFormat();
+  const { formatMonthShort } = useDateFormat();
   const [state, setState] = useState<DashboardState>({
     summary: EMPTY_SUMMARY,
     fundingProgress: [],
@@ -174,7 +174,7 @@ export function useDashboardData(): FounderDashboardData & {
           const d = new Date(r.created_at);
           const key = `${d.getFullYear()}-${d.getMonth()}`;
           const entry = monthly.get(key) ?? {
-            month: d.toLocaleDateString(intlTag, { month: "short" }),
+            month: formatMonthShort(d),
             amount: 0,
             sort: d.getFullYear() * 12 + d.getMonth(),
           };
@@ -232,7 +232,7 @@ export function useDashboardData(): FounderDashboardData & {
     return () => {
       active = false;
     };
-  }, [intlTag]);
+  }, [formatMonthShort]);
 
   if (failure) throw failure;
   const recentActivity: RecentActivity[] = state.activity.map((a) => ({

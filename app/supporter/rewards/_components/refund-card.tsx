@@ -27,16 +27,6 @@ const REFUND_STATUS_KEYS: Record<string, string> = {
   "Refund Completed": "refundCompleted",
 };
 
-function formatDate(isoDate: string, intlTag: string): string {
-  const date = new Date(`${isoDate}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return isoDate;
-  return date.toLocaleDateString(intlTag, {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
 interface RefundCardProps {
   refund: PledgedReward;
   index: number;
@@ -44,7 +34,7 @@ interface RefundCardProps {
 
 export function RefundCard({ refund, index }: RefundCardProps) {
   const t = useTranslations("supporterRewards.refundCard");
-  const { intlTag } = useDateFormat();
+  const { formatLongDate } = useDateFormat();
   const { format } = useCurrency();
   const completed = refund.refundStatus === "Refund Completed";
   // Step index the refund has reached (steps up to and including it are done)
@@ -122,7 +112,7 @@ export function RefundCard({ refund, index }: RefundCardProps) {
             </span>{" "}
             {t("completedNote", {
               date: refund.refundCompletedDate
-                ? formatDate(refund.refundCompletedDate, intlTag)
+                ? formatLongDate(refund.refundCompletedDate)
                 : "—",
             })}
           </>
@@ -133,7 +123,7 @@ export function RefundCard({ refund, index }: RefundCardProps) {
             </span>{" "}
             {refund.refundExpectedDate
               ? t("pendingNoteWithDate", {
-                  date: formatDate(refund.refundExpectedDate, intlTag),
+                  date: formatLongDate(refund.refundExpectedDate),
                 })
               : t("pendingNote")}
           </>

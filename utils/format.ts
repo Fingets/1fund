@@ -65,16 +65,16 @@ export function formatPercentage(value: number, decimals: number = 0): string {
 }
 
 /**
- * Formats an ISO date as a reward delivery month
+ * Formats an ISO date as a reward delivery month (locale-independent EN).
+ * UI surfaces use hooks/use-date-format.ts formatMonthYear instead; this
+ * stays for any locale-independent output.
  * @param isoDate - ISO date string (e.g., "2026-10-01")
- * @param intlTag - BCP-47 locale tag; pass useDateFormat().intlTag from
- *   client components so the month follows the UI locale
  * @returns Month + year (e.g., "October 2026"); the raw string if unparseable
  */
-export function formatDelivery(isoDate: string, intlTag = "en-US"): string {
+export function formatDelivery(isoDate: string): string {
   const date = new Date(`${isoDate}T00:00:00`);
   if (Number.isNaN(date.getTime())) return isoDate;
-  return date.toLocaleDateString(intlTag, { month: "long", year: "numeric" });
+  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 }
 
 const MONTHS_EN = [

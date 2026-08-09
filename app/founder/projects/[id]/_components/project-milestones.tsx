@@ -8,7 +8,6 @@
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useDateFormat } from "@/hooks/use-date-format";
-import { formatDate } from "@/utils/date";
 import type { Milestone } from "../../_types/project.types";
 
 interface ProjectMilestonesProps {
@@ -21,7 +20,7 @@ export function ProjectMilestones({
   delay = 0.7,
 }: ProjectMilestonesProps) {
   const t = useTranslations("founderProjectDetail.milestones");
-  const { intlTag } = useDateFormat();
+  const { formatDate } = useDateFormat();
   if (!milestones || milestones.length === 0) return null;
 
   return (
@@ -60,7 +59,7 @@ export function ProjectMilestones({
             {milestone.deadline && (
               <div className="text-xs text-muted mt-2">
                 {t("deadline", {
-                  date: formatDate(milestone.deadline, intlTag),
+                  date: formatDate(milestone.deadline),
                 })}
               </div>
             )}
