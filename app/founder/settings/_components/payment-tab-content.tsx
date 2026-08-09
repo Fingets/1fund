@@ -11,7 +11,6 @@ import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
 import { formatDate } from "@/utils/date";
-import { PaymentMethodsSection } from "./payment-methods-section";
 
 interface PaymentHistoryItem {
   id: string;
@@ -117,9 +116,6 @@ export const PaymentTabContent: FC<PaymentTabContentProps> = () => {
       animate={{ opacity: 1, y: 0 }}
       className="space-y-6"
     >
-      {/* Payment Methods */}
-      <PaymentMethodsSection />
-
       {/* Payment History */}
       <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
         <div className="mb-6">

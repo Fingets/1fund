@@ -12,4 +12,3 @@ export { SecurityTabContent } from "./security-tab-content";
 export { PreferencesTabContent } from "./preferences-tab-content";
 export { VerificationTabContent } from "./verification-tab-content";
 export { PaymentTabContent } from "./payment-tab-content";
-export { PaymentMethodsSection } from "./payment-methods-section";

@@ -7,7 +7,6 @@
 
 import type { FC } from "react";
 import { motion } from "framer-motion";
-import { PaymentMethodsSection } from "./payment-methods-section";
 import { PaymentHistorySection } from "./payment-history-section";
 
 interface PaymentTabContentProps {
@@ -23,7 +22,6 @@ export const PaymentTabContent: FC<PaymentTabContentProps> = () => {
       animate={{ opacity: 1, y: 0 }}
       className="space-y-6"
     >
-      <PaymentMethodsSection />
       <PaymentHistorySection />
     </motion.div>
   );
