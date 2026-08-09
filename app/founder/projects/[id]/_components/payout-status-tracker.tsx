@@ -16,6 +16,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
 import { createClient } from "@/utils/supabase/client";
@@ -84,6 +85,7 @@ interface PayoutStatusTrackerProps {
 
 export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
   const t = useTranslations("founderProjectDetail.payout");
+  const { intlTag } = useDateFormat();
   const { campaignEndDate, fundsRaised, fundingGoal } = project;
   // project.id carries the campaign slug (the route token everywhere)
   const payout = usePayoutRow(project.id);
@@ -94,7 +96,7 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
   }
 
   const goalReached = fundsRaised >= fundingGoal;
-  const endDateLabel = new Date(campaignEndDate).toLocaleDateString("en-US", {
+  const endDateLabel = new Date(campaignEndDate).toLocaleDateString(intlTag, {
     year: "numeric",
     month: "long",
     day: "numeric",

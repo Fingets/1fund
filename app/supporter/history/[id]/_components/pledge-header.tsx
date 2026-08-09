@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { formatDate } from "@/utils/date";
 import { useCurrency } from "@/hooks/use-currency";
 import type { Transaction } from "../../_types/history.types";
@@ -30,6 +31,7 @@ const STATUS_KEYS: Record<string, string> = {
 
 export function PledgeHeader({ transaction }: PledgeHeaderProps) {
   const t = useTranslations("supporterRewards");
+  const { intlTag } = useDateFormat();
   const { format } = useCurrency();
 
   return (
@@ -74,7 +76,7 @@ export function PledgeHeader({ transaction }: PledgeHeaderProps) {
         <div>
           <div className="text-sm text-muted">{t("detail.header.date")}</div>
           <div className="text-xl font-semibold text-foreground mt-1">
-            {formatDate(transaction.date)}
+            {formatDate(transaction.date, intlTag)}
           </div>
         </div>
         <div>

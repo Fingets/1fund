@@ -8,6 +8,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { Icon } from "@/utils/icon-mapping";
 import DataEmpty from "@/components/ui/data-empty";
 import { formatCurrency } from "@/utils/format";
@@ -31,6 +32,7 @@ export function SupportersTable({
   delay = 0.1,
 }: SupportersTableProps) {
   const t = useTranslations("founderDashboard.supporters.table");
+  const { intlTag } = useDateFormat();
 
   if (supporters.length === 0) {
     return (
@@ -120,7 +122,7 @@ export function SupportersTable({
                   </span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-muted">
-                  {formatDate(supporter.pledgeDate)}
+                  {formatDate(supporter.pledgeDate, intlTag)}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
                   <span className="px-3 py-1 text-xs font-medium rounded-full border border-[var(--accent)] bg-[var(--accent)]/10 text-accent">

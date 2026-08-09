@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { Icon } from "@/utils/icon-mapping";
 import type { Milestone } from "../_types/project-growth.types";
 
@@ -20,6 +21,7 @@ export function MilestonesSection({
   delay = 0.4,
 }: MilestonesSectionProps) {
   const t = useTranslations("supporterProjectDetail.milestones");
+  const { intlTag } = useDateFormat();
 
   return (
     <motion.div
@@ -71,7 +73,7 @@ export function MilestonesSection({
                 )}
               </div>
               <div className="text-xs text-muted">
-                {new Date(milestone.date).toLocaleDateString("en-US", {
+                {new Date(milestone.date).toLocaleDateString(intlTag, {
                   month: "short",
                   day: "numeric",
                   year: "numeric",

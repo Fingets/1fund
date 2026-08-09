@@ -7,6 +7,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import LoadingState from "@/components/ui/loading-state";
 import type { CampaignUpdate } from "../../_types/project.types";
 
@@ -16,10 +17,10 @@ interface UpdatesTimelineProps {
   error?: boolean;
 }
 
-function formatUpdateDate(iso: string): string {
+function formatUpdateDate(iso: string, intlTag: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString(intlTag, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -32,6 +33,7 @@ export function UpdatesTimeline({
   error,
 }: UpdatesTimelineProps) {
   const t = useTranslations("founderProjectDetail.updates");
+  const { intlTag } = useDateFormat();
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -56,7 +58,7 @@ export function UpdatesTimeline({
                 className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[var(--accent)]"
               />
               <div className="text-xs text-muted mb-1">
-                {formatUpdateDate(update.createdAt)}
+                {formatUpdateDate(update.createdAt, intlTag)}
               </div>
               <h4 className="text-base font-semibold text-foreground mb-1">
                 {update.title}

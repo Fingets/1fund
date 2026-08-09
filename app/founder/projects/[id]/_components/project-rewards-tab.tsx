@@ -10,6 +10,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency, formatDelivery } from "@/utils/format";
 import ConfirmationModal from "@/components/ui/confirmation-modal";
@@ -23,6 +24,7 @@ interface ProjectRewardsTabProps {
 
 export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
   const t = useTranslations("founderProjectDetail.rewards");
+  const { intlTag } = useDateFormat();
   const {
     tiers,
     loading,
@@ -111,7 +113,7 @@ export function ProjectRewardsTab({ project }: ProjectRewardsTabProps) {
                   <p className="text-sm text-muted">{tier.description}</p>
                   <p className="text-xs text-muted">
                     {t("estimatedDelivery", {
-                      date: formatDelivery(tier.estimatedDelivery),
+                      date: formatDelivery(tier.estimatedDelivery, intlTag),
                     })}
                   </p>
                 </div>

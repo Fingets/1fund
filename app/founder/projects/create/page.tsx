@@ -15,6 +15,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { Input } from "@/components/ui/form-controls";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
@@ -50,6 +51,7 @@ const CATEGORY_KEYS: Record<string, string> = {
 
 export default function CreateProjectPage() {
   const t = useTranslations("founderProjects.create");
+  const { intlTag } = useDateFormat();
   const {
     currentStep,
     showSuccessModal,
@@ -759,7 +761,7 @@ export default function CreateProjectPage() {
                         {t("step6.list.estimatedDelivery", {
                           date: new Date(
                             `${tier.estimatedDelivery}T00:00:00`,
-                          ).toLocaleDateString("en-US", {
+                          ).toLocaleDateString(intlTag, {
                             month: "long",
                             year: "numeric",
                           }),

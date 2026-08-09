@@ -6,6 +6,7 @@
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import type { ChartOptions, TooltipItem } from "chart.js";
+import { formatCurrency, formatCurrencyCompact } from "@/utils/format";
 
 /**
  * Hook to get the current foreground color from CSS variables
@@ -45,7 +46,8 @@ export function useLineChartOptions(
               if (valueFormatter) {
                 return valueFormatter(y);
               }
-              return `$${y.toLocaleString()}`;
+              // Platform currency is UZS — never dollars
+              return formatCurrency(y);
             },
           },
         },
@@ -65,7 +67,7 @@ export function useLineChartOptions(
               if (valueFormatter) {
                 return valueFormatter(numeric);
               }
-              return `$${(numeric / 1000).toFixed(0)}k`;
+              return formatCurrencyCompact(numeric);
             },
           },
         },

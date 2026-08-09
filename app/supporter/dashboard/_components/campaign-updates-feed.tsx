@@ -8,14 +8,15 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import type { CampaignUpdateFeedItem } from "../_types/dashboard.types";
 
 const MAX_ITEMS = 5;
 
-function formatFeedDate(iso: string): string {
+function formatFeedDate(iso: string, intlTag: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString(intlTag, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -32,6 +33,7 @@ export function CampaignUpdatesFeed({
   delay = 0.5,
 }: CampaignUpdatesFeedProps) {
   const t = useTranslations("supporterDashboard.updatesFeed");
+  const { intlTag } = useDateFormat();
 
   return (
     <motion.div
@@ -61,7 +63,7 @@ export function CampaignUpdatesFeed({
                     {item.projectName}
                   </span>
                   <span className="text-xs text-muted">
-                    {formatFeedDate(item.createdAt)}
+                    {formatFeedDate(item.createdAt, intlTag)}
                   </span>
                 </div>
                 <div className="font-semibold text-sm text-foreground group-hover:underline">

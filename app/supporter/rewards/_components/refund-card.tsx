@@ -10,6 +10,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { useCurrency } from "@/hooks/use-currency";
 import type { PledgedReward } from "../_types/rewards.types";
 
@@ -26,10 +27,10 @@ const REFUND_STATUS_KEYS: Record<string, string> = {
   "Refund Completed": "refundCompleted",
 };
 
-function formatDate(isoDate: string): string {
+function formatDate(isoDate: string, intlTag: string): string {
   const date = new Date(`${isoDate}T00:00:00`);
   if (Number.isNaN(date.getTime())) return isoDate;
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString(intlTag, {
     month: "long",
     day: "numeric",
     year: "numeric",
@@ -43,6 +44,7 @@ interface RefundCardProps {
 
 export function RefundCard({ refund, index }: RefundCardProps) {
   const t = useTranslations("supporterRewards.refundCard");
+  const { intlTag } = useDateFormat();
   const { format } = useCurrency();
   const completed = refund.refundStatus === "Refund Completed";
   // Step index the refund has reached (steps up to and including it are done)
@@ -120,7 +122,7 @@ export function RefundCard({ refund, index }: RefundCardProps) {
             </span>{" "}
             {t("completedNote", {
               date: refund.refundCompletedDate
-                ? formatDate(refund.refundCompletedDate)
+                ? formatDate(refund.refundCompletedDate, intlTag)
                 : "—",
             })}
           </>
@@ -131,7 +133,7 @@ export function RefundCard({ refund, index }: RefundCardProps) {
             </span>{" "}
             {refund.refundExpectedDate
               ? t("pendingNoteWithDate", {
-                  date: formatDate(refund.refundExpectedDate),
+                  date: formatDate(refund.refundExpectedDate, intlTag),
                 })
               : t("pendingNote")}
           </>

@@ -6,6 +6,7 @@
 import { useMemo } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { formatDate } from "@/utils/date";
 import { useCurrency } from "@/hooks/use-currency";
 import type { ColumnDef } from "@/components/ui/data-table";
@@ -46,6 +47,7 @@ export function useTransactionColumns({
   onCancelRequest,
 }: UseTransactionColumnsOptions = {}): ColumnDef<Transaction>[] {
   const t = useTranslations("supporterRewards.history");
+  const { intlTag } = useDateFormat();
   const { format } = useCurrency();
 
   return useMemo(() => {
@@ -83,7 +85,9 @@ export function useTransactionColumns({
         accessorKey: "date",
         header: t("columns.date"),
         cell: ({ row }) => (
-          <div className="text-foreground">{formatDate(row.original.date)}</div>
+          <div className="text-foreground">
+            {formatDate(row.original.date, intlTag)}
+          </div>
         ),
       },
       {
@@ -166,5 +170,5 @@ export function useTransactionColumns({
     ];
 
     return columns;
-  }, [t, format, onCancelRequest]);
+  }, [t, format, intlTag, onCancelRequest]);
 }

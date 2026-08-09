@@ -12,6 +12,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { createClient } from "@/utils/supabase/client";
 import { formatCurrency } from "@/utils/format";
 import { getReservationSupporterNames } from "@/services/profile-lookup-service";
@@ -75,6 +76,7 @@ export function useDashboardData(): FounderDashboardData & {
   loading: boolean;
 } {
   const t = useTranslations("founderDashboard.dashboard.recentActivity");
+  const { intlTag } = useDateFormat();
   const [state, setState] = useState<DashboardState>({
     summary: EMPTY_SUMMARY,
     fundingProgress: [],
@@ -172,7 +174,7 @@ export function useDashboardData(): FounderDashboardData & {
           const d = new Date(r.created_at);
           const key = `${d.getFullYear()}-${d.getMonth()}`;
           const entry = monthly.get(key) ?? {
-            month: d.toLocaleDateString("en-US", { month: "short" }),
+            month: d.toLocaleDateString(intlTag, { month: "short" }),
             amount: 0,
             sort: d.getFullYear() * 12 + d.getMonth(),
           };
@@ -230,7 +232,7 @@ export function useDashboardData(): FounderDashboardData & {
     return () => {
       active = false;
     };
-  }, []);
+  }, [intlTag]);
 
   if (failure) throw failure;
   const recentActivity: RecentActivity[] = state.activity.map((a) => ({

@@ -13,6 +13,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { toast } from "sonner";
 import { Icon } from "@/utils/icon-mapping";
 import { resubmitCampaign } from "@/services/campaign-service";
@@ -23,10 +24,10 @@ interface ModerationStatusBannerProps {
   onResubmitted: () => void;
 }
 
-function formatDate(iso: string): string {
+function formatDate(iso: string, intlTag: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString(intlTag, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -38,6 +39,7 @@ export function ModerationStatusBanner({
   onResubmitted,
 }: ModerationStatusBannerProps) {
   const t = useTranslations("founderProjectDetail.moderation");
+  const { intlTag } = useDateFormat();
   const [resubmitting, setResubmitting] = useState(false);
 
   const status = project.storedStatus;
@@ -97,7 +99,10 @@ export function ModerationStatusBanner({
                 className={`text-xs ${isDraft ? "text-amber-700" : "text-red-700"}`}
               >
                 {t("decidedOn", {
-                  date: formatDate(project.moderationFeedback.createdAt),
+                  date: formatDate(
+                    project.moderationFeedback.createdAt,
+                    intlTag,
+                  ),
                 })}
               </p>
             </>

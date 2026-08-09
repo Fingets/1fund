@@ -9,6 +9,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { formatDelivery } from "@/utils/format";
 import { useCurrency } from "@/hooks/use-currency";
 import type { PledgedReward, RewardStatus } from "../_types/rewards.types";
@@ -45,6 +46,7 @@ interface RewardCardProps {
 
 export function RewardCard({ reward, index }: RewardCardProps) {
   const t = useTranslations("supporterRewards.rewardCard");
+  const { intlTag } = useDateFormat();
   const { format } = useCurrency();
 
   return (
@@ -99,7 +101,7 @@ export function RewardCard({ reward, index }: RewardCardProps) {
         <div className="text-xs text-muted">
           {t("expectedDelivery")}{" "}
           <span className="font-medium text-foreground">
-            {formatDelivery(reward.estimatedDelivery)}
+            {formatDelivery(reward.estimatedDelivery, intlTag)}
           </span>
         </div>
       </div>

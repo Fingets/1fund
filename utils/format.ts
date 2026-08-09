@@ -25,6 +25,27 @@ export function formatCurrency(amount: number): string {
 }
 
 /**
+ * Compact UZS amount for tight spaces (chart axis ticks): "15 mln soʻm",
+ * "600 ming soʻm". Uses Uzbek magnitude words (ming/mln/mlrd) — the platform
+ * currency label, not a translated string.
+ * @param amount - The amount to format (UZS)
+ */
+export function formatCurrencyCompact(amount: number): string {
+  const abs = Math.abs(amount);
+  const sign = amount < 0 ? "-" : "";
+  const scaled = (divisor: number) => {
+    const value = abs / divisor;
+    return (value >= 10 ? Math.round(value) : Math.round(value * 10) / 10)
+      .toString()
+      .replace(".", ",");
+  };
+  if (abs >= 1_000_000_000) return `${sign}${scaled(1_000_000_000)} mlrd soʻm`;
+  if (abs >= 1_000_000) return `${sign}${scaled(1_000_000)} mln soʻm`;
+  if (abs >= 1_000) return `${sign}${scaled(1_000)} ming soʻm`;
+  return `${sign}${abs} soʻm`;
+}
+
+/**
  * Formats a number with thousand separators
  * @param value - The number to format
  * @returns Formatted number string (e.g., "1,000")
@@ -46,12 +67,14 @@ export function formatPercentage(value: number, decimals: number = 0): string {
 /**
  * Formats an ISO date as a reward delivery month
  * @param isoDate - ISO date string (e.g., "2026-10-01")
+ * @param intlTag - BCP-47 locale tag; pass useDateFormat().intlTag from
+ *   client components so the month follows the UI locale
  * @returns Month + year (e.g., "October 2026"); the raw string if unparseable
  */
-export function formatDelivery(isoDate: string): string {
+export function formatDelivery(isoDate: string, intlTag = "en-US"): string {
   const date = new Date(`${isoDate}T00:00:00`);
   if (Number.isNaN(date.getTime())) return isoDate;
-  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  return date.toLocaleDateString(intlTag, { month: "long", year: "numeric" });
 }
 
 const MONTHS_EN = [

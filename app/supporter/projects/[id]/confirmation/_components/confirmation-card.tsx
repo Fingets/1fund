@@ -12,6 +12,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { formatCurrency, formatDelivery } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
 import { ShareMenu } from "@/components/ui/share-menu";
@@ -38,6 +39,7 @@ export function ConfirmationCard({
   telegramLink,
 }: ConfirmationCardProps) {
   const t = useTranslations("supporterProjectDetail.confirmation");
+  const { intlTag } = useDateFormat();
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -81,7 +83,7 @@ export function ConfirmationCard({
             <p className="text-xs text-muted">
               {t("estimatedDelivery")}{" "}
               <span className="font-medium text-foreground">
-                {formatDelivery(matchedTier.estimatedDelivery)}
+                {formatDelivery(matchedTier.estimatedDelivery, intlTag)}
               </span>
             </p>
           </div>

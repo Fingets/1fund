@@ -12,6 +12,7 @@
 
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { VerificationChecklistItem } from "./verification-checklist-item";
 import LoadingState from "@/components/ui/loading-state";
 import { useKyc } from "@/hooks/use-kyc";
@@ -36,9 +37,12 @@ function getKYCStatusColor(status: KycStatusValue): string {
 /**
  * Formats verification date for display (handles null, uses long month format)
  */
-function formatVerificationDate(dateString: string | null): string {
+function formatVerificationDate(
+  dateString: string | null,
+  intlTag: string,
+): string {
   if (!dateString) return "N/A";
-  return new Date(dateString).toLocaleDateString("en-US", {
+  return new Date(dateString).toLocaleDateString(intlTag, {
     year: "numeric",
     month: "long",
     day: "numeric",
@@ -47,6 +51,7 @@ function formatVerificationDate(dateString: string | null): string {
 
 export function KYCStatusSection() {
   const t = useTranslations("supporterMisc.profile.kyc");
+  const { intlTag } = useDateFormat();
   const { kyc, loading } = useKyc();
 
   return (
@@ -74,7 +79,7 @@ export function KYCStatusSection() {
             {kyc.status === "verified" && kyc.verifiedAt && (
               <span className="text-sm text-muted">
                 {t("verifiedOn", {
-                  date: formatVerificationDate(kyc.verifiedAt),
+                  date: formatVerificationDate(kyc.verifiedAt, intlTag),
                 })}
               </span>
             )}
