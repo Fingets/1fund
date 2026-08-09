@@ -1,6 +1,14 @@
 "use client";
-import { ReactNode } from "react";
+import { ReactNode, useId } from "react";
 import { cn } from "@/utils/class-names";
+
+/**
+ * Shared form controls with programmatic label/error association: every
+ * control gets a stable useId-generated id (callers may override via `id`),
+ * its label points at it with htmlFor, and error/helper text is exposed via
+ * aria-describedby + aria-invalid so screen readers announce field names and
+ * failure context (launch checklist §10).
+ */
 
 type BaseProps = {
   label?: string;
@@ -8,6 +16,10 @@ type BaseProps = {
   error?: string;
   required?: boolean;
   className?: string;
+  /** Optional stable control id; auto-generated when omitted */
+  id?: string;
+  /** Optional form-field name, forwarded to the native control */
+  name?: string;
 };
 
 type InputProps = BaseProps & {
@@ -27,6 +39,8 @@ export function Input({
   error,
   required,
   className,
+  id,
+  name,
   value,
   onChange,
   placeholder,
@@ -36,10 +50,15 @@ export function Input({
   trailing,
   maxLength,
 }: InputProps) {
+  const autoId = useId();
+  const controlId = id ?? autoId;
+  const descriptionId = `${controlId}-description`;
+  const describedBy = error || helperText ? descriptionId : undefined;
+
   return (
     <div className={cn("space-y-1", className)}>
       {label && (
-        <label className="text-sm font-medium">
+        <label htmlFor={controlId} className="text-sm font-medium">
           {label}
           {required ? <span className="text-red-600">*</span> : null}
         </label>
@@ -53,20 +72,29 @@ export function Input({
       >
         {leading && <div className="pl-3 text-foreground/70">{leading}</div>}
         <input
+          id={controlId}
+          name={name}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           type={type}
           disabled={disabled}
           maxLength={maxLength}
+          aria-required={required || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
           className="flex-1 bg-transparent px-4 py-2.5 outline-none"
         />
         {trailing && <div className="pr-3 text-foreground/70">{trailing}</div>}
       </div>
       {error ? (
-        <div className="text-xs text-red-600">{error}</div>
+        <div id={descriptionId} className="text-xs text-red-600">
+          {error}
+        </div>
       ) : helperText ? (
-        <div className="text-xs text-foreground/60">{helperText}</div>
+        <div id={descriptionId} className="text-xs text-foreground/60">
+          {helperText}
+        </div>
       ) : null}
     </div>
   );
@@ -88,25 +116,37 @@ export function Select({
   error,
   required,
   className,
+  id,
+  name,
   value,
   onChange,
   options,
   placeholder,
   disabled,
 }: SelectProps) {
+  const autoId = useId();
+  const controlId = id ?? autoId;
+  const descriptionId = `${controlId}-description`;
+  const describedBy = error || helperText ? descriptionId : undefined;
+
   return (
     <div className={cn("space-y-1", className)}>
       {label && (
-        <label className="text-sm font-medium">
+        <label htmlFor={controlId} className="text-sm font-medium">
           {label}
           {required ? <span className="text-red-600">*</span> : null}
         </label>
       )}
       <div className="relative">
         <select
+          id={controlId}
+          name={name}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           disabled={disabled}
+          aria-required={required || undefined}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
           className={cn(
             "w-full appearance-none rounded-2xl border bg-background/60 px-4 py-2.5 pr-10 outline-none",
             "border-border focus:border-[var(--accent)]/50",
@@ -136,9 +176,13 @@ export function Select({
         </span>
       </div>
       {error ? (
-        <div className="text-xs text-red-600">{error}</div>
+        <div id={descriptionId} className="text-xs text-red-600">
+          {error}
+        </div>
       ) : helperText ? (
-        <div className="text-xs text-foreground/60">{helperText}</div>
+        <div id={descriptionId} className="text-xs text-foreground/60">
+          {helperText}
+        </div>
       ) : null}
     </div>
   );
@@ -158,26 +202,38 @@ export function Textarea({
   error,
   required,
   className,
+  id,
+  name,
   value,
   onChange,
   placeholder,
   rows = 4,
   disabled,
 }: TextareaProps) {
+  const autoId = useId();
+  const controlId = id ?? autoId;
+  const descriptionId = `${controlId}-description`;
+  const describedBy = error || helperText ? descriptionId : undefined;
+
   return (
     <div className={cn("space-y-1", className)}>
       {label && (
-        <label className="text-sm font-medium">
+        <label htmlFor={controlId} className="text-sm font-medium">
           {label}
           {required ? <span className="text-red-600">*</span> : null}
         </label>
       )}
       <textarea
+        id={controlId}
+        name={name}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         rows={rows}
         disabled={disabled}
+        aria-required={required || undefined}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy}
         className={cn(
           "w-full rounded-2xl border bg-background/60 px-4 py-2.5 outline-none resize-y",
           "border-border focus:border-[var(--accent)]/50",
@@ -185,9 +241,13 @@ export function Textarea({
         )}
       />
       {error ? (
-        <div className="text-xs text-red-600">{error}</div>
+        <div id={descriptionId} className="text-xs text-red-600">
+          {error}
+        </div>
       ) : helperText ? (
-        <div className="text-xs text-foreground/60">{helperText}</div>
+        <div id={descriptionId} className="text-xs text-foreground/60">
+          {helperText}
+        </div>
       ) : null}
     </div>
   );
