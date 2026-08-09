@@ -278,12 +278,17 @@ A checked box requires evidence. Do not mark an item complete based only on visu
       enforcement (`0031`) is already live)_
 - [ ] Monitoring release/environment tags are correct. _(owner — after Sentry
       DSN exists)_
-- [ ] Database backups are configured. _(owner — included with the pending
-      Supabase Pro upgrade of the prod org)_
-- [ ] Storage backup strategy is documented. _(open — runbook §4 covers
-      database backups; object-storage backup needs its own note)_
-- [ ] A restore has been executed successfully. _(owner+engineering — after
-      Pro backups exist)_
+- [x] Database backups are configured. — prod org upgraded to Pro 2026-08-09;
+      `walg_enabled: true` with two COMPLETED daily physical backups verified
+      via the Management API (runbook §4)
+- [ ] Storage backup strategy is documented. _(open — runbook §4 now records
+      that DB backups exclude storage objects (dashboard-confirmed); the
+      object-sync procedure itself still needs defining)_
+- [x] A restore has been executed successfully. — 2026-08-09: the 09 Aug
+      03:19 UTC backup was restored in place on prod (zero users, safe
+      window); a post-backup marker table was provably erased, migrations/
+      settings/buckets survived intact, and the 6-check anon boundary suite
+      passed 6/6 afterwards. Full procedure + evidence in runbook §4.
 - [ ] Deployment rollback has been tested or rehearsed. _(open)_
 - [ ] Incident, compromised-account, unsafe-campaign, failed-migration, and
       credential-exposure runbooks exist. _(partial — credential exposure

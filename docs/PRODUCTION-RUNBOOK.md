@@ -165,16 +165,41 @@ Dashboard settings — not in-repo, must be set per project:
 
 ## 4. Backups
 
-- **Nightly `pg_dump`** of the production database, shipped to separate
-  storage (not on the DB host). Retention: 7 daily, 4 weekly, 12 monthly.
-- **Nightly storage sync** of the buckets (`campaign-videos`,
-  `campaign-images`, `avatars`, `kyc-documents`) to the same backup store.
-  `kyc-documents` holds identity documents — the backup store must be private
-  and access-logged.
-- **Restore drill (quarterly, on staging):** restore the latest `pg_dump` into
-  the staging project, sync a bucket sample, then verify: login works, a
-  campaign page renders, admin KYC queue lists documents. A backup that has
-  never been restored is not a backup.
+- **Supabase Pro daily physical backups are ACTIVE on production** (verified
+  2026-08-09 after the Pro upgrade): `GET /v1/projects/<prod-ref>/database/backups`
+  reports `walg_enabled: true` with COMPLETED physical backups taken daily
+  around midnight of the project region (eu-central-1). PITR is a paid add-on
+  and is deliberately off for the MVP.
+- **Restore drill EXECUTED 2026-08-09 (UTC) against production** — safe
+  window: prod had zero users and no traffic (Vercel still pointed at dev).
+  Procedure and evidence:
+  1. Pre-state captured via the Management API query endpoint: 37 migrations
+     (latest `0037`), 2 `platform_settings` rows, 4 storage buckets, 0 users.
+  2. A marker table (`public._restore_drill_marker`) was created at 18:56 UTC —
+     15 h after the latest backup (09 Aug 03:19:30 UTC) — so a successful
+     restore must provably erase it.
+  3. The v1 API restore endpoints (`…/database/backups/restore`,
+     `…/restore-point`) both answer `400 "This endpoint is unavailable at the
+moment"` — the daily-backup restore is **dashboard-only**: Database →
+     Backups → Scheduled backups → Restore on the chosen backup.
+  4. Restore of the 09 Aug 03:19:30 backup confirmed via the dashboard dialog;
+     project status went `RESTORING` → `ACTIVE_HEALTHY` in ~3 minutes.
+  5. Post-verify: marker table **gone** (rewind proven); migrations/settings/
+     buckets/users identical to pre-state; the 6-check anon boundary suite
+     passed 6/6 (anon campaigns `200 []`, anon profiles `42501`, anon pledge
+     insert denied, `platform_settings` gate=true fee=0.07, 4 buckets, auth
+     `mailer_autoconfirm: false`); GoTrue config (Site URL + allowlist)
+     unaffected — auth config lives outside the DB backup.
+- **Storage objects are NOT in the database backup** (the dashboard warns
+  this explicitly): buckets hold only object metadata in the DB; the objects
+  themselves need their own sync (`campaign-videos`, `campaign-images`,
+  `avatars`, `kyc-documents`) to a private, access-logged store.
+  `kyc-documents` holds identity documents. This is still an open launch-
+  checklist item ("Storage backup strategy is documented").
+- **Cadence:** repeat the drill quarterly, or after any change to backup
+  configuration. Once real users exist, prefer "Restore to new project"
+  (beta, same Backups page) over an in-place restore so production is not
+  taken offline; an in-place restore loses all data written after the backup.
 
 ## 5. Seed safety
 

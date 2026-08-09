@@ -23,6 +23,30 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   2026-08-09** (release-plan Phase 1). Older entries below that say "the linked
   project _is_ production" describe the world before that date.
 
+## Latest operations work — Supabase Pro + production restore drill (2026-08-09 UTC, no PR)
+
+The owner upgraded org `1fund-production` to **Pro**, closing two Phase 1
+leftovers in one session:
+
+- **Daily backups confirmed active on prod** (`oltqccakedllyiqvwilm`):
+  `walg_enabled: true`, two COMPLETED physical backups (08 Aug 17:46 and
+  09 Aug 03:19 UTC), PITR deliberately off (paid add-on, not needed for MVP).
+- **Restore drill executed against production itself** — the safe window:
+  zero users, no traffic (Vercel still points at dev). Marker-table method:
+  pre-state captured (37 migrations / `0037`, 2 settings, 4 buckets, 0
+  users), a `public._restore_drill_marker` table created 15 h after the
+  backup point, then the 09 Aug 03:19 backup restored via the dashboard
+  (the v1 API restore endpoints answer `400 unavailable` — dashboard-only).
+  `RESTORING` → `ACTIVE_HEALTHY` in ~3 minutes. Post-verify: marker **gone**
+  (rewind proven), schema state identical to pre-state, 6/6 anon boundary
+  checks pass, GoTrue config (Site URL + allowlist + confirm-email ON)
+  unaffected. Full procedure + evidence: runbook §4 (rewritten to the real
+  posture); checklist §13 items "Database backups are configured" and
+  "A restore has been executed successfully" now checked with citations.
+- Learned constraint recorded in runbook §4: **database backups exclude
+  Storage objects** (dashboard warns explicitly) — the object-sync strategy
+  remains an _(open)_ checklist item.
+
 ## Latest completed PR — launch-readiness engineering slice (release-plan Phase 6)
 
 - PR/branch: `codex/phase-6-launch-copy` (2 commits)
@@ -334,14 +358,14 @@ operating foundation). No application code changed; docs only in the repo.
   checklist items marked done for prod with per-project allowlists, §9
   rotation status.
 
-**Still open to finish Phase 1 (owner actions):** upgrade org
-`1fund-production` to Pro (kills auto-pausing, enables daily backups); switch
+**Still open to finish Phase 1 (owner actions):** ~~upgrade org
+`1fund-production` to Pro~~ (done 2026-08-09; daily backups verified and the
+restore drill executed — see "Latest operations work" above); switch
 the three Supabase env vars on Vercel's Production environment to the
 `.env.prod-credentials` values and redeploy (site will show an empty
 marketplace by decision); after that switch, rotate dev's JWT/service key from
 the dashboard; buy GitHub Pro, then required checks get configured on `main`;
-register the real admin account on prod and promote it via service role; run a
-backup-restore rehearsal once Pro is active.
+register the real admin account on prod and promote it via service role.
 
 ## Previous PR — per-campaign Telegram channel
 
@@ -1435,11 +1459,11 @@ private beta, launch:
   `06-launch-checklist.md`): Resend SMTP in the Supabase dashboard
   (signup breaks on built-in SMTP after a couple of emails), Turnstile
   site+secret keys, Sentry DSNs, `NEXT_PUBLIC_ADMIN_MFA_REQUIRED=true`,
-  plus the still-pending Phase 1 actions — Supabase Pro for the prod org,
-  GitHub Pro + required checks, the Vercel env switch to
-  `.env.prod-credentials`, dev JWT rotation after the switch, prod admin
-  registration + promotion, backup restore drill, and the Telegram-channel
-  backfill for the two pre-0037 active campaigns.
+  plus the still-pending Phase 1 actions — GitHub Pro + required checks,
+  the Vercel env switch to `.env.prod-credentials`, dev JWT rotation after
+  the switch, prod admin registration + promotion, and the Telegram-channel
+  backfill for the two pre-0037 active campaigns. (Supabase Pro + the
+  backup-restore drill: **done 2026-08-09**, see Latest operations work.)
 - **External:** lawyer review of the legal pages (fold the privacy/KYC
   copy-accuracy check into it).
 - **Engineering (from the checklist's _(open)_ items, schedulable
