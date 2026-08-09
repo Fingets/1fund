@@ -66,3 +66,19 @@ description = ".env.example placeholder values"
 condition = "AND"
 paths = ['''^\.env\.example$''']
 regexes = ['''your-(anon-key|service-role-key|db-password|project-ref)''']
+
+# Database-test fixture passwords. Each file declares one
+# `const PASSWORD = "<TestName>123"` used to create throwaway auth users in the
+# disposable local stack; every one of those files refuses to run against a
+# non-loopback host, so the value never authenticates anything reachable.
+#
+# These are what turned `main` red from 2026-08-08 (the 14ab377 merge, the
+# first time CI saw these files) until 2026-08-10 — gitleaks' generic-api-key
+# rule fired on the three highest-entropy ones. Scoped by path AND value shape:
+# the regex admits only a pure-alphabetic word ending in `123`, so a real
+# credential pasted into a test file is still a finding.
+[[allowlists]]
+description = "Database-test fixture passwords (loopback-only throwaway users)"
+condition = "AND"
+paths = ['''^tests/database/.*\.test\.ts$''']
+regexes = ['''^[A-Za-z]+123$''']
