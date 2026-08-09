@@ -23,7 +23,37 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   2026-08-09** (release-plan Phase 1). Older entries below that say "the linked
   project _is_ production" describe the world before that date.
 
-## Latest operations work — Supabase Pro + production restore drill (2026-08-09 UTC, no PR)
+## Latest completed work — GitHub Pro, enforced CI, and 9 days of red `main` (2026-08-10)
+
+- Commit: `650e66b` (`.gitleaks.toml` only) + branch protection applied via the
+  REST API (no code)
+- The owner bought GitHub Pro, so the branch-protection API stopped answering
+  `403`. Before enabling the gate I checked what the gate would actually be
+  enforcing — and found `main` had been **red since `14ab377` (2026-08-08)**:
+  15 consecutive failing runs, unnoticed, because CI was advisory.
+- Cause: `secret-scan`. gitleaks' `generic-api-key` rule fired on three of the
+  ten `const PASSWORD = "<TestName>123"` constants in `tests/database/*.test.ts`
+  (`CampaignVisibility123`, `CampaignTelegram123`, `ReservationHardening123`).
+  Verified false positives — throwaway users in the disposable local stack, and
+  each of those files refuses to run against a non-loopback host. `ci` and
+  `e2e-smoke` were green throughout.
+- Fix: a path **and** value-scoped allowlist (`^tests/database/.*\.test\.ts$`
+  AND `^[A-Za-z]+123$`), following the same `condition = "AND"` discipline the
+  PR #14 post-merge review established — a real credential pasted into a test
+  file is still a finding. First green `main` run since 2026-08-01:
+  31331431965 (all three jobs).
+- Protection then applied to `main`: `ci` + `secret-scan` + `e2e-smoke`
+  required, force-push and deletion blocked, conversation resolution required,
+  `strict: false` (no forced rebases), **`enforce_admins: false`** so the solo
+  owner keeps direct-push and hotfix access. Verified by API read-back.
+- **Correction to the 2026-08-09 evidence pass:** its "Secret scan passes" box
+  was checked because the job existed, not because a run was green. Both that
+  box and this entry now cite the run id. The lesson is the one this program
+  keeps re-learning — an unexecuted check is not evidence.
+- Five open Dependabot PRs failed for the same allowlist reason and should be
+  re-run now that `main` is green.
+
+## Previous operations work — Supabase Pro + production restore drill (2026-08-09 UTC, no PR)
 
 The owner upgraded org `1fund-production` to **Pro**, closing two Phase 1
 leftovers in one session:
@@ -364,8 +394,9 @@ restore drill executed — see "Latest operations work" above); switch
 the three Supabase env vars on Vercel's Production environment to the
 `.env.prod-credentials` values and redeploy (site will show an empty
 marketplace by decision); after that switch, rotate dev's JWT/service key from
-the dashboard; buy GitHub Pro, then required checks get configured on `main`;
-register the real admin account on prod and promote it via service role.
+the dashboard; ~~buy GitHub Pro, then required checks get configured on
+`main`~~ (done 2026-08-10 — see Blockers); register the real admin account on
+prod and promote it via service role.
 
 ## Previous PR — per-campaign Telegram channel
 
@@ -1439,7 +1470,9 @@ without campaign-level settlement automation to drive them.
   Phase 7 work.
 - **Secret scanning was not available locally.** The eventual pull request must
   run the existing gitleaks working-tree and history jobs.
-- **CI is advisory until branch protection exists.** See Blockers.
+- **CI is enforced on pull requests, not on the owner's direct pushes.**
+  Branch protection landed 2026-08-10 with `enforce_admins: false` — see
+  Blockers for the rationale and the one-command flip to strict.
 - **Dependency scanning remains non-blocking** until the Phase 7 CI work.
 
 ## Current task
@@ -1459,11 +1492,12 @@ private beta, launch:
   `06-launch-checklist.md`): Resend SMTP in the Supabase dashboard
   (signup breaks on built-in SMTP after a couple of emails), Turnstile
   site+secret keys, Sentry DSNs, `NEXT_PUBLIC_ADMIN_MFA_REQUIRED=true`,
-  plus the still-pending Phase 1 actions — GitHub Pro + required checks,
-  the Vercel env switch to `.env.prod-credentials`, dev JWT rotation after
-  the switch, prod admin registration + promotion, and the Telegram-channel
-  backfill for the two pre-0037 active campaigns. (Supabase Pro + the
-  backup-restore drill: **done 2026-08-09**, see Latest operations work.)
+  plus the still-pending Phase 1 actions — the Vercel env switch to
+  `.env.prod-credentials`, dev JWT rotation after the switch, prod admin
+  registration + promotion, and the Telegram-channel backfill for the two
+  pre-0037 active campaigns. (Supabase Pro + the backup-restore drill:
+  **done 2026-08-09**. GitHub Pro + required checks on `main`: **done
+  2026-08-10**, which also uncovered and fixed 9 days of red CI.)
 - **External:** lawyer review of the legal pages (fold the privacy/KYC
   copy-accuracy check into it).
 - **Engineering (from the checklist's _(open)_ items, schedulable
@@ -1512,26 +1546,32 @@ clean, so no history rewrite is needed.
 Procedure and blast-radius table: `docs/PRODUCTION-RUNBOOK.md` §9 (updated with
 the 2026-08-09 status).
 
-**Branch protection unavailable — owner decision, outside source control.**
-`main` cannot require the `ci` / `secret-scan` / `e2e-smoke` checks: the
-repository is private on a free GitHub plan, and both the branch-protection and
-rulesets APIs answer `403 "Upgrade to GitHub Pro or make this repository
-public"`. Until this is resolved, **every CI gate in this program is advisory —
-a red build can be merged.** Launch-checklist §12 ("`main` is protected by
-required checks") stays unchecked.
+**~~Branch protection unavailable~~ — CLOSED 2026-08-10.** The owner bought
+GitHub Pro; the branch-protection REST call that used to answer
+`403 "Upgrade to GitHub Pro…"` now succeeds. `main` requires `ci`,
+`secret-scan`, and `e2e-smoke`, and blocks force-pushes and branch deletion.
 
-Two unlock paths:
+**Deliberate caveat:** `enforce_admins: false`. The gate binds pull requests
+and any future collaborator; the solo owner can still push directly to `main`.
+This preserves the current docs-straight-to-main workflow and an emergency
+hotfix path. Flipping it to strict (`PUT …/branches/main/protection/enforce_admins`)
+makes every change — including a docs typo — require a PR and a green CI run;
+that is an owner workflow decision, not an engineering blocker.
 
-- **GitHub Pro** (~$4/user/month) — keeps the repository private.
-- **Make the repository public** — free, but not before Phase 1. Profile,
-  campaign-visibility, and role/ownership holes are now closed, but the review
-  still documents live finance and lifecycle write paths that later Phase 1
-  tasks must remove before repository visibility is reconsidered.
-
-Recommended: Pro now, or accept advisory-only CI until Phase 1 closes the
-authorization holes and then reconsider going public.
-
-This blocker does not prevent Phase 1 work from continuing.
+**What closing this blocker immediately exposed:** `main` had been RED since
+`14ab377` (2026-08-08) — 15 consecutive failing CI runs across `main` and
+five Dependabot branches, none noticed, because nothing enforced the result.
+The cause was `secret-scan`: gitleaks' generic-api-key rule firing on three of
+the ten `const PASSWORD = "<TestName>123"` fixture constants in
+`tests/database/*.test.ts`. Verified false positives (throwaway users, and
+every one of those files refuses to run against a non-loopback host), closed
+in `650e66b` with a path+value-scoped allowlist — narrow enough that a real
+credential pasted into a test file is still a finding. First green run since
+2026-08-01: 31331431965. **This is a direct correction to the 2026-08-09
+launch-checklist evidence pass**, which checked "Secret scan passes" on the
+strength of the job existing rather than a run result; the box now cites the
+run id. Five open Dependabot PRs failed for the same reason and should be
+re-run now.
 
 ## Required status update format after each PR
 

@@ -253,11 +253,28 @@ A checked box requires evidence. Do not mark an item complete based only on visu
 - [x] Production build passes. — dummy-env + real-env builds green
 - [x] Playwright critical journeys pass. — 16/16 (with the known limitation
       that authenticated journeys need the Phase 7 harness)
-- [x] Secret scan passes. — CI on every push to `main`
+- [x] Secret scan passes. — green on `main` as of `650e66b` (run
+      31331431965, 2026-08-10). **Correction to the 2026-08-09 evidence
+      pass:** this box was checked then on the strength of the job existing,
+      not a run result. It was in fact FAILING on every push from `14ab377`
+      (2026-08-08) onward — gitleaks' generic-api-key rule firing on three
+      `tests/database/*` fixture passwords. Verified false positives
+      (throwaway users, loopback-only files); closed with a path+value-scoped
+      allowlist in `.gitleaks.toml`. Nine days of red `main` is exactly the
+      failure mode the advisory-CI blocker predicted.
 - [ ] Dependency scan has no unaccepted critical issue. _(open — Dependabot
-      is on but non-blocking; no triage record exists)_
-- [ ] `main` is protected by required checks. _(owner — needs GitHub Pro;
-      403 on the branch-protection API on the free plan)_
+      is on but non-blocking; no triage record exists. Note: 5 open Dependabot
+      PRs currently fail CI for the same allowlist reason and should be
+      re-run now that `main` is green.)_
+- [x] `main` is protected by required checks. — applied 2026-08-10 via the
+      REST API now that GitHub Pro is active (the call that previously
+      answered 403): `ci`, `secret-scan`, and `e2e-smoke` are required,
+      force-pushes and branch deletion are blocked, conversation resolution
+      required. **Caveat, deliberate:** `enforce_admins: false`, so the repo
+      owner can still push directly to `main` — the gate binds pull requests
+      and any future collaborator, not the solo owner. Flip to strict with
+      `gh api -X PUT repos/<owner>/<repo>/branches/main/protection/enforce_admins`
+      (cost: every change, including docs, then needs a PR + green CI).
 
 ## 13. Environments and operations
 
