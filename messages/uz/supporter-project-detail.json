@@ -83,6 +83,8 @@
       "pledgeAmount": "Bron summasi",
       "project": "Loyiha",
       "noPaymentNote": "Hozir toʻlov olinmaydi. Siz qiziqishingizni bron qilyapsiz — loyiha moliyalashtirish bosqichiga oʻtsa, biror toʻlovdan oldin siz bilan bogʻlanamiz.",
+      "reward": "Mukofot",
+      "estimatedDelivery": "Yetkazib berish:",
       "confirm": "Qiziqishni bron qilish",
       "confirmUpdate": "Bronni yangilash",
       "back": "Orqaga"

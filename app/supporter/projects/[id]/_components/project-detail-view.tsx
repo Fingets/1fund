@@ -59,6 +59,7 @@ export function ProjectDetailView({
     handleConfirmPledge,
     handleBackToAmountInput,
     isUpdate,
+    selectedTier,
   } = usePledge(project, myReservation);
 
   // Returns a link only when the viewer already has an active reservation
@@ -133,6 +134,7 @@ export function ProjectDetailView({
         onBackToAmountInput={handleBackToAmountInput}
         isUpdate={isUpdate}
         currentAmount={myReservation?.amount}
+        selectedTier={selectedTier}
       />
     </>
   );

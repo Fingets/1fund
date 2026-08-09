@@ -83,6 +83,8 @@
       "pledgeAmount": "Reserved Amount",
       "project": "Project",
       "noPaymentNote": "No payment is taken now. You are reserving your interest — if the project moves to funding, we’ll contact you before anything is charged.",
+      "reward": "Reward",
+      "estimatedDelivery": "Estimated delivery:",
       "confirm": "Reserve Interest",
       "confirmUpdate": "Update Reservation",
       "back": "Back"

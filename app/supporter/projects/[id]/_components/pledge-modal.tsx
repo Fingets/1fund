@@ -5,13 +5,16 @@
 
 "use client";
 
+import { useId } from "react";
 import { useTranslations } from "next-intl";
 import Modal from "@/components/ui/modal";
 import Loader from "@/components/ui/loader";
 import { formatCurrency } from "@/utils/format";
 import { AllOrNothingBadge } from "@/components/ui/all-or-nothing-badge";
+import { useDateFormat } from "@/hooks/use-date-format";
 import { parsePledgeAmount } from "../_utils/parse-pledge-amount";
 import type { Project, PledgeStatus } from "../../_types/project.types";
+import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
 interface PledgeModalProps {
   open: boolean;
@@ -29,6 +32,9 @@ interface PledgeModalProps {
   isUpdate?: boolean;
   /** The existing reservation's amount, for the update note */
   currentAmount?: number;
+  /** The tier being reserved (null = custom amount) — its terms show in the
+      review step so the supporter confirms what they actually selected. */
+  selectedTier?: RewardTier | null;
 }
 
 export function PledgeModal({
@@ -43,11 +49,18 @@ export function PledgeModal({
   onBackToAmountInput,
   isUpdate = false,
   currentAmount,
+  selectedTier = null,
 }: PledgeModalProps) {
   const t = useTranslations("supporterProjectDetail.pledgeModal");
+  const { formatMonthYear } = useDateFormat();
+  const amountId = useId();
+  const amountErrorId = `${amountId}-error`;
 
   const parsedAmount = parsePledgeAmount(pledgeAmount);
   const isValidAmount = parsedAmount !== null && parsedAmount >= minimumPledge;
+  const amountError =
+    (pledgeAmount && parsedAmount === null) ||
+    (parsedAmount !== null && parsedAmount < minimumPledge);
 
   return (
     <Modal
@@ -62,14 +75,22 @@ export function PledgeModal({
           <>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-foreground mb-2">
+                <label
+                  htmlFor={amountId}
+                  className="block text-sm font-medium text-foreground mb-2"
+                >
                   {t("amountLabel")}
                 </label>
                 <input
+                  id={amountId}
                   type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
                   value={pledgeAmount}
                   onChange={(e) => onPledgeAmountChange(e.target.value)}
                   placeholder={t("amountPlaceholder")}
+                  aria-invalid={amountError || undefined}
+                  aria-describedby={amountError ? amountErrorId : undefined}
                   className="w-full rounded-lg border border-border bg-background px-4 py-3 text-base outline-none focus:border-[var(--foreground)] transition-colors"
                 />
                 <p className="text-xs text-muted mt-2">
@@ -81,10 +102,12 @@ export function PledgeModal({
               </div>
 
               {pledgeAmount && parsedAmount === null && (
-                <p className="text-sm text-red-500">{t("invalidAmount")}</p>
+                <p id={amountErrorId} className="text-sm text-red-500">
+                  {t("invalidAmount")}
+                </p>
               )}
               {parsedAmount !== null && parsedAmount < minimumPledge && (
-                <p className="text-sm text-red-500">
+                <p id={amountErrorId} className="text-sm text-red-500">
                   {t("belowMinimum", {
                     amount: formatCurrency(minimumPledge),
                   })}
@@ -134,6 +157,21 @@ export function PledgeModal({
                     {project.name}
                   </span>
                 </div>
+                {/* The reserved reward's terms — what RES-004 snapshots */}
+                {selectedTier && (
+                  <div className="flex justify-between text-sm pt-2 border-t border-border">
+                    <span className="text-muted">{t("review.reward")}</span>
+                    <span className="text-right font-semibold text-foreground">
+                      {selectedTier.name}
+                      {selectedTier.estimatedDelivery && (
+                        <span className="block text-xs font-normal text-muted">
+                          {t("review.estimatedDelivery")}{" "}
+                          {formatMonthYear(selectedTier.estimatedDelivery)}
+                        </span>
+                      )}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* No money is collected — reservation-only launch */}
