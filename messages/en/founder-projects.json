@@ -170,7 +170,7 @@
       },
       "campaignDeadline": {
         "label": "Campaign Deadline",
-        "helper": "If the goal isn’t reached by this date, the campaign doesn’t go ahead — reservations simply lapse and no money changes hands."
+        "helper": "If the goal isn’t reached by this date, the campaign doesn’t go ahead — nothing happens automatically: no money was ever collected, and supporters can keep or cancel their reservations at any time."
       },
       "category": {
         "label": "Category",

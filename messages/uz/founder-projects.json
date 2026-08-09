@@ -170,7 +170,7 @@
       },
       "campaignDeadline": {
         "label": "Kampaniya muddati",
-        "helper": "Agar shu sanagacha maqsadga erishilmasa, kampaniya davom etmaydi — bronlar shunchaki bekor boʻladi va hech qanday pul oʻtkazilmaydi."
+        "helper": "Agar shu sanagacha maqsadga erishilmasa, kampaniya davom etmaydi — avtomatik ravishda hech narsa yuz bermaydi: hech qanday pul yigʻilmagan va homiylar bronlarini istalgan vaqtda saqlab qolishlari yoki bekor qilishlari mumkin."
       },
       "category": {
         "label": "Kategoriya",

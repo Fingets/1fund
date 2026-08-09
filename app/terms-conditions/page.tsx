@@ -206,12 +206,14 @@ export default function TermsConditionsPage() {
                   Every campaign sets a funding goal and a deadline. At the
                   current reservation stage, no funds are collected, so no
                   refunds are necessary — if a campaign does not gather enough
-                  support by its deadline, reservations simply lapse. When
-                  payments launch: if the goal is reached by the deadline, the
-                  creator will receive the funds raised (less the platform fee)
-                  and become obligated to fulfill the promised rewards; if the
-                  goal is not reached, the campaign fails and all pledges will
-                  be refunded to supporters in full.
+                  support by its deadline, nothing happens automatically: no
+                  money was ever collected, and supporters may keep or cancel
+                  their reservations at any time. When payments launch: if the
+                  goal is reached by the deadline, the creator will receive the
+                  funds raised (less the platform fee) and become obligated to
+                  fulfill the promised rewards; if the goal is not reached, the
+                  campaign fails and all pledges will be refunded to supporters
+                  in full.
                 </p>
               </div>
 
