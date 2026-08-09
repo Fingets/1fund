@@ -1,85 +1,65 @@
-# 1Fund Claude Code MVP Execution Pack
+# 1fund
 
-This package turns the 1Fund project review and MVP roadmap into a repository-based operating system for Claude Code, Codex, or another coding agent.
+**Uzbekistan's reward-based crowdfunding platform** — founders publish
+campaigns after administrative review, supporters **reserve interest** in
+them, and no money is collected during the current reservation-MVP stage
+(payments are a separate, later program).
 
-It is designed to prevent the two most common failures in large agent-driven refactors:
+Production: [1fund.uz](https://1fund.uz)
 
-1. asking one session to implement the entire roadmap;
-2. allowing several agents to modify overlapping security-sensitive files at the same time.
+## Stack
 
-## What is included
+- **Next.js 16** (App Router) · React 19 · TypeScript (strict) · Tailwind CSS v4
+- **Supabase** (Postgres + Auth + Storage) — PostgreSQL/RLS is the final
+  authorization boundary; privileged writes go through `SECURITY DEFINER` RPCs
+- **Vercel** hosting; `main` auto-deploys production
+- i18n: `next-intl`, three locales (UZ default, RU, EN) without URL routing
 
-- populated MVP product and engineering documents;
-- non-negotiable security invariants;
-- a complete testing strategy;
-- launch gates;
-- an architectural decision log;
-- a living implementation status file;
-- ready-to-paste prompts for orientation, implementation, and independent review;
-- project-level Claude Code subagents for read-only investigation;
-- exact instructions for using sessions, subagents, and Git worktrees.
+## Quick start
 
-## Installation
-
-Copy the contents of this package into the root of the 1Fund repository.
-
-Do not replace the existing `CLAUDE.md`. It already contains valuable project-specific architecture, commands, i18n rules, and Supabase conventions. Instead, add the import block from `CLAUDE-MVP-IMPORT.md` near the top of the existing `CLAUDE.md`.
-
-The resulting structure should include:
-
-```text
-CLAUDE.md
-AGENTS.md
-.claude/
-  agents/
-    database-security-auditor.md
-    frontend-impact-auditor.md
-    test-planner.md
-    final-security-reviewer.md
-docs/
-  mvp/
-    00-mvp-objective.md
-    01-current-project-review.md
-    02-mvp-scope.md
-    03-engineering-roadmap.md
-    04-security-invariants.md
-    05-testing-strategy.md
-    06-launch-checklist.md
-    DECISIONS.md
-    STATUS.md
-    HOW-TO-USE-CLAUDE-CODE.md
-    prompts/
-      00-orientation.md
-      01-repository-security.md
-      02-profile-privacy.md
-      03-campaign-visibility.md
-      04-role-enforcement.md
-      05-disable-legacy-finance.md
-      06-storage-hardening.md
-      07-transactional-campaign-create.md
-      08-transactional-campaign-update.md
-      09-deadline-and-lifecycle.md
-      10-reservation-hardening.md
-      11-server-route-protection.md
-      12-critical-frontend-workflows.md
-      13-reliability-accessibility.md
-      14-testing-ci-operations.md
-      90-pr-task-template.md
-      99-independent-review.md
+```bash
+yarn install --frozen-lockfile
+cp .env.example .env.local        # fill in the dev Supabase project values
+npm run dev                       # http://localhost:3000
 ```
 
-## First use
+Demo accounts (dev database only, all `password123`): `founder2@example.com`,
+`investor@example.com`, `admin@example.com`.
 
-1. Commit or stash all current work.
-2. Copy this pack into the repository.
-3. Add the imports from `CLAUDE-MVP-IMPORT.md` to the existing `CLAUDE.md`.
-4. Commit the documentation pack separately.
-5. Start Claude Code in plan mode from the repository root.
-6. Paste `docs/mvp/prompts/00-orientation.md`.
-7. Review the orientation report before permitting implementation.
-8. Execute one implementation prompt per branch or worktree.
+## Commands
 
-Read `docs/mvp/HOW-TO-USE-CLAUDE-CODE.md` for the complete process.
+| Command                           | What it does                                                                    |
+| --------------------------------- | ------------------------------------------------------------------------------- |
+| `npm run dev` / `build` / `start` | Dev server / production build / serve build                                     |
+| `npm run lint` · `format:check`   | ESLint · Prettier check (both CI gates)                                         |
+| `npm run check:messages`          | i18n catalog parity (run after touching `messages/`)                            |
+| `npm test`                        | Vitest unit suite                                                               |
+| `npm run test:e2e`                | Playwright smoke suite (dummy-Supabase-env safe)                                |
+| `npm run test:db`                 | Full database boundary suite on a disposable local Supabase stack (Docker)      |
+| `npm run seed`                    | Reseed the **dev** project from `mock/*.json` (guarded against non-dev targets) |
+| `npm run gen:types`               | Regenerate `types/database.types.ts` from the linked project                    |
+| `npm run archive`                 | Safe source zip via `git archive` (see Repository hygiene)                      |
+
+## Documentation map
+
+- [`CLAUDE.md`](CLAUDE.md) — the maintained deep guide: architecture, data
+  layer, RLS/migration workflow, i18n rules, gotchas. Read this first.
+- [`docs/mvp/`](docs/mvp/) — the reservation-MVP program: objective, scope,
+  **security invariants**, testing strategy, launch checklist,
+  [`STATUS.md`](docs/mvp/STATUS.md) (session handoff), and
+  [`DECISIONS.md`](docs/mvp/DECISIONS.md) (ADR log).
+- [`docs/PRODUCTION-RUNBOOK.md`](docs/PRODUCTION-RUNBOOK.md) — environments,
+  auth checklist, backups, credential rotation.
+- [`docs/XAZNA-INTEGRATION.md`](docs/XAZNA-INTEGRATION.md) — the dormant
+  payment integration; read before touching anything payment-adjacent.
+- [`docs/archive/`](docs/archive/) — historical roadmaps (not current).
+
+## Environments
+
+Two Supabase projects since 2026-08-09: **dev** (CLI-linked, seedable, demo
+data) and **production** (never seeded). A `db push` to production must pass
+its `--db-url` explicitly — the repo link points at dev. Details and operator
+checklists: [`docs/PRODUCTION-RUNBOOK.md`](docs/PRODUCTION-RUNBOOK.md) §1.
 
 ## Repository hygiene
 
