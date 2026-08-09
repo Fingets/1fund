@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import { LocaleProvider } from "@/components/layout/locale-provider";
@@ -19,6 +19,15 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+// Geist ships no Cyrillic glyphs, so Russian text fell through to whatever
+// the OS provides (inconsistent metrics per device). Inter's Cyrillic subset
+// slots in as the next font in the stack: Latin keeps rendering in Geist,
+// Cyrillic renders in Inter instead of a random system fallback.
+const interCyrillic = Inter({
+  variable: "--font-inter-cyrillic",
+  subsets: ["cyrillic"],
 });
 
 // UZ-first: matches <html lang="uz"> and what crawlers index (see
@@ -71,7 +80,7 @@ export default function RootLayout({
     // EN/RU choice after hydration.
     <html lang="uz">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${interCyrillic.variable} antialiased`}
       >
         <LocaleProvider>
           {children}

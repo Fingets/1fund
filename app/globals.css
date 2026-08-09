@@ -37,7 +37,10 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), ui-sans-serif, system-ui;
+  /* Geist covers Latin; Inter (cyrillic subset) catches RU glyphs before the
+     system fallback so Russian UI keeps consistent metrics. */
+  font-family:
+    var(--font-geist-sans), var(--font-inter-cyrillic), ui-sans-serif, system-ui;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;
