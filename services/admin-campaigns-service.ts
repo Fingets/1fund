@@ -9,6 +9,7 @@
 
 import { createClient } from "@/utils/supabase/client";
 import { revalidatePublicCampaignSurfaces } from "@/app/_actions/revalidate-public";
+import { sendModerationDecisionEmail } from "@/app/_actions/send-emails";
 
 /** Moderation transitions (settlement transitions live in A4's settle RPC). */
 export type ModerationStatus = "active" | "draft" | "cancelled";
@@ -40,6 +41,13 @@ export async function setCampaignStatus(
   // takedown) is visible on the next request (ADR-020). Await it — the toast
   // should mean "done everywhere".
   await revalidatePublicCampaignSurfaces();
+  // Best-effort founder notice (no-op until RESEND_* is configured); the
+  // decision itself is already durable in the DB + in-app notification.
+  void sendModerationDecisionEmail({
+    campaignId,
+    decision: newStatus,
+    reason,
+  });
   return Array.isArray(data) ? data[0] : data;
 }
 

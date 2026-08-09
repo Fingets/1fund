@@ -17,6 +17,7 @@ import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 import type { MyReservation } from "./use-my-reservation";
 import { parsePledgeAmount } from "../_utils/parse-pledge-amount";
 import { createReservation } from "@/services/reservation-service";
+import { sendReservationConfirmationEmail } from "@/app/_actions/send-emails";
 import { PAYMENTS_ENABLED } from "@/constants/features";
 
 /**
@@ -139,6 +140,15 @@ export function usePledge(
         selectedTier?.id,
       );
       if (abortedRef.current) return;
+      // Best-effort confirmation email to the supporter's own address
+      // (no-op until RESEND_* is configured) — never blocks the redirect.
+      void sendReservationConfirmationEmail({
+        campaignName: project.name,
+        amount: parsedAmount,
+        tierName: selectedTier?.name ?? null,
+        reservationRef,
+        isUpdate: Boolean(myReservation),
+      });
       // Consent-gated: __loaded is only true after AnalyticsConsent init.
       if (posthog.__loaded) {
         posthog.capture("reservation_created", {
