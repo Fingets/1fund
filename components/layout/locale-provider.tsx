@@ -11,13 +11,14 @@
 
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { NextIntlClientProvider } from "next-intl";
 import {
   DEFAULT_LOCALE,
   getMessageCatalog,
   isLocale,
   type Locale,
+  type Messages,
 } from "@/messages";
 
 const LOCALE_STORAGE_KEY = "locale";
@@ -60,18 +61,43 @@ export function useLocaleSelection(): {
   return { locale, setLocale: setStoredLocale };
 }
 
+// The RU catalog is code-split (messages/ru-catalog.ts) so the default
+// bundle ships only EN + UZ. Cached at module level: one fetch per session.
+let ruCatalogCache: Messages | null = null;
+
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
   const { locale } = useLocaleSelection();
+  const [ruCatalog, setRuCatalog] = useState<Messages | null>(ruCatalogCache);
 
   // Keep <html lang> in sync for accessibility / screen readers
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  useEffect(() => {
+    if (locale !== "ru" || ruCatalog) return;
+    let cancelled = false;
+    void import("@/messages/ru-catalog").then((mod) => {
+      ruCatalogCache = mod.ruCatalog;
+      if (!cancelled) setRuCatalog(mod.ruCatalog);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale, ruCatalog]);
+
+  // While the RU chunk loads (one short fetch, once), render the default-
+  // locale catalog — the same accepted brief-flash tradeoff the stored-locale
+  // hydration already makes.
+  const messages =
+    locale === "ru"
+      ? (ruCatalog ?? getMessageCatalog(DEFAULT_LOCALE))
+      : getMessageCatalog(locale);
+
   return (
     <NextIntlClientProvider
       locale={locale}
-      messages={getMessageCatalog(locale)}
+      messages={messages}
       timeZone="Asia/Tashkent"
     >
       {children}

@@ -77,45 +77,12 @@ import uzAdminAnalytics from "./uz/admin-analytics.json";
 import uzAdminAnnouncements from "./uz/admin-announcements.json";
 import uzAdminAudit from "./uz/admin-audit.json";
 
-import ruCommon from "./ru/common.json";
-import ruLanding from "./ru/landing.json";
-import ruCampaignsCatalogue from "./ru/campaigns-catalogue.json";
-import ruShared from "./ru/shared.json";
-import ruAuth from "./ru/auth.json";
-import ruFounderShell from "./ru/founder-shell.json";
-import ruFounderDashboard from "./ru/founder-dashboard.json";
-import ruFounderProjects from "./ru/founder-projects.json";
-import ruFounderProjectDetail from "./ru/founder-project-detail.json";
-import ruFounderSettings from "./ru/founder-settings.json";
-import ruFounderMisc from "./ru/founder-misc.json";
-import ruSupporterShell from "./ru/supporter-shell.json";
-import ruSupporterDashboard from "./ru/supporter-dashboard.json";
-import ruSupporterProjects from "./ru/supporter-projects.json";
-import ruSupporterProjectDetail from "./ru/supporter-project-detail.json";
-import ruSupporterPayments from "./ru/supporter-payments.json";
-import ruSupporterRewards from "./ru/supporter-rewards.json";
-import ruSupporterMisc from "./ru/supporter-misc.json";
-import ruPublicCampaign from "./ru/public-campaign.json";
-import ruAdminShell from "./ru/admin-shell.json";
-import ruAdminDashboard from "./ru/admin-dashboard.json";
-import ruAdminUsers from "./ru/admin-users.json";
-import ruAdminKyc from "./ru/admin-kyc.json";
-import ruAdminCampaigns from "./ru/admin-campaigns.json";
-import ruAdminTestimonials from "./ru/admin-testimonials.json";
-import ruAdminSettings from "./ru/admin-settings.json";
-import ruAdminPledges from "./ru/admin-pledges.json";
-import ruAdminPayouts from "./ru/admin-payouts.json";
-import ruAdminRefunds from "./ru/admin-refunds.json";
-import ruAdminAnalytics from "./ru/admin-analytics.json";
-import ruAdminAnnouncements from "./ru/admin-announcements.json";
-import ruAdminAudit from "./ru/admin-audit.json";
-
 export const LOCALES = ["en", "uz", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 // Production default is Uzbek (business decision for the UZ launch); static
 // HTML renders UZ and a stored EN/RU choice applies on hydration. EN stays
 // the catalog's source-of-truth locale (deep-merge fallback target).
-export const DEFAULT_LOCALE: Locale = "uz";
+export const DEFAULT_LOCALE = "uz" as const satisfies Locale;
 
 /** Display names shown in the language toggle (always in their own language) */
 export const LOCALE_LABELS: Record<Locale, string> = {
@@ -239,41 +206,6 @@ const uz = buildCatalog({
   adminAudit: uzAdminAudit,
 });
 
-const ru = buildCatalog({
-  common: ruCommon,
-  landing: ruLanding,
-  campaignsCatalogue: ruCampaignsCatalogue,
-  shared: ruShared,
-  auth: ruAuth,
-  founderShell: ruFounderShell,
-  founderDashboard: ruFounderDashboard,
-  founderProjects: ruFounderProjects,
-  founderProjectDetail: ruFounderProjectDetail,
-  founderSettings: ruFounderSettings,
-  founderMisc: ruFounderMisc,
-  supporterShell: ruSupporterShell,
-  supporterDashboard: ruSupporterDashboard,
-  supporterProjects: ruSupporterProjects,
-  supporterProjectDetail: ruSupporterProjectDetail,
-  supporterPayments: ruSupporterPayments,
-  supporterRewards: ruSupporterRewards,
-  supporterMisc: ruSupporterMisc,
-  publicCampaign: ruPublicCampaign,
-  adminShell: ruAdminShell,
-  adminDashboard: ruAdminDashboard,
-  adminUsers: ruAdminUsers,
-  adminKyc: ruAdminKyc,
-  adminCampaigns: ruAdminCampaigns,
-  adminTestimonials: ruAdminTestimonials,
-  adminSettings: ruAdminSettings,
-  adminPledges: ruAdminPledges,
-  adminPayouts: ruAdminPayouts,
-  adminRefunds: ruAdminRefunds,
-  adminAnalytics: ruAdminAnalytics,
-  adminAnnouncements: ruAdminAnnouncements,
-  adminAudit: ruAdminAudit,
-});
-
 function isPlainObject(value: unknown): value is Messages {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
@@ -292,13 +224,22 @@ function deepMerge(base: Messages, overrides: Messages): Messages {
   return result;
 }
 
-const CATALOGS: Record<Locale, Messages> = {
+// RU is NOT built eagerly: its fragments live in ./ru-catalog.ts, which the
+// LocaleProvider dynamically imports only when the stored locale is Russian —
+// the default bundle ships just EN (the fallback base) + UZ (the default).
+const CATALOGS: Record<EagerLocale, Messages> = {
   en,
   uz: deepMerge(en, uz),
-  ru: deepMerge(en, ru),
 };
 
-/** Full message catalog for a locale, with English fallback baked in */
-export function getMessageCatalog(locale: Locale): Messages {
+export type EagerLocale = Exclude<Locale, "ru">;
+
+/** Full message catalog for an eagerly-bundled locale (EN fallback baked in) */
+export function getMessageCatalog(locale: EagerLocale): Messages {
   return CATALOGS[locale];
 }
+
+/** Building blocks for the lazily-loaded RU catalog (see ./ru-catalog.ts) */
+export { buildCatalog, deepMerge };
+export const EN_CATALOG = en;
+export type { Messages };

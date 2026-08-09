@@ -152,8 +152,8 @@ Supporters can view amounts in UZS (canonical) or an approximate USD. `hooks/use
 
 - **Path alias:** `@/*` maps to the repo root (e.g. `@/components/ui/...`, `@/services/...`, `@/utils/supabase/client`).
 - **Icons:** `utils/icon-mapping.tsx` maps string names → `lucide-react` components; nav configs (`constants/*-nav.ts`) reference icons by string.
-- **Charts:** both Chart.js (`react-chartjs-2`) and `recharts` are used; Chart.js config is centralized in per-feature `use-chart-options.ts` hooks that read CSS theme vars.
-- **Landing page:** composed of section components in `components/landing/`, with smooth scrolling via Lenis + GSAP ScrollTrigger (`components/layout/smooth-scroll-provider.tsx`) and `framer-motion` for animations.
+- **Charts:** Chart.js (`react-chartjs-2`) only (`recharts` was removed as an unused dependency in the Phase 5 bundle diet); config is centralized in per-feature `use-chart-options.ts` hooks that read CSS theme vars.
+- **Landing page:** composed of section components in `components/landing/`, animated with `framer-motion` (Lenis + GSAP smooth scrolling was removed in the Phase 5 bundle diet — native scrolling with scrollIntoView).
 - **Toasts:** `sonner` `<Toaster>` is mounted in `app/layout.tsx`; use `toast.*` from anywhere.
 
 ## Gotchas / dead references

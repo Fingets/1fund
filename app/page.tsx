@@ -14,7 +14,6 @@ import StartCampaignCTA from "@/components/landing/start-campaign-cta";
 import FAQSection from "@/components/landing/faq-section";
 import FooterWithCTA from "@/components/landing/footer-with-cta";
 import StructuredData from "@/components/landing/structured-data";
-import SmoothScrollProvider from "@/components/layout/smooth-scroll-provider";
 import { getLandingData } from "@/app/_data/landing";
 
 // ISR with on-demand invalidation (ADR-020): admin moderation writes call
@@ -33,29 +32,27 @@ export default async function Home() {
 
   return (
     <>
-      <SmoothScrollProvider>
-        <div className="relative w-full">
-          {/* Top Navbar */}
-          <TopNavbar />
+      <div className="relative w-full">
+        {/* Top Navbar */}
+        <TopNavbar />
 
-          {/* Landing Sections (live Supabase data; sections hide when empty) */}
-          <main>
-            <HeroSection />
-            <WhoWeAre />
-            <HowItWorks />
-            <StatsBar stats={data.stats} />
-            <RecentlyLaunchedTicker campaigns={data.recentlyLaunched} />
-            <WhyChooseUs />
-            <FeaturedCampaign campaign={data.spotlight} />
-            <FeaturedStartups projects={data.featured} />
-            <CategoriesGrid counts={data.categoryCounts} />
-            <Testimonials testimonials={data.testimonials} />
-            <StartCampaignCTA />
-            <FAQSection />
-            <FooterWithCTA />
-          </main>
-        </div>
-      </SmoothScrollProvider>
+        {/* Landing Sections (live Supabase data; sections hide when empty) */}
+        <main>
+          <HeroSection />
+          <WhoWeAre />
+          <HowItWorks />
+          <StatsBar stats={data.stats} />
+          <RecentlyLaunchedTicker campaigns={data.recentlyLaunched} />
+          <WhyChooseUs />
+          <FeaturedCampaign campaign={data.spotlight} />
+          <FeaturedStartups projects={data.featured} />
+          <CategoriesGrid counts={data.categoryCounts} />
+          <Testimonials testimonials={data.testimonials} />
+          <StartCampaignCTA />
+          <FAQSection />
+          <FooterWithCTA />
+        </main>
+      </div>
       <StructuredData campaigns={data.seoCampaigns} />
     </>
   );
