@@ -190,7 +190,7 @@ Supporters can view amounts in UZS (canonical) or an approximate USD. `hooks/use
 
 ## Reservation MVP execution program
 
-The original reservation-only objective is retained in the roadmap documents as historical context. The owner’s September 24 decision in `docs/mvp/DECISIONS.md` supersedes its no-payment restrictions. The current private test release uses real Xazna checkout, paid-only supporter Telegram access and manual bank refunds. Live-domain cutover remains separate.
+The original reservation-only objective is retained in the roadmap documents as historical context. The owner’s September 24 decisions in `docs/mvp/DECISIONS.md` supersede its no-payment restrictions and authorize the live cutover. Production now uses a fresh Neon database, real Xazna checkout, paid-only supporter Telegram access and manual bank refunds. The previous backend is preserved; its records were not imported, as the owner explicitly chose a fresh start.
 
 Before architecture, database, authorization, campaign lifecycle, reservation, payment, KYC, or launch work, read:
 

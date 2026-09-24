@@ -5,6 +5,13 @@ inside the Next.js application, Vercel Blob for public media, and a separately
 configured Uzbekistan-hosted S3-compatible store for identity documents.
 Supabase services are no longer part of the application runtime.
 
+**Live state, 24 September 2026:** the owner authorized the production cutover
+and a fresh start, preserving the unreachable old backend. `www.1fund.uz` now
+uses `1fund-neon-live` (`weathered-sunset-57981861`) with all 44 migrations and
+real checkout enabled. No legacy records were imported. The earlier provisioning
+and private-test decisions below are historical; see `docs/mvp/STATUS.md` for
+cutover verification and remaining bank/identity-provider setup.
+
 The SQL history under `supabase/migrations` is intentionally immutable. The
 migrator remaps only the historical `auth.users` and `auth.mfa_factors` table
 references to `identity.legacy_users` and `identity.legacy_mfa_factors`, then
@@ -155,7 +162,8 @@ All administrators require MFA, including local development.
 
 Storage handlers use `SET LOCAL ROLE authenticated` and the same RLS rules as
 the Data API. The original role/status/ownership policies, profile column
-grants, transactional campaign RPCs and payment shutdown remain in force.
+grants and transactional campaign RPCs remain in force. Guarded Xazna invoice
+creation is enabled; legacy pledge and direct financial writes remain blocked.
 Regular Data API tokens can remain valid for at most 60 seconds after signout;
 administrator privileges additionally check session revocation immediately.
 

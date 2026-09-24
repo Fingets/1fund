@@ -1638,3 +1638,19 @@ create_pledge and direct finance writes stay revoked. Invoice retries reuse the
 same intent, inventory holds prevent overselling, and paid public aggregates
 exclude reservations. This payment instruction does not itself switch the live
 domain away from the earlier deployment. See BANK-SETUP.md for bank inputs.
+
+### Live Neon cutover with a fresh database — 24 September 2026
+
+The owner subsequently authorized switching the production link to the new
+backend. The old Supabase hostname no longer resolved, preventing a source
+inventory or export. Given the explicit choice, the owner selected **start fresh
+on Neon and preserve the old backend**. Do not infer that old records were copied
+or delete any old resources. Production now uses the prepared `1fund-neon-live`
+database; staging remains separate. Existing accounts must be created again.
+
+Deploy a build made with production configuration, not staging credentials. The
+live cutover does not assert successful bank or identity-provider acceptance:
+missing bank setup remains a real error and private identity uploads remain
+unavailable without the required provider. No plan upgrade was authorized or
+purchased. Preserve the earlier deployment, but its unreachable database means
+restoring its alias alone would not restore a healthy application.

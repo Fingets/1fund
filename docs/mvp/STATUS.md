@@ -2,6 +2,36 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Production cutover — 24 September 2026
+
+The owner explicitly authorized switching the live link, then selected **start
+fresh on Neon and preserve the old backend**. This supersedes the private-only
+release restriction recorded below. The old Supabase hostname does not resolve;
+no old accounts, projects or media were imported or deleted.
+
+- `https://www.1fund.uz` now serves the Neon/Better Auth/Vercel Blob application.
+  Production uses `1fund-neon-live` (`weathered-sunset-57981861`), with all 44
+  migrations, separate production credentials and checkout enabled. Staging is
+  unchanged. No paid plan was purchased.
+- Initial production release: application source `d0df104`, deployment
+  `dpl_DjPsgAiofteLvfHk3qQWuGVfUzMo`. Built with production configuration using
+  `--prod --skip-domain`, checked, then promoted to the live domain.
+- The public landing, login, registration, catalogue and terms routes return 200. The live signing key matches production, and a live 60-second anonymous
+  token reads the production Neon API. Private profiles return 403. A nonexistent
+  sign-in returns 401 and its rate-limit record appears in the production Neon
+  database, proving the deployed auth database connection. No test account was
+  created. Protected supporter history redirects to login.
+- The unconfigured bank callback returns HTTP 503 / merchant unavailable; no
+  fake confirmation or real charge was generated. Bank setup, MyID/private UZ
+  storage and full authenticated vendor acceptance journeys remain unfinished.
+- GitHub CI, browser smoke and secret scanning pass for `d0df104` (run
+  35990632454). `.vercelignore` now excludes every local `.env*` file except the
+  example contract. The cancelled preparation upload was removed; the successful
+  deployment manifest contains no local secret files.
+- Prior deployment `dpl_ExjLG4ZPQLvFVAMeZfULqQwCypea` is preserved. It depends on
+  the unreachable old backend, so it is not a currently healthy rollback target.
+  Any rollback after new Neon writes requires data reconciliation.
+
 ## Payment update — 24 September 2026
 
 - Work continues in the existing Neon migration worktree and draft PR #28.

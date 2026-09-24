@@ -25,11 +25,11 @@ bank-authenticated payment confirmation. Reservations grant no access.
 
 ## URLs to give the bank
 
-Planned production callback: `https://www.1fund.uz/api/payments/xazna`.
-Planned production return: `https://www.1fund.uz/supporter/payments/return`.
-These are the verified production-domain URLs, but the live-domain backend
-cutover is still separate from this preview release. Do not tell the bank that
-production acceptance testing has passed.
+Production callback: `https://www.1fund.uz/api/payments/xazna`.
+Production return: `https://www.1fund.uz/supporter/payments/return`.
+The new backend is live on these URLs. The callback currently reports merchant
+unavailable because bank credentials are missing. Production bank acceptance
+testing has not passed yet.
 
 Current Neon test-release origin:
 `https://1fund-git-codex-vercel-back-8b0f28-husniddins-projects-65fe3af3.vercel.app`.
@@ -44,7 +44,7 @@ The documented production checkout is
 
 ## Current application behavior
 
-Checkout is enabled in the Neon preview. Missing bank credentials or a database
+Checkout is enabled in production and the Neon preview. Missing bank credentials or a database
 failure produces a visible error; the application never fabricates a paid state.
 A bank-confirmed payment creates the financial records and an in-app notification,
 and exposes the Telegram invite on the payment result and project pages.
