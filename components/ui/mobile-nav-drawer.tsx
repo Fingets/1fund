@@ -4,9 +4,9 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 /**
- * Left slide-in navigation drawer for mobile (< md). Holds the role sidebar so
- * the persistent desktop sidebar can be hidden on small screens. Hidden on md+
- * via `md:hidden` (it can only be opened from the md:hidden header button). Uses
+ * Left slide-in navigation drawer for mobile (< lg). Holds the role sidebar so
+ * the persistent desktop sidebar can be hidden on small screens. Hidden on lg+
+ * via `lg:hidden` (it can only be opened from the lg:hidden header button). Uses
  * the same mounted/show + timer pattern as `drawer.tsx` so it animates in and
  * out and fully unmounts when closed (no stray tabbable nav links off-screen).
  */
@@ -60,7 +60,7 @@ export default function MobileNavDrawer({
   if (!mounted || typeof document === "undefined") return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-[60] md:hidden">
+    <div className="fixed inset-0 z-[60] lg:hidden">
       {/* Overlay */}
       <div
         onClick={onClose}

@@ -45,7 +45,7 @@ export default function FooterWithCTA() {
     <footer ref={footerRef} className="bg-white pt-20 md:pt-32">
       {/* Footer Content */}
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 mb-8">
           {/* Logo */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -150,10 +150,10 @@ export default function FooterWithCTA() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center gap-4"
+          className="border-t border-border pt-8 flex flex-col lg:flex-row justify-between items-center gap-4"
         >
           <p className="text-sm text-muted">{t("copyright")}</p>
-          <div className="flex gap-6 text-sm text-muted">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-muted">
             {legalLinks.map((link) => (
               <Link
                 key={link.labelKey}

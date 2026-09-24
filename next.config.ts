@@ -9,6 +9,7 @@ import type { NextConfig } from "next";
  *   URLs (e.g. i.ytimg.com thumbnails) rendered via plain <img>.
  * - media-src — uploaded promo videos play from Vercel Blob public URLs.
  * - connect-src — Neon Data API, direct Blob/private storage uploads,
+ *   including the Blob SDK's upload API (separate from its public CDN),
  *   Sentry and PostHog.
  * - frame-src — utils/video-embed.ts only ever generates
  *   https://www.youtube.com/embed/… and https://player.vimeo.com/video/…
@@ -28,7 +29,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "media-src 'self' blob: https://*.public.blob.vercel-storage.com",
-  `connect-src 'self' https://*.neon.tech https://*.public.blob.vercel-storage.com https://*.sentry.io https://*.posthog.com ${privateStorageOrigin}`,
+  `connect-src 'self' https://*.neon.tech https://vercel.com/api/blob/ https://*.public.blob.vercel-storage.com https://*.sentry.io https://*.posthog.com ${privateStorageOrigin}`,
   "font-src 'self' data:",
   "frame-src https://www.youtube.com https://player.vimeo.com https://challenges.cloudflare.com",
   "worker-src 'self' blob:",

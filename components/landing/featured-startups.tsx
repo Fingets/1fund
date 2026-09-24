@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionHeading } from "./section-heading";
+
 import { motion, useScroll, useTransform } from "framer-motion";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -239,39 +241,12 @@ function FeaturedCampaigns({ projects }: { projects: LandingCampaign[] }) {
         className="py-20 md:py-32 bg-background relative"
       >
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Top Section: Label and Heading */}
-          <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-12">
-            {/* Left: Label */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-2"
-            >
-              <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-              <span className="text-base md:text-lg font-semibold text-foreground">
-                {t("label")}
-              </span>
-            </motion.div>
-
-            {/* Right: Large Heading */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-                {t("heading")}
-              </h2>
-            </motion.div>
-          </div>
+          <SectionHeading label={t("label")} heading={t("heading")} />
 
           {/* Single White Box with All Projects */}
           <motion.div
             style={{ y, opacity }}
-            className="bg-white rounded-3xl p-8 md:p-12 lg:p-16"
+            className="bg-white rounded-3xl p-5 sm:p-8 lg:p-12"
           >
             {/* Projects List */}
             <div className="space-y-16 md:space-y-20 lg:space-y-24">
@@ -292,7 +267,7 @@ function FeaturedCampaigns({ projects }: { projects: LandingCampaign[] }) {
                     transition={{ duration: 0.5, delay: index * 0.1 }}
                   >
                     <div
-                      className={`grid md:grid-cols-2 gap-12 md:gap-16 ${
+                      className={`grid md:grid-cols-2 gap-8 lg:gap-12 ${
                         isEven ? "" : "md:grid-flow-dense"
                       }`}
                     >
@@ -307,17 +282,27 @@ function FeaturedCampaigns({ projects }: { projects: LandingCampaign[] }) {
                         <div
                           className={`${cardColors[index % cardColors.length]} rounded-2xl aspect-[4/3] flex items-center justify-center border border-border hover:border-[var(--foreground)] transition-all overflow-hidden cursor-pointer`}
                         >
-                          <div className="w-full h-full flex items-center justify-center p-8">
-                            <div className="w-48 h-48 text-foreground">
-                              {getCardIllustration(index)}
+                          {project.imageUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element -- Public campaign gallery URL, including legacy images.
+                            <img
+                              src={project.imageUrl}
+                              alt={project.name}
+                              className="h-full w-full object-cover"
+                              loading="lazy"
+                            />
+                          ) : (
+                            <div className="w-full h-full flex items-center justify-center p-8">
+                              <div className="w-48 max-w-full aspect-square text-foreground">
+                                {getCardIllustration(index)}
+                              </div>
                             </div>
-                          </div>
+                          )}
                         </div>
                       </Link>
 
                       {/* Content Panel */}
                       <div
-                        className={`space-y-6 ${
+                        className={`min-w-0 break-words space-y-6 ${
                           isEven ? "" : "md:col-start-1 md:row-start-1"
                         }`}
                       >
@@ -334,7 +319,7 @@ function FeaturedCampaigns({ projects }: { projects: LandingCampaign[] }) {
                         {/* Project Name */}
                         <Link
                           href={`/campaigns/${project.slug}`}
-                          className="block text-4xl md:text-5xl font-bold text-foreground underline decoration-2 underline-offset-8 text-left cursor-pointer hover:opacity-80 transition-opacity"
+                          className="block text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground underline decoration-2 underline-offset-8 text-left cursor-pointer hover:opacity-80 transition-opacity"
                         >
                           {project.name}
                         </Link>

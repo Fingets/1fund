@@ -9,6 +9,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/backend/client";
+import { campaignImages } from "@/utils/campaign-images";
 import { getPublicProfilesById } from "@/services/profile-lookup-service";
 import type { Project } from "../_types/project.types";
 
@@ -22,6 +23,7 @@ type CampaignRow = {
   funding_goal: number;
   deadline: string;
   thumbnail_url: string | null;
+  image_urls: unknown;
   video_url: string | null;
   tags: unknown;
   reward_tiers: {
@@ -54,7 +56,7 @@ function toProject(
     fundingGoal: goal,
     fundsRaised: reserved,
     progress: goal > 0 ? Math.round((reserved / goal) * 100) : 0,
-    thumbnailURL: c.thumbnail_url ?? "",
+    thumbnailURL: campaignImages(c.image_urls, c.thumbnail_url)[0] ?? "",
     videoURL: c.video_url ?? undefined,
     fundingType: "reward",
     tags: (c.tags as string[] | null) ?? [],
@@ -93,7 +95,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
           backend
             .from("campaigns")
             .select(
-              "id, owner_id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags, reward_tiers(amount_uzs, quantity_limit, slots_taken)",
+              "id, owner_id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, image_urls, video_url, tags, reward_tiers(amount_uzs, quantity_limit, slots_taken)",
             )
             // Pre-live lifecycle states (draft / submitted under the review
             // gate / cancelled takedowns) must never appear in browse.

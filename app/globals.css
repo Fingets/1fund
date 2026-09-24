@@ -33,9 +33,32 @@
 }
 
 /* Shared controls keep one shape; cards and avatars have their own geometry. */
-:where(a, button, input, select, textarea):focus-visible {
+:where(a, button, input[type="checkbox"], input[type="radio"]):focus-visible {
   outline: 2px solid var(--foreground);
   outline-offset: 3px;
+}
+
+/* Text fields use their existing border, including any attached controls. */
+:where(
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea
+):focus {
+  outline: none;
+}
+
+:where(input:not([type="checkbox"]):not([type="radio"]), select, textarea):not(
+    [aria-invalid="true"]
+  ):focus {
+  border-color: var(--foreground);
+}
+
+.input-frame :where(input, button):focus-visible {
+  outline: none;
+}
+
+.input-frame button:focus-visible {
+  background-color: var(--background);
 }
 
 html {

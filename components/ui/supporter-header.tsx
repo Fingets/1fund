@@ -46,12 +46,12 @@ export default function InvestorHeader({
   }, [notificationsOpen]);
 
   return (
-    <header className="flex h-16 items-center justify-between px-4 md:px-6">
-      <div className="flex items-center gap-3">
+    <header className="flex h-16 items-center justify-between gap-4 px-4 lg:px-6">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         {/* Mobile: open the navigation drawer */}
         <button
           onClick={onOpenMobileNav}
-          className="md:hidden h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
+          className="lg:hidden h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           aria-label={t("openMenu")}
         >
           <Icon name="menu" size={16} />
@@ -59,25 +59,25 @@ export default function InvestorHeader({
         {/* Desktop: collapse / expand the persistent sidebar */}
         <button
           onClick={onToggleSidebar}
-          className="hidden md:flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
+          className="hidden lg:flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
         >
           <Icon name="menu" size={16} />
         </button>
-        <div className="relative hidden md:block">
+        <div className="relative hidden min-w-0 max-w-md flex-1 lg:block">
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="h-10 w-64 lg:w-[28rem] rounded-full border border-border bg-background pl-9 pr-3 text-sm outline-none"
+            className="h-10 w-full rounded-full border border-border bg-background pl-9 pr-3 text-sm outline-none"
           />
           <div className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground/60">
             <Icon name="search" size={16} />
           </div>
         </div>
       </div>
-      <div className="flex items-center gap-2 sm:gap-3">
-        <div className="hidden md:flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <CurrencyToggle />
           <LanguageToggle />
         </div>
@@ -98,7 +98,7 @@ export default function InvestorHeader({
 
           {/* Notifications Dropdown */}
           {notificationsOpen && (
-            <div className="absolute right-0 mt-2 w-80 rounded-xl border border-border bg-[var(--surface)] shadow-lg z-50 max-h-96 overflow-hidden flex flex-col">
+            <div className="fixed left-4 right-4 top-20 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 rounded-xl border border-border bg-[var(--surface)] shadow-lg z-50 max-h-96 overflow-hidden flex flex-col">
               <div className="p-4 border-b border-border flex items-center justify-between">
                 <h3 className="font-semibold text-foreground">
                   {t("notifications.title")}

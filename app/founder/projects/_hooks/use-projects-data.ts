@@ -13,6 +13,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/utils/backend/client";
+import { campaignImages } from "@/utils/campaign-images";
 import type { Project } from "../_types/project.types";
 
 type CampaignRow = {
@@ -24,6 +25,7 @@ type CampaignRow = {
   funding_goal: number;
   deadline: string;
   thumbnail_url: string | null;
+  image_urls: unknown;
   video_url: string | null;
   tags: unknown;
   status: string;
@@ -51,7 +53,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
       const { data: campaignData } = await backend
         .from("campaigns")
         .select(
-          "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags, status",
+          "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, image_urls, video_url, tags, status",
         )
         .eq("owner_id", user.id)
         .order("created_at", { ascending: false });
@@ -84,7 +86,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
           fundingType: "reward",
           fundingGoal: Number(c.funding_goal),
           fundsRaised: Number(stats?.funds_raised ?? 0),
-          images: c.thumbnail_url ? [c.thumbnail_url] : [],
+          images: campaignImages(c.image_urls, c.thumbnail_url),
           videoURL: c.video_url ?? undefined,
           category: c.category ?? undefined,
           tags: Array.isArray(c.tags) ? (c.tags as string[]) : [],

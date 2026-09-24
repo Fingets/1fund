@@ -33,13 +33,13 @@ export default function WhoWeAre() {
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           style={{ scale, opacity }}
-          className="bg-white rounded-3xl p-8 md:p-12 lg:p-16"
+          className="bg-white rounded-3xl p-5 sm:p-8 lg:p-12"
         >
-          <div className="grid md:grid-cols-[35%_65%] gap-12 md:gap-16 items-stretch">
+          <div className="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-8 lg:gap-12 items-stretch">
             {/* Left Column */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: -30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.2 }}
               className="space-y-6 flex flex-col"
@@ -78,14 +78,14 @@ export default function WhoWeAre() {
 
             {/* Right Column */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="space-y-8 flex flex-col justify-between"
+              className="min-w-0 break-words space-y-8 flex flex-col justify-between"
             >
               {/* Heading */}
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground leading-tight">
                 {t("heading")}
               </h2>
 

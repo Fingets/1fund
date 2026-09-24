@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionHeading } from "./section-heading";
+
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
@@ -77,39 +79,14 @@ export default function HowItWorks() {
       className="py-20 md:py-32 bg-background"
     >
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Section: Label and Heading */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-12">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-2"
-          >
-            <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-            <span className="text-base md:text-lg font-semibold text-foreground">
-              {t("label")}
-            </span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-              {t("heading")}
-            </h2>
-          </motion.div>
-        </div>
+        <SectionHeading label={t("label")} heading={t("heading")} />
 
         {/* White Box with the two journeys */}
         <motion.div
           style={{ scale, opacity }}
-          className="bg-white rounded-3xl p-8 md:p-12 lg:p-16"
+          className="bg-white rounded-3xl p-5 sm:p-8 lg:p-12"
         >
-          <div className="grid md:grid-cols-2 gap-12 md:gap-16">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
             <StepsColumn
               label={t("supportersTitle")}
               journeyKey="supporters"

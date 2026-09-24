@@ -27,12 +27,12 @@ export function StepNavigation({
   const isLastStep = currentStep === 6;
 
   return (
-    <div className="flex items-center justify-between mt-8 pt-6 border-t border-border">
+    <div className="flex flex-wrap items-center justify-between gap-3 mt-8 pt-6 border-t border-border">
       <button
         type="button"
         onClick={onPrevious}
         disabled={currentStep === 1}
-        className="px-6 py-2.5 rounded-xl border border-border hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="px-4 sm:px-6 py-2.5 rounded-xl border border-border hover:bg-background transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {t("previous")}
       </button>
@@ -41,7 +41,7 @@ export function StepNavigation({
         <button
           type="button"
           onClick={onNext}
-          className="px-6 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 transition-opacity"
+          className="px-4 sm:px-6 py-2.5 rounded-xl bg-[var(--accent)] text-[var(--accent-contrast)] hover:opacity-90 transition-opacity"
         >
           {t("next")}
         </button>

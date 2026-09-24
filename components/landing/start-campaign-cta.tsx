@@ -15,7 +15,7 @@ export default function StartCampaignCTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="bg-white rounded-3xl p-8 md:p-12 lg:p-16 text-center"
+          className="bg-white rounded-3xl p-5 sm:p-8 lg:p-12 text-center"
         >
           {/* Label */}
           <div className="flex items-center justify-center gap-2 mb-6">
@@ -25,7 +25,7 @@ export default function StartCampaignCTA() {
             </span>
           </div>
 
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight mb-6 max-w-3xl mx-auto">
+          <h2 className="break-words text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground leading-tight mb-6 max-w-3xl mx-auto">
             {t("heading")}
           </h2>
 
@@ -40,7 +40,7 @@ export default function StartCampaignCTA() {
           >
             <Link
               href="/register"
-              className="relative inline-flex items-center gap-3 bg-[var(--foreground)] text-[var(--background)] px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
+              className="relative inline-flex max-w-full items-center justify-center gap-3 rounded-control bg-foreground text-surface px-5 sm:px-8 py-4 text-sm font-semibold hover:opacity-90 transition-opacity"
             >
               <span className="relative z-10">{t("startCampaign")}</span>
               <svg
@@ -49,7 +49,7 @@ export default function StartCampaignCTA() {
                 viewBox="0 0 16 16"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
-                className="relative z-10"
+                className="relative z-10 shrink-0"
               >
                 <path
                   d="M6 12L10 8L6 4"

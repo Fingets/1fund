@@ -11,6 +11,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/utils/backend/client";
+import { campaignImages } from "@/utils/campaign-images";
 import type { Project } from "../../_types/project.types";
 
 const CAMPAIGN_SELECT = `
@@ -182,11 +183,7 @@ export function useFounderProject(slug: string): {
         fundingType: "reward",
         fundingGoal: Number(c.funding_goal),
         fundsRaised: Number(stats?.funds_raised ?? 0),
-        images: c.thumbnail_url
-          ? [c.thumbnail_url]
-          : Array.isArray(c.image_urls)
-            ? (c.image_urls as string[])
-            : [],
+        images: campaignImages(c.image_urls, c.thumbnail_url),
         category: c.category ?? undefined,
         tags: Array.isArray(c.tags) ? (c.tags as string[]) : [],
         fullDescription: c.full_description ?? undefined,

@@ -44,7 +44,7 @@ export function CampaignImagesInput({
       </label>
 
       {images.length > 0 && (
-        <div className="mb-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
+        <div className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
           {images.map((src, i) => (
             <div key={src} className="group relative">
               {/* eslint-disable-next-line @next/next/no-img-element -- Storage public URL preview; next/image needs a host allowlist */}
@@ -58,7 +58,7 @@ export function CampaignImagesInput({
                 onClick={() => onRemove(i)}
                 disabled={blocked}
                 aria-label={t("removeImage")}
-                className="absolute right-1.5 top-1.5 rounded-full bg-[var(--background)]/90 p-1 text-muted shadow-sm hover:text-foreground transition-colors disabled:opacity-50"
+                className="absolute right-1 top-1 flex h-9 w-9 items-center justify-center rounded-full bg-background/90 text-muted shadow-sm hover:text-foreground transition-colors disabled:opacity-50"
               >
                 <X size={14} />
               </button>
