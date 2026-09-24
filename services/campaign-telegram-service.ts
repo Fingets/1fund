@@ -3,8 +3,9 @@
  *
  * The invite link lives in `campaign_telegram_channels` (migration 0037),
  * written only by the admin RPCs. RLS decides who gets a row back: the
- * campaign owner, an authorized admin, or a supporter holding an ACTIVE
- * reservation on a publicly visible campaign. A caller with no relationship
+ * active campaign owner, an authorized admin, or an active supporter with a
+ * confirmed paid Xazna invoice on a publicly visible campaign (0041).
+ * Reservations alone do not grant access. A caller with no relationship
  * receives no row rather than an error, so the caller treats "no row" as "no
  * button" — never as a failure.
  */

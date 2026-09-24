@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+vi.mock("@/constants/features", () => ({ PAYMENTS_ENABLED: false }));
+import { describe, expect, it, vi } from "vitest";
 
 import { createXaznaCheckout } from "@/app/supporter/payments/_actions/create-checkout";
 

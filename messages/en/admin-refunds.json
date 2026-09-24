@@ -1,6 +1,6 @@
 {
   "title": "Refunds",
-  "subtitle": "Track initiated refunds and mark them completed once the money is back with the backer",
+  "subtitle": "Track manual bank refunds. Mark a refund completed only after the bank confirms the money has been returned.",
   "filters": {
     "statusLabel": "Status",
     "all": "All statuses"
@@ -28,7 +28,7 @@
   },
   "confirm": {
     "title": "Mark this refund as completed?",
-    "body": "The {amount} refund to {backer} is recorded as paid out and the pledge flips to refunded.",
+    "body": "Confirm that the bank has returned {amount} to {backer}. This action only records the completed manual refund; it does not send money.",
     "confirm": "Mark completed",
     "cancel": "Cancel"
   },

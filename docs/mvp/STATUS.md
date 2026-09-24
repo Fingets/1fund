@@ -2,12 +2,32 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Payment update — 24 September 2026
+
+- Work continues in the existing Neon migration worktree and draft PR #28.
+- Real Xazna checkout is enabled by default and in Vercel Preview. Missing bank
+  configuration and failed requests produce errors, never fake confirmations.
+- Database/0041–0044 applied to staging and prepared future-production Neon:
+  44 migrations on each. Real API reads verify paid totals, payment-history
+  joins, private-group denial and existing profile/auth boundaries.
+- Confirmed payment exposes the private Telegram invite and creates an in-app
+  notification. Reservations do not grant access. Refunds are manual bank work.
+- Paid history/rewards use actual records. Old sample histories and elapsed-time
+  payout estimates are removed. Public campaign totals count confirmed money.
+- Public API signatures are unchanged; generated types were not hand-edited.
+- Verification so far: 184 unit tests, disposable PostgreSQL payment checks and
+  15 existing backend security groups, idempotent migration/import tests,
+  typecheck, message parity, and production build passed. Final deployment and
+  final lint/format checks are being completed.
+- Bank credentials are absent. No real bank charge or refund was performed.
+  See docs/BANK-SETUP.md. Live-domain cutover remains separate.
+
 ## Backend replacement and test release — 24 September 2026
 
 The owner chose a **private test release**, declining a Vercel Pro upgrade for
 now. Keep draft PR #28 on codex/vercel-backend-migration; do not merge, switch
 live domains, buy a plan, or delete source resources. The live site remains on
-the previous Supabase deployment. Payments remain disabled.
+the previous Supabase deployment. The owner subsequently requested real checkout; see the payment update below.
 
 Runtime code replaces Supabase with Neon, Better Auth and Vercel Blob. The 37
 historical migrations are unchanged; new migrations are database/0038–0040.

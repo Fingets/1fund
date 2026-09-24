@@ -6,8 +6,10 @@ Guidance for coding agents working on 1Fund. `AGENTS.md` points here.
 
 1Fund is a reservation-based crowdfunding MVP built with Next.js 16, React 19,
 TypeScript and Tailwind CSS v4. Founder, supporter and administrator areas are
-implemented. **Payments remain disabled** in both the UI and PostgreSQL grants
-(migration 0032). Reservations express interest; they collect no money.
+implemented. **Real Xazna checkout is enabled** by the owner’s September 24 instruction.
+Missing bank credentials produce an error; never fabricate success. Reservations
+remain historical expressions of interest, not payments. Refunds are manual bank
+operations. Telegram access requires a confirmed paid invoice.
 
 The September 2026 replacement uses **Neon PostgreSQL through Vercel Marketplace,
 Better Auth in the Vercel application, and Vercel Blob for public media**. Private
@@ -111,9 +113,11 @@ Only active founders own campaigns, only active supporters reserve, and an
 active campaign requires a verified founder. Campaign deadlines and lifecycle
 rules remain in migrations 0034–0037. KYC submission cannot self-verify. Admin
 RPCs append audit records; ordinary clients cannot write audit or finance tables.
-Derived amounts/counts come from views: `campaign_interest_stats` is the MVP
-source of reservation interest. Do not store derived totals or claim paid funding.
+Campaign funding totals use `campaign_stats`: only bank-confirmed captured
+Xazna payments count. Historical reservation engagement remains separately
+labelled. Never store derived totals or count reservations as paid funding.
 
+Payments use database/0041–0044; see docs/BANK-SETUP.md for bank-owned setup.
 New migrations belong in `database/`; preserve `supabase/migrations/0001`–`0037`.
 Run migrations and database tests; regenerate types when the public API changes.
 Do not restore historical broad grants. `types/database.types.ts` is generated.
@@ -121,7 +125,8 @@ Do not restore historical broad grants. `types/database.types.ts` is generated.
 Feature data lives in `services/*` or per-feature `_hooks/use-*-data.ts`.
 Runtime code never imports mock JSON; mock files only feed the development seed.
 Public pages use five-minute ISR with explicit admin revalidation after changes.
-The dormant Xazna path requires both payment flags and provider credentials;
+The real Xazna path is enabled by default (explicit false is an emergency
+switch) and requires provider credentials to create checkout;
 read `docs/XAZNA-INTEGRATION.md` before touching its money-unit contract.
 
 ## Architecture

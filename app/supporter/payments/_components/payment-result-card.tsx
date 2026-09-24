@@ -10,10 +10,13 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 import type { XaznaPaymentState } from "@/services/xazna/invoice";
+import { TelegramJoinButton } from "@/components/ui/telegram-join-button";
+import { SUPPORT_EMAIL } from "@/constants/contact";
 
 const TONE: Record<
   XaznaPaymentState,
@@ -53,6 +56,7 @@ export function PaymentResultCard({
   amountLabel,
   txnRef,
   invoice,
+  telegramLink,
 }: {
   state: XaznaPaymentState;
   campaignName: string | null;
@@ -60,10 +64,21 @@ export function PaymentResultCard({
   amountLabel: string | null;
   txnRef: string | null;
   invoice: string | null;
+  telegramLink: string | null;
 }) {
   const t = useTranslations("supporterPayments");
   const router = useRouter();
   const tone = TONE[state];
+
+  useEffect(() => {
+    if (state !== "pending") return;
+    let attempts = 0;
+    const timer = setInterval(() => {
+      router.refresh();
+      if (++attempts >= 12) clearInterval(timer);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [state, router]);
 
   return (
     <div className="mx-auto max-w-xl py-10">
@@ -80,6 +95,43 @@ export function PaymentResultCard({
         <p className="mt-2 text-center text-sm text-muted">
           {t(`states.${state}.body`)}
         </p>
+
+        {state === "paid" && (
+          <section
+            aria-labelledby="payment-telegram-title"
+            className="mt-6 space-y-3 rounded-xl border border-border bg-background p-5"
+          >
+            <h2
+              id="payment-telegram-title"
+              className="font-semibold text-foreground"
+            >
+              {t("telegram.title")}
+            </h2>
+            <p className="text-sm text-muted">
+              {t(
+                telegramLink ? "telegram.description" : "telegram.unavailable",
+              )}
+            </p>
+            {telegramLink ? (
+              <TelegramJoinButton inviteLink={telegramLink} variant="solid" />
+            ) : (
+              <button
+                type="button"
+                onClick={() => router.refresh()}
+                className="text-sm font-medium text-accent hover:underline"
+              >
+                {t("actions.recheck")}
+              </button>
+            )}
+            <p className="text-sm text-muted">{t("manualRefund")}</p>
+            <a
+              href={`mailto:${SUPPORT_EMAIL}`}
+              className="inline-block text-sm text-accent hover:underline"
+            >
+              {t("actions.support")}
+            </a>
+          </section>
+        )}
 
         {(campaignName || amountLabel) && (
           <dl className="mt-6 space-y-3 border-t border-border pt-6 text-sm">
@@ -124,12 +176,12 @@ export function PaymentResultCard({
               {t("actions.recheck")}
             </button>
           )}
-          {state === "paid" && (
+          {state === "paid" && campaignSlug && (
             <Link
-              href="/supporter/history"
+              href={`/supporter/projects/${campaignSlug}`}
               className="rounded-xl bg-accent px-5 py-2.5 text-center text-sm font-medium text-accent-contrast shadow-sm transition-opacity hover:opacity-90"
             >
-              {t("actions.history")}
+              {t("actions.project")}
             </Link>
           )}
           {(state === "not_completed" || state === "expired") &&

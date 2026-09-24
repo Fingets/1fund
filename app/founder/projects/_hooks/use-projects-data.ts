@@ -1,7 +1,7 @@
 /**
  * Founder's own campaigns — read from Neon, scoped to the logged-in owner
  * (RLS: campaigns are publicly readable, so we filter by owner_id explicitly).
- * Funding/backers come from the campaign_interest_stats view (never stored on
+ * Funding/backers come from the campaign_stats view (never stored on
  * the row) — under the no-payment launch fundsRaised/backersCount carry
  * reserved interest (reservations), not money.
  *
@@ -60,8 +60,8 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
       const ids = rows.map((c) => c.id);
       const { data: statsData } = ids.length
         ? await backend
-            .from("campaign_interest_stats")
-            .select("campaign_id, reserved_interest_amount, reservers_count")
+            .from("campaign_stats")
+            .select("campaign_id, funds_raised, backers_count")
             .in("campaign_id", ids)
         : { data: [] as { campaign_id: string }[] };
 
@@ -69,8 +69,8 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
         (statsData ?? []).map((s) => [
           (s as { campaign_id: string | null }).campaign_id,
           s as {
-            reserved_interest_amount: number | null;
-            reservers_count: number | null;
+            funds_raised: number | null;
+            backers_count: number | null;
           },
         ]),
       );
@@ -83,13 +83,13 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
           description: c.short_description,
           fundingType: "reward",
           fundingGoal: Number(c.funding_goal),
-          fundsRaised: Number(stats?.reserved_interest_amount ?? 0),
+          fundsRaised: Number(stats?.funds_raised ?? 0),
           images: c.thumbnail_url ? [c.thumbnail_url] : [],
           videoURL: c.video_url ?? undefined,
           category: c.category ?? undefined,
           tags: Array.isArray(c.tags) ? (c.tags as string[]) : [],
           campaignEndDate: c.deadline,
-          backersCount: Number(stats?.reservers_count ?? 0),
+          backersCount: Number(stats?.backers_count ?? 0),
           storedStatus: c.status,
         };
       });

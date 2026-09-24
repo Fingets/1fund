@@ -34,6 +34,7 @@ export function CheckoutReview({
   const tc = useTranslations("supporterPayments");
   const { project, loading } = useSupporterCampaign(slug);
   const [submitting, setSubmitting] = useState(false);
+  const [paymentError, setPaymentError] = useState<string | null>(null);
 
   if (loading) return <LoadingState />;
 
@@ -56,6 +57,7 @@ export function CheckoutReview({
   const handlePay = async () => {
     if (submitting) return;
     setSubmitting(true);
+    setPaymentError(null);
     try {
       const result = await createXaznaCheckout({
         campaignId: project.campaignId ?? "",
@@ -64,6 +66,7 @@ export function CheckoutReview({
       });
 
       if (!result.ok) {
+        setPaymentError(t(`errors.${result.error}`));
         toast.error(t(`errors.${result.error}`));
         setSubmitting(false);
         return;
@@ -80,6 +83,7 @@ export function CheckoutReview({
       // disabled during the navigation.
       window.location.assign(result.checkoutUrl);
     } catch {
+      setPaymentError(t("errors.failed"));
       toast.error(t("errors.failed"));
       setSubmitting(false);
     }
@@ -113,6 +117,21 @@ export function CheckoutReview({
             <dd className="text-right font-medium text-foreground">Xazna</dd>
           </div>
         </dl>
+
+        <div className="mt-6 space-y-2 rounded-xl border border-border bg-background p-4 text-sm text-muted">
+          <p className="font-medium text-foreground">{t("recipient")}</p>
+          <p>{tc("manualRefund")}</p>
+          <p>{t("telegramHint")}</p>
+        </div>
+
+        {paymentError && (
+          <p
+            role="alert"
+            className="mt-5 rounded-lg border border-red-500/40 p-3 text-sm text-red-600"
+          >
+            {paymentError}
+          </p>
+        )}
 
         <button
           type="button"

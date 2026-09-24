@@ -98,7 +98,7 @@
       "description": "No campaign matches this address. It may have been removed."
     },
     "goal": "Goal",
-    "raised": "Reserved",
+    "raised": "Paid funding",
     "backers": "Interested supporters",
     "deadline": "Deadline",
     "daysLeft": "{count} days left",
@@ -125,9 +125,9 @@
     "none": "Not submitted"
   },
   "telegram": {
-    "title": "Telegram channel",
+    "title": "Private Telegram group",
     "none": "No channel is linked to this campaign yet.",
-    "cardBody": "Create the campaign’s private Telegram channel first, then paste its invite link here.",
+    "cardBody": "Create the project’s private Telegram group, then paste its invite link here. The founder can join after approval; supporters can join only after a confirmed payment.",
     "label": "Telegram invite link",
     "placeholder": "https://t.me/+…",
     "helper": "Must be an https://t.me/ or https://telegram.me/ invite link.",

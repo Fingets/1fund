@@ -56,12 +56,20 @@ export function useTransactionDetails(
             setTransaction(null);
             return;
           }
+          const {
+            data: { user },
+          } = await backend.auth.getUser();
+          if (!user) {
+            setTransaction(null);
+            return;
+          }
           const { data, error: err } = await backend
             .from("pledges")
             .select(
               "id, txn_ref, amount, status, pledged_at, campaigns(name, slug), reward_tiers(name), transactions(gateway, gateway_ref, paid_at, receipt_url)",
             )
             .eq("txn_ref", transactionId)
+            .eq("backer_id", user.id)
             .maybeSingle();
           if (err) throw err;
           if (cancelled) return;
@@ -90,7 +98,12 @@ export function useTransactionDetails(
               amount: Number(data.amount),
               fundingType: "reward",
               rewardTier: tier?.name,
-              status: data.status === "captured" ? "Confirmed" : "Pending",
+              status:
+                data.status === "refunded"
+                  ? "Refunded"
+                  : data.status === "captured"
+                    ? "Confirmed"
+                    : "Pending",
               payment: {
                 method:
                   txn?.gateway === "xazna" ? "Xazna" : (txn?.gateway ?? ""),

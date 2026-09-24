@@ -2,7 +2,7 @@
  * Founder dashboard — derived from the logged-in founder's own campaigns.
  *
  * No-payment launch: every number comes from reservations. One pass (campaigns
- * owned by me + their campaign_interest_stats rollups + the active
+ * owned by me + their campaign_stats rollups + the active
  * reservations on them, readable via reservations_owner_read) powers every
  * surface: the summary totals (totalFundsRaised now carries reserved
  * interest), the funding-progress line (cumulative monthly reserved amounts),
@@ -120,11 +120,11 @@ export function useDashboardData(): FounderDashboardData & {
         const [statsResult, reservationResult] = await Promise.all([
           campaignIds.length
             ? backend
-                .from("campaign_interest_stats")
-                .select("campaign_id, reserved_interest_amount")
+                .from("campaign_stats")
+                .select("campaign_id, funds_raised")
                 .in("campaign_id", campaignIds)
             : Promise.resolve({
-                data: [] as { reserved_interest_amount: number | null }[],
+                data: [] as { funds_raised: number | null }[],
                 error: null,
               }),
           campaignIds.length
@@ -142,7 +142,7 @@ export function useDashboardData(): FounderDashboardData & {
         if (reservationResult.error) throw reservationResult.error;
 
         const stats = (statsResult.data ?? []) as {
-          reserved_interest_amount: number | null;
+          funds_raised: number | null;
         }[];
         const reservations = (reservationResult.data ??
           []) as unknown as ReservationRow[];
@@ -155,7 +155,7 @@ export function useDashboardData(): FounderDashboardData & {
           totalProjects: campaigns.length,
           // Carries reserved interest (no money moves pre-payments).
           totalFundsRaised: stats.reduce(
-            (s, r) => s + Number(r.reserved_interest_amount ?? 0),
+            (s, r) => s + Number(r.funds_raised ?? 0),
             0,
           ),
           activeCampaigns: campaigns.filter((c) => c.status === "active")

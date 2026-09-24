@@ -98,7 +98,7 @@
       "description": "Bu manzilga mos kampaniya yoʻq. U oʻchirilgan boʻlishi mumkin."
     },
     "goal": "Maqsad",
-    "raised": "Bron qilingan",
+    "raised": "Toʻlangan mablagʻ",
     "backers": "Qiziqish bildirgan homiylar",
     "deadline": "Muddat",
     "daysLeft": "{count} kun qoldi",
@@ -125,9 +125,9 @@
     "none": "Topshirilmagan"
   },
   "telegram": {
-    "title": "Telegram kanali",
+    "title": "Yopiq Telegram guruhi",
     "none": "Bu kampaniyaga hali kanal ulanmagan.",
-    "cardBody": "Avval kampaniyaning yopiq Telegram kanalini yarating, soʻng taklif havolasini shu yerga joylashtiring.",
+    "cardBody": "Loyihaning yopiq Telegram guruhini yarating va taklif havolasini kiriting. Asoschi loyiha tasdiqlangach, qoʻllab-quvvatlovchilar esa faqat toʻlov tasdiqlangach qoʻshila oladi.",
     "label": "Telegram taklif havolasi",
     "placeholder": "https://t.me/+…",
     "helper": "https://t.me/ yoki https://telegram.me/ taklif havolasi boʻlishi kerak.",

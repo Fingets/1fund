@@ -44,7 +44,7 @@ import {
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
-const PAYMENTS_ON = () => process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true";
+const PAYMENTS_ON = () => process.env.NEXT_PUBLIC_PAYMENTS_ENABLED !== "false";
 
 function safeEqual(a: string, b: string): boolean {
   const ab = Buffer.from(a, "utf8");

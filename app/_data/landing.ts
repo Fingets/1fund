@@ -8,7 +8,7 @@ import type { LandingStats } from "@/constants/landing-stats";
  * on-demand so takedowns stay immediate (ADR-020).
  *
  * Reservation-era semantics: no money is collected, so every "progress"
- * number here is RESERVED SUPPORTER INTEREST (the `campaign_interest_stats`
+ * number here is RESERVED SUPPORTER INTEREST (the `campaign_stats`
  * view over `campaign_reservations`), never "funds raised".
  *
  * Guarded by hasUsableBackendEnv(): dummy-env builds short-circuit to empty
@@ -27,7 +27,7 @@ export type LandingCampaign = {
   deadline: string;
   createdAt: string;
   tags: string[];
-  /** Total active reserved interest (UZS) from campaign_interest_stats. */
+  /** Total active reserved interest (UZS) from campaign_stats. */
   reservedInterest: number;
   /** Distinct supporters with an active reservation. */
   reserversCount: number;
@@ -86,8 +86,8 @@ export async function getLandingData(): Promise<LandingData> {
       )
       .eq("status", "active"),
     backend
-      .from("campaign_interest_stats")
-      .select("campaign_id, reserved_interest_amount, reservers_count"),
+      .from("campaign_stats")
+      .select("campaign_id, funds_raised, backers_count"),
     backend
       .from("testimonials")
       .select("id, name, role, project_supported, feedback")
@@ -120,8 +120,8 @@ export async function getLandingData(): Promise<LandingData> {
     (interestRows ?? []).map((r) => [
       r.campaign_id,
       {
-        amount: Number(r.reserved_interest_amount ?? 0),
-        count: Number(r.reservers_count ?? 0),
+        amount: Number(r.funds_raised ?? 0),
+        count: Number(r.backers_count ?? 0),
       },
     ]),
   );
@@ -174,7 +174,7 @@ export async function getLandingData(): Promise<LandingData> {
   // Platform-wide reserved interest (all campaigns, active reservations only —
   // the view already filters to status='active' reservations).
   const totalReservedInterest = (interestRows ?? []).reduce(
-    (sum, r) => sum + Number(r.reserved_interest_amount ?? 0),
+    (sum, r) => sum + Number(r.funds_raised ?? 0),
     0,
   );
 

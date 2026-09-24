@@ -17,7 +17,7 @@
     "settleAction": "Hisob-kitob qilish…",
     "confirm": {
       "title": "Kampaniya hisob-kitobi oʻtkazilsinmi?",
-      "body": "“{name}” {goal} maqsaddan {raised} yigʻdi. Hisob-kitob yakuniy: maqsadga erishilgan boʻlsa, hisob-kitob paytida platforma komissiyasi ushlab qolinadi va toʻlov yaratiladi; aks holda barcha mablagʻlar qaytariladi.",
+      "body": "“{name}” loyihasi {goal} maqsaddan {raised} yigʻdi. Hisob-kitob maqsadga erishilsa toʻlovni, aks holda qaytarish soʻrovlarini qayd etadi. Pulni bank bilan qoʻlda qaytarish kerak; bu amal pul qaytarmaydi.",
       "confirm": "Hisob-kitob qilish",
       "cancel": "Bekor qilish"
     }

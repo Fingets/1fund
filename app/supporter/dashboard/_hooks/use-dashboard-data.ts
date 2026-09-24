@@ -87,8 +87,8 @@ export function useSupporterDashboard(): SupporterDashboard {
       const [{ data: statsData }, { data: updatesData }] = await Promise.all([
         campaignIds.length
           ? backend
-              .from("campaign_interest_stats")
-              .select("campaign_id, reserved_interest_amount")
+              .from("campaign_stats")
+              .select("campaign_id, funds_raised")
               .in("campaign_id", campaignIds)
           : Promise.resolve({ data: [] }),
         campaignIds.length
@@ -106,10 +106,7 @@ export function useSupporterDashboard(): SupporterDashboard {
       const reservedById = new Map(
         (statsData ?? []).map((s) => [
           (s as { campaign_id: string | null }).campaign_id,
-          Number(
-            (s as { reserved_interest_amount: number | null })
-              .reserved_interest_amount ?? 0,
-          ),
+          Number((s as { funds_raised: number | null }).funds_raised ?? 0),
         ]),
       );
       const progressFor = (row: ReservationRow): number => {

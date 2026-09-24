@@ -23,14 +23,14 @@
   },
   "stats": {
     "fundingGoal": "Funding Goal",
-    "raised": "Reserved",
+    "raised": "Paid funding",
     "supporters": "Supporters",
     "daysLeft": "Days Left",
     "creator": "Creator"
   },
   "fundingProgress": {
-    "title": "Reservation Progress",
-    "raisedOfGoal": "{raised} of {goal} reserved"
+    "title": "Funding progress",
+    "raisedOfGoal": "{raised} of {goal} paid"
   },
   "rewards": {
     "title": "Choose your reward",
@@ -40,7 +40,7 @@
     "slotsLeft": "{left} of {limit} left",
     "soldOut": "Sold out",
     "unlimited": "Unlimited",
-    "chargedOnlyIfGoalMet": "No payment now — you’re only reserving your interest"
+    "chargedOnlyIfGoalMet": "Pay through Xazna. Any required refund is handled manually with the bank."
   },
   "video": {
     "title": "Project Introduction Video",
@@ -69,10 +69,10 @@
     "title": "Risks & Challenges"
   },
   "pledgeModal": {
-    "title": "Reserve Your Support",
+    "title": "Support this campaign",
     "updateTitle": "Update Your Reservation",
     "updatingNote": "You already reserved {amount}. Saving will update your existing reservation — it won’t create a second one.",
-    "amountLabel": "Amount to Reserve (UZS)",
+    "amountLabel": "Payment amount (UZS)",
     "amountPlaceholder": "Enter amount",
     "minimumPledge": "Minimum amount:",
     "invalidAmount": "Please enter a valid amount greater than 0.",
@@ -80,12 +80,12 @@
     "continue": "Continue",
     "cancel": "Cancel",
     "review": {
-      "pledgeAmount": "Reserved Amount",
+      "pledgeAmount": "Payment amount",
       "project": "Project",
-      "noPaymentNote": "No payment is taken now. You are reserving your interest — if the project moves to funding, we’ll contact you before anything is charged.",
+      "noPaymentNote": "Continue to review your payment, then pay into 1Fund’s account through Xazna. The private Telegram group opens after the bank confirms payment.",
       "reward": "Reward",
       "estimatedDelivery": "Estimated delivery:",
-      "confirm": "Reserve Interest",
+      "confirm": "Continue to payment",
       "confirmUpdate": "Update Reservation",
       "back": "Back"
     },
@@ -110,11 +110,11 @@
     "shareTitle": "I just reserved my support for {name} on 1fund — join me!",
     "backToCampaign": "Back to Campaign",
     "browseMore": "Browse More Campaigns",
-    "telegramTitle": "Join the project’s Telegram channel",
-    "telegramDescription": "Your reservation gives you access to the campaign’s private channel."
+    "telegramTitle": "Join the project’s private Telegram group",
+    "telegramDescription": "Your confirmed payment gives you access to the private group for project updates, questions and manual refund discussions."
   },
   "telegram": {
-    "title": "Private Telegram channel",
-    "description": "You reserved this campaign, so you can join its private Telegram channel."
+    "title": "Private Telegram group",
+    "description": "Your confirmed payment gives you access to the private group for project updates, questions and manual refund discussions."
   }
 }

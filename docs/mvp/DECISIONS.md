@@ -1623,3 +1623,18 @@ pretended to work. See docs/AUTH-DESIGN-REVIEW.md for scope and evidence.
 Matching public/admin hosts represent a shared origin, as the environment
 contract allows. Only a different admin host activates dedicated-host isolation.
 Regression tests cover both; database and MFA enforcement remain mandatory.
+
+### Real checkout, manual refunds and paid group access — 24 September 2026
+
+The owner explicitly superseded the no-payment posture: keep checkout available,
+attempt the real Xazna path and show actual failures. Continue on the existing
+Neon/Better Auth migration branch, not the old Supabase working copy. The sole
+payment destination is 1Fund’s merchant account; refunds are manual bank work.
+Reservations do not confer private Telegram access. Only an authenticated bank
+callback can create paid financial records and the accompanying notification.
+
+0043 restores only guarded invoice initiation to active supporters. Legacy
+create_pledge and direct finance writes stay revoked. Invoice retries reuse the
+same intent, inventory holds prevent overselling, and paid public aggregates
+exclude reservations. This payment instruction does not itself switch the live
+domain away from the earlier deployment. See BANK-SETUP.md for bank inputs.

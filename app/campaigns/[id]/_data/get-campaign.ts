@@ -39,13 +39,13 @@ export async function getPublicCampaign(slug: string) {
   if (error) throw error;
   if (!campaign) return null;
 
-  // No-payment launch: numbers come from campaign_interest_stats
+  // No-payment launch: numbers come from campaign_stats
   // (reservations) — fundsRaised/backersCount/progress carry reserved
   // interest, not money.
   const [statsRes, publicProfiles] = await Promise.all([
     backend
-      .from("campaign_interest_stats")
-      .select("reserved_interest_amount, reservers_count")
+      .from("campaign_stats")
+      .select("funds_raised, backers_count")
       .eq("campaign_id", campaign.id)
       .maybeSingle(),
     getPublicProfilesById(backend, [campaign.owner_id]),
@@ -78,13 +78,12 @@ export async function getPublicCampaign(slug: string) {
     ),
     founderName: founder?.name ?? "—",
     founderVerified: founder?.identityVerified ?? false,
-    fundsRaised: Number(stats?.reserved_interest_amount ?? 0),
-    backersCount: Number(stats?.reservers_count ?? 0),
+    fundsRaised: Number(stats?.funds_raised ?? 0),
+    backersCount: Number(stats?.backers_count ?? 0),
     progress:
       Number(campaign.funding_goal) > 0
         ? Math.round(
-            (Number(stats?.reserved_interest_amount ?? 0) /
-              Number(campaign.funding_goal)) *
+            (Number(stats?.funds_raised ?? 0) / Number(campaign.funding_goal)) *
               100,
           )
         : 0,

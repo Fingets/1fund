@@ -36,8 +36,8 @@
     "daysValue": "{count, plural, one {# kun} other {# kun}}"
   },
   "fundingProgress": {
-    "title": "Bronlar jarayoni",
-    "raised": "{amount} bron qilindi",
+    "title": "Mablagʻ yigʻish jarayoni",
+    "raised": "{amount} toʻlangan",
     "goal": "Maqsad: {amount}"
   },
   "payout": {
@@ -45,7 +45,7 @@
     "failedBody": "Kampaniyangiz {date} kuni yakunlandi: {goal} maqsaddan {raised} bron qilindi. “Hammasi yoki hech narsa” tamoyiliga koʻra, kampaniya davom etmaydi va hech qanday komissiya olinmaydi. Gʻoyangizni takomillashtirib, istalgan vaqtda yangi kampaniya boshlashingiz mumkin.",
     "title": "Mablagʻ toʻlovi holati",
     "subtitle": "Kampaniya {date} kuni yakunlandi — maqsadning {percent}% ga erishildi",
-    "feeBreakdown": "{gross} bron qilindi − 7% platforma komissiyasi ({fee})",
+    "feeBreakdown": "{gross} toʻlangan − platforma haqi ({fee})",
     "currentBadge": "Joriy",
     "steps": {
       "ended": {
@@ -64,7 +64,9 @@
         "title": "Qabul qilindi",
         "description": "Mablagʻlar hisobingizga tushadi"
       }
-    }
+    },
+    "awaitingSettlement": "Hisob-kitob hali qayd etilmagan. 1Fund jamoasi toʻlov holatini tasdiqlaydi.",
+    "loadError": "Toʻlov holatini yuklab boʻlmadi. Qayta urinib koʻring."
   },
   "tabs": {
     "overview": "Umumiy",
@@ -209,7 +211,7 @@
     }
   },
   "telegram": {
-    "title": "Yopiq Telegram kanali",
-    "description": "Kampaniyangiz kanali tayyor. Bron qilgan homiylar bilan bogʻlanish uchun qoʻshiling."
+    "title": "Yopiq Telegram guruhi",
+    "description": "Loyihangizning yopiq guruhi tayyor. Tasdiqlangan toʻlov qilgan qoʻllab-quvvatlovchilar bilan bogʻlanish uchun qoʻshiling."
   }
 }

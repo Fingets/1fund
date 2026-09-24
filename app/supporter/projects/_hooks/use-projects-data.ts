@@ -2,7 +2,7 @@
  * Campaign data hook for the supporter browse grid.
  *
  * `useProjectsData` reads real campaigns from Neon (campaigns +
- * campaign_interest_stats + reward_tiers), addressed by `slug`. The detail page resolves
+ * campaign_stats + reward_tiers), addressed by `slug`. The detail page resolves
  * its campaign via `useSupporterCampaign` (the hybrid Neon resolver), so
  * this file no longer owns the detail lookup.
  */
@@ -30,12 +30,12 @@ type CampaignRow = {
     slots_taken: number;
   }[];
 };
-// No-payment launch: campaign_interest_stats (reservations) is the numbers
+// No-payment launch: campaign_stats (reservations) is the numbers
 // source — fundsRaised/backersCount/progress carry reserved interest, not money.
 type StatsRow = {
   campaign_id: string | null;
-  reserved_interest_amount: number | null;
-  reservers_count: number | null;
+  funds_raised: number | null;
+  backers_count: number | null;
 };
 
 function toProject(
@@ -45,7 +45,7 @@ function toProject(
 ): Project {
   const tiers = c.reward_tiers ?? [];
   const limited = tiers.filter((t) => t.quantity_limit != null);
-  const reserved = Number(stats?.reserved_interest_amount ?? 0);
+  const reserved = Number(stats?.funds_raised ?? 0);
   const goal = Number(c.funding_goal);
   return {
     id: c.slug,
@@ -60,7 +60,7 @@ function toProject(
     tags: (c.tags as string[] | null) ?? [],
     category: c.category ?? undefined,
     founder: founderName ?? "—",
-    backersCount: Number(stats?.reservers_count ?? 0),
+    backersCount: Number(stats?.backers_count ?? 0),
     minimumContribution: tiers.length
       ? Math.min(...tiers.map((t) => Number(t.amount_uzs)))
       : undefined,
@@ -100,8 +100,8 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
             .in("status", ["active", "successful", "ended"])
             .order("created_at", { ascending: false }),
           backend
-            .from("campaign_interest_stats")
-            .select("campaign_id, reserved_interest_amount, reservers_count"),
+            .from("campaign_stats")
+            .select("campaign_id, funds_raised, backers_count"),
         ]);
         if (campaignResult.error) throw campaignResult.error;
         if (statsResult.error) throw statsResult.error;

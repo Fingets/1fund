@@ -10,7 +10,7 @@
     },
     "refunds": {
       "title": "Refunds",
-      "subtitle": "Campaigns that didn’t reach their goal. When payments launch, every payment to an unsuccessful campaign will be refunded in full."
+      "subtitle": "Any required refunds are arranged manually by the 1Fund team with the bank. Discuss your request in the project’s Telegram group or contact support."
     }
   },
   "rewardCard": {
@@ -28,7 +28,7 @@
       "socialImpact": "Social Impact",
       "creative": "Creative"
     },
-    "pledgedLine": "Reserved {amount} · {date}",
+    "pledgedLine": "Supported {amount} · {date}",
     "expectedDelivery": "Expected delivery:"
   },
   "refundCard": {
@@ -36,29 +36,29 @@
       "refundInitiated": "Refund Initiated",
       "refundCompleted": "Refund Completed"
     },
-    "tierPledgedLine": "{tier} · reserved {amount}",
+    "tierPledgedLine": "{tier} · paid {amount}",
     "steps": {
-      "goalNotReached": "Goal not reached",
+      "goalNotReached": "Refund requested",
       "refundInitiated": "Refund initiated",
       "refundCompleted": "Refund completed"
     },
     "completedNote": "refunded in full on {date}.",
-    "pendingNote": "will be refunded in full. No fees are charged.",
-    "pendingNoteWithDate": "will be refunded in full by {date}. No fees are charged."
+    "pendingNote": "is awaiting a manual bank refund. Discuss the request in the project’s Telegram group or contact support.",
+    "pendingNoteWithDate": "is awaiting a manual bank refund, with an estimated date of {date}. The bank must confirm completion."
   },
   "history": {
     "header": {
       "title": "Support History",
-      "description": "View all your campaign reservations",
+      "description": "Your confirmed payments and earlier reservations",
       "exportCsv": "Export CSV"
     },
     "empty": {
-      "title": "No reservations found",
-      "description": "No reservations yet. Support a campaign to see it here."
+      "title": "No support history yet",
+      "description": "Support a campaign to see it here."
     },
-    "searchPlaceholder": "Search reservations...",
+    "searchPlaceholder": "Search support history…",
     "columns": {
-      "transactionId": "Reservation ID",
+      "transactionId": "Reference",
       "campaign": "Campaign",
       "type": "Type",
       "date": "Date",
@@ -91,7 +91,7 @@
       "refunded": "Refunded"
     },
     "csv": {
-      "transactionId": "Reservation ID",
+      "transactionId": "Reference",
       "projectName": "Project Name",
       "fundingType": "Funding Type",
       "date": "Date",
@@ -102,7 +102,7 @@
   },
   "detail": {
     "header": {
-      "pledgeAmount": "Reserved Amount",
+      "pledgeAmount": "Amount",
       "date": "Date",
       "rewardTier": "Reward Tier"
     },

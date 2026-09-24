@@ -8,6 +8,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
+import { getMyPayments } from "@/services/payment-history-service";
 import { createClient } from "@/utils/backend/client";
 import type { Transaction, TransactionStatus } from "../_types/history.types";
 
@@ -96,6 +97,43 @@ export function useHistoryData(): {
         }),
       );
 
+      try {
+        const paid = await getMyPayments();
+        for (const r of paid) {
+          if (!r.pledges) continue;
+          txns.push({
+            reservationId: "",
+            transactionId: r.pledges.txn_ref,
+            projectName: r.description ?? "",
+            projectSlug: r.campaigns?.slug,
+            date: r.paid_at ?? "",
+            amount: Number(r.amount_minor) / 100,
+            fundingType: "reward",
+            rewardTier: r.pledges.reward_tiers?.name,
+            status: r.pledges.status === "refunded" ? "Refunded" : "Confirmed",
+            payment: {
+              method: "Xazna",
+              transactionRef: r.xazna_transaction_id,
+              paidAt: r.paid_at,
+              receiptUrl: null,
+            },
+            documents: [],
+            contract: {
+              contractId: "",
+              signedAt: null,
+              status: "draft",
+              url: null,
+            },
+          });
+        }
+      } catch {
+        if (active) {
+          setError(true);
+          setLoading(false);
+        }
+        return;
+      }
+      txns.sort((a, b) => b.date.localeCompare(a.date));
       if (active) {
         setTransactions(txns);
         setLoading(false);

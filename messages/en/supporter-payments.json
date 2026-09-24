@@ -1,7 +1,7 @@
 {
   "unavailable": {
-    "title": "Payments are not available yet",
-    "body": "1fund is currently running without payments. You can still reserve your interest in a campaign."
+    "title": "Payment service unavailable",
+    "body": "We cannot process payments right now. Please try again later or contact support."
   },
   "summary": {
     "campaign": "Campaign",
@@ -15,7 +15,9 @@
     "browse": "Browse campaigns",
     "history": "View my support history",
     "tryAgain": "Try again",
-    "recheck": "Check again"
+    "recheck": "Check again",
+    "project": "View project",
+    "support": "Contact support"
   },
   "states": {
     "paid": {
@@ -28,7 +30,7 @@
     },
     "not_completed": {
       "title": "Payment was not completed",
-      "body": "No money was taken. You can start the payment again whenever you are ready."
+      "body": "We have not recorded a completed payment for this invoice. If your bank shows a charge, contact support with the invoice reference before trying again."
     },
     "expired": {
       "title": "Payment expired",
@@ -48,9 +50,17 @@
     "cancel": "Cancel and go back",
     "notFound": "Campaign not found",
     "errors": {
-      "unavailable": "Payments are not available right now. Please try again later.",
+      "unavailable": "The bank connection is not configured or is temporarily unavailable. Payment has not been started. Please contact 1Fund support.",
       "invalid_amount": "Enter a whole amount in soʻm.",
       "failed": "We couldn’t start the payment. Please try again."
-    }
+    },
+    "recipient": "Your payment goes to 1Fund’s account through Xazna.",
+    "telegramHint": "After payment is confirmed, you’ll receive access to the project’s private Telegram group."
+  },
+  "manualRefund": "Refunds are not automatic. If a refund is needed, the 1Fund team will arrange it manually with the bank. You can discuss it in the project’s private Telegram group or contact support.",
+  "telegram": {
+    "title": "Join the project’s private Telegram group",
+    "description": "Your payment is confirmed. Join the founder and the 1Fund team for project updates, questions and refund discussions. You can find this link again on the project page.",
+    "unavailable": "Your payment is confirmed, but the group invite is unavailable right now. Check again or contact support; you do not need to pay again."
   }
 }

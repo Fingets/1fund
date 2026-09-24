@@ -41,6 +41,7 @@ export interface XaznaInvoiceRecord {
   paidAt: string | null;
   expiresAt: string;
   txnRef: string | null;
+  telegramLink: string | null;
 }
 
 export class XaznaUnavailableError extends Error {
@@ -158,7 +159,22 @@ export async function getXaznaPaymentStatus(
     .eq("invoice", invoice)
     .maybeSingle();
 
-  if (error || !data) return { state: "not_found", record: null };
+  if (error) throw error;
+  if (!data) return { state: "not_found", record: null };
+
+  // Only a trusted paid invoice can request the invite. Use the same session
+  // and RLS as the project page; never elevate this read to service role.
+  let telegramLink: string | null = null;
+  if (data.status === "paid") {
+    const invite = await backend
+      .from("campaign_telegram_channels")
+      .select("invite_link")
+      .eq("campaign_id", data.campaign_id)
+      .maybeSingle();
+    // An invite outage must not disguise a successful payment as a failure.
+    // The paid screen offers a retry and support contact when no link is ready.
+    telegramLink = invite.error ? null : (invite.data?.invite_link ?? null);
+  }
 
   const campaign = data.campaigns as { name: string; slug: string } | null;
   const pledge = data.pledges as { txn_ref: string } | null;
@@ -174,6 +190,7 @@ export async function getXaznaPaymentStatus(
     paidAt: data.paid_at,
     expiresAt: data.expires_at,
     txnRef: pledge?.txn_ref ?? null,
+    telegramLink,
   };
 
   return { state: deriveState(record), record };

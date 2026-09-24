@@ -23,7 +23,7 @@
     "videoTitle": "1fund Showreel",
     "heading": "Connecting creators with supporters",
     "paragraph1": "We bring together creative projects and the people who want to see them happen. Creators post campaigns with a funding goal and rewards; supporters back the ideas they believe in and receive exclusive rewards when campaigns succeed — across Uzbekistan.",
-    "paragraph2": "Every campaign is all-or-nothing: a project only moves forward when enough supporters believe in it. Right now, supporting a campaign means reserving your interest — free, with no payment taken. When funding launches, supporters are contacted before any payment is made.",
+    "paragraph2": "Supporters pay into 1Fund’s account through Xazna. Once the bank confirms payment, they can join the project’s private Telegram group. If a refund is required, our team arranges it manually with the bank.",
     "exploreProjects": "Explore projects"
   },
   "howItWorks": {
@@ -37,16 +37,16 @@
         "description": "Discover ideas from local creators — tech, food, fashion, education, and more."
       },
       "step2": {
-        "title": "Reserve a reward",
-        "description": "Pick a reward tier you like and reserve your interest — free, with no payment taken and no card details required."
+        "title": "Choose a reward and pay",
+        "description": "Review your amount and pay through Xazna into 1Fund’s account."
       },
       "step3": {
-        "title": "The project gathers support",
-        "description": "Reserved interest shows the creator their idea has real demand. If the campaign moves to funding, you will be contacted before any payment is made."
+        "title": "Get payment confirmation",
+        "description": "Bank confirmation records your support and unlocks the private project group."
       },
       "step4": {
-        "title": "You stay in control",
-        "description": "A reservation is not a payment. You can cancel it anytime, and nothing is ever charged without your explicit confirmation."
+        "title": "Join the project group",
+        "description": "Discuss updates, rewards and any manual refund request with the founder and 1Fund team on Telegram."
       }
     },
     "creators": {
@@ -60,7 +60,7 @@
       },
       "step3": {
         "title": "Prove real demand",
-        "description": "Watch supporters reserve their interest in your idea. When payments launch, successful campaigns will receive their funding minus a 7% platform fee."
+        "description": "Track confirmed support and keep your community informed in the private project group."
       },
       "step4": {
         "title": "Deliver your rewards",
@@ -70,15 +70,15 @@
     "strip": {
       "prefix": "Every campaign is",
       "highlight": "all-or-nothing",
-      "suffix": ": a project only moves toward funding when it gathers enough support — and reserving your interest is always free."
+      "suffix": ": if the goal is missed, the team arranges refunds manually with the bank."
     }
   },
   "stats": {
     "ariaLabel": "Platform statistics",
     "projectsLive": "live campaigns",
     "supporters": "registered supporters",
-    "reservedInterest": "reserved in supporter interest",
-    "live": "Live figures from the platform — no money is collected at this stage"
+    "reservedInterest": "in confirmed payments",
+    "live": "Figures from confirmed payments"
   },
   "whyChooseUs": {
     "label": "Why Choose Us",
@@ -89,8 +89,8 @@
         "description": "Every creator passes identity verification and every campaign is reviewed by our team before it goes live."
       },
       "payments": {
-        "title": "Free to Support",
-        "description": "Reserving your interest costs nothing — and when payments launch, you will be contacted before anything is charged."
+        "title": "Pay through Xazna",
+        "description": "Review the exact amount before opening the bank’s payment page."
       },
       "language": {
         "title": "Multi-language",
@@ -104,7 +104,7 @@
   },
   "partners": {
     "label": "Partners",
-    "heading": "Payments will launch with Uzbekistan’s trusted payment providers."
+    "heading": "Payments through Xazna"
   },
   "recentlyLaunched": {
     "label": "Recently Launched",
@@ -116,9 +116,9 @@
   "featuredCampaign": {
     "label": "Campaign Spotlight",
     "liveNow": "Live now",
-    "percentReserved": "{progress}% of goal reserved",
+    "percentReserved": "{progress}% of goal paid",
     "daysLeft": "{count, plural, one {# day left} other {# days left}}",
-    "interestOfGoal": "{reserved} of {goal} reserved in supporter interest",
+    "interestOfGoal": "{reserved} of {goal} paid",
     "interestedCount": "{count, plural, one {# supporter interested} other {# supporters interested}}",
     "supportThisCampaign": "Support this campaign",
     "browseAll": "Browse all campaigns"
@@ -126,7 +126,7 @@
   "featured": {
     "label": "Featured Campaigns",
     "heading": "Local ideas, backed by people like you.",
-    "percentReserved": "{progress}% of goal reserved",
+    "percentReserved": "{progress}% of goal paid",
     "daysLeft": "{count, plural, one {# day left} other {# days left}}",
     "goal": "Goal: {goal}",
     "interestedCount": "{count, plural, one {# supporter interested} other {# supporters interested}}",
@@ -158,7 +158,7 @@
   "cta": {
     "label": "For creators",
     "heading": "Have a product idea? Launch it on 1fund.",
-    "body": "Set a funding goal, build reward tiers, and pick a deadline. Supporters reserve their interest for free — and when funding launches, your community backs you with no loans and no equity given away.",
+    "body": "Set a goal, rewards and a deadline. Build your community with confirmed support and project discussions on Telegram.",
     "startCampaign": "Start a Campaign"
   },
   "faq": {
@@ -167,15 +167,15 @@
     "items": {
       "howItWorks": {
         "question": "How does the platform work?",
-        "answer": "Creators post campaigns with a funding goal, a deadline, and reward tiers. You browse campaigns, choose a reward tier you like, and reserve your interest — free, with no payment taken. If a campaign moves to funding, you are contacted before any payment is made."
+        "answer": "Choose a campaign and reward, review the amount, then pay through Xazna. Bank confirmation unlocks the private Telegram group."
       },
       "pledgeSafety": {
         "question": "Do I pay anything when I support a campaign?",
-        "answer": "No. Reserving your interest is completely free — no money is collected and no card details are required. If a project you reserved moves to funding, we contact you first, and nothing is ever charged without your confirmation. We also verify the identity of every creator before their campaign goes live."
+        "answer": "Yes. You explicitly confirm a payment through Xazna into 1Fund’s account. A reservation from the earlier version is not a payment and does not grant group access."
       },
       "missedGoal": {
         "question": "What if a campaign doesn’t reach its goal?",
-        "answer": "You lose nothing — no money was ever taken from you. Every campaign is all-or-nothing: a project only moves toward funding if it gathers enough support by its deadline. If it doesn’t, nothing happens automatically — you were never charged, and you can cancel your reservation any time and support other projects."
+        "answer": "If a campaign misses its goal, the 1Fund team arranges refunds manually with the bank. Discuss the request in the project’s Telegram group or contact support. Refunds are not automatic."
       },
       "verification": {
         "question": "How are creators verified?",

@@ -7,9 +7,10 @@ Built strictly from two sources, and nothing beyond them:
 1. **"Инструкция по интеграции мерчентов в биллинговую систему E-commerce Xazna"** — the bank's 8-page integration instruction.
 2. **`1fund_xazna_bank_questions_uz`** — 1fund's clarification request sent to the bank (28.07.2026).
 
-> **Status: NOT LIVE.** Nothing here moves real money yet. The integration is
-> inert until Xazna issues credentials _and_ the open questions below are
-> answered in writing. See "Go-live gate".
+> **Status: real checkout enabled in the Neon preview.** The owner requested
+> real payment attempts and visible failures instead of a disabled UI.
+> Bank credentials are still missing, so checkout returns an explicit error.
+> No real bank charge has been verified. See [BANK-SETUP.md](BANK-SETUP.md).
 
 ---
 
@@ -100,9 +101,10 @@ of it runs inside `xazna_apply_payment()` under `SELECT … FOR UPDATE`:
 | Cancelled / expired invoice        | `cancelled` / `expired`               | `-4`                                   |
 
 A `xazna_transaction_id` unique constraint guarantees one bank transaction can
-never settle two invoices. Creating a new invoice supersedes any earlier unpaid
-one for the same (supporter, campaign), so a supporter cannot hold two payable
-invoices for the same intent.
+never settle two invoices. An identical live checkout reuses its invoice. A different checkout does not
+cancel one the bank may already be processing. Selected reward inventory counts
+unexpired invoices as holds; protected reward terms cannot change during a hold
+or after payment.
 
 ### Security
 
@@ -118,7 +120,7 @@ invoices for the same intent.
 ### Feature flags — one source of truth
 
 `PAYMENTS_ENABLED` (`constants/features.ts`, from `NEXT_PUBLIC_PAYMENTS_ENABLED`)
-remains the single switch, as before. Xazna adds no competing flag; it only
+is enabled by default; explicit `false` is an emergency switch. Xazna adds no competing flag; it only
 adds a **provisioning** condition (`isXaznaConfigured()` — are credentials
 present?). Both must hold for money to move:
 
@@ -175,3 +177,17 @@ Real payments are enabled only when **all** of the following hold:
 - [ ] `NEXT_PUBLIC_PAYMENTS_ENABLED=true` set deliberately, with a redeploy.
 - [ ] Refund/reversal process agreed with the bank (out of scope for the code).
 - [ ] Written confirmation of the crowdfunding business model (question 13).
+
+## Neon payment rollout — 24 September 2026
+
+Database migrations 0041–0044 apply paid-only private Telegram access, atomic
+payment notifications, manual refund records, active-supporter invoice creation,
+reward holds and confirmed-payment public totals. Both staging and the prepared
+future-production Neon database now have 44 migrations. No Supabase deployment
+is needed. The live domain remains on the earlier release until cutover.
+
+The return page polls pending confirmation, shows the invite only for a paid
+record, and retains a project-page link. Payment history and rewards read real
+Neon invoices/pledges. Sample payment histories and time-based payout-status
+estimates were removed. Refund completion is an admin bookkeeping operation
+after the bank has processed the transfer; there is no refund API call.

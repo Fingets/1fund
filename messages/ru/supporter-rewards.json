@@ -10,7 +10,7 @@
     },
     "refunds": {
       "title": "Возвраты",
-      "subtitle": "Проекты, не достигшие цели. Когда запустятся платежи, каждый платёж в неуспешный проект будет возвращён в полном объёме."
+      "subtitle": "Необходимые возвраты команда 1Fund оформляет вручную через банк. Обсудите запрос в Telegram-группе проекта или обратитесь в поддержку."
     }
   },
   "rewardCard": {
@@ -28,7 +28,7 @@
       "socialImpact": "Социальные проекты",
       "creative": "Творчество"
     },
-    "pledgedLine": "Зарезервировано {amount} · {date}",
+    "pledgedLine": "Поддержка {amount} · {date}",
     "expectedDelivery": "Ориентировочная дата доставки:"
   },
   "refundCard": {
@@ -36,29 +36,29 @@
       "refundInitiated": "Возврат инициирован",
       "refundCompleted": "Возврат завершён"
     },
-    "tierPledgedLine": "{tier} · бронь {amount}",
+    "tierPledgedLine": "{tier} · оплачено {amount}",
     "steps": {
-      "goalNotReached": "Цель не достигнута",
+      "goalNotReached": "Запрошен возврат",
       "refundInitiated": "Возврат инициирован",
       "refundCompleted": "Возврат завершён"
     },
     "completedNote": "возвращён в полном объёме {date}.",
-    "pendingNote": "будет возвращён в полном объёме. Комиссия не взимается.",
-    "pendingNoteWithDate": "будет возвращён в полном объёме до {date}. Комиссия не взимается."
+    "pendingNote": "ожидает ручного возврата через банк. Обсудите запрос в Telegram-группе проекта или обратитесь в поддержку.",
+    "pendingNoteWithDate": "ожидает ручного возврата через банк. Ориентировочная дата: {date}. Завершение должен подтвердить банк."
   },
   "history": {
     "header": {
       "title": "История поддержки",
-      "description": "Просмотр всех ваших броней в проектах",
+      "description": "Ваши подтверждённые платежи и прежние бронирования",
       "exportCsv": "Экспорт в CSV"
     },
     "empty": {
-      "title": "Брони не найдены",
-      "description": "Броней пока нет. Поддержите проект, чтобы он появился здесь."
+      "title": "История поддержки пока пуста",
+      "description": "Поддержите проект, чтобы увидеть его здесь."
     },
-    "searchPlaceholder": "Поиск броней…",
+    "searchPlaceholder": "Поиск по истории…",
     "columns": {
-      "transactionId": "ID брони",
+      "transactionId": "Номер",
       "campaign": "Проект",
       "type": "Тип",
       "date": "Дата",
@@ -91,7 +91,7 @@
       "refunded": "Возвращён"
     },
     "csv": {
-      "transactionId": "ID брони",
+      "transactionId": "Номер",
       "projectName": "Название проекта",
       "fundingType": "Тип финансирования",
       "date": "Дата",
@@ -102,7 +102,7 @@
   },
   "detail": {
     "header": {
-      "pledgeAmount": "Сумма брони",
+      "pledgeAmount": "Сумма",
       "date": "Дата",
       "rewardTier": "Уровень вознаграждения"
     },

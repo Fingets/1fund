@@ -118,16 +118,16 @@ export function useFounderProject(slug: string): {
         return;
       }
 
-      // No-payment launch: campaign_interest_stats (reservations) is the
+      // No-payment launch: campaign_stats (reservations) is the
       // numbers source — fundsRaised/backersCount carry reserved interest.
       const { data: statsData } = await backend
-        .from("campaign_interest_stats")
-        .select("reserved_interest_amount, reservers_count")
+        .from("campaign_stats")
+        .select("funds_raised, backers_count")
         .eq("campaign_id", c.id)
         .maybeSingle();
       const stats = statsData as {
-        reserved_interest_amount: number | null;
-        reservers_count: number | null;
+        funds_raised: number | null;
+        backers_count: number | null;
       } | null;
 
       // The most recent moderation decision, only meaningful (and only
@@ -181,7 +181,7 @@ export function useFounderProject(slug: string): {
         description: c.short_description,
         fundingType: "reward",
         fundingGoal: Number(c.funding_goal),
-        fundsRaised: Number(stats?.reserved_interest_amount ?? 0),
+        fundsRaised: Number(stats?.funds_raised ?? 0),
         images: c.thumbnail_url
           ? [c.thumbnail_url]
           : Array.isArray(c.image_urls)
@@ -195,7 +195,7 @@ export function useFounderProject(slug: string): {
         mission: c.mission ?? undefined,
         vision: c.vision ?? undefined,
         campaignEndDate: c.deadline,
-        backersCount: Number(stats?.reservers_count ?? 0),
+        backersCount: Number(stats?.backers_count ?? 0),
         team: [...(c.team_members ?? [])].sort(bySort).map((m) => ({
           name: m.name,
           role: m.role,

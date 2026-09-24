@@ -1,7 +1,7 @@
 /**
  * Admin campaign detail — one campaign by slug with owner, tiers, updates,
  * milestones, and team embedded, plus derived interest figures
- * (campaign_interest_stats view — fundsRaised/backersCount/progress carry
+ * (campaign_stats view — fundsRaised/backersCount/progress carry
  * reserved interest under the no-payment launch) and the owner's KYC status
  * (kyc_verifications is admin-readable).
  * Moderation writes go through the SECURITY DEFINER RPCs in
@@ -79,8 +79,8 @@ export function useAdminCampaignDetail(slug: string) {
 
         const [statsRes, kycRes, telegramRes] = await Promise.all([
           backend
-            .from("campaign_interest_stats")
-            .select("reserved_interest_amount, reservers_count")
+            .from("campaign_stats")
+            .select("funds_raised, backers_count")
             .eq("campaign_id", campaign.id)
             .maybeSingle(),
           campaign.owner
@@ -158,12 +158,12 @@ export function useAdminCampaignDetail(slug: string) {
               name: member.name,
               role: member.role,
             })),
-          fundsRaised: statsRes.data?.reserved_interest_amount ?? 0,
-          backersCount: statsRes.data?.reservers_count ?? 0,
+          fundsRaised: statsRes.data?.funds_raised ?? 0,
+          backersCount: statsRes.data?.backers_count ?? 0,
           progress:
             Number(campaign.funding_goal) > 0
               ? Math.round(
-                  (Number(statsRes.data?.reserved_interest_amount ?? 0) /
+                  (Number(statsRes.data?.funds_raised ?? 0) /
                     Number(campaign.funding_goal)) *
                     100,
                 )
