@@ -8,6 +8,7 @@ import { migrateDatabase } from "./migrate-database.mjs";
 import { identityPool } from "../lib/auth/options.ts";
 import { runBackendChecks } from "../tests/backend/security.mjs";
 import { runMigrationChecks } from "../tests/backend/migration.mjs";
+import { closeDatabase } from "../tests/backend/close-database.mjs";
 
 // Actual PostgreSQL compiled to WASM, with an ephemeral, loopback-only wire
 // connection for the production pg driver. Never uses a supplied database URL.
@@ -42,8 +43,7 @@ try {
   await identityPool()
     .end()
     .catch(() => {});
-  await server.stop();
-  await db.close();
+  await closeDatabase(server, db);
 }
 
 await runMigrationChecks();

@@ -7,6 +7,7 @@ import { citext } from "@electric-sql/pglite/contrib/citext";
 import { PGLiteSocketServer } from "@electric-sql/pglite-socket";
 import { Pool } from "pg";
 import { hash } from "bcryptjs";
+import { closeDatabase } from "./close-database.mjs";
 
 async function database() {
   const port = await new Promise((resolve, reject) => {
@@ -32,8 +33,7 @@ async function database() {
     pool,
     close: async () => {
       await pool.end();
-      await server.stop();
-      await db.close();
+      await closeDatabase(server, db);
     },
   };
 }
