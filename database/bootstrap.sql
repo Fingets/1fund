@@ -5,7 +5,15 @@ do $$ begin
   if not exists (select from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
   if not exists (select from pg_roles where rolname = 'service_role') then create role service_role nologin; end if;
 end $$;
-grant anon, authenticated, service_role to current_user;
+-- Data API may already own authenticated and grant SET through neon_superuser
+-- without ADMIN. Do not try to re-grant an existing effective membership.
+do $$ declare role_name text; begin
+  foreach role_name in array array['anon', 'authenticated', 'service_role'] loop
+    if not pg_has_role(current_user, role_name, 'SET') then
+      execute format('grant %I to %I', role_name, current_user);
+    end if;
+  end loop;
+end $$;
 create schema if not exists auth;
 create schema if not exists storage;
 create schema if not exists identity;

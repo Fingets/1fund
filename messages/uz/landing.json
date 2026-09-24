@@ -24,7 +24,7 @@
     "heading": "Mualliflarni homiylar bilan bogʻlaymiz",
     "paragraph1": "Biz ijodiy loyihalarni ularning roʻyobga chiqishini istagan insonlar bilan bogʻlaymiz. Mualliflar maqsadli summa va mukofotlar bilan kampaniyalar e’lon qiladi; homiylar oʻzlari ishongan gʻoyalarni qoʻllab-quvvatlaydi va kampaniya muvaffaqiyatga erishganda eksklyuziv mukofotlar oladi — Oʻzbekiston boʻylab.",
     "paragraph2": "Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: loyiha faqat unga yetarlicha homiy ishonganda oldinga siljiydi. Hozircha kampaniyani qoʻllab-quvvatlash — qiziqishingizni band qilish demak: bu bepul, hech qanday toʻlov olinmaydi. Toʻlovlar ishga tushgach, har qanday toʻlovdan oldin homiylar bilan bogʻlanamiz.",
-    "aboutUs": "Biz haqimizda"
+    "exploreProjects": "Loyihalarni koʻrish"
   },
   "howItWorks": {
     "label": "Qanday ishlaydi",
@@ -202,13 +202,11 @@
       "termsConditions": "Foydalanish shartlari",
       "codeOfConduct": "Xulq-atvor kodeksi"
     },
-    "newsletter": {
-      "title": "Yangiliklardan xabardor boʻling",
-      "description": "Yangi kampaniyalar va mukofotlar haqida bildirishnomalar oling.",
-      "emailPlaceholder": "Elektron pochtangizni kiriting",
-      "subscribe": "Obuna boʻlish",
-      "success": "Obuna boʻlganingiz uchun rahmat!"
-    },
-    "copyright": "© 2024 1fund. Barcha huquqlar himoyalangan."
+    "copyright": "© 2024 1fund. Barcha huquqlar himoyalangan.",
+    "updates": {
+      "title": "Biz bilan aloqada boʻling",
+      "description": "Loyihalar va platforma yangiliklari uchun Telegram’da 1Fund’ni kuzating.",
+      "follow": "Telegram’da kuzatish"
+    }
   }
 }

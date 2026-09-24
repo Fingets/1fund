@@ -30,6 +30,9 @@ connection to Supabase.
    before the application migrations run. On an empty target the database
    owner can also run `CREATE EXTENSION IF NOT EXISTS pg_session_jwt` before
    migration; the Data API still needs its separate console configuration.
+   Enable the API before creating application roles: on an initialized database,
+   activation can fail with `authenticated role already exists`, even with
+   `skip_auth_schema`. Do not delete existing roles to work around this.
 3. Run `yarn auth:secrets` separately for each environment. Transfer the two values from the gitignored
    `.env.auth-secrets` to the new environment. Keep the signing key and auth
    secret stable across deployments. Do not paste them into tickets or chat.
@@ -40,7 +43,10 @@ connection to Supabase.
    separate credentials and databases. Do not use wildcard trusted origins.
 5. Run `yarn db:migrate` against the **fresh** target. It replays the 37
    historical migrations and the new identity/storage migrations, records
-   checksums, and refuses to bootstrap an existing application database.
+   checksums, and refuses to bootstrap an existing application database. After
+   migration, use Neon's Data API **refresh schema** operation. Migration 0040
+   allows its authenticator to `SET ROLE anon` without inheriting that role or
+   granting service/identity privileges; Neon calls its default role `anonymous`.
 6. Create separate public Vercel Blob stores for Production and Preview and
    connect each `BLOB_READ_WRITE_TOKEN` only to its matching environment.
    Large media uploads go directly to Blob with short-lived, scoped tokens.
@@ -54,24 +60,41 @@ connection to Supabase.
 
 The owner must confirm any new provider terms and any paid plan. Vercel Hobby
 is limited to personal, non-commercial use; a crowdfunding platform should not
-assume it qualifies just because its database fits a free tier.
+assume it qualifies just because its database fits a free tier. The owner chose
+a private test release on 24 September 2026, declining an upgrade for now.
+No commercial/live cutover is authorized by that test-release decision.
 
 ### Provisioned environments — 24 September 2026
 
-| Vercel environment | Neon database                                    | Public media             | Auth origin                             |
-| ------------------ | ------------------------------------------------ | ------------------------ | --------------------------------------- |
-| Production         | `1fund-neon-production` (`holy-haze-13789543`)   | `1fund-media-production` | `https://www.1fund.uz`                  |
-| Preview            | `1fund-neon-staging` (`dawn-resonance-59728551`) | `1fund-media-staging`    | Current migration branch's Vercel alias |
+| Vercel environment     | Neon database                                    | Public media             | Auth origin                             |
+| ---------------------- | ------------------------------------------------ | ------------------------ | --------------------------------------- |
+| Production preparation | `1fund-neon-production` (`holy-haze-13789543`)   | `1fund-media-production` | `https://www.1fund.uz`                  |
+| Preview                | `1fund-neon-staging` (`dawn-resonance-59728551`) | `1fund-media-staging`    | Current migration branch's Vercel alias |
 
 Both databases and Blob stores are in Frankfurt. `vercel.json` also selects
 `fra1` for application functions. Production redirects the bare domain to
 `www.1fund.uz`; use the latter for auth URLs and trusted origins. Separate
 signing/auth secrets are configured in Vercel for each environment. The production
-schema has all 39 migrations and no imported accounts; staging is not yet
-migrated. These resources are preparation, not evidence that the live site uses
-the new backend. See `docs/mvp/STATUS.md` for remaining provider checks.
+resource has 39 migrations and no imported accounts, but its Data API activation
+is blocked by provider-owned roles. It and its unused `production-cutover` branch
+are preserved. A new **Free** resource, `1fund-neon-live`
+(`weathered-sunset-57981861`), was created without connecting it to Vercel. Enabling
+Data API before applying all 40 migrations succeeded there. It is prepared for
+future production only; no live environment variables or domains were switched.
+
+Staging now has all 40 migrations. Both staging and the fresh future-production
+resource pass real API checks: public campaign reads succeed; anonymous private
+profiles and the identity schema are denied; invalid signatures and wrong token
+audiences are rejected. Temporary account-wide Neon OAuth was revoked and its
+local credential removed; only project-scoped keys remain. These checks do not
+establish complete launch readiness; see `docs/mvp/STATUS.md`.
 
 ## Private identity storage
+
+The owner has an existing MyID contract but no technical access. See
+[MYID-SETUP.md](MYID-SETUP.md) for a provider-hosted verification proposal that
+may avoid retaining identity images in 1Fund. Keep MyID disabled until the
+contracted method, scopes, access and legal obligations are confirmed.
 
 Set all `KYC_S3_*` variables and `KYC_STORAGE_COUNTRY=UZ` only after verifying
 the provider's physical hosting and backup locations. The country variable is

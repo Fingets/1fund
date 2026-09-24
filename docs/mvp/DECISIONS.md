@@ -1595,3 +1595,31 @@ checksum the executed SQL. Do not change the historical source files, alter
 provider-owned helpers, or broaden schema access. All 39 migrations now apply on
 the real production target; identity/profile privacy and finance/admin boundaries
 were checked there without importing customer data.
+
+### Private test release, provider recovery and auth design — 24 September 2026
+
+The owner declined a paid Vercel upgrade and chose a test release for now. Do not
+merge/cut over the live site or buy hosting. The owner also confirmed a MyID
+contract but no technical access; request the contracted web method and sandbox
+access before implementing it. Provider-hosted identity capture may avoid storing
+raw identity evidence in 1Fund, subject to the contract and legal review. Keep
+MyID disabled and manual storage fail-closed in the meantime.
+
+Neon Data API must be enabled before application roles are created. Its documented
+skip_auth_schema option did not resolve the old target's role collision, and
+roles were also copied onto a pre-migration recovery branch. Preserve both. A
+fresh Free 1fund-neon-live resource was initialized API-first and all 40 migrations
+applied; it is not connected to a live Vercel environment. Staging also has all
+40 migrations and real Data API checks now pass. Bootstrap avoids regranting
+provider-owned role membership. Migration 0040 grants only SET on anon to the
+existing Data API authenticator, without INHERIT or service-role access.
+
+Use one 8px control radius and shared button/field styles across auth and common
+controls. Auth screens share a responsive layout and explicit field/busy states.
+Role selection uses explanatory radio cards, while password/MFA/email controls
+preserve the existing authentication behavior. Remove landing affordances that
+pretended to work. See docs/AUTH-DESIGN-REVIEW.md for scope and evidence.
+
+Matching public/admin hosts represent a shared origin, as the environment
+contract allows. Only a different admin host activates dedicated-host isolation.
+Regression tests cover both; database and MFA enforcement remain mandatory.

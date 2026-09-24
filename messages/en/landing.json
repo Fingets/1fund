@@ -24,7 +24,7 @@
     "heading": "Connecting creators with supporters",
     "paragraph1": "We bring together creative projects and the people who want to see them happen. Creators post campaigns with a funding goal and rewards; supporters back the ideas they believe in and receive exclusive rewards when campaigns succeed — across Uzbekistan.",
     "paragraph2": "Every campaign is all-or-nothing: a project only moves forward when enough supporters believe in it. Right now, supporting a campaign means reserving your interest — free, with no payment taken. When funding launches, supporters are contacted before any payment is made.",
-    "aboutUs": "About us"
+    "exploreProjects": "Explore projects"
   },
   "howItWorks": {
     "label": "How it works",
@@ -202,13 +202,11 @@
       "termsConditions": "Terms & Conditions",
       "codeOfConduct": "Code of Conduct"
     },
-    "newsletter": {
-      "title": "Stay updated",
-      "description": "Get notified about new campaigns and rewards.",
-      "emailPlaceholder": "Enter your email",
-      "subscribe": "Subscribe",
-      "success": "Thank you for subscribing!"
-    },
-    "copyright": "© 2024 1fund. All rights reserved."
+    "copyright": "© 2024 1fund. All rights reserved.",
+    "updates": {
+      "title": "Stay connected",
+      "description": "Follow 1Fund on Telegram for project news and platform updates.",
+      "follow": "Follow on Telegram"
+    }
   }
 }

@@ -1,5 +1,7 @@
 "use client";
 import { useState } from "react";
+import { AuthLayout } from "@/components/auth/auth-layout";
+import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { authClient } from "@/lib/auth/client";
@@ -13,9 +15,9 @@ export default function MfaPage() {
   const [busy, setBusy] = useState(false);
   const [invalid, setInvalid] = useState(false);
   return (
-    <main className="flex min-h-dvh items-center justify-center p-4">
+    <AuthLayout compact>
       <form
-        className="w-full max-w-md space-y-4 rounded-2xl border border-border p-8"
+        className="w-full space-y-5"
         onSubmit={async (e) => {
           e.preventDefault();
           if (busy) return;
@@ -52,21 +54,22 @@ export default function MfaPage() {
           autoComplete="one-time-code"
           value={code}
           onChange={(e) => setCode(e.target.value)}
-          className="w-full rounded-xl border border-border p-3"
+          inputMode={backup ? "text" : "numeric"}
+          aria-invalid={invalid}
+          aria-describedby={invalid ? "mfa-error" : undefined}
+          className="min-h-12 w-full rounded-control border border-border p-3"
         />
         {invalid && (
-          <p role="alert" className="text-red-600">
+          <p id="mfa-error" role="alert" className="text-red-600">
             {t("invalidCode")}
           </p>
         )}
-        <button
-          disabled={busy}
-          className="w-full rounded-xl bg-accent p-3 text-white"
-        >
+        <Button type="submit" busy={busy} className="w-full">
           {busy ? t("verifying") : t("verify")}
-        </button>
+        </Button>
         <button
           type="button"
+          className="min-h-11 text-sm font-medium underline underline-offset-4"
           onClick={() => {
             setBackup(!backup);
             setCode("");
@@ -75,6 +78,6 @@ export default function MfaPage() {
           {backup ? t("codeLabel") : t("backupCodeLabel")}
         </button>
       </form>
-    </main>
+    </AuthLayout>
   );
 }

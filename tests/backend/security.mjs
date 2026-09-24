@@ -14,6 +14,22 @@ export async function runBackendChecks() {
     console.log(`PASS ${name}`);
     checks++;
   }
+  await check(
+    "Data API authenticator can SET anon without inheriting it or gaining service access",
+    async () => {
+      const {
+        rows: [permissions],
+      } = await pool.query(`select
+      pg_has_role('authenticator', 'anon', 'SET') as can_set,
+      pg_has_role('authenticator', 'anon', 'USAGE') as inherits,
+      pg_has_role('authenticator', 'service_role', 'MEMBER') as privileged,
+      has_schema_privilege('authenticator', 'identity', 'USAGE') as identity`);
+      assert.equal(permissions.can_set, true);
+      assert.equal(permissions.inherits, false);
+      assert.equal(permissions.privileged, false);
+      assert.equal(permissions.identity, false);
+    },
+  );
   const emailLinks = [];
   process.env.RESEND_API_KEY = "test-placeholder";
   process.env.EMAIL_FROM = "test@example.test";

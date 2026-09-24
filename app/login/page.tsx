@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AuthLayout } from "@/components/auth/auth-layout";
+import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
@@ -15,7 +16,6 @@ import { createClient } from "@/utils/backend/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 
 export default function LoginPage() {
   const t = useTranslations("auth.login");
@@ -23,6 +23,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [formError, setFormError] = useState("");
   const [errors, setErrors] = useState<{ email?: string; password?: string }>(
     {},
   );
@@ -95,13 +96,24 @@ export default function LoginPage() {
   const handleSubmit = async (e?: React.FormEvent) => {
     e?.preventDefault();
 
+    if (loading) return;
+    setFormError("");
     if (!validateForm()) {
+      requestAnimationFrame(() =>
+        document
+          .querySelector<HTMLInputElement>('input[aria-invalid="true"]')
+          ?.focus(),
+      );
       return;
     }
 
     setLoading(true);
     try {
-      const { role } = await signIn(email, password, captchaToken ?? undefined);
+      const { role } = await signIn(
+        email.trim(),
+        password,
+        captchaToken ?? undefined,
+      );
 
       if (rememberMe) {
         localStorage.setItem("rememberEmail", email);
@@ -132,6 +144,7 @@ export default function LoginPage() {
       const errorMessage =
         (e instanceof Error && e.message) || t("errorFallback");
       toast.error(errorMessage);
+      setFormError(errorMessage);
 
       if (
         errorMessage.includes("email") ||
@@ -165,178 +178,94 @@ export default function LoginPage() {
   }, []);
 
   return (
-    <div className="min-h-screen flex">
-      {/* Left Side - Image */}
-      <div className="hidden lg:flex lg:w-1/2 relative bg-background">
-        <div className="absolute inset-0 flex items-center justify-center p-12">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="relative w-full h-full max-w-2xl"
-          >
-            <Image
-              src="/images/hero.png"
-              alt={t("imageAlt")}
-              fill
-              className="object-contain"
-              priority
-            />
-          </motion.div>
-        </div>
+    <AuthLayout>
+      <div className="mb-8">
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          {t("title")}
+        </h1>
+        <p className="mt-3 text-sm leading-6 text-muted">{t("subtitle")}</p>
       </div>
-
-      {/* Right Side - Form */}
-      <div className="flex-1 flex flex-col bg-white">
-        {/* Logo */}
-        <div className="absolute top-6 left-6 z-10">
-          <Link href="/">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 cursor-pointer"
-            >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
-                1
-              </div>
-              <span className="hidden sm:block text-lg font-semibold text-foreground">
-                Fund
-              </span>
-            </motion.div>
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="space-y-5"
+        aria-busy={loading}
+      >
+        {formError && (
+          <p
+            role="alert"
+            className="rounded-control border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+          >
+            {formError}
+          </p>
+        )}
+        <Input
+          label={t("email.label")}
+          required
+          type="email"
+          name="email"
+          autoComplete="username"
+          value={email}
+          onChange={(value) => {
+            setEmail(value);
+            setErrors({ ...errors, email: undefined });
+          }}
+          placeholder={t("email.placeholder")}
+          error={errors.email}
+          disabled={loading}
+        />
+        <PasswordInput
+          label={t("password.label")}
+          required
+          name="password"
+          autoComplete="current-password"
+          value={password}
+          onChange={(value) => {
+            setPassword(value);
+            setErrors({ ...errors, password: undefined });
+          }}
+          placeholder={t("password.placeholder")}
+          error={errors.password}
+          disabled={loading}
+        />
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <label className="flex min-h-10 items-center gap-2.5 text-sm text-muted">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="h-4 w-4 accent-foreground"
+            />
+            {t("rememberMe")}
+          </label>
+          <Link
+            href="/forgot-password"
+            className="inline-flex min-h-10 items-center text-sm font-medium underline decoration-border underline-offset-4 hover:decoration-foreground"
+          >
+            {t("forgotPassword")}
           </Link>
         </div>
-
-        <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-12 py-12">
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="w-full max-w-md"
+        {TURNSTILE_ENABLED && (
+          <Turnstile key={captchaKey} onToken={setCaptchaToken} />
+        )}
+        <Button
+          type="submit"
+          busy={loading}
+          disabled={submitDisabled}
+          className="w-full"
+        >
+          {loading ? t("submitting") : t("submit")}
+        </Button>
+        <p className="pt-2 text-center text-sm text-muted">
+          {t("noAccount")}{" "}
+          <Link
+            href="/register"
+            className="font-semibold text-foreground underline underline-offset-4"
           >
-            <div className="mb-8">
-              <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-                {t("title")}
-              </h1>
-              <p className="text-muted">{t("subtitle")}</p>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-              >
-                <Input
-                  label={t("email.label")}
-                  required
-                  type="email"
-                  value={email}
-                  onChange={(value) => {
-                    setEmail(value);
-                    if (errors.email) {
-                      setErrors({ ...errors, email: undefined });
-                    }
-                  }}
-                  placeholder={t("email.placeholder")}
-                  error={errors.email}
-                />
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-              >
-                <PasswordInput
-                  label={t("password.label")}
-                  required
-                  value={password}
-                  onChange={(value) => {
-                    setPassword(value);
-                    if (errors.password) {
-                      setErrors({ ...errors, password: undefined });
-                    }
-                  }}
-                  placeholder={t("password.placeholder")}
-                  error={errors.password}
-                />
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="flex items-center justify-between"
-              >
-                <label className="flex items-center gap-2 cursor-pointer group">
-                  <input
-                    type="checkbox"
-                    checked={rememberMe}
-                    onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 rounded border-border text-foreground focus:ring-[var(--foreground)] focus:ring-offset-0 cursor-pointer"
-                  />
-                  <span className="text-sm text-muted group-hover:text-foreground transition-colors">
-                    {t("rememberMe")}
-                  </span>
-                </label>
-                <Link
-                  href="/forgot-password"
-                  className="text-sm text-foreground hover:underline"
-                >
-                  {t("forgotPassword")}
-                </Link>
-              </motion.div>
-
-              {TURNSTILE_ENABLED && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.35 }}
-                >
-                  <Turnstile key={captchaKey} onToken={setCaptchaToken} />
-                </motion.div>
-              )}
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-              >
-                <motion.button
-                  type="submit"
-                  disabled={submitDisabled}
-                  whileHover={{ scale: submitDisabled ? 1 : 1.02 }}
-                  whileTap={{ scale: submitDisabled ? 1 : 0.98 }}
-                  className="relative w-full border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <span className="relative z-10">
-                    {loading ? t("submitting") : t("submit")}
-                  </span>
-                  {/* Double outline effect */}
-                  <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
-                </motion.button>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="text-center pt-4"
-              >
-                <p className="text-sm text-muted">
-                  {t("noAccount")}{" "}
-                  <Link
-                    href="/register"
-                    className="text-foreground font-medium hover:underline"
-                  >
-                    {t("createAccountLink")}
-                  </Link>
-                </p>
-              </motion.div>
-            </form>
-          </motion.div>
-        </div>
-      </div>
-    </div>
+            {t("createAccountLink")}
+          </Link>
+        </p>
+      </form>
+    </AuthLayout>
   );
 }

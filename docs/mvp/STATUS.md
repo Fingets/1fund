@@ -2,74 +2,75 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
-## Backend replacement — 2026-09-24
+## Backend replacement and test release — 24 September 2026
 
-The code on `codex/vercel-backend-migration` replaces Supabase database access,
-authentication/MFA and storage with Neon + Better Auth + Vercel Blob, and prepares
-private Uzbekistan S3 storage. See `docs/VERCEL-BACKEND.md` and the latest decision.
-The 37 historical migrations are unchanged; new migrations are `database/0038`
-and `0039`. Payments remain disabled.
+The owner chose a **private test release**, declining a Vercel Pro upgrade for
+now. Keep draft PR #28 on codex/vercel-backend-migration; do not merge, switch
+live domains, buy a plan, or delete source resources. The live site remains on
+the previous Supabase deployment. Payments remain disabled.
 
-Cloud status: the owner expanded the request to **Production as well as Preview**.
-Separate free Frankfurt Neon resources are connected to their matching Vercel
-environments: `1fund-neon-production` (`holy-haze-13789543`) and
-`1fund-neon-staging` (`dawn-resonance-59728551`). Separate Frankfurt Blob stores
-are also connected: `1fund-media-production` and `1fund-media-staging`. Separate
-auth/signing secrets are configured for both environments. Production's canonical
-origin is `https://www.1fund.uz`; the bare domain redirects there. Application
-functions are pinned to Frankfurt in `vercel.json` for subsequent deployments.
+Runtime code replaces Supabase with Neon, Better Auth and Vercel Blob. The 37
+historical migrations are unchanged; new migrations are database/0038–0040.
+Private manual identity uploads require a verified Uzbekistan S3 provider and
+fail closed without one. The owner has a **MyID contract but no technical access**;
+MYID_ENABLED remains false. See docs/MYID-SETUP.md for the sandbox-access request
+and proposed provider-hosted capture flow. No private identity data was moved.
 
-Real Neon verification exposed provider ownership of the `auth` schema. Legacy
-identity tables now live in private `identity`; the migrator remaps their table
-references while preserving all historical files and Neon's JWT helpers.
-Production now has all 39 migrations, with no imported accounts. Read-only live
-checks passed for anonymous campaign access, private profile/identity ACLs,
-disabled finance writes and denial of a forged administrator session. Staging
-has not been migrated. Vercel CLI authorization works after the clock correction.
+### Cloud state
 
-The live domain still serves the previous deployment; no source resources were
-deleted. Neon account linking is now complete: opening the confirmation link in
-the original browser session resolved the misleading "already verified" error.
-Staging Data API is enabled with only `public` exposed, automatic public-schema
-grants disabled, the staging public JWKS registered with audience `1fund-data`,
-and the staging app origin allowed. Its URL is configured in Vercel Preview.
-Staging migrations and real API authorization checks remain pending.
-The Preview build for `172eeab` fails with `PGRST205` because `public.campaigns`
-does not yet exist in staging. Its GitHub CI, smoke tests and secret scan pass
-(run 35972777933). The staging password is hidden by Vercel Secret pulls; a local
-browser transfer attempt was blocked with `ERR_BLOCKED_BY_CLIENT`/`inspector`
-and saved no connection file. The temporary local helper was closed. Obtain a
-working authorized CLI/API connection before applying staging migrations; do
-not mask the missing schema with application fallbacks or weaken secret storage.
+- Preview: 1fund-neon-staging (dawn-resonance-59728551), Frankfurt, all 40
+  migrations applied and Data API schema refreshed. The exact preview origin,
+  separate JWKS and audience 1fund-data are configured; only public is exposed
+  and automatic broad schema grants are disabled.
+- Original production preparation: 1fund-neon-production
+  (holy-haze-13789543), 39 migrations, no imported accounts. Data API activation
+  returns 412 for the existing authenticated role, including with the documented
+  skip_auth_schema option. Its unused production-cutover branch is also preserved.
+- Future production: new Free 1fund-neon-live (weathered-sunset-57981861),
+  Frankfurt, created **without a Vercel environment connection**. Data API was
+  enabled first, then all 40 migrations applied and the schema refreshed. Do not
+  point the live site here until launch is separately resumed and verified.
+- Real Data API checks pass on staging and future production: public campaigns
+  return 200; anonymous private profiles return 403; identity schema is hidden;
+  wrong audience and forged signatures are rejected. This is read-only API
+  evidence, not a completed application/role-flow or source-data migration.
+- Separate staging/production Blob stores and signing/auth secrets remain
+  configured. Temporary broad Neon OAuth was revoked and its local credential
+  removed. Retained API keys are project-scoped; secrets stay ignored locally.
+- Resend auth.1fund.uz is Verified. Both environments use
+  1Fund <no-reply@auth.1fund.uz>. The owner-approved delivery check was delivered
+  at 08:15 UTC on 24 September. Deployed signup/reset delivery remains untested.
 
-Production Data API activation returns HTTP 412, `authenticated role already
-exists`, because application migrations created that role before API activation.
-Do not drop or replace the role or its policies. Neon's current API supports
-`skip_auth_schema`; investigate that supported initialization path using the
-existing JWT extension and roles before making any SQL permission changes.
-Production API/JWKS setup is therefore still incomplete.
+### Interface and routing
 
-The owner approved Resend's terms and its $0 Free plan. `1fund-auth-email` is
-installed for `auth.1fund.uz` in Ireland and connected to Production and Preview.
-`RESEND_API_KEY` is stored as Secret and `EMAIL_FROM` is
-`1Fund <no-reply@auth.1fund.uz>` in both. The owner signed into Eskiz, and all three
-Resend DNS records are installed with TTL 3600. They match on both authoritative
-nameservers and resolve through Cloudflare and Google DNS. Resend reports the
-domain **Verified** (24 September, 08:08 UTC) and ready to send. See
-`docs/EMAIL-SETUP.md` for the exact records. With owner approval, one test email
-was sent at 08:15 UTC; Resend's API confirms `last_event=delivered` to the owner's
-Gmail. Deployed verification/reset email flows remain untested.
-Blob callbacks, source backup/import and provider-backed end-to-end checks remain
-pending. No UZ storage provider is configured; its connection is prepared and
-document operations fail closed.
+Login, registration, recovery/reset and MFA use one responsive authentication
+layout, with consistent 8px control corners, 48px primary controls, visible focus,
+password-manager autocomplete, role descriptions and inline validation. Shared
+inputs, selects, textareas and action buttons use the same control tokens.
+Landing CTAs follow the same system; the fake newsletter success, placeholder
+social links and inactive video/about controls are removed in favor of real links.
+UZ, RU and EN catalogs are maintained together. Native translation review remains
+pending. See docs/AUTH-DESIGN-REVIEW.md for the design rationale and visual checks.
 
-Local verification: 163 unit tests and 14 PostgreSQL security groups pass;
-migrations replay idempotently; the development seed and exact 20-table legacy
-import pass, preserving IDs/password hashes and rejecting a populated target.
-Typecheck, lint, formatting, all 1,951 translation keys, production build and
-all 16 browser smoke tests pass. Browser bundles exclude the test credential
-values supplied during the build. These tests do not prove cloud cutover readiness.
-GitHub's secret-scan job also passed for the implementation commit.
+A shared Preview public/admin origin previously redirected registration into the
+admin area. The proxy now treats matching hosts as a shared origin while keeping
+separate-admin-host isolation; two regression tests cover both configurations.
+
+### Verification and remaining gates
+
+165 unit tests and 15 disposable PostgreSQL security groups pass, along with
+idempotent migration replay and exact 20-table legacy import/seed checks. All
+40 migrations also applied to the real staging and fresh future-production
+resources. Typecheck, production build against real staging reads, lint,
+formatting, all 1,963 locale keys, and all 16 production-build browser smoke tests
+pass. The smoke run used installed Chrome because the Playwright headless binary
+is absent locally. Cloud Preview deployment verification follows separately.
+
+Before a live cutover: confirm commercial hosting eligibility; implement and
+verify MyID or qualified Uzbekistan storage; complete deployed signup/reset and
+role workflows, Blob callbacks, source backup/import reconciliation and restore
+drill; build independently with production credentials and check that deployment
+before assigning live domains. Preserve the old backend for rollback.
 
 The older program/environment entries below describe the pre-migration state.
 

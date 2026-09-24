@@ -36,6 +36,8 @@ delete process.env.TURNSTILE_SECRET_KEY;
 delete process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 try {
   await server.start();
+  // Neon provisions this login role before application migrations.
+  await db.exec("create role authenticator nologin");
   await migrateDatabase();
   await migrateDatabase();
   await runBackendChecks();

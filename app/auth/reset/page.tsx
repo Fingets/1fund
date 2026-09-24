@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AuthLayout } from "@/components/auth/auth-layout";
+import { Button, buttonClassName } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 import { PasswordInput } from "@/components/ui/password-input";
 import {
@@ -99,145 +100,117 @@ export default function ResetPasswordPage() {
   const checks = validatePassword(password).checks;
 
   return (
-    <div className="min-h-screen flex flex-col bg-white">
-      {/* Logo */}
-      <div className="absolute top-6 left-6 z-10">
-        <Link href="/">
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="flex items-center gap-2 cursor-pointer"
-          >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
-              1
+    <AuthLayout compact>
+      {linkState === "checking" && (
+        <p className="text-center text-muted">{t("checking")}</p>
+      )}
+
+      {linkState === "invalid" && (
+        <div className="text-center space-y-4">
+          <h1 className="text-3xl font-bold text-foreground">
+            {t("invalidTitle")}
+          </h1>
+          <p className="text-muted">{t("invalidBody")}</p>
+          <div className="pt-4 space-y-3">
+            <Link
+              href="/forgot-password"
+              className={buttonClassName("outline")}
+            >
+              {t("requestNew")}
+            </Link>
+            <p className="text-sm text-muted">
+              <Link
+                href="/login"
+                className="text-foreground font-medium hover:underline"
+              >
+                {t("backToLogin")}
+              </Link>
+            </p>
+          </div>
+        </div>
+      )}
+
+      {linkState === "ready" && (
+        <>
+          <div className="mb-8">
+            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
+              {t("title")}
+            </h1>
+            <p className="text-muted">{t("subtitle")}</p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div>
+              <PasswordInput
+                autoComplete="new-password"
+                label={t("newPassword.label")}
+                required
+                value={password}
+                onChange={(value) => {
+                  setPassword(value);
+                  if (errors.password) {
+                    setErrors({ ...errors, password: undefined });
+                  }
+                }}
+                placeholder={t("newPassword.placeholder")}
+                error={errors.password}
+              />
+              {/* Live policy requirement list */}
+              <ul className="mt-2 grid grid-cols-2 gap-2 text-xs">
+                {PASSWORD_REQUIREMENTS.map((req) => (
+                  <li key={req} className="flex items-center gap-1.5">
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                        password && checks[req]
+                          ? "bg-green-500"
+                          : "bg-[var(--border)]"
+                      }`}
+                    />
+                    <span className="text-muted">
+                      {tPolicy(PASSWORD_POLICY_REQUIREMENT_KEYS[req])}
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <span className="hidden sm:block text-lg font-semibold text-foreground">
-              Fund
-            </span>
-          </motion.div>
-        </Link>
-      </div>
 
-      <div className="flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-12 py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="w-full max-w-md"
-        >
-          {linkState === "checking" && (
-            <p className="text-center text-muted">{t("checking")}</p>
-          )}
+            <PasswordInput
+              autoComplete="new-password"
+              label={t("confirmPassword.label")}
+              required
+              value={confirmPassword}
+              onChange={(value) => {
+                setConfirmPassword(value);
+                if (errors.confirmPassword) {
+                  setErrors({ ...errors, confirmPassword: undefined });
+                }
+              }}
+              placeholder={t("confirmPassword.placeholder")}
+              error={errors.confirmPassword}
+            />
 
-          {linkState === "invalid" && (
-            <div className="text-center space-y-4">
-              <h1 className="text-3xl font-bold text-foreground">
-                {t("invalidTitle")}
-              </h1>
-              <p className="text-muted">{t("invalidBody")}</p>
-              <div className="pt-4 space-y-3">
-                <Link
-                  href="/forgot-password"
-                  className="inline-block border border-[var(--foreground)] bg-transparent text-foreground px-10 py-3 text-sm font-normal hover:opacity-90 transition-opacity"
-                >
-                  {t("requestNew")}
-                </Link>
-                <p className="text-sm text-muted">
-                  <Link
-                    href="/login"
-                    className="text-foreground font-medium hover:underline"
-                  >
-                    {t("backToLogin")}
-                  </Link>
-                </p>
-              </div>
-            </div>
-          )}
+            <Button
+              type="submit"
+              busy={loading}
+              disabled={loading}
+              className="w-full"
+            >
+              <span className="relative z-10">
+                {loading ? t("submitting") : t("submit")}
+              </span>
+            </Button>
 
-          {linkState === "ready" && (
-            <>
-              <div className="mb-8">
-                <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-2">
-                  {t("title")}
-                </h1>
-                <p className="text-muted">{t("subtitle")}</p>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div>
-                  <PasswordInput
-                    label={t("newPassword.label")}
-                    required
-                    value={password}
-                    onChange={(value) => {
-                      setPassword(value);
-                      if (errors.password) {
-                        setErrors({ ...errors, password: undefined });
-                      }
-                    }}
-                    placeholder={t("newPassword.placeholder")}
-                    error={errors.password}
-                  />
-                  {/* Live policy requirement list */}
-                  <ul className="mt-2 grid grid-cols-2 gap-2 text-xs">
-                    {PASSWORD_REQUIREMENTS.map((req) => (
-                      <li key={req} className="flex items-center gap-1.5">
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                            password && checks[req]
-                              ? "bg-green-500"
-                              : "bg-[var(--border)]"
-                          }`}
-                        />
-                        <span className="text-muted">
-                          {tPolicy(PASSWORD_POLICY_REQUIREMENT_KEYS[req])}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <PasswordInput
-                  label={t("confirmPassword.label")}
-                  required
-                  value={confirmPassword}
-                  onChange={(value) => {
-                    setConfirmPassword(value);
-                    if (errors.confirmPassword) {
-                      setErrors({ ...errors, confirmPassword: undefined });
-                    }
-                  }}
-                  placeholder={t("confirmPassword.placeholder")}
-                  error={errors.confirmPassword}
-                />
-
-                <motion.button
-                  type="submit"
-                  disabled={loading}
-                  whileHover={{ scale: loading ? 1 : 1.02 }}
-                  whileTap={{ scale: loading ? 1 : 0.98 }}
-                  className="relative w-full border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  <span className="relative z-10">
-                    {loading ? t("submitting") : t("submit")}
-                  </span>
-                  {/* Double outline effect */}
-                  <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
-                </motion.button>
-
-                <p className="text-center text-sm text-muted pt-4">
-                  <Link
-                    href="/login"
-                    className="text-foreground font-medium hover:underline"
-                  >
-                    {t("backToLogin")}
-                  </Link>
-                </p>
-              </form>
-            </>
-          )}
-        </motion.div>
-      </div>
-    </div>
+            <p className="text-center text-sm text-muted pt-4">
+              <Link
+                href="/login"
+                className="text-foreground font-medium hover:underline"
+              >
+                {t("backToLogin")}
+              </Link>
+            </p>
+          </form>
+        </>
+      )}
+    </AuthLayout>
   );
 }

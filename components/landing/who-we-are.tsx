@@ -3,6 +3,9 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { buttonClassName } from "@/components/ui/button";
 
 export default function WhoWeAre() {
   const t = useTranslations("landing.whoWeAre");
@@ -49,10 +52,9 @@ export default function WhoWeAre() {
                 </span>
               </div>
 
-              {/* Video Player - Smaller and always playing */}
+              {/* Brand statement; no unavailable video controls. */}
               <div className="relative flex-1 flex flex-col">
                 <div className="relative bg-black rounded-2xl overflow-hidden h-[300px] md:h-[350px]">
-                  {/* Video placeholder - always visible */}
                   <div className="absolute inset-0 flex items-center justify-center">
                     <div className="text-white text-center">
                       <div className="text-3xl md:text-4xl mb-2">
@@ -61,22 +63,6 @@ export default function WhoWeAre() {
                       <div className="text-3xl md:text-4xl">
                         {t("videoLine2")}
                       </div>
-                    </div>
-                  </div>
-
-                  {/* Animated play indicator */}
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                      <svg
-                        width="20"
-                        height="20"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                        className="text-white"
-                      >
-                        <path d="M8 5v14l11-7z" fill="currentColor" />
-                      </svg>
                     </div>
                   </div>
                 </div>
@@ -114,31 +100,13 @@ export default function WhoWeAre() {
               </div>
 
               {/* Button */}
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className="relative flex items-center gap-3 border border-[var(--foreground)] bg-transparent text-foreground px-8 py-4 text-sm font-normal hover:opacity-90 transition-opacity w-fit"
+              <Link
+                href="/campaigns"
+                className={`${buttonClassName("outline")} w-fit`}
               >
-                <span className="relative z-10">{t("aboutUs")}</span>
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="relative z-10"
-                >
-                  <path
-                    d="M6 12L10 8L6 4"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-                {/* Double outline effect */}
-                <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
-              </motion.button>
+                {t("exploreProjects")}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </motion.div>
           </div>
         </motion.div>
