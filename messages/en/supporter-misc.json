@@ -14,8 +14,6 @@
       "profileAlt": "Profile",
       "nameFallback": "User Name",
       "usernameFallback": "user",
-      "followers": "Followers: {count}",
-      "following": "Following: {count}",
       "editProfile": "Edit Profile"
     },
     "infoForm": {
@@ -38,10 +36,8 @@
       "phoneLabel": "Phone",
       "websiteLabel": "Website",
       "facebookLabel": "Facebook",
-      "twitterLabel": "X (Twitter)",
       "linkedinLabel": "LinkedIn",
-      "notProvided": "Not provided",
-      "connectTwitter": "Connect with Twitter"
+      "notProvided": "Not provided"
     },
     "kyc": {
       "title": "KYC Verification Status",

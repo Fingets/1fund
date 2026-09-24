@@ -14,8 +14,6 @@
       "profileAlt": "Profil",
       "nameFallback": "Foydalanuvchi ismi",
       "usernameFallback": "foydalanuvchi",
-      "followers": "Obunachilar: {count}",
-      "following": "Obunalar: {count}",
       "editProfile": "Profilni tahrirlash"
     },
     "infoForm": {
@@ -38,10 +36,8 @@
       "phoneLabel": "Telefon",
       "websiteLabel": "Veb-sayt",
       "facebookLabel": "Facebook",
-      "twitterLabel": "X (Twitter)",
       "linkedinLabel": "LinkedIn",
-      "notProvided": "Koʻrsatilmagan",
-      "connectTwitter": "Twitter hisobini ulash"
+      "notProvided": "Koʻrsatilmagan"
     },
     "kyc": {
       "title": "Identifikatsiya (KYC) holati",

@@ -21,6 +21,7 @@ type Role = "founder" | "supporter";
 export default function RegisterPage() {
   const t = useTranslations("auth.register");
   const tPolicy = useTranslations("auth.passwordPolicy");
+  const [step, setStep] = useState<1 | 2>(1);
   const [role, setRole] = useState<Role>("founder");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -59,7 +60,7 @@ export default function RegisterPage() {
     });
   }, [router]);
 
-  const validateForm = () => {
+  const validateForm = (detailsOnly = false) => {
     const newErrors: Record<string, string> = {};
 
     if (!name.trim()) {
@@ -72,6 +73,11 @@ export default function RegisterPage() {
       newErrors.email = t("validation.emailRequired");
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       newErrors.email = t("validation.emailInvalid");
+    }
+
+    if (detailsOnly) {
+      setErrors(newErrors);
+      return Object.keys(newErrors).length === 0;
     }
 
     if (!password) {
@@ -109,13 +115,23 @@ export default function RegisterPage() {
 
     if (loading) return;
     setFormError("");
-    if (!validateForm()) {
+    if (!validateForm(step === 1)) {
       requestAnimationFrame(() =>
         document
           .querySelector<HTMLInputElement>('input[aria-invalid="true"]')
           ?.focus(),
       );
       toast.error(t("fixErrorsToast"));
+      return;
+    }
+
+    if (step === 1) {
+      setStep(2);
+      requestAnimationFrame(() =>
+        document
+          .querySelector<HTMLInputElement>('input[name="password"]')
+          ?.focus(),
+      );
       return;
     }
 
@@ -148,6 +164,7 @@ export default function RegisterPage() {
 
       if (errorMessage.includes("email") || errorMessage.includes("exists")) {
         setErrors({ email: errorMessage });
+        setStep(1);
       }
     } finally {
       if (TURNSTILE_ENABLED) {
@@ -169,7 +186,7 @@ export default function RegisterPage() {
     });
 
   return (
-    <AuthLayout>
+    <AuthLayout registration>
       {confirmationSentTo ? (
         <div className="space-y-4" role="status">
           <MailCheck size={36} aria-hidden="true" />
@@ -189,56 +206,34 @@ export default function RegisterPage() {
         </div>
       ) : (
         <>
-          <div className="mb-7">
+          <div className="mb-5">
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               {t("title")}
             </h1>
-            <p className="mt-3 text-sm leading-6 text-muted">{t("intro")}</p>
+            <p className="mt-2 text-sm leading-6 text-muted">
+              {step === 1 ? t("intro") : t("steps.passwordIntro")}
+            </p>
+            <ol
+              aria-label={t("steps.progress", { step })}
+              className="mt-4 grid grid-cols-2 gap-3 text-xs font-medium"
+            >
+              {[1, 2].map((item) => (
+                <li
+                  key={item}
+                  aria-current={step === item ? "step" : undefined}
+                  className={`border-t-2 pt-2 ${step >= item ? "border-foreground text-foreground" : "border-border text-muted"}`}
+                >
+                  {item}. {t(item === 1 ? "steps.details" : "steps.password")}
+                </li>
+              ))}
+            </ol>
           </div>
           <form
             onSubmit={submit}
             noValidate
-            className="space-y-5"
+            className="space-y-4"
             aria-busy={loading}
           >
-            <fieldset disabled={loading}>
-              <legend className="mb-2 text-sm font-medium">
-                {t("roleLabel")}
-              </legend>
-              <div className="grid grid-cols-2 gap-3">
-                {(["founder", "supporter"] as const).map((option) => (
-                  <label
-                    key={option}
-                    className={`relative flex cursor-pointer gap-2.5 rounded-control border p-3 transition-colors focus-within:ring-2 focus-within:ring-foreground/20 ${role === option ? "border-foreground bg-background" : "border-border hover:border-muted"}`}
-                  >
-                    <input
-                      type="radio"
-                      name="role"
-                      value={option}
-                      checked={role === option}
-                      onChange={() => setRole(option)}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-foreground"
-                    />
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold">
-                        {t(
-                          option === "founder"
-                            ? "roleTabs.creator"
-                            : "roleTabs.supporter",
-                        )}
-                      </span>
-                      <span className="mt-1 block text-xs leading-5 text-muted">
-                        {t(
-                          option === "founder"
-                            ? "roleDescriptions.creator"
-                            : "roleDescriptions.supporter",
-                        )}
-                      </span>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
             {formError && (
               <p
                 role="alert"
@@ -247,167 +242,233 @@ export default function RegisterPage() {
                 {formError}
               </p>
             )}
-            <Input
-              label={t("fullName.label")}
-              name="name"
-              autoComplete="name"
-              required
-              value={name}
-              onChange={(value) => {
-                setName(value);
-                clearError("name");
-              }}
-              placeholder={t("fullName.placeholder")}
-              error={errors.name}
-              disabled={loading}
-            />
-            <Input
-              label={t("email.label")}
-              name="email"
-              autoComplete="email"
-              required
-              type="email"
-              value={email}
-              onChange={(value) => {
-                setEmail(value);
-                clearError("email");
-              }}
-              placeholder={t("email.placeholder")}
-              error={errors.email}
-              disabled={loading}
-            />
-            <div>
-              <PasswordInput
-                label={t("password.label")}
-                name="password"
-                autoComplete="new-password"
+            <div hidden={step !== 1} className="space-y-4">
+              <fieldset disabled={loading}>
+                <legend className="mb-2 text-sm font-medium">
+                  {t("roleLabel")}
+                </legend>
+                <div className="grid grid-cols-2 gap-3">
+                  {(["founder", "supporter"] as const).map((option) => (
+                    <label
+                      key={option}
+                      className={`relative flex cursor-pointer gap-2.5 rounded-control border p-3 transition-colors focus-within:ring-2 focus-within:ring-foreground/20 ${role === option ? "border-foreground bg-background" : "border-border hover:border-muted"}`}
+                    >
+                      <input
+                        type="radio"
+                        name="role"
+                        value={option}
+                        checked={role === option}
+                        onChange={() => setRole(option)}
+                        className="mt-0.5 h-4 w-4 shrink-0 accent-foreground"
+                      />
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold">
+                          {t(
+                            option === "founder"
+                              ? "roleTabs.creator"
+                              : "roleTabs.supporter",
+                          )}
+                        </span>
+                        <span className="mt-1 block text-xs leading-5 text-muted">
+                          {t(
+                            option === "founder"
+                              ? "roleDescriptions.creator"
+                              : "roleDescriptions.supporter",
+                          )}
+                        </span>
+                      </span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <Input
+                label={t("fullName.label")}
+                name="name"
+                autoComplete="name"
                 required
-                value={password}
+                value={name}
                 onChange={(value) => {
-                  setPassword(value);
-                  clearError("password");
+                  setName(value);
+                  clearError("name");
                 }}
-                placeholder={t("password.placeholder")}
-                error={errors.password}
-                helperText={!password ? tPolicy("summary") : undefined}
+                placeholder={t("fullName.placeholder")}
+                error={errors.name}
                 disabled={loading}
               />
-              {password && (
-                <div className="mt-3">
-                  <PasswordStrength password={password} />
+              <Input
+                label={t("email.label")}
+                name="email"
+                autoComplete="email"
+                required
+                type="email"
+                value={email}
+                onChange={(value) => {
+                  setEmail(value);
+                  clearError("email");
+                }}
+                placeholder={t("email.placeholder")}
+                error={errors.email}
+                disabled={loading}
+              />
+            </div>
+            {step === 2 && (
+              <>
+                <div>
+                  <PasswordInput
+                    label={t("password.label")}
+                    name="password"
+                    autoComplete="new-password"
+                    required
+                    value={password}
+                    onChange={(value) => {
+                      setPassword(value);
+                      clearError("password");
+                    }}
+                    placeholder={t("password.placeholder")}
+                    error={errors.password}
+                    helperText={tPolicy("summary")}
+                    disabled={loading}
+                  />
+                  {password && (
+                    <div className="mt-3">
+                      <PasswordStrength password={password} compact />
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
-            <PasswordInput
-              label={t("confirmPassword.label")}
-              name="confirmPassword"
-              autoComplete="new-password"
-              required
-              value={confirmPassword}
-              onChange={(value) => {
-                setConfirmPassword(value);
-                clearError("confirmPassword");
-              }}
-              placeholder={t("confirmPassword.placeholder")}
-              error={errors.confirmPassword}
-              disabled={loading}
-            />
-            <div className="space-y-3 pt-1">
-              <div>
-                <label
-                  htmlFor="agreeTerms"
-                  className="flex items-start gap-2.5 text-sm leading-6 text-muted"
-                >
-                  <input
-                    id="agreeTerms"
-                    type="checkbox"
-                    checked={agreeTerms}
-                    onChange={(e) => {
-                      setAgreeTerms(e.target.checked);
-                      clearError("agreeTerms");
-                    }}
-                    aria-invalid={!!errors.agreeTerms}
-                    aria-describedby={
-                      errors.agreeTerms ? "agreeTerms-error" : undefined
-                    }
-                    className="mt-1 h-4 w-4 shrink-0 accent-foreground"
-                  />
-                  <span>
-                    {t.rich("consent.agreeTerms", {
-                      terms: (chunks) => (
-                        <Link
-                          href="/terms-conditions"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-foreground underline underline-offset-2"
-                        >
-                          {chunks}
-                        </Link>
-                      ),
-                      privacy: (chunks) => (
-                        <Link
-                          href="/privacy-policy"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-foreground underline underline-offset-2"
-                        >
-                          {chunks}
-                        </Link>
-                      ),
-                    })}
-                  </span>
-                </label>
-                {errors.agreeTerms && (
-                  <p
-                    id="agreeTerms-error"
-                    className="mt-1 text-xs text-red-600"
-                  >
-                    {errors.agreeTerms}
-                  </p>
+                <PasswordInput
+                  label={t("confirmPassword.label")}
+                  name="confirmPassword"
+                  autoComplete="new-password"
+                  required
+                  value={confirmPassword}
+                  onChange={(value) => {
+                    setConfirmPassword(value);
+                    clearError("confirmPassword");
+                  }}
+                  placeholder={t("confirmPassword.placeholder")}
+                  error={errors.confirmPassword}
+                  disabled={loading}
+                />
+                <div className="space-y-3 pt-1">
+                  <div>
+                    <label
+                      htmlFor="agreeTerms"
+                      className="flex items-start gap-2.5 text-sm leading-6 text-muted"
+                    >
+                      <input
+                        id="agreeTerms"
+                        type="checkbox"
+                        checked={agreeTerms}
+                        onChange={(e) => {
+                          setAgreeTerms(e.target.checked);
+                          clearError("agreeTerms");
+                        }}
+                        aria-invalid={!!errors.agreeTerms}
+                        aria-describedby={
+                          errors.agreeTerms ? "agreeTerms-error" : undefined
+                        }
+                        className="mt-1 h-4 w-4 shrink-0 accent-foreground"
+                      />
+                      <span>
+                        {t.rich("consent.agreeTerms", {
+                          terms: (chunks) => (
+                            <Link
+                              href="/terms-conditions"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-foreground underline underline-offset-2"
+                            >
+                              {chunks}
+                            </Link>
+                          ),
+                          privacy: (chunks) => (
+                            <Link
+                              href="/privacy-policy"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-foreground underline underline-offset-2"
+                            >
+                              {chunks}
+                            </Link>
+                          ),
+                        })}
+                      </span>
+                    </label>
+                    {errors.agreeTerms && (
+                      <p
+                        id="agreeTerms-error"
+                        className="mt-1 text-xs text-red-600"
+                      >
+                        {errors.agreeTerms}
+                      </p>
+                    )}
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="confirmAge"
+                      className="flex items-start gap-2.5 text-sm leading-6 text-muted"
+                    >
+                      <input
+                        id="confirmAge"
+                        type="checkbox"
+                        checked={confirmAge}
+                        onChange={(e) => {
+                          setConfirmAge(e.target.checked);
+                          clearError("confirmAge");
+                        }}
+                        aria-invalid={!!errors.confirmAge}
+                        aria-describedby={
+                          errors.confirmAge ? "confirmAge-error" : undefined
+                        }
+                        className="mt-1 h-4 w-4 shrink-0 accent-foreground"
+                      />
+                      <span>{t("consent.confirmAge")}</span>
+                    </label>
+                    {errors.confirmAge && (
+                      <p
+                        id="confirmAge-error"
+                        className="mt-1 text-xs text-red-600"
+                      >
+                        {errors.confirmAge}
+                      </p>
+                    )}
+                  </div>
+                </div>
+                {TURNSTILE_ENABLED && (
+                  <Turnstile key={captchaKey} onToken={setCaptchaToken} />
                 )}
-              </div>
-              <div>
-                <label
-                  htmlFor="confirmAge"
-                  className="flex items-start gap-2.5 text-sm leading-6 text-muted"
-                >
-                  <input
-                    id="confirmAge"
-                    type="checkbox"
-                    checked={confirmAge}
-                    onChange={(e) => {
-                      setConfirmAge(e.target.checked);
-                      clearError("confirmAge");
-                    }}
-                    aria-invalid={!!errors.confirmAge}
-                    aria-describedby={
-                      errors.confirmAge ? "confirmAge-error" : undefined
-                    }
-                    className="mt-1 h-4 w-4 shrink-0 accent-foreground"
-                  />
-                  <span>{t("consent.confirmAge")}</span>
-                </label>
-                {errors.confirmAge && (
-                  <p
-                    id="confirmAge-error"
-                    className="mt-1 text-xs text-red-600"
-                  >
-                    {errors.confirmAge}
-                  </p>
-                )}
-              </div>
-            </div>
-            {TURNSTILE_ENABLED && (
-              <Turnstile key={captchaKey} onToken={setCaptchaToken} />
+              </>
             )}
-            <Button
-              type="submit"
-              busy={loading}
-              disabled={submitDisabled}
-              className="w-full"
-            >
-              {loading ? t("submitting") : t("submit")}
-            </Button>
+            <div className="flex gap-3">
+              {step === 2 && (
+                <Button
+                  variant="outline"
+                  disabled={loading}
+                  onClick={() => {
+                    setStep(1);
+                    requestAnimationFrame(() =>
+                      document
+                        .querySelector<HTMLInputElement>('input[name="name"]')
+                        ?.focus(),
+                    );
+                  }}
+                >
+                  {t("steps.back")}
+                </Button>
+              )}
+              <Button
+                type="submit"
+                busy={loading}
+                disabled={step === 1 ? loading : submitDisabled}
+                className="w-full"
+              >
+                {step === 1
+                  ? t("steps.continue")
+                  : loading
+                    ? t("submitting")
+                    : t("submit")}
+              </Button>
+            </div>
             <p className="pt-1 text-center text-sm text-muted">
               {t("haveAccount")}{" "}
               <Link

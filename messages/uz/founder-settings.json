@@ -24,23 +24,6 @@
       "error": "Parolni oʻzgartirib boʻlmadi"
     }
   },
-  "securityPreferences": {
-    "title": "Xavfsizlik sozlamalari",
-    "twoFactor": {
-      "label": "Ikki bosqichli autentifikatsiya",
-      "description": "Hisobingizga qoʻshimcha xavfsizlik qatlamini qoʻshing"
-    },
-    "loginAlerts": {
-      "label": "Kirish haqida ogohlantirishlar",
-      "description": "Kimdir hisobingizga kirganda xabardor boʻling"
-    },
-    "submit": "Sozlamalarni saqlash",
-    "submitting": "Saqlanmoqda…",
-    "toasts": {
-      "success": "Xavfsizlik sozlamalari muvaffaqiyatli yangilandi",
-      "error": "Xavfsizlik sozlamalarini yangilab boʻlmadi"
-    }
-  },
   "verification": {
     "status": {
       "notStarted": "Boshlanmagan",

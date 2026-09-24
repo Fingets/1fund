@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/brand-logo";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -180,10 +181,7 @@ export default function AdminMfaGate({
       <div className="w-full max-w-md rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm sm:p-8">
         {/* Brand row — mirrors the admin sidebar logo block */}
         <div className="mb-6 flex items-center gap-2">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-lg font-bold text-[var(--accent-contrast)]">
-            1
-          </div>
-          <span className="text-lg font-semibold">1fund</span>
+          <BrandLogo href="/admin/dashboard" />
           <span className="rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted">
             {tSidebar("adminBadge")}
           </span>

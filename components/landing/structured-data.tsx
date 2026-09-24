@@ -1,3 +1,4 @@
+import { socialLinks } from "@/constants/social-links";
 /**
  * JSON-LD structured data for the landing page. Rendered as real <script> tags
  * in the markup (not injected via useEffect) so it is present in the
@@ -23,7 +24,7 @@ export default function StructuredData({
     name: SITE_NAME,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    sameAs: ["https://t.me/1fund_uz"],
+    sameAs: socialLinks.map((link) => link.href),
   };
 
   const itemList =

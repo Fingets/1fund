@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandLogo } from "@/components/ui/brand-logo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -48,27 +49,11 @@ export default function InvestorSidebar({
       }
     >
       <div className="flex h-full flex-col">
-        {/* Logo */}
-        {!collapsed && (
-          <div className="px-4 py-6 border-b border-border">
-            <Link
-              href="/supporter/dashboard"
-              className="flex items-center gap-2"
-            >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
-                1
-              </div>
-              <span className="text-lg font-semibold">1fund</span>
-            </Link>
-          </div>
-        )}
-        {collapsed && (
-          <div className="px-2 py-6 border-b border-border flex justify-center">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
-              1
-            </div>
-          </div>
-        )}
+        <div
+          className={`flex items-center gap-2 border-b border-border py-6 ${collapsed ? "justify-center px-2" : "px-4"}`}
+        >
+          <BrandLogo href="/supporter/dashboard" compact={collapsed} />
+        </div>
 
         <div
           className={

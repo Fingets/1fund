@@ -1,6 +1,7 @@
 import "server-only";
 import type { PoolClient } from "pg";
-import { getAuth, identityPool } from "@/lib/auth/options";
+import { getAuth } from "@/lib/auth/options";
+import { storageActorPool } from "./actor-pool";
 
 export class StorageError extends Error {
   constructor(
@@ -30,18 +31,16 @@ export async function withStorageActor<T>(
 ): Promise<T> {
   const session = await getAuth().api.getSession({ headers: request.headers });
   if (!session) throw new StorageError("Sign in to continue", 401);
-  const db = await identityPool().connect();
+  const actor = storageActorPool();
+  const db = await actor.pool.connect();
   try {
     await db.query("begin");
-    await db.query("set local role authenticated");
-    await db.query("select set_config('request.jwt.claims', $1, true)", [
-      JSON.stringify({
-        sub: session.user.id,
-        session_id: session.session.id,
-        role: "authenticated",
-        aal: session.session.mfaVerified ? "aal2" : "aal1",
-      }),
-    ]);
+    await actor.bind(db, {
+      sub: session.user.id,
+      session_id: session.session.id,
+      role: "authenticated",
+      aal: session.session.mfaVerified ? "aal2" : "aal1",
+    });
     const { rows } = await db.query("select public.is_active_user() as active");
     if (!rows[0].active) throw new StorageError("Account is unavailable", 403);
     const result = await work(db, session.user.id);

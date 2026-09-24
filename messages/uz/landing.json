@@ -7,7 +7,9 @@
       "faq": "Savol-javob"
     },
     "login": "Kirish",
-    "toggleMenu": "Menyuni ochish/yopish"
+    "toggleMenu": "Menyuni ochish/yopish",
+    "getStarted": "Boshlash",
+    "navigationLabel": "Asosiy navigatsiya"
   },
   "hero": {
     "titleLine1": "Mahalliy gʻoyalarni qoʻllab-quvvatlang.",

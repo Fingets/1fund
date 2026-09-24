@@ -13,11 +13,8 @@ export interface PersonalInfo {
   bannerImage?: string | null;
   website?: string;
   facebook?: string;
-  twitter?: string;
   linkedin?: string;
   username?: string;
-  followers?: number;
-  following?: number;
 }
 
 export interface StartupInfo {

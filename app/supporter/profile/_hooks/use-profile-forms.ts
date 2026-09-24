@@ -27,11 +27,8 @@ const emptyPersonalInfo: PersonalInfo = {
   profilePicture: null,
   bannerImage: null,
   username: "",
-  followers: 0,
-  following: 0,
   website: "",
   facebook: "",
-  twitter: "",
   linkedin: "",
 };
 
@@ -83,7 +80,6 @@ export function useProfileForms() {
         website: p.website,
         username: p.username,
         facebook: p.facebook,
-        twitter: p.twitter,
         linkedin: p.linkedin,
       };
       setPersonalInfo(info);
@@ -147,7 +143,6 @@ export function useProfileForms() {
         website: personalInfo.website,
         username: personalInfo.username,
         facebook: personalInfo.facebook,
-        twitter: personalInfo.twitter,
         linkedin: personalInfo.linkedin,
       });
       // Best-effort cleanup of the replaced avatar object.
