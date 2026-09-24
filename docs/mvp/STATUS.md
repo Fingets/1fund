@@ -34,6 +34,13 @@ Staging Data API is enabled with only `public` exposed, automatic public-schema
 grants disabled, the staging public JWKS registered with audience `1fund-data`,
 and the staging app origin allowed. Its URL is configured in Vercel Preview.
 Staging migrations and real API authorization checks remain pending.
+The Preview build for `172eeab` fails with `PGRST205` because `public.campaigns`
+does not yet exist in staging. Its GitHub CI, smoke tests and secret scan pass
+(run 35972777933). The staging password is hidden by Vercel Secret pulls; a local
+browser transfer attempt was blocked with `ERR_BLOCKED_BY_CLIENT`/`inspector`
+and saved no connection file. The temporary local helper was closed. Obtain a
+working authorized CLI/API connection before applying staging migrations; do
+not mask the missing schema with application fallbacks or weaken secret storage.
 
 Production Data API activation returns HTTP 412, `authenticated role already
 exists`, because application migrations created that role before API activation.
@@ -45,9 +52,13 @@ Production API/JWKS setup is therefore still incomplete.
 The owner approved Resend's terms and its $0 Free plan. `1fund-auth-email` is
 installed for `auth.1fund.uz` in Ireland and connected to Production and Preview.
 `RESEND_API_KEY` is stored as Secret and `EMAIL_FROM` is
-`1Fund <no-reply@auth.1fund.uz>` in both. The sending domain is not verified:
-three DNS records must be added at Eskiz, whose console needs owner sign-in.
-See `docs/EMAIL-SETUP.md` for the exact records. Email delivery is not tested.
+`1Fund <no-reply@auth.1fund.uz>` in both. The owner signed into Eskiz, and all three
+Resend DNS records are installed with TTL 3600. They match on both authoritative
+nameservers and resolve through Cloudflare and Google DNS. Resend reports the
+domain **Verified** (24 September, 08:08 UTC) and ready to send. See
+`docs/EMAIL-SETUP.md` for the exact records. With owner approval, one test email
+was sent at 08:15 UTC; Resend's API confirms `last_event=delivered` to the owner's
+Gmail. Deployed verification/reset email flows remain untested.
 Blob callbacks, source backup/import and provider-backed end-to-end checks remain
 pending. No UZ storage provider is configured; its connection is prepared and
 document operations fail closed.
