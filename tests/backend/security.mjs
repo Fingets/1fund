@@ -392,7 +392,7 @@ export async function runBackendChecks() {
         ),
       );
       await assert.rejects(
-        actor(founder, (db) => db.query("select * from auth.users")),
+        actor(founder, (db) => db.query("select * from identity.legacy_users")),
       );
       assert.equal(
         (

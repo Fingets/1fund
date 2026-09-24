@@ -82,13 +82,22 @@ export async function runMigrationChecks() {
     // Model the source service's auth columns; application tables use the
     // historical migrations unchanged. Source passwords are bcrypt.
     await source.pool.query(
-      "alter table auth.users add column encrypted_password text, add column email_confirmed_at timestamptz",
+      "alter table identity.legacy_users add column encrypted_password text, add column email_confirmed_at timestamptz",
     );
     await source.pool.query(
-      "update auth.users set encrypted_password=$1,email_confirmed_at=now()",
+      "update identity.legacy_users set encrypted_password=$1,email_confirmed_at=now()",
       [await hash("LegacyPassword123", 10)],
     );
+    await source.pool.query(
+      "create view auth.users as select * from identity.legacy_users",
+    );
     await run("scripts/migrate-database.mjs", { DATABASE_URL: target.url });
+    assert.equal(
+      (await target.pool.query("select to_regclass('auth.users') as table"))
+        .rows[0].table,
+      null,
+      "Target must not create legacy tables in Neon's provider-owned auth schema",
+    );
     const env = {
       DATABASE_URL: target.url,
       LEGACY_DATABASE_URL: source.url,

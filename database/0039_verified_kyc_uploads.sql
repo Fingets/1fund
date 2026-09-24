@@ -1,7 +1,7 @@
 -- Only trusted server completion/import code may attest physical object state.
 -- User-writable upload intents and JSON metadata cannot forge this ledger.
 create table storage.verified_kyc_objects (
-  name text primary key, owner uuid not null references auth.users(id),
+  name text primary key, owner uuid not null references identity.legacy_users(id),
   document_type text not null, mime_type text not null, size_bytes bigint not null,
   original_name text, verified_at timestamptz not null default now()
 );

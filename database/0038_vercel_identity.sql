@@ -3,21 +3,21 @@
 create function identity.sync_user() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
   if tg_op = 'DELETE' then
-    delete from auth.users where id = old.id::uuid;
+    delete from identity.legacy_users where id = old.id::uuid;
     return old;
   end if;
-  insert into auth.users(id, email, raw_user_meta_data)
+  insert into identity.legacy_users(id, email, raw_user_meta_data)
     values (new.id::uuid, new.email, jsonb_build_object('name', new.name, 'role', case when new."signupRole" = 'founder' then 'founder' else 'supporter' end))
     on conflict(id) do update set email = excluded.email;
-  delete from auth.mfa_factors where user_id = new.id::uuid;
+  delete from identity.legacy_mfa_factors where user_id = new.id::uuid;
   if new."twoFactorEnabled" then
-    insert into auth.mfa_factors(user_id, status) values(new.id::uuid, 'verified');
+    insert into identity.legacy_mfa_factors(user_id, status) values(new.id::uuid, 'verified');
   end if;
   return new;
 end $$;
 create trigger sync_application_user after insert or update or delete on identity.identity_user
   for each row execute function identity.sync_user();
-revoke all on all tables in schema identity, auth from anon, authenticated, service_role;
+revoke all on all tables in schema identity from anon, authenticated, service_role;
 revoke all on all functions in schema identity from public, anon, authenticated, service_role;
 
 -- A real, unexpired, second-factor-verified session must back an AAL2 claim.

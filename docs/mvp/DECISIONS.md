@@ -1555,7 +1555,7 @@ the authorization boundary. Every administrator now needs a live MFA-verified
 session, including when no factor was previously enrolled.
 
 Replay the immutable 37-migration history on a fresh database with compatibility
-auth/storage schemas, then apply `database/0038` and `0039`. Retain ordinary
+identity tables and a storage registry, then apply `database/0038` and `0039`. Retain ordinary
 PostgREST query behavior through Neon Data API, exposing only `public` and
 preserving column grants. Authentication tables stay in private `identity`.
 Server-issued ES256 tokens expire after 60 seconds. Source sessions and MFA
@@ -1577,3 +1577,21 @@ Validation uses disposable PostgreSQL with the production driver and auth handle
 including live MFA assurance and an exact 20-table legacy import. Deployed Data
 API/provider behavior is a separate required staging gate. Historical Supabase
 scripts and SQL remain only for migration/diagnostic reference.
+
+### Production provisioning and Neon compatibility — 24 September 2026
+
+The owner expanded the deployment scope to production. Production and Preview
+use separate Neon databases, Blob stores and auth/signing secrets. Production
+uses the verified canonical `www.1fund.uz` origin. Pin application functions to
+Frankfurt beside the databases; a preview build must never be promoted with
+staging credentials into production. Validate a separate production deployment
+before assigning the live domains.
+
+The first real Neon migration revealed that `pg_session_jwt` creates its `auth`
+schema under the provider's `cloud_admin` owner. The application cannot create
+compatibility tables there. Keep those tables in private `identity` instead;
+remap only `auth.users`/`auth.mfa_factors` references during historical replay and
+checksum the executed SQL. Do not change the historical source files, alter
+provider-owned helpers, or broaden schema access. All 39 migrations now apply on
+the real production target; identity/profile privacy and finance/admin boundaries
+were checked there without importing customer data.

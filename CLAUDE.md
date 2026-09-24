@@ -18,8 +18,12 @@ for actual deployment status. Code completion does not prove a live cutover.
 
 Supabase services are no longer used by application code. Its historical SQL
 under `supabase/migrations` stays immutable and is replayed by the new migrator.
-The `auth` and `storage` schemas are ordinary compatibility tables preserving
-existing foreign keys, RLS and RPCs. Old operational scripts and database tests
+Legacy identity tables live in private `identity`; `storage` retains the media
+registry. The migrator remaps only historical `auth.users`/`auth.mfa_factors`
+table references to `identity.legacy_users`/`identity.legacy_mfa_factors`, and
+checksums the executed SQL. Neon's provider-owned `auth` schema supplies JWT
+helpers and must not receive application tables. Existing foreign keys, RLS and
+RPCs are preserved. Old operational scripts and database tests
 remain historical references, not current setup instructions.
 
 ## Commands and verification

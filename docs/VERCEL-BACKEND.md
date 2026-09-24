@@ -6,8 +6,12 @@ configured Uzbekistan-hosted S3-compatible store for identity documents.
 Supabase services are no longer part of the application runtime.
 
 The SQL history under `supabase/migrations` is intentionally immutable. The
-`auth` and `storage` schemas in the new database are compatibility tables for
-existing foreign keys, database functions and access policies. They do not
+migrator remaps only the historical `auth.users` and `auth.mfa_factors` table
+references to `identity.legacy_users` and `identity.legacy_mfa_factors`, then
+checksums the SQL it executes. Neon owns the `auth` schema, which supplies
+`auth.uid()`/`auth.jwt()` and does not allow application tables. Compatibility
+tables in private `identity` and the `storage` registry preserve existing
+foreign keys, database functions and access policies. They do not
 require a Supabase account or running Supabase service. Old operational scripts
 and database tests remain historical references; the active commands below use
 the replacement backend. The open-source PostgREST client used by Neon retains
@@ -16,15 +20,17 @@ connection to Supabase.
 
 ## Provisioning
 
-1. Create a **new** Neon database in Frankfurt (`aws-eu-central-1`) through
-   Vercel Marketplace. Keep it separate from the existing deployment until
-   staging has passed. The free Neon plan can be selected without upgrading
+1. Create **separate** Neon databases for Production and Preview in Frankfurt
+   (`aws-eu-central-1`) through Vercel Marketplace. Connect each to its matching
+   Vercel environment. The free Neon plan can be selected without upgrading
    Vercel. Verify its current capacity and backup limits before production.
 2. Enable Neon Data API with **only the `public` schema exposed**. Disable
    **Grant public schema access**; automatic grants would undo existing
    column-level protection. Neon must install its `pg_session_jwt` helpers
-   before the application migrations run.
-3. Run `yarn auth:secrets`. Transfer the two values from the gitignored
+   before the application migrations run. On an empty target the database
+   owner can also run `CREATE EXTENSION IF NOT EXISTS pg_session_jwt` before
+   migration; the Data API still needs its separate console configuration.
+3. Run `yarn auth:secrets` separately for each environment. Transfer the two values from the gitignored
    `.env.auth-secrets` to the new environment. Keep the signing key and auth
    secret stable across deployments. Do not paste them into tickets or chat.
 4. Set `DATABASE_URL`, `NEXT_PUBLIC_NEON_DATA_API_URL`, `BETTER_AUTH_URL`,
@@ -35,7 +41,8 @@ connection to Supabase.
 5. Run `yarn db:migrate` against the **fresh** target. It replays the 37
    historical migrations and the new identity/storage migrations, records
    checksums, and refuses to bootstrap an existing application database.
-6. Create a public Vercel Blob store and connect its `BLOB_READ_WRITE_TOKEN`.
+6. Create separate public Vercel Blob stores for Production and Preview and
+   connect each `BLOB_READ_WRITE_TOKEN` only to its matching environment.
    Large media uploads go directly to Blob with short-lived, scoped tokens.
    Blob authenticates completion callbacks. Test the callback on a deployed
    preview; localhost cannot receive the callback without a configured tunnel.
@@ -48,6 +55,21 @@ connection to Supabase.
 The owner must confirm any new provider terms and any paid plan. Vercel Hobby
 is limited to personal, non-commercial use; a crowdfunding platform should not
 assume it qualifies just because its database fits a free tier.
+
+### Provisioned environments — 24 September 2026
+
+| Vercel environment | Neon database                                    | Public media             | Auth origin                             |
+| ------------------ | ------------------------------------------------ | ------------------------ | --------------------------------------- |
+| Production         | `1fund-neon-production` (`holy-haze-13789543`)   | `1fund-media-production` | `https://www.1fund.uz`                  |
+| Preview            | `1fund-neon-staging` (`dawn-resonance-59728551`) | `1fund-media-staging`    | Current migration branch's Vercel alias |
+
+Both databases and Blob stores are in Frankfurt. `vercel.json` also selects
+`fra1` for application functions. Production redirects the bare domain to
+`www.1fund.uz`; use the latter for auth URLs and trusted origins. Separate
+signing/auth secrets are configured in Vercel for each environment. The production
+schema has all 39 migrations and no imported accounts; staging is not yet
+migrated. These resources are preparation, not evidence that the live site uses
+the new backend. See `docs/mvp/STATUS.md` for remaining provider checks.
 
 ## Private identity storage
 
@@ -90,8 +112,12 @@ after 60 seconds. There is no automatic fallback to foreign storage.
    login, campaign submission/review, reservation create/cancel, public media,
    private upload and reviewer download. Prove unauthorized and suspended
    requests fail through the real Neon Data API too.
-6. Set the production environment only after these checks and a restore drill.
-   Keep the old backend and a snapshot for rollback; do not delete it during
+6. Prepare Production independently; never promote a Preview build containing
+   staging database or media configuration. After these checks and a restore
+   drill, create a production build with `vercel deploy --prod --skip-domain`.
+   Verify that build with its production configuration, then promote that
+   production deployment to the live domains. Keep the old backend and a snapshot
+   for rollback; do not delete it during
    cutover. Rollback after new writes requires reconciliation, not merely
    switching an environment variable.
 

@@ -10,8 +10,17 @@ create schema if not exists auth;
 create schema if not exists storage;
 create schema if not exists identity;
 create schema if not exists migration;
-revoke all on schema identity, migration, auth, storage from public;
-grant usage on schema public, auth, storage to anon, authenticated, service_role;
+revoke all on schema identity, migration, storage from public;
+grant usage on schema public, storage to anon, authenticated, service_role;
+
+-- Neon owns the extension's auth schema. Do not alter its ACL or create
+-- compatibility tables there. Only configure the locally owned fallback.
+do $$ begin
+  if exists (select from pg_namespace where nspname = 'auth' and nspowner = current_user::regrole) then
+    revoke all on schema auth from public;
+    grant usage on schema auth to anon, authenticated, service_role;
+  end if;
+end $$;
 
 -- Neon supplies these via pg_session_jwt. Local PostgreSQL/PostgREST needs
 -- the compatible helpers; never replace an installed Neon extension function.
@@ -25,11 +34,11 @@ do $bootstrap$ begin
       'select nullif(auth.jwt()->>''sub'', '''')::uuid' $fn$;
   end if;
 end $bootstrap$;
-create table if not exists auth.users (
+create table if not exists identity.legacy_users (
   id uuid primary key, email text, raw_user_meta_data jsonb not null default '{}', created_at timestamptz default now()
 );
-create table if not exists auth.mfa_factors (
-  id uuid primary key default gen_random_uuid(), user_id uuid references auth.users(id) on delete cascade, status text not null
+create table if not exists identity.legacy_mfa_factors (
+  id uuid primary key default gen_random_uuid(), user_id uuid references identity.legacy_users(id) on delete cascade, status text not null
 );
 create table if not exists storage.buckets (
   id text primary key, name text not null, public boolean not null default false,

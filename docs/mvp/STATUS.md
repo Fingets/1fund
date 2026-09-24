@@ -10,14 +10,29 @@ private Uzbekistan S3 storage. See `docs/VERCEL-BACKEND.md` and the latest decis
 The 37 historical migrations are unchanged; new migrations are `database/0038`
 and `0039`. Payments remain disabled.
 
-Cloud status: a free Frankfurt Neon resource named `1fund-neon-staging` exists in
-the Vercel team. The owner approved connecting it to **Preview only**, and the
-Vercel connection page confirms that scope. It has not been migrated or populated.
-Production still uses the previous deployment. No source resources were deleted.
-Vercel CLI device authorization is blocked by the website's disabled Allow Access
-button. Real Data API/JWKS configuration, Blob callbacks, Resend delivery and
-provider-backed staging checks remain pending. The user has no UZ storage
-provider yet; the connection is prepared and document operations fail closed.
+Cloud status: the owner expanded the request to **Production as well as Preview**.
+Separate free Frankfurt Neon resources are connected to their matching Vercel
+environments: `1fund-neon-production` (`holy-haze-13789543`) and
+`1fund-neon-staging` (`dawn-resonance-59728551`). Separate Frankfurt Blob stores
+are also connected: `1fund-media-production` and `1fund-media-staging`. Separate
+auth/signing secrets are configured for both environments. Production's canonical
+origin is `https://www.1fund.uz`; the bare domain redirects there. Application
+functions are pinned to Frankfurt in `vercel.json` for subsequent deployments.
+
+Real Neon verification exposed provider ownership of the `auth` schema. Legacy
+identity tables now live in private `identity`; the migrator remaps their table
+references while preserving all historical files and Neon's JWT helpers.
+Production now has all 39 migrations, with no imported accounts. Read-only live
+checks passed for anonymous campaign access, private profile/identity ACLs,
+disabled finance writes and denial of a forged administrator session. Staging
+has not been migrated. Vercel CLI authorization works after the clock correction.
+
+The live domain still serves the previous deployment; no source resources were
+deleted. Neon account-link verification still blocks console/Data API setup after
+the owner's first confirmation; a newer verification link was provided. Real
+Data API/JWKS configuration, Blob callbacks, Resend delivery, source backup/import
+and provider-backed end-to-end checks remain pending. No UZ storage provider is
+configured; its connection is prepared and document operations fail closed.
 
 Local verification: 163 unit tests and 14 PostgreSQL security groups pass;
 migrations replay idempotently; the development seed and exact 20-table legacy
