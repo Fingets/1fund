@@ -2,6 +2,7 @@ import { createPublicClient } from "@/utils/backend/public";
 import { campaignImages } from "@/utils/campaign-images";
 import { hasUsableBackendEnv } from "@/utils/backend/public-env";
 import type { LandingStats } from "@/constants/landing-stats";
+import type { SitemapCampaign } from "@/utils/seo";
 
 /**
  * Server-side reads for the public landing page (anon RLS, cookie-less client).
@@ -218,4 +219,23 @@ export async function listPublicCampaignSlugs(): Promise<string[]> {
   // 500s and the crawler retries later instead.
   if (error) throw error;
   return (data ?? []).map((r) => r.slug);
+}
+
+/**
+ * The same publicly routable campaigns as listPublicCampaignSlugs, with
+ * updated_at, so the sitemap can state a true lastModified per URL.
+ */
+export async function listPublicCampaignSitemapEntries(): Promise<
+  SitemapCampaign[]
+> {
+  if (!hasUsableBackendEnv()) return [];
+  const backend = createPublicClient();
+  const { data, error } = await backend
+    .from("campaigns")
+    .select("slug, updated_at")
+    .in("status", ["active", "successful", "ended"]);
+  // Same rule as above: a failed read throws rather than serving a sitemap
+  // with every campaign missing.
+  if (error) throw error;
+  return (data ?? []).map((r) => ({ slug: r.slug, updatedAt: r.updated_at }));
 }

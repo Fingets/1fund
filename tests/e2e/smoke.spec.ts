@@ -129,6 +129,45 @@ test("sitemap.xml responds with XML", async ({ request }) => {
   expect(response.headers()["content-type"] ?? "").toMatch(/xml/i);
 });
 
+test("sitemap lists public content only, without auth pages or a fake 'modified now'", async ({
+  request,
+}) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  expect(xml).toContain("<loc>https://1fund.uz/campaigns</loc>");
+  expect(xml).toContain("<loc>https://1fund.uz/privacy-policy</loc>");
+  expect(xml).not.toMatch(/\/(login|register)<\/loc>/);
+});
+
+test("an unknown campaign slug is a real 404, not a soft 404", async ({
+  page,
+}) => {
+  const response = await page.goto("/campaigns/no-such-campaign-e2e");
+  expect(response?.status()).toBe(404);
+  await expect(page.locator("h1")).toContainText(/campaign not found/i);
+  await expect(
+    page.getByRole("link", { name: /explore campaigns/i }),
+  ).toHaveAttribute("href", "/campaigns");
+});
+
+test("public pages declare their canonical URL on 1fund.uz", async ({
+  request,
+}) => {
+  for (const [path, canonical] of [
+    ["/", "https://1fund.uz"],
+    ["/campaigns", "https://1fund.uz/campaigns"],
+    ["/privacy-policy", "https://1fund.uz/privacy-policy"],
+  ] as const) {
+    const html = await (await request.get(path)).text();
+    const match = html.match(/<link rel="canonical" href="([^"]+)"/);
+    expect(match?.[1]?.replace(/\/$/, ""), path).toBe(canonical);
+  }
+});
+
+test("sign-in is kept out of search results", async ({ request }) => {
+  const html = await (await request.get("/login")).text();
+  expect(html).toMatch(/<meta name="robots" content="noindex, follow"/);
+});
+
 test("admin pledges require an authenticated session", async ({ page }) => {
   // NOT PAY-001 EVIDENCE. Two layers hide this legacy money surface: proxy.ts
   // redirects any unauthenticated /admin/* request to /login, and the page

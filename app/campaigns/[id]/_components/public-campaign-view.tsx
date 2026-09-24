@@ -12,9 +12,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTranslations } from "next-intl";
 import TopNavbar from "@/components/landing/top-navbar";
 import {
   ProjectHeroMedia,
@@ -38,7 +36,7 @@ import type {
 import type { TeamMember } from "@/app/supporter/projects/[id]/_types/project-growth.types";
 import type { PublicCampaign } from "../_data/get-campaign";
 
-function PublicChrome({ children }: { children: React.ReactNode }) {
+export function PublicChrome({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-background">
       <TopNavbar />
@@ -49,33 +47,9 @@ function PublicChrome({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function PublicCampaignView({
-  campaign,
-}: {
-  campaign: PublicCampaign | null;
-}) {
-  const t = useTranslations("publicCampaign");
+export function PublicCampaignView({ campaign }: { campaign: PublicCampaign }) {
   const router = useRouter();
   const [now] = useState(() => Date.now());
-
-  if (!campaign) {
-    return (
-      <PublicChrome>
-        <div className="mx-auto max-w-md rounded-2xl border border-border bg-[var(--surface)] p-8 text-center">
-          <h1 className="mb-2 text-xl font-bold text-foreground">
-            {t("notFound.title")}
-          </h1>
-          <p className="mb-6 text-sm text-muted">{t("notFound.description")}</p>
-          <Link
-            href="/"
-            className="inline-block rounded-lg border border-[var(--foreground)] bg-[var(--foreground)] px-6 py-3 text-sm text-[var(--background)] hover:opacity-90 transition-opacity"
-          >
-            {t("notFound.browse")}
-          </Link>
-        </div>
-      </PublicChrome>
-    );
-  }
 
   const campaignEnded = new Date(campaign.deadline).getTime() < now;
   const goToRegister = () => router.push("/register");

@@ -10,6 +10,7 @@ import {
   SITE_DESCRIPTION,
   OG_IMAGE,
 } from "@/constants/site";
+import { searchEngineVerification } from "@/utils/seo";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -68,6 +69,10 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE],
   },
+  // Google / Yandex / Bing ownership tags, from build-time env (utils/seo.ts).
+  // No canonical here on purpose: a root-layout canonical would be inherited
+  // by every page that doesn't override it, pointing them all at "/".
+  verification: searchEngineVerification(process.env),
 };
 
 export default function RootLayout({

@@ -7,6 +7,7 @@
  */
 
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { SITE_URL, SITE_NAME, OG_IMAGE } from "@/constants/site";
 import { listPublicCampaignSlugs } from "@/app/_data/landing";
 import { getPublicCampaign } from "./_data/get-campaign";
@@ -40,7 +41,9 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const campaign = await getPublicCampaign(id);
-  if (!campaign) return { title: "Campaign not found" };
+  // Unknown, pre-live, or taken-down slug: a real HTTP 404 (not-found.tsx),
+  // so crawlers drop the URL instead of indexing a "not found" page as 200.
+  if (!campaign) notFound();
 
   const description = truncate(campaign.short_description);
   const url = `${SITE_URL}/campaigns/${campaign.slug}`;
@@ -83,5 +86,6 @@ export default async function PublicCampaignPage({
 }) {
   const { id } = await params;
   const campaign = await getPublicCampaign(id);
+  if (!campaign) notFound();
   return <PublicCampaignView campaign={campaign} />;
 }

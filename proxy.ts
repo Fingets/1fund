@@ -1,8 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/utils/backend/middleware";
+import { canonicalHostRedirect } from "@/utils/seo";
 
-// Next 16 "proxy" convention (formerly middleware): isolates the admin back
-// office onto its own host (env-driven, off in local dev), then refreshes the
+// Next 16 "proxy" convention (formerly middleware): sends duplicate
+// production hosts to the canonical domain, isolates the admin back office
+// onto its own host (env-driven, off in local dev), then refreshes the
 // Better Auth session and gates /founder/* + /supporter/* + /admin/* auth.
 
 /**
@@ -57,6 +59,23 @@ function getAdminHost(): string | null {
 
 export async function proxy(request: NextRequest) {
   const adminHost = getAdminHost();
+
+  // SEO: the production *.vercel.app aliases serve the same site as the
+  // canonical domain; 308 them there so only one copy is indexed. Rules
+  // (never /api or /auth, never the admin host, production only) live in
+  // utils/seo.ts.
+  const canonicalUrl = canonicalHostRedirect({
+    host: request.headers.get("host") ?? request.nextUrl.host,
+    pathname: request.nextUrl.pathname,
+    search: request.nextUrl.search,
+    method: request.method,
+    vercelEnv: process.env.VERCEL_ENV,
+    adminHost,
+  });
+  if (canonicalUrl) {
+    return NextResponse.redirect(canonicalUrl, 308);
+  }
+
   if (adminHost) {
     const path = request.nextUrl.pathname;
     const requestHost = (
