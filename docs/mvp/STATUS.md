@@ -64,7 +64,13 @@ idempotent migration replay and exact 20-table legacy import/seed checks. All
 resources. Typecheck, production build against real staging reads, lint,
 formatting, all 1,963 locale keys, and all 16 production-build browser smoke tests
 pass. The smoke run used installed Chrome because the Playwright headless binary
-is absent locally. Cloud Preview deployment verification follows separately.
+is absent locally. GitHub CI, browser smoke and secret scanning all pass for
+0073e26 (run 35980112911). Its Vercel Preview deployment is READY; login,
+registration and the empty campaign catalogue render in the browser with no
+console errors observed. The deployed session endpoint returns 200. A token
+issued by the deployed app has the expected anon role, 60-second lifetime and
+1fund-data audience, and successfully reads the real staging Data API (200).
+The follow-up footer correction makes section links work from the catalogue too.
 
 Before a live cutover: confirm commercial hosting eligibility; implement and
 verify MyID or qualified Uzbekistan storage; complete deployed signup/reset and

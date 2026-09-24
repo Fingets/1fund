@@ -10,9 +10,9 @@ import { buttonClassName } from "@/components/ui/button";
 // labelKey resolves under the landing.footer translation namespace
 const quickLinks = [
   { labelKey: "links.home", href: "/" },
-  { labelKey: "links.campaigns", href: "#campaigns" },
-  { labelKey: "links.about", href: "#about" },
-  { labelKey: "links.faq", href: "#faq" },
+  { labelKey: "links.campaigns", href: "/campaigns" },
+  { labelKey: "links.about", href: "/#about" },
+  { labelKey: "links.faq", href: "/#faq" },
 ];
 
 // Social network names are brand names — not translated
@@ -41,15 +41,6 @@ export default function FooterWithCTA() {
     [0, 0.3, 0.7, 1],
     [0, 1, 1, 0.95],
   );
-
-  const handleScrollTo = (href: string) => {
-    if (href.startsWith("#")) {
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
 
   return (
     <footer ref={footerRef} className="bg-white pt-20 md:pt-32">
@@ -84,21 +75,12 @@ export default function FooterWithCTA() {
             <ul className="space-y-2">
               {quickLinks.map((link) => (
                 <li key={link.labelKey}>
-                  {link.href.startsWith("#") ? (
-                    <button
-                      onClick={() => handleScrollTo(link.href)}
-                      className="text-sm text-muted hover:text-foreground transition-colors"
-                    >
-                      {t(link.labelKey)}
-                    </button>
-                  ) : (
-                    <Link
-                      href={link.href}
-                      className="text-sm text-muted hover:text-foreground transition-colors"
-                    >
-                      {t(link.labelKey)}
-                    </Link>
-                  )}
+                  <Link
+                    href={link.href}
+                    className="text-sm text-muted hover:text-foreground transition-colors"
+                  >
+                    {t(link.labelKey)}
+                  </Link>
                 </li>
               ))}
             </ul>
