@@ -416,3 +416,47 @@ gitignored files are excluded structurally, and it asserts the manifest against
 a sensitive-path denylist before writing. The same assertion runs in CI
 (`secret-scan` job), so a sensitive path cannot be committed without failing
 the build.
+
+## 10. Canonical domain and search consoles (SEO)
+
+The one public address is **`https://1fund.uz`** (decided 2026-09-24, ADR-022).
+Every canonical tag, the sitemap and structured data use it
+(`constants/site.ts` `SITE_URL`). The site must therefore _serve_ the apex, not
+redirect away from it.
+
+### 10.1 Domain setup (Vercel dashboard, owner)
+
+As of 2026-09-24 Vercel does the opposite: `https://1fund.uz` answers
+`307 → https://www.1fund.uz/`. Flip it:
+
+1. Vercel → Project → Settings → Domains.
+2. Make `1fund.uz` the primary production domain (no redirect on it).
+3. Edit `www.1fund.uz` → **Redirect to** `1fund.uz`, status **308 Permanent**.
+4. Verify:
+
+   ```bash
+   curl -sI https://1fund.uz/ | head -1                       # expect 200
+   curl -sI https://www.1fund.uz/ | grep -i "^location"       # expect https://1fund.uz/
+   ```
+
+Do **not** add a `www → apex` rule in code: while Vercel still sends the apex
+to `www`, the two rules would loop. The code handles only the production
+`*.vercel.app` aliases (`proxy.ts` → `utils/seo.ts` `canonicalHostRedirect`):
+GET/HEAD requests there get `308 → https://1fund.uz<same path>`, except
+`/api/*` (bank callbacks, Better Auth) and `/auth/*` (email confirmation, MFA,
+password reset), and never on preview deployments or the admin host.
+
+### 10.2 Search consoles
+
+1. **Google Search Console** — add a _Domain_ property for `1fund.uz` (DNS TXT
+   record; covers apex, www and https in one). If DNS access is slow, use a
+   URL-prefix property for `https://1fund.uz` with the HTML-tag method and set
+   `GOOGLE_SITE_VERIFICATION`.
+2. **Yandex Webmaster** — add `https://1fund.uz`, verify via meta tag
+   (`YANDEX_VERIFICATION`) or DNS, then set the site region to Uzbekistan.
+3. **Bing Webmaster** — import the site from Search Console, or verify with
+   `BING_SITE_VERIFICATION`.
+4. Put any meta-tag tokens in Vercel → Production env vars and **redeploy**
+   (they are read at build time). Check the rendered tags with
+   `curl -s https://1fund.uz/ | grep -iE "google-site-verification|yandex-verification|msvalidate"`.
+5. In all three consoles, submit `https://1fund.uz/sitemap.xml`.

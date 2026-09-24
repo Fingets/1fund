@@ -1654,3 +1654,28 @@ missing bank setup remains a real error and private identity uploads remain
 unavailable without the required provider. No plan upgrade was authorized or
 purchased. Preserve the earlier deployment, but its unreachable database means
 restoring its alias alone would not restore a healthy application.
+
+### Canonical domain and an honest crawl surface (SEO) — 24 September 2026
+
+The owner chose `https://1fund.uz` (apex) as the only public address. Canonical
+tags, the sitemap and structured data already use it (`constants/site.ts`), so
+the Vercel domain config must serve the apex and permanently redirect `www` to
+it (runbook §10.1). Measured before this change: the apex answered `307 → www`,
+`1fund-chi.vercel.app` served an indexable duplicate, an unknown campaign slug
+returned HTTP 200, and the sitemap stamped every URL "modified now".
+
+Code redirects only the production `*.vercel.app` aliases (308, GET/HEAD,
+never `/api/*` or `/auth/*`, never the admin host, never outside
+`VERCEL_ENV=production`; `utils/seo.ts`). `www` stays a dashboard rule because
+a code-side `www → apex` rule would loop against Vercel's current
+`apex → www` redirect. Canonicals are set per page, never in the root layout,
+which every page would inherit. Unknown, pre-live or taken-down campaigns are
+real 404s. Login and forgot-password are `noindex, follow`; login and register
+leave the sitemap, whose `lastModified` is now only stated when true.
+Google/Yandex/Bing ownership tags come from build-time env.
+
+Consequence: a production build without a usable Data API env now answers
+campaign URLs with 404 (cached for up to the 300 s ISR window) instead of a
+200 "not found" screen, which makes env misconfiguration more urgent.
+Per-language URLs still need their own decision. Evidence:
+`tests/unit/seo.test.ts` and four E2E smoke specs.

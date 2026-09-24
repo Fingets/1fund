@@ -15,6 +15,13 @@ import FAQSection from "@/components/landing/faq-section";
 import FooterWithCTA from "@/components/landing/footer-with-cta";
 import StructuredData from "@/components/landing/structured-data";
 import { getLandingData } from "@/app/_data/landing";
+import type { Metadata } from "next";
+
+// Self-referencing canonical (resolved against metadataBase → 1fund.uz), so
+// a duplicate host serving this page points crawlers back to the one copy.
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // ISR with on-demand invalidation (ADR-020): admin moderation writes call
 // revalidatePublicCampaignSurfaces(), so a takedown disappears on the next
