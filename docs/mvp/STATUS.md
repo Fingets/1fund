@@ -11,8 +11,9 @@ The 37 historical migrations are unchanged; new migrations are `database/0038`
 and `0039`. Payments remain disabled.
 
 Cloud status: a free Frankfurt Neon resource named `1fund-neon-staging` exists in
-the Vercel team. It has not been connected, migrated or populated. Production
-still uses the previous deployment. No source data or resources were deleted.
+the Vercel team. The owner approved connecting it to **Preview only**, and the
+Vercel connection page confirms that scope. It has not been migrated or populated.
+Production still uses the previous deployment. No source resources were deleted.
 Vercel CLI device authorization is blocked by the website's disabled Allow Access
 button. Real Data API/JWKS configuration, Blob callbacks, Resend delivery and
 provider-backed staging checks remain pending. The user has no UZ storage
@@ -24,6 +25,7 @@ import pass, preserving IDs/password hashes and rejecting a populated target.
 Typecheck, lint, formatting, all 1,951 translation keys, production build and
 all 16 browser smoke tests pass. Browser bundles exclude the test credential
 values supplied during the build. These tests do not prove cloud cutover readiness.
+GitHub's secret-scan job also passed for the implementation commit.
 
 The older program/environment entries below describe the pre-migration state.
 
