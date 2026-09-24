@@ -10,7 +10,11 @@ import { CompactSign } from "jose";
 function createActorPool() {
   const { publicKey, privateKey } = generateKeyPairSync("ed25519");
   const pool = new Pool({
-    connectionString: process.env.DATABASE_URL,
+    // PgBouncer rejects pg_session_jwt startup options. The marketplace
+    // supplies a direct URL alongside DATABASE_URL; keep this small pool
+    // separate from Better Auth's pooled connection.
+    connectionString:
+      process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL,
     max: 3,
     options: `-c pg_session_jwt.jwk=${JSON.stringify(publicKey.export({ format: "jwk" }))}`,
   });

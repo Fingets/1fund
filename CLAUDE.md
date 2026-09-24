@@ -96,7 +96,11 @@ on that host. No wildcard trusted origins or shared-domain cookies by default.
 
 Public media uses browser-to-Blob uploads with server-issued, scoped tokens and
 provider-authenticated callbacks. `storage.objects` preserves owner/role/status
-rules. KYC uses signed conditional PUT to the configured private UZ store and
+rules. Storage uses a separate, small pool on `DATABASE_URL_UNPOOLED` because
+Neon's pooler rejects the native `pg_session_jwt` startup key. Verified Better
+Auth claims are signed with a pool-local Ed25519 key and bound transactionally;
+setting PostgREST's `request.jwt.claims` alone does not identify a Neon user.
+KYC uses signed conditional PUT to the configured private UZ store and
 server HEAD verification before a private attestation permits metadata insertion.
 The browser cannot forge that attestation. Downloads require the owner or an
 MFA-verified admin and expire after 60 seconds. No UZ provider means no uploads
