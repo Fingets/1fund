@@ -2,6 +2,8 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
+import { BrandLogo } from "@/components/ui/brand-logo";
+import { socialLinks } from "@/constants/social-links";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ArrowUpRight } from "lucide-react";
@@ -14,9 +16,6 @@ const quickLinks = [
   { labelKey: "links.about", href: "/#about" },
   { labelKey: "links.faq", href: "/#faq" },
 ];
-
-// Social network names are brand names — not translated
-const socialLinks = [{ label: "Telegram", href: "https://t.me/1fund_uz" }];
 
 const legalLinks = [
   { labelKey: "legal.privacyPolicy", href: "/privacy-policy" },
@@ -54,11 +53,7 @@ export default function FooterWithCTA() {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            <Link href="/" className="flex items-center mb-4">
-              <span className="text-xl font-bold text-foreground tracking-tight">
-                1fund
-              </span>
-            </Link>
+            <BrandLogo className="mb-4" />
             <p className="text-sm text-muted">{t("tagline")}</p>
           </motion.div>
 

@@ -70,14 +70,6 @@ export function ProfileBanner({
                     <span>{personalInfo.location}</span>
                   </div>
                 )}
-                <div className="flex items-center gap-4">
-                  <span>
-                    {t("followers", { count: personalInfo.followers || 0 })}
-                  </span>
-                  <span>
-                    {t("following", { count: personalInfo.following || 0 })}
-                  </span>
-                </div>
               </div>
             </div>
           </div>

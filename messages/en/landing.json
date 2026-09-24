@@ -7,7 +7,9 @@
       "faq": "FAQ"
     },
     "login": "Login",
-    "toggleMenu": "Toggle menu"
+    "toggleMenu": "Toggle menu",
+    "getStarted": "Get started",
+    "navigationLabel": "Main navigation"
   },
   "hero": {
     "titleLine1": "Back local ideas.",

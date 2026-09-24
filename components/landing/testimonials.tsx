@@ -25,6 +25,15 @@ export default function Testimonials({
 }: {
   testimonials: LandingTestimonial[];
 }) {
+  if (testimonials.length === 0) return null;
+  return <PublishedTestimonials testimonials={testimonials} />;
+}
+
+function PublishedTestimonials({
+  testimonials,
+}: {
+  testimonials: LandingTestimonial[];
+}) {
   const t = useTranslations("landing.testimonials");
   const router = useRouter();
   const sectionRef = useRef<HTMLElement>(null);
@@ -41,8 +50,6 @@ export default function Testimonials({
     [0, 1, 1, 0.8],
   );
   const headerY = useTransform(scrollYProgress, [0, 0.3], [30, 0]);
-
-  if (testimonials.length === 0) return null;
 
   // Duplicate testimonials for seamless infinite scroll
   const duplicatedTestimonials = [

@@ -5,11 +5,15 @@ import { useTranslations } from "next-intl";
 
 type PasswordStrengthProps = {
   password: string;
+  compact?: boolean;
 };
 
 type StrengthLevel = "weak" | "fair" | "good" | "strong";
 
-export function PasswordStrength({ password }: PasswordStrengthProps) {
+export function PasswordStrength({
+  password,
+  compact = false,
+}: PasswordStrengthProps) {
   const t = useTranslations("shared.passwordStrength");
   const strength = useMemo(() => {
     if (!password) return null;
@@ -62,52 +66,56 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
           {t(`levels.${strength.level}`)}
         </span>
       </div>
-      <div className="grid grid-cols-2 gap-2 text-xs">
-        <div className="flex items-center gap-1.5">
-          <div
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${
-              strength.checks.length ? checkColors.passed : checkColors.failed
-            }`}
-          />
-          <span className="text-muted">{t("checks.length")}</span>
+      {!compact && (
+        <div className="grid grid-cols-2 gap-2 text-xs">
+          <div className="flex items-center gap-1.5">
+            <div
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                strength.checks.length ? checkColors.passed : checkColors.failed
+              }`}
+            />
+            <span className="text-muted">{t("checks.length")}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                strength.checks.lowercase
+                  ? checkColors.passed
+                  : checkColors.failed
+              }`}
+            />
+            <span className="text-muted">{t("checks.lowercase")}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                strength.checks.uppercase
+                  ? checkColors.passed
+                  : checkColors.failed
+              }`}
+            />
+            <span className="text-muted">{t("checks.uppercase")}</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <div
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                strength.checks.number ? checkColors.passed : checkColors.failed
+              }`}
+            />
+            <span className="text-muted">{t("checks.number")}</span>
+          </div>
+          <div className="flex items-center gap-1.5 col-span-2">
+            <div
+              className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                strength.checks.special
+                  ? checkColors.passed
+                  : checkColors.failed
+              }`}
+            />
+            <span className="text-muted">{t("checks.special")}</span>
+          </div>
         </div>
-        <div className="flex items-center gap-1.5">
-          <div
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${
-              strength.checks.lowercase
-                ? checkColors.passed
-                : checkColors.failed
-            }`}
-          />
-          <span className="text-muted">{t("checks.lowercase")}</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${
-              strength.checks.uppercase
-                ? checkColors.passed
-                : checkColors.failed
-            }`}
-          />
-          <span className="text-muted">{t("checks.uppercase")}</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <div
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${
-              strength.checks.number ? checkColors.passed : checkColors.failed
-            }`}
-          />
-          <span className="text-muted">{t("checks.number")}</span>
-        </div>
-        <div className="flex items-center gap-1.5 col-span-2">
-          <div
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${
-              strength.checks.special ? checkColors.passed : checkColors.failed
-            }`}
-          />
-          <span className="text-muted">{t("checks.special")}</span>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

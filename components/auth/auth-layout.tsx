@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode } from "react";
+import { BrandLogo } from "@/components/ui/brand-logo";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -9,31 +10,24 @@ import { LanguageToggle } from "@/components/ui/language-toggle";
 export function AuthLayout({
   children,
   compact = false,
+  registration = false,
 }: {
   children: ReactNode;
   compact?: boolean;
+  registration?: boolean;
 }) {
   const t = useTranslations("auth.layout");
   return (
     <div className="min-h-dvh bg-surface">
-      <header className="flex min-h-20 items-center justify-between gap-4 border-b border-border px-5 sm:px-8 lg:px-12">
-        <Link
-          href="/"
-          aria-label={t("home")}
-          className="inline-flex items-center gap-2.5 rounded-control focus-visible:outline-2 focus-visible:outline-offset-4"
-        >
-          <span className="flex h-9 w-9 items-center justify-center rounded-control bg-foreground text-xl font-semibold text-surface">
-            1
-          </span>
-          <span className="text-xl font-semibold tracking-tight">Fund</span>
-        </Link>
+      <header className="flex min-h-18 items-center justify-between gap-4 border-b border-border px-5 sm:px-8 lg:px-12">
+        <BrandLogo />
         <LanguageToggle />
       </header>
       <div
         className={
           compact
             ? "mx-auto max-w-lg px-5 py-12 sm:py-20"
-            : "mx-auto grid max-w-[1440px] lg:min-h-[calc(100dvh-5rem)] lg:grid-cols-[0.9fr_1.1fr]"
+            : "mx-auto grid max-w-[1440px] lg:min-h-[calc(100dvh-4.5rem)] lg:grid-cols-[0.9fr_1.1fr]"
         }
       >
         {!compact && (
@@ -69,19 +63,23 @@ export function AuthLayout({
           className={
             compact
               ? ""
-              : "flex min-w-0 items-center justify-center px-5 py-10 sm:px-10 lg:px-14 lg:py-12"
+              : registration
+                ? "flex min-w-0 items-center justify-center px-5 py-6 sm:px-10 lg:px-14"
+                : "flex min-w-0 items-center justify-center px-5 py-10 sm:px-10 lg:px-14 lg:py-12"
           }
         >
           <div className="w-full max-w-[440px]">
             <Link
               href="/"
-              className="mb-8 inline-flex min-h-8 items-center gap-2 text-sm text-muted hover:text-foreground"
+              className={`${registration ? "mb-4" : "mb-8"} inline-flex min-h-8 items-center gap-2 text-sm text-muted hover:text-foreground`}
             >
               <ArrowLeft size={16} aria-hidden="true" />
               {t("back")}
             </Link>
             {children}
-            <footer className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-border pt-5 text-xs text-muted">
+            <footer
+              className={`${registration ? "mt-5 pt-4" : "mt-8 pt-5"} flex flex-wrap gap-x-5 gap-y-2 border-t border-border text-xs text-muted`}
+            >
               <Link
                 href="/privacy-policy"
                 className="hover:text-foreground hover:underline"

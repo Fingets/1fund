@@ -24,23 +24,6 @@
       "error": "Failed to change password"
     }
   },
-  "securityPreferences": {
-    "title": "Security Preferences",
-    "twoFactor": {
-      "label": "Two-Factor Authentication",
-      "description": "Add an extra layer of security to your account"
-    },
-    "loginAlerts": {
-      "label": "Login Alerts",
-      "description": "Get notified when someone logs into your account"
-    },
-    "submit": "Save Settings",
-    "submitting": "Saving...",
-    "toasts": {
-      "success": "Security settings updated successfully",
-      "error": "Failed to update security settings"
-    }
-  },
   "verification": {
     "status": {
       "notStarted": "Not started",

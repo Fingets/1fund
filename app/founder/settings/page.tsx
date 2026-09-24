@@ -38,8 +38,6 @@ export default function FounderSettingsPage() {
   const {
     activeTab,
     setActiveTab,
-    securitySettings,
-    setSecuritySettings,
     preferencesSettings,
     setPreferencesSettings,
     currentPassword,
@@ -50,7 +48,6 @@ export default function FounderSettingsPage() {
     setConfirmPassword,
     initialLoading,
     loading,
-    handleSaveSecurity,
     handleChangePassword,
     handleSavePreferences,
   } = useSettingsForms();
@@ -80,12 +77,9 @@ export default function FounderSettingsPage() {
           currentPassword={currentPassword}
           newPassword={newPassword}
           confirmPassword={confirmPassword}
-          securitySettings={securitySettings}
           onCurrentPasswordChange={setCurrentPassword}
           onNewPasswordChange={setNewPassword}
           onConfirmPasswordChange={setConfirmPassword}
-          onSecuritySettingsChange={setSecuritySettings}
-          onSaveSecurity={handleSaveSecurity}
           onChangePassword={handleChangePassword}
           loading={loading}
         />

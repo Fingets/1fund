@@ -14,8 +14,6 @@
       "profileAlt": "Профиль",
       "nameFallback": "Имя пользователя",
       "usernameFallback": "пользователь",
-      "followers": "Подписчики: {count}",
-      "following": "Подписки: {count}",
       "editProfile": "Редактировать профиль"
     },
     "infoForm": {
@@ -38,10 +36,8 @@
       "phoneLabel": "Телефон",
       "websiteLabel": "Веб-сайт",
       "facebookLabel": "Facebook",
-      "twitterLabel": "X (Twitter)",
       "linkedinLabel": "LinkedIn",
-      "notProvided": "Не указано",
-      "connectTwitter": "Подключить Twitter"
+      "notProvided": "Не указано"
     },
     "kyc": {
       "title": "Статус идентификации (KYC)",

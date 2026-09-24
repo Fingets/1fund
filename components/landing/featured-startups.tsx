@@ -206,6 +206,12 @@ export default function FeaturedStartups({
 }: {
   projects: LandingCampaign[];
 }) {
+  // Do not mount a scroll observer when an empty catalogue has no target.
+  if (projects.length === 0) return null;
+  return <FeaturedCampaigns projects={projects} />;
+}
+
+function FeaturedCampaigns({ projects }: { projects: LandingCampaign[] }) {
   const t = useTranslations("landing.featured");
   const tCategories = useTranslations("landing.categories");
   const sectionRef = useRef<HTMLElement>(null);
@@ -224,8 +230,6 @@ export default function FeaturedStartups({
     [0, 0.2, 0.8, 1],
     [0, 1, 1, 0.9],
   );
-
-  if (projects.length === 0) return null;
 
   return (
     <>

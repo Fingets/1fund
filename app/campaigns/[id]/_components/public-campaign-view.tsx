@@ -15,7 +15,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { LanguageToggle } from "@/components/ui/language-toggle";
+import TopNavbar from "@/components/landing/top-navbar";
 import {
   ProjectHeroMedia,
   ProjectHeader,
@@ -39,34 +39,9 @@ import type { TeamMember } from "@/app/supporter/projects/[id]/_types/project-gr
 import type { PublicCampaign } from "../_data/get-campaign";
 
 function PublicChrome({ children }: { children: React.ReactNode }) {
-  const t = useTranslations("publicCampaign");
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-50 border-b border-border bg-[var(--surface)]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-[80rem] items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--accent-contrast)] font-bold text-lg">
-              1
-            </div>
-            <span className="text-lg font-semibold text-foreground">1fund</span>
-          </Link>
-          <div className="flex items-center gap-2 sm:gap-3">
-            <LanguageToggle />
-            <Link
-              href="/login"
-              className="hidden sm:inline-flex rounded-xl border border-border px-4 py-2 text-sm font-medium text-foreground hover:bg-background transition-colors"
-            >
-              {t("login")}
-            </Link>
-            <Link
-              href="/register"
-              className="rounded-xl border border-[var(--foreground)] bg-[var(--foreground)] px-4 py-2 text-sm font-medium text-[var(--background)] hover:opacity-90 transition-opacity"
-            >
-              {t("getStarted")}
-            </Link>
-          </div>
-        </div>
-      </header>
+      <TopNavbar />
       <main className="mx-auto max-w-[80rem] px-4 py-8 sm:px-6 lg:px-8">
         {children}
       </main>

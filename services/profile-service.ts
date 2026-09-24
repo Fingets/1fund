@@ -12,6 +12,8 @@ type ProfilePatch = Database["public"]["Tables"]["profiles"]["Update"];
  * plain update is safe — no RPC.
  */
 
+type SocialLinks = { facebook?: string; linkedin?: string };
+
 export interface ProfileData {
   name: string;
   email: string;
@@ -23,7 +25,6 @@ export interface ProfileData {
   website: string;
   username: string;
   facebook: string;
-  twitter: string;
   linkedin: string;
 }
 
@@ -37,11 +38,8 @@ export interface ProfileUpdate {
   website?: string;
   username?: string;
   facebook?: string;
-  twitter?: string;
   linkedin?: string;
 }
-
-type SocialLinks = { facebook?: string; twitter?: string; linkedin?: string };
 
 /** The logged-in user's profile, or null if not authenticated. */
 export async function getMyProfile(): Promise<ProfileData | null> {
@@ -86,7 +84,6 @@ export async function getMyProfile(): Promise<ProfileData | null> {
     website: p.website ?? "",
     username: p.username ?? "",
     facebook: social.facebook ?? "",
-    twitter: social.twitter ?? "",
     linkedin: social.linkedin ?? "",
   };
 }
@@ -111,11 +108,7 @@ export async function updateMyProfile(u: ProfileUpdate): Promise<void> {
   if (u.username !== undefined) patch.username = u.username || null;
 
   // Merge social links so we never clobber keys the caller didn't touch.
-  if (
-    u.facebook !== undefined ||
-    u.twitter !== undefined ||
-    u.linkedin !== undefined
-  ) {
+  if (u.facebook !== undefined || u.linkedin !== undefined) {
     const { data: cur } = await backend
       .from("profiles")
       .select("social_links")
@@ -124,7 +117,6 @@ export async function updateMyProfile(u: ProfileUpdate): Promise<void> {
     patch.social_links = {
       ...((cur?.social_links as SocialLinks | null) ?? {}),
       ...(u.facebook !== undefined ? { facebook: u.facebook } : {}),
-      ...(u.twitter !== undefined ? { twitter: u.twitter } : {}),
       ...(u.linkedin !== undefined ? { linkedin: u.linkedin } : {}),
     };
   }
@@ -138,7 +130,6 @@ export async function updateMyProfile(u: ProfileUpdate): Promise<void> {
 
 export interface Preferences {
   emailNotifications: boolean;
-  loginAlerts: boolean;
 }
 
 /** The logged-in user's notification preferences, or null if unauthenticated. */
@@ -153,14 +144,13 @@ export async function getMyPreferences(): Promise<Preferences | null> {
   // quietly overwrite the user's stored preferences with those defaults.
   const { data, error } = await backend
     .from("profiles")
-    .select("email_notifications, login_alerts")
+    .select("email_notifications")
     .eq("id", user.id)
     .maybeSingle();
   if (error) throw error;
 
   return {
     emailNotifications: data?.email_notifications ?? true,
-    loginAlerts: data?.login_alerts ?? true,
   };
 }
 
@@ -177,7 +167,6 @@ export async function updateMyPreferences(
   const patch: ProfilePatch = {};
   if (p.emailNotifications !== undefined)
     patch.email_notifications = p.emailNotifications;
-  if (p.loginAlerts !== undefined) patch.login_alerts = p.loginAlerts;
 
   const { error } = await backend
     .from("profiles")

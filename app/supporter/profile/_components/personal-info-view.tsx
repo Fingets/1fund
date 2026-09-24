@@ -94,35 +94,6 @@ export function PersonalInfoView({
           </div>
         )}
 
-        {personalInfo.twitter ? (
-          <div>
-            <label className="block text-sm font-medium text-muted mb-1">
-              {t("twitterLabel")}
-            </label>
-            <a
-              href={
-                personalInfo.twitter.startsWith("http")
-                  ? personalInfo.twitter
-                  : `https://${personalInfo.twitter}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-border bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors"
-            >
-              {t("connectTwitter")}
-            </a>
-          </div>
-        ) : (
-          <div>
-            <label className="block text-sm font-medium text-muted mb-1">
-              {t("twitterLabel")}
-            </label>
-            <button className="inline-flex items-center gap-2 rounded-lg border border-border bg-[var(--surface)] px-3 py-1.5 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors">
-              {t("connectTwitter")}
-            </button>
-          </div>
-        )}
-
         {personalInfo.linkedin && (
           <div>
             <label className="block text-sm font-medium text-muted mb-1">

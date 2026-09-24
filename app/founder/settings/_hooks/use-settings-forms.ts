@@ -13,15 +13,8 @@ import {
 import { changePassword } from "@/services/auth-service";
 import type {
   PreferencesSettings,
-  SecuritySettings,
   SettingsTab,
 } from "../_types/settings.types";
-
-const initialSecuritySettings: SecuritySettings = {
-  twoFactorEnabled: false,
-  loginAlerts: true,
-  sessionTimeout: "30",
-};
 
 const initialPreferencesSettings: PreferencesSettings = {
   language: "en",
@@ -35,9 +28,6 @@ export function useSettingsForms() {
   const tLoadErrorRef = useRef(tLoadError);
   tLoadErrorRef.current = tLoadError;
   const [activeTab, setActiveTab] = useState<SettingsTab>("security");
-  const [securitySettings, setSecuritySettings] = useState<SecuritySettings>(
-    initialSecuritySettings,
-  );
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -46,8 +36,7 @@ export function useSettingsForms() {
   const [initialLoading, setInitialLoading] = useState(true);
   const [loading, setLoading] = useState(false);
 
-  // Load the persisted notification preferences (login_alerts +
-  // email_notifications); 2FA / session timeout / language stay UI-only.
+  // Load persisted email notification preferences.
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -55,10 +44,6 @@ export function useSettingsForms() {
         const prefs = await getMyPreferences();
         if (cancelled) return;
         if (prefs) {
-          setSecuritySettings((s) => ({
-            ...s,
-            loginAlerts: prefs.loginAlerts,
-          }));
           setPreferencesSettings((p) => ({
             ...p,
             emailNotifications: prefs.emailNotifications,
@@ -76,19 +61,6 @@ export function useSettingsForms() {
       cancelled = true;
     };
   }, []);
-
-  const handleSaveSecurity = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      await updateMyPreferences({ loginAlerts: securitySettings.loginAlerts });
-      toast.success(t("securityPreferences.toasts.success"));
-    } catch {
-      toast.error(t("securityPreferences.toasts.error"));
-    } finally {
-      setLoading(false);
-    }
-  };
 
   const handleChangePassword = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -139,8 +111,6 @@ export function useSettingsForms() {
   return {
     activeTab,
     setActiveTab,
-    securitySettings,
-    setSecuritySettings,
     preferencesSettings,
     setPreferencesSettings,
     currentPassword,
@@ -151,7 +121,6 @@ export function useSettingsForms() {
     setConfirmPassword,
     initialLoading,
     loading,
-    handleSaveSecurity,
     handleChangePassword,
     handleSavePreferences,
   };

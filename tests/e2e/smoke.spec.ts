@@ -81,21 +81,33 @@ test("login page renders the credential form", async ({ page }) => {
   await expect(page.locator('a[href="/forgot-password"]')).toBeVisible();
 });
 
-test("register page shows the password-requirements checklist", async ({
+test("registration steps fit a laptop and preserve account details", async ({
   page,
 }) => {
-  const response = await page.goto("/register");
-  expect(response?.status()).toBe(200);
-
-  // The checklist (components/ui/password-strength.tsx) renders only once
-  // the first password field is non-empty.
-  const passwordField = page.locator('input[type="password"]').first();
-  await passwordField.fill("abc");
-
-  await expect(page.getByText("8+ characters")).toBeVisible();
-  await expect(page.getByText("Uppercase")).toBeVisible();
-  await expect(page.getByText("Lowercase")).toBeVisible();
-  await expect(page.getByText("Number", { exact: true })).toBeVisible();
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto("/register");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(page.locator('input[name="name"]')).toHaveAttribute(
+    "aria-invalid",
+    "true",
+  );
+  await page.locator('input[name="name"]').fill("Test Creator");
+  await page.locator('input[name="email"]').fill("creator@example.test");
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  const password = page.locator('input[name="password"]');
+  await expect(password).toBeFocused();
+  await password.fill("abc");
+  await expect(
+    page.getByText(/At least 8 characters, including/),
+  ).toBeVisible();
+  const submit = page.locator('button[type="submit"]');
+  await expect(submit).toBeInViewport({ ratio: 1 });
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.locator('input[name="email"]')).toHaveValue(
+    "creator@example.test",
+  );
+  await page.getByRole("button", { name: "Continue", exact: true }).click();
+  await expect(password).toHaveValue("abc");
 });
 
 test("forgot-password page renders an email form", async ({ page }) => {
