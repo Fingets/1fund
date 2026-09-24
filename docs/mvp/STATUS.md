@@ -2,6 +2,23 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## SEO technical quick wins — 24 September 2026
+
+- Branch `feat/seo-technical-quick-wins`; decision recorded in DECISIONS.md
+  ("Canonical domain and an honest crawl surface"). No migration.
+- Canonical domain `https://1fund.uz`: per-page canonical tags; production
+  `*.vercel.app` aliases 308 to the apex (GET/HEAD; never `/api`, `/auth`,
+  the admin host or non-production). Unknown/non-public campaign slugs return
+  a real 404. Sitemap dates campaigns by `updated_at` and drops login and
+  register; login and forgot-password are `noindex, follow`. Search-engine
+  verification tags come from `GOOGLE_SITE_VERIFICATION`,
+  `YANDEX_VERIFICATION` and `BING_SITE_VERIFICATION`.
+- Owner actions (runbook §10): make `1fund.uz` the primary Vercel domain with
+  `www` 308 to it — it currently answers `307 → www` — then verify the site
+  in Google, Yandex and Bing and submit the sitemap.
+- Local verification is listed in the pull request; CI and the post-deploy
+  production check are the release gates.
+
 ## Project save identity fix — 24 September 2026
 
 - Project create/edit uses `/api/campaigns` and the existing authenticated upload
