@@ -1,5 +1,7 @@
 "use client";
 
+import { SectionHeading } from "./section-heading";
+
 import { motion } from "framer-motion";
 import Link from "next/link";
 import {
@@ -83,39 +85,14 @@ export default function CategoriesGrid({
   return (
     <section className="py-20 md:py-32 bg-background">
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Section: Label and Heading */}
-        <div className="grid md:grid-cols-2 gap-8 md:gap-16 mb-12">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6 }}
-            className="flex items-center gap-2"
-          >
-            <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-            <span className="text-base md:text-lg font-semibold text-foreground">
-              {t("label")}
-            </span>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-              {t("heading")}
-            </h2>
-          </motion.div>
-        </div>
+        <SectionHeading label={t("label")} heading={t("heading")} />
 
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-6"
+          className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 md:gap-6"
         >
           {PROJECT_CATEGORIES.map((category) => {
             const { icon: CategoryIcon, color } = categoryMeta[category];
@@ -130,7 +107,7 @@ export default function CategoriesGrid({
                   <motion.div
                     whileHover={{ y: -6 }}
                     whileTap={{ scale: 0.98 }}
-                    className="relative h-full rounded-2xl border border-border bg-white p-6 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden"
+                    className="relative h-full rounded-2xl border border-border bg-white p-4 sm:p-5 shadow-sm hover:shadow-lg transition-all duration-300 overflow-hidden"
                   >
                     {/* Gradient background on hover */}
                     <div
@@ -141,7 +118,7 @@ export default function CategoriesGrid({
                       <div className="h-12 w-12 rounded-2xl bg-background border border-border flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                         <CategoryIcon size={24} className="text-foreground" />
                       </div>
-                      <h3 className="font-semibold text-sm md:text-base text-foreground">
+                      <h3 className="break-words max-w-full font-semibold text-sm md:text-base text-foreground">
                         {t(`names.${CATEGORY_KEYS[category]}`)}
                       </h3>
                       <p className="text-xs text-muted">

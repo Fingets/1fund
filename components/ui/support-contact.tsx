@@ -119,7 +119,7 @@ export function SupportMenu({ className }: { className?: string }) {
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full mt-2 z-50 w-64 rounded-xl border border-border bg-[var(--surface)] p-3 shadow-lg"
+          className="fixed left-4 right-4 top-20 z-50 sm:absolute sm:left-auto sm:right-0 sm:top-full sm:mt-2 sm:w-64 rounded-xl border border-border bg-[var(--surface)] p-3 shadow-lg"
         >
           <div className="px-1 pb-2">
             <div className="text-sm font-semibold text-foreground">

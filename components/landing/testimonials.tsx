@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { SectionHeading } from "./section-heading";
+
+import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import type { LandingTestimonial } from "@/app/_data/landing";
@@ -36,21 +37,6 @@ function PublishedTestimonials({
 }) {
   const t = useTranslations("landing.testimonials");
   const router = useRouter();
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Fade and slide animation for header
-  const headerOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.3, 0.7, 1],
-    [0, 1, 1, 0.8],
-  );
-  const headerY = useTransform(scrollYProgress, [0, 0.3], [30, 0]);
-
   // Duplicate testimonials for seamless infinite scroll
   const duplicatedTestimonials = [
     ...testimonials,
@@ -60,45 +46,17 @@ function PublishedTestimonials({
 
   return (
     <>
-      <section
-        ref={sectionRef}
-        className="py-20 md:py-32 bg-background overflow-hidden"
-      >
+      <section className="py-20 md:py-32 bg-background overflow-hidden">
         <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-          {/* Top Section: Label and Heading */}
-          <motion.div
-            style={{ opacity: headerOpacity, y: headerY }}
-            className="grid md:grid-cols-2 gap-8 md:gap-16 mb-12"
-          >
-            {/* Left: Label */}
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6 }}
-              className="flex items-center gap-2"
-            >
-              <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-              <span className="text-base md:text-lg font-semibold text-foreground">
-                {t("label")}
-              </span>
+          <SectionHeading
+            label={t("label")}
+            heading={t("heading")}
+            badge={
               <span className="rounded-full border border-border px-2 py-0.5 text-xs font-medium text-muted">
                 {t("sample")}
               </span>
-            </motion.div>
-
-            {/* Right: Large Heading */}
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-                {t("heading")}
-              </h2>
-            </motion.div>
-          </motion.div>
+            }
+          />
         </div>
 
         {/* Infinite Scrolling Rows - Full Width */}
@@ -112,7 +70,7 @@ function PublishedTestimonials({
                   onClick={() => router.push("/register")}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-shrink-0 w-[320px] md:w-[380px] bg-white border border-border p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
+                  className="flex-shrink-0 w-[min(320px,85vw)] md:w-[380px] bg-white border border-border p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
                 >
                   <div className="flex items-start gap-4 mb-4">
                     <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-foreground font-bold text-sm flex-shrink-0">
@@ -149,7 +107,7 @@ function PublishedTestimonials({
                   onClick={() => router.push("/register")}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="flex-shrink-0 w-[320px] md:w-[380px] bg-white border border-border p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
+                  className="flex-shrink-0 w-[min(320px,85vw)] md:w-[380px] bg-white border border-border p-6 rounded-2xl hover:border-[var(--foreground)] transition-all text-left"
                 >
                   <div className="flex items-start gap-4 mb-4">
                     <div className="h-10 w-10 border border-[var(--foreground)] bg-transparent flex items-center justify-center text-foreground font-bold text-sm flex-shrink-0">

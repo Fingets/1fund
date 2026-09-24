@@ -104,7 +104,7 @@ export default function CreateProjectPage() {
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-2xl border border-border bg-[var(--surface)] p-6 md:p-8 shadow-sm"
+        className="min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-6 xl:p-8 shadow-sm"
       >
         {/* Step 1: Basic Information */}
         {currentStep === 1 && (

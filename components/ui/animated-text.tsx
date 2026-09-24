@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { Fragment } from "react";
 
 type AnimatedTextProps = {
   text: string;
@@ -32,10 +33,7 @@ export default function AnimatedText({
       {splitText.map((item, index) => {
         const isSpace = splitBy === "words" && index < splitText.length - 1;
         return (
-          <span
-            key={`${animateKey ?? ""}-${text}-${index}`}
-            className="inline-block"
-          >
+          <Fragment key={`${animateKey ?? ""}-${text}-${index}`}>
             <motion.span
               initial={{ opacity: 0, y: 20 }}
               animate={useScroll ? undefined : { opacity: 1, y: 0 }}
@@ -46,12 +44,12 @@ export default function AnimatedText({
                 delay: delay + index * stagger,
                 ease: [0.25, 0.46, 0.45, 0.94],
               }}
-              className="inline-block"
+              className="inline-block max-w-full break-words"
             >
               {item}
             </motion.span>
-            {isSpace && <span className="inline-block">&nbsp;</span>}
-          </span>
+            {isSpace && " "}
+          </Fragment>
         );
       })}
     </span>

@@ -1,4 +1,5 @@
 import { createPublicClient } from "@/utils/backend/public";
+import { campaignImages } from "@/utils/campaign-images";
 import { hasUsableBackendEnv } from "@/utils/backend/public-env";
 import type { LandingStats } from "@/constants/landing-stats";
 
@@ -22,6 +23,7 @@ export type LandingCampaign = {
   slug: string;
   name: string;
   shortDescription: string;
+  imageUrl: string | null;
   category: string | null;
   fundingGoal: number;
   deadline: string;
@@ -82,7 +84,7 @@ export async function getLandingData(): Promise<LandingData> {
     backend
       .from("campaigns")
       .select(
-        "id, slug, name, short_description, category, funding_goal, deadline, created_at, tags",
+        "id, slug, name, short_description, category, funding_goal, deadline, created_at, tags, image_urls, thumbnail_url",
       )
       .eq("status", "active"),
     backend
@@ -134,6 +136,7 @@ export async function getLandingData(): Promise<LandingData> {
       slug: c.slug,
       name: c.name,
       shortDescription: c.short_description,
+      imageUrl: campaignImages(c.image_urls, c.thumbnail_url)[0] ?? null,
       category: c.category,
       fundingGoal: goal,
       deadline: c.deadline,

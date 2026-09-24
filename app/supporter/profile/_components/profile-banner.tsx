@@ -41,10 +41,10 @@ export function ProfileBanner({
       </div>
 
       {/* Profile Picture Overlapping */}
-      <div className="relative px-6 pb-6 -mt-16">
-        <div className="flex items-end justify-between">
-          <div className="flex items-end gap-4">
-            <div className="h-32 w-32 rounded-full bg-[var(--surface)] border-4 border-[var(--surface)] flex items-center justify-center overflow-hidden shadow-lg">
+      <div className="relative px-4 sm:px-6 pb-6 -mt-16">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:gap-4">
+            <div className="h-24 w-24 shrink-0 sm:h-32 sm:w-32 rounded-full bg-[var(--surface)] border-4 border-[var(--surface)] flex items-center justify-center overflow-hidden shadow-lg">
               {personalInfo.profilePicture ? (
                 // eslint-disable-next-line @next/next/no-img-element -- arbitrary user-provided avatar URL; next/image needs a host allowlist
                 <img
@@ -60,7 +60,7 @@ export function ProfileBanner({
                 </div>
               )}
             </div>
-            <div className="pb-2">
+            <div className="min-w-0 break-words pb-2">
               <h1 className="text-2xl font-bold text-foreground mb-1">
                 {personalInfo.name || t("nameFallback")}
               </h1>
@@ -78,7 +78,7 @@ export function ProfileBanner({
           {onEditClick && (
             <button
               onClick={onEditClick}
-              className="inline-flex items-center gap-2 rounded-xl border border-border bg-[var(--surface)] px-4 py-2 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors shadow-sm"
+              className="inline-flex w-fit shrink-0 items-center gap-2 rounded-xl border border-border bg-[var(--surface)] px-4 py-2 text-sm font-medium text-foreground hover:bg-[var(--accent)]/10 transition-colors shadow-sm"
             >
               <Icon name="edit" size={16} />
               {t("editProfile")}

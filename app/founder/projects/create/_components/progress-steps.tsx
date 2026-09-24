@@ -17,13 +17,17 @@ export function ProgressSteps({ currentStep }: ProgressStepsProps) {
   const t = useTranslations("founderProjects.create.steps");
 
   return (
-    <div className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
-      <div className="flex items-center justify-between">
-        {CREATE_PROJECT_STEPS.map((step, index) => (
-          <div key={step.number} className="flex items-center flex-1">
-            <div className="flex items-center gap-3">
+    <div className="rounded-2xl border border-border bg-surface p-3 sm:p-5 shadow-sm">
+      <ol className="grid grid-cols-6 gap-2 sm:gap-3">
+        {CREATE_PROJECT_STEPS.map((step) => (
+          <li
+            key={step.number}
+            aria-current={currentStep === step.number ? "step" : undefined}
+            className="min-w-0"
+          >
+            <div className="flex flex-col items-center gap-2 text-center">
               <div
-                className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors ${
+                className={`flex h-8 w-8 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
                   currentStep >= step.number
                     ? "bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-contrast)]"
                     : "border-border text-muted"
@@ -35,24 +39,15 @@ export function ProgressSteps({ currentStep }: ProgressStepsProps) {
                   step.number
                 )}
               </div>
-              <div className="hidden md:block">
-                <div className="text-sm font-medium text-foreground">
+              <div className="sr-only sm:not-sr-only min-w-0">
+                <div className="break-words text-xs font-medium text-foreground">
                   {t(step.titleKey)}
                 </div>
               </div>
             </div>
-            {index < CREATE_PROJECT_STEPS.length - 1 && (
-              <div
-                className={`h-0.5 flex-1 mx-4 transition-colors ${
-                  currentStep > step.number
-                    ? "bg-[var(--accent)]"
-                    : "bg-[var(--border)]"
-                }`}
-              />
-            )}
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   );
 }

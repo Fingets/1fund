@@ -22,12 +22,12 @@ export default function AdminHeader({
   const t = useTranslations("adminShell.header");
 
   return (
-    <header className="flex h-16 items-center justify-between px-4 md:px-6">
-      <div className="flex items-center gap-3">
+    <header className="flex h-16 items-center justify-between gap-4 px-4 lg:px-6">
+      <div className="flex min-w-0 flex-1 items-center gap-3">
         {/* Mobile: open the navigation drawer */}
         <button
           onClick={onOpenMobileNav}
-          className="md:hidden h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
+          className="lg:hidden h-9 w-9 flex items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           aria-label={t("openMenu")}
         >
           <Icon name="menu" size={16} />
@@ -35,15 +35,15 @@ export default function AdminHeader({
         {/* Desktop: collapse / expand the persistent sidebar */}
         <button
           onClick={onToggleSidebar}
-          className="hidden md:flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
+          className="hidden lg:flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
         >
           <Icon name="menu" size={16} />
         </button>
-        <div className="hidden md:block text-sm text-muted">{t("title")}</div>
+        <div className="hidden lg:block text-sm text-muted">{t("title")}</div>
       </div>
-      <div className="flex items-center gap-2 sm:gap-3">
-        <div className="hidden md:flex items-center gap-3">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <LanguageToggle />
         </div>
         {/* Signed-in admin chip */}

@@ -124,6 +124,7 @@
       },
       "images": {
         "label": "Loyiha rasmlari",
+        "coverHint": "Birinchi rasm loyihangizning muqovasi boʻladi.",
         "uploadButton": "Rasm yuklash uchun bosing",
         "formatHint": "JPG, PNG yoki WebP — har biri {limit} MB gacha, koʻpi bilan {count} ta",
         "uploading": "Yuklanmoqda…",

@@ -1,12 +1,9 @@
 "use client";
 
-import { useState, useRef } from "react";
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { SectionHeading } from "./section-heading";
+
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import AnimatedText from "@/components/ui/animated-text";
 
@@ -25,21 +22,6 @@ export default function FAQSection() {
   const [animationKeys, setAnimationKeys] = useState<Record<number, number>>(
     {},
   );
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Rotate and fade animation for header
-  const headerOpacity = useTransform(
-    scrollYProgress,
-    [0, 0.2, 0.8, 1],
-    [0, 1, 1, 0.9],
-  );
-  const headerRotate = useTransform(scrollYProgress, [0, 0.5], [2, 0]);
-
   const toggleFAQ = (index: number) => {
     if (openIndex === index) {
       setOpenIndex(null);
@@ -54,38 +36,9 @@ export default function FAQSection() {
   };
 
   return (
-    <section ref={sectionRef} id="faq" className="py-20 md:py-32 bg-background">
+    <section id="faq" className="py-20 md:py-32 bg-background">
       <div className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Section: Label and Heading */}
-        <motion.div
-          style={{ opacity: headerOpacity, rotate: headerRotate }}
-          className="grid md:grid-cols-2 gap-8 md:gap-16 mb-12"
-        >
-          {/* Left: Label */}
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 bg-[var(--foreground)] rounded-full"></span>
-            <span className="text-base md:text-lg font-semibold text-foreground">
-              <AnimatedText
-                text={t("label")}
-                splitBy="characters"
-                delay={0}
-                stagger={0.1}
-              />
-            </span>
-          </div>
-
-          {/* Right: Large Heading */}
-          <div>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-foreground leading-tight text-right">
-              <AnimatedText
-                text={t("heading")}
-                splitBy="words"
-                delay={0.2}
-                stagger={0.05}
-              />
-            </h2>
-          </div>
-        </motion.div>
+        <SectionHeading label={t("label")} heading={t("heading")} />
 
         {/* FAQ Items */}
         <div className="space-y-2">

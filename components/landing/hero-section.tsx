@@ -47,7 +47,7 @@ export default function HeroSection() {
     <>
       <section
         ref={heroRef}
-        className="relative h-screen w-full flex flex-col justify-center items-center overflow-hidden"
+        className="relative min-h-[calc(100svh-4.5rem)] py-16 sm:py-20 w-full flex flex-col justify-center items-center overflow-hidden"
       >
         {/* Animated white background */}
         <motion.div
@@ -66,9 +66,9 @@ export default function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center space-y-8 mb-16 relative z-[100]"
+            className="text-center space-y-6 sm:space-y-8 relative z-[100]"
           >
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight">
+            <h1 className="text-[clamp(2rem,5.3vw,4.5rem)] font-bold text-foreground leading-tight">
               <AnimatedText
                 text={t("titleLine1")}
                 splitBy="words"
@@ -86,7 +86,7 @@ export default function HeroSection() {
               />
             </h1>
 
-            <p className="text-lg md:text-xl text-muted max-w-3xl mx-auto leading-relaxed">
+            <p className="text-base sm:text-lg lg:text-xl text-muted max-w-3xl mx-auto leading-relaxed">
               <AnimatedText
                 text={t("subtitle")}
                 splitBy="words"

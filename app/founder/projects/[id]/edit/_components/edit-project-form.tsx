@@ -65,7 +65,7 @@ export function EditProjectForm({
   } = useEditProjectForm(slug, initial);
 
   const cardClass =
-    "rounded-2xl border border-border bg-[var(--surface)] p-6 md:p-8 shadow-sm";
+    "min-w-0 rounded-2xl border border-border bg-surface p-4 sm:p-6 xl:p-8 shadow-sm";
 
   return (
     <div className="space-y-6">

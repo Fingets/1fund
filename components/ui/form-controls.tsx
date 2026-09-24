@@ -59,7 +59,7 @@ export function Input({
   const describedBy = error || helperText ? descriptionId : undefined;
 
   return (
-    <div className={cn("space-y-2", className)}>
+    <div className={cn("min-w-0 space-y-2", className)}>
       {label && (
         <label htmlFor={controlId} className="text-sm font-medium">
           {label}
@@ -68,13 +68,16 @@ export function Input({
       )}
       <div
         className={cn(
-          "flex min-h-12 items-center gap-2 rounded-control border bg-surface transition-colors",
-          "border-border focus-within:border-foreground focus-within:ring-2 focus-within:ring-foreground/10",
-          error && "border-red-600",
+          "input-frame flex min-h-12 items-center gap-2 rounded-control border bg-surface transition-colors",
+          error
+            ? "border-red-600 focus-within:border-red-600"
+            : "border-border focus-within:border-foreground",
           disabled && "opacity-50 cursor-not-allowed",
         )}
       >
-        {leading && <div className="pl-3 text-foreground/70">{leading}</div>}
+        {leading && (
+          <div className="shrink-0 pl-3 text-foreground/70">{leading}</div>
+        )}
         <input
           id={controlId}
           name={name}
@@ -90,7 +93,9 @@ export function Input({
           aria-describedby={describedBy}
           className="min-w-0 flex-1 rounded-control bg-transparent px-3.5 py-3 text-base outline-none focus-visible:outline-none sm:text-sm"
         />
-        {trailing && <div className="pr-3 text-foreground/70">{trailing}</div>}
+        {trailing && (
+          <div className="shrink-0 pr-3 text-foreground/70">{trailing}</div>
+        )}
       </div>
       {error ? (
         <div id={descriptionId} className="text-xs text-red-600">
@@ -135,7 +140,7 @@ export function Select({
   const describedBy = error || helperText ? descriptionId : undefined;
 
   return (
-    <div className={cn("space-y-1", className)}>
+    <div className={cn("min-w-0 space-y-1", className)}>
       {label && (
         <label htmlFor={controlId} className="text-sm font-medium">
           {label}
@@ -154,8 +159,9 @@ export function Select({
           aria-describedby={describedBy}
           className={cn(
             "min-h-12 w-full appearance-none rounded-control border bg-surface px-3.5 py-3 pr-10 text-base outline-none sm:text-sm",
-            "border-border focus:border-foreground focus:ring-2 focus:ring-foreground/10",
-            error && "border-red-600",
+            error
+              ? "border-red-600 focus:border-red-600"
+              : "border-border focus:border-foreground",
             disabled && "opacity-50 cursor-not-allowed",
           )}
         >
@@ -211,7 +217,7 @@ export function Textarea({
   const describedBy = error || helperText ? descriptionId : undefined;
 
   return (
-    <div className={cn("space-y-1", className)}>
+    <div className={cn("min-w-0 space-y-1", className)}>
       {label && (
         <label htmlFor={controlId} className="text-sm font-medium">
           {label}
@@ -231,8 +237,9 @@ export function Textarea({
         aria-describedby={describedBy}
         className={cn(
           "w-full rounded-control border bg-surface px-3.5 py-3 text-base outline-none resize-y sm:text-sm",
-          "border-border focus:border-foreground focus:ring-2 focus:ring-foreground/10",
-          error && "border-red-600",
+          error
+            ? "border-red-600 focus:border-red-600"
+            : "border-border focus:border-foreground",
           disabled && "opacity-50 cursor-not-allowed",
         )}
       />

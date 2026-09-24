@@ -74,12 +74,12 @@ export default function FounderShell({
         />
       </div>
 
-      {/* Body: persistent sidebar (md+) + scrollable main */}
+      {/* Body: persistent sidebar (lg+) + scrollable main */}
       <div className="flex min-h-0 flex-1 gap-3 sm:gap-4">
         <div
           className={
-            (collapsed ? "w-24" : "w-72") +
-            " hidden shrink-0 overflow-hidden rounded-2xl border border-border bg-[var(--surface)] shadow-sm transition-[width] duration-200 md:block"
+            (collapsed ? "w-20" : "w-64") +
+            " hidden shrink-0 overflow-hidden rounded-2xl border border-border bg-[var(--surface)] shadow-sm transition-[width] duration-200 lg:block"
           }
         >
           <FounderSidebar collapsed={collapsed} />
@@ -89,7 +89,7 @@ export default function FounderShell({
         </main>
       </div>
 
-      {/* Mobile navigation drawer (< md) */}
+      {/* Mobile navigation drawer (< lg) */}
       <MobileNavDrawer
         open={mobileNavOpen}
         onClose={() => setMobileNavOpen(false)}
