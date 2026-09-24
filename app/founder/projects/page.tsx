@@ -37,7 +37,7 @@ import { useProjectsFilter } from "./_hooks/use-projects-filter";
 export default function MyProjects() {
   const [statusFilter, setStatusFilter] = useState<string>("all");
 
-  // Data layer - the logged-in founder's campaigns from Supabase
+  // Data layer - the logged-in founder's campaigns from Neon
   const { projects, loading } = useProjectsData();
 
   // Filtering

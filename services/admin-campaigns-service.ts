@@ -7,7 +7,7 @@
  * write surface (testimonials_admin_all) — no invariants, direct table CRUD.
  */
 
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { revalidatePublicCampaignSurfaces } from "@/app/_actions/revalidate-public";
 import { sendModerationDecisionEmail } from "@/app/_actions/send-emails";
 
@@ -29,8 +29,8 @@ export async function setCampaignStatus(
   reason?: string,
   telegramLink?: string,
 ) {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_set_campaign_status", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_set_campaign_status", {
     p_campaign_id: campaignId,
     p_new_status: newStatus,
     ...(reason !== undefined ? { p_reason: reason } : {}),
@@ -60,8 +60,8 @@ export async function setCampaignTelegram(
   campaignId: string,
   inviteLink: string,
 ) {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_set_campaign_telegram", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_set_campaign_telegram", {
     p_campaign_id: campaignId,
     p_invite_link: inviteLink,
   });
@@ -71,8 +71,8 @@ export async function setCampaignTelegram(
 
 /** Delete an abusive campaign update; a content snapshot lands in the audit log. */
 export async function deleteCampaignUpdate(updateId: string, reason: string) {
-  const supabase = createClient();
-  const { error } = await supabase.rpc("admin_delete_campaign_update", {
+  const backend = createClient();
+  const { error } = await backend.rpc("admin_delete_campaign_update", {
     p_update_id: updateId,
     p_reason: reason,
   });
@@ -88,8 +88,8 @@ export async function updateSetting(
   key: PlatformSettingKey,
   value: boolean | number,
 ) {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_update_setting", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_update_setting", {
     p_key: key,
     p_value: value,
   });
@@ -111,8 +111,8 @@ export interface TestimonialInput {
 }
 
 export async function createTestimonial(input: TestimonialInput) {
-  const supabase = createClient();
-  const { data, error } = await supabase
+  const backend = createClient();
+  const { data, error } = await backend
     .from("testimonials")
     .insert(input)
     .select()
@@ -127,8 +127,8 @@ export async function updateTestimonial(
   id: string,
   patch: Partial<TestimonialInput>,
 ) {
-  const supabase = createClient();
-  const { data, error } = await supabase
+  const backend = createClient();
+  const { data, error } = await backend
     .from("testimonials")
     .update(patch)
     .eq("id", id)
@@ -140,8 +140,8 @@ export async function updateTestimonial(
 }
 
 export async function deleteTestimonial(id: string) {
-  const supabase = createClient();
-  const { error } = await supabase.from("testimonials").delete().eq("id", id);
+  const backend = createClient();
+  const { error } = await backend.from("testimonials").delete().eq("id", id);
   if (error) throw error;
   await revalidatePublicCampaignSurfaces();
 }

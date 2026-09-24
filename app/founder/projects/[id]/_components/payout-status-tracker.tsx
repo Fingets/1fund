@@ -19,7 +19,7 @@ import { useTranslations } from "next-intl";
 import { useDateFormat } from "@/hooks/use-date-format";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Project } from "../../_types/project.types";
 
 const PLATFORM_FEE_RATE = 0.07;
@@ -59,10 +59,10 @@ function usePayoutRow(slug: string): PayoutRow | null {
   const [row, setRow] = useState<PayoutRow | null>(null);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
-      const { data } = await supabase
+      const { data } = await backend
         .from("payouts")
         .select(
           "status, gross_amount, platform_fee_amount, net_amount, campaign:campaigns!inner(slug)",

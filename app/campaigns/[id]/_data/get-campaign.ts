@@ -1,12 +1,12 @@
-import { createPublicClient } from "@/utils/supabase/public";
-import { hasUsableSupabaseEnv } from "@/utils/supabase/public-env";
+import { createPublicClient } from "@/utils/backend/public";
+import { hasUsableBackendEnv } from "@/utils/backend/public-env";
 import { getPublicProfilesById } from "@/services/profile-lookup-service";
 
 /**
  * Server-side reads for the public campaign page (anon RLS, cookie-less).
  * Campaigns are addressed by slug and rendered against current lifecycle RLS.
  *
- * Guarded against a missing Supabase env: when the public env vars are absent
+ * Guarded against a missing Neon env: when the public env vars are absent
  * (e.g. a build environment where they aren't wired up), the reads
  * short-circuit instead of throwing; the route renders once the env is set.
  */
@@ -20,10 +20,10 @@ const CAMPAIGN_SELECT = `
 `;
 
 export async function getPublicCampaign(slug: string) {
-  if (!hasUsableSupabaseEnv()) return null;
-  const supabase = createPublicClient();
+  if (!hasUsableBackendEnv()) return null;
+  const backend = createPublicClient();
 
-  const { data: campaign, error } = await supabase
+  const { data: campaign, error } = await backend
     .from("campaigns")
     .select(CAMPAIGN_SELECT)
     .eq("slug", slug)
@@ -43,12 +43,12 @@ export async function getPublicCampaign(slug: string) {
   // (reservations) — fundsRaised/backersCount/progress carry reserved
   // interest, not money.
   const [statsRes, publicProfiles] = await Promise.all([
-    supabase
+    backend
       .from("campaign_interest_stats")
       .select("reserved_interest_amount, reservers_count")
       .eq("campaign_id", campaign.id)
       .maybeSingle(),
-    getPublicProfilesById(supabase, [campaign.owner_id]),
+    getPublicProfilesById(backend, [campaign.owner_id]),
   ]);
   // Same rule for the aggregate: a failed stats read must not render as
   // "0 soʻm reserved" — that is a misleading number, not missing data.

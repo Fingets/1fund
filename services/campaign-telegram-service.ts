@@ -9,7 +9,7 @@
  * button" — never as a failure.
  */
 
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
 /**
  * The caller's authorized invite link for a campaign, or null when they hold
@@ -22,8 +22,8 @@ export async function getCampaignTelegramLink(
   campaignId: string,
 ): Promise<string | null> {
   if (!campaignId) return null;
-  const supabase = createClient();
-  const { data, error } = await supabase
+  const backend = createClient();
+  const { data, error } = await backend
     .from("campaign_telegram_channels")
     .select("invite_link")
     .eq("campaign_id", campaignId)

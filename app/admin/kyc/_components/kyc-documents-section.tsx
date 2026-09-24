@@ -38,8 +38,6 @@ const STATUS_KEYS: Record<string, string> = {
   rejected: "status.rejected",
 };
 
-const SIGNED_URL_TTL_SECONDS = 60;
-
 type Props = {
   profileId: string;
 };
@@ -53,10 +51,7 @@ export function KycDocumentsSection({ profileId }: Props) {
     if (openingId) return;
     setOpeningId(doc.id);
     try {
-      const url = await createKycDocumentSignedUrl(
-        doc.storagePath,
-        SIGNED_URL_TTL_SECONDS,
-      );
+      const url = await createKycDocumentSignedUrl(doc.storagePath);
       window.open(url, "_blank", "noopener,noreferrer");
     } catch {
       toast.error(t("toasts.documentOpenFailed"));

@@ -11,8 +11,8 @@
  * must not render as an empty marketplace.
  */
 
-import { createPublicClient } from "@/utils/supabase/public";
-import { hasUsableSupabaseEnv } from "@/utils/supabase/public-env";
+import { createPublicClient } from "@/utils/backend/public";
+import { hasUsableBackendEnv } from "@/utils/backend/public-env";
 
 export type CatalogueCampaign = {
   id: string;
@@ -33,18 +33,18 @@ export type CatalogueCampaign = {
 };
 
 export async function listCatalogueCampaigns(): Promise<CatalogueCampaign[]> {
-  if (!hasUsableSupabaseEnv()) return [];
-  const supabase = createPublicClient();
+  if (!hasUsableBackendEnv()) return [];
+  const backend = createPublicClient();
 
   const [campaignsRes, interestRes] = await Promise.all([
-    supabase
+    backend
       .from("campaigns")
       .select(
         "id, slug, name, short_description, category, funding_goal, deadline, created_at, status, image_urls, thumbnail_url",
       )
       .in("status", ["active", "successful", "ended"])
       .order("created_at", { ascending: false }),
-    supabase
+    backend
       .from("campaign_interest_stats")
       .select("campaign_id, reserved_interest_amount, reservers_count"),
   ]);

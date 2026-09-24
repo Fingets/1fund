@@ -10,7 +10,7 @@ import { PasswordStrength } from "@/components/ui/password-strength";
 import { signUpUser } from "@/services/auth-service";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/ui/turnstile";
 import { validatePassword, PASSWORD_POLICY_ERROR_KEYS } from "@/utils/password";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -30,7 +30,7 @@ export default function RegisterPage() {
   const [confirmAge, setConfirmAge] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
-  // Set when Supabase requires email confirmation: swaps the form for a
+  // Set when Better Auth requires email confirmation: swaps the form for a
   // "check your email" panel instead of routing to a dashboard.
   const [confirmationSentTo, setConfirmationSentTo] = useState<string | null>(
     null,
@@ -43,10 +43,10 @@ export default function RegisterPage() {
   const router = useRouter();
 
   useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(async ({ data: { user } }) => {
+    const backend = createClient();
+    backend.auth.getUser().then(async ({ data: { user } }) => {
       if (!user) return;
-      const { data: profile } = await supabase
+      const { data: profile } = await backend
         .from("profiles")
         .select("role")
         .eq("id", user.id)

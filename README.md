@@ -1,44 +1,56 @@
 # 1fund
 
-**Uzbekistan's reward-based crowdfunding platform** — founders publish
-campaigns after administrative review, supporters **reserve interest** in
-them, and no money is collected during the current reservation-MVP stage
-(payments are a separate, later program).
+**Uzbekistan's reward-based crowdfunding platform.** Founders publish campaigns
+after administrative review, supporters reserve interest, and no money is
+collected during the reservation MVP.
 
-Production: [1fund.uz](https://1fund.uz)
+Production: [1fund.uz](https://1fund.uz). Deployment status is recorded in
+[STATUS.md](docs/mvp/STATUS.md); this branch prepares the backend replacement.
 
 ## Stack
 
-- **Next.js 16** (App Router) · React 19 · TypeScript (strict) · Tailwind CSS v4
-- **Supabase** (Postgres + Auth + Storage) — PostgreSQL/RLS is the final
-  authorization boundary; privileged writes go through `SECURITY DEFINER` RPCs
-- **Vercel** hosting; `main` auto-deploys production
-- i18n: `next-intl`, three locales (UZ default, RU, EN) without URL routing
+- Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4
+- Neon PostgreSQL through Vercel Marketplace, preserving PostgreSQL RLS/RPCs
+- Better Auth for login, verified email, password reset, TOTP and backup codes
+- Vercel Blob for public media; private Uzbekistan S3-compatible storage for KYC
+- Vercel hosting; `main` auto-deploys production
+- next-intl with UZ (default), RU and EN
+
+Supabase services are no longer part of application runtime. Historical SQL and
+migration-only tooling remain for preserving existing data and access rules.
 
 ## Quick start
 
 ```bash
 yarn install --frozen-lockfile
-cp .env.example .env.local        # fill in the dev Supabase project values
-npm run dev                       # http://localhost:3000
+cp .env.example .env.local
+yarn dev
 ```
 
-Demo accounts (dev database only, all `password123`): `founder2@example.com`,
-`investor@example.com`, `admin@example.com`.
+Fill the environment using the [backend setup guide](docs/VERCEL-BACKEND.md).
+A UI-only build works without credentials; live authentication and data require
+provisioned services. KYC remains unavailable until a private UZ store is set up.
+
+For an empty development database, run `yarn db:migrate`, then set
+`SEED_DEVELOPMENT=true` and a policy-compliant `SEED_PASSWORD` before `yarn seed`.
+Demo accounts are `founder@example.test`, `supporter@example.test` and
+`admin@example.test`. The admin must enroll MFA. Production is never seeded.
 
 ## Commands
 
-| Command                           | What it does                                                                    |
-| --------------------------------- | ------------------------------------------------------------------------------- |
-| `npm run dev` / `build` / `start` | Dev server / production build / serve build                                     |
-| `npm run lint` · `format:check`   | ESLint · Prettier check (both CI gates)                                         |
-| `npm run check:messages`          | i18n catalog parity (run after touching `messages/`)                            |
-| `npm test`                        | Vitest unit suite                                                               |
-| `npm run test:e2e`                | Playwright smoke suite (dummy-Supabase-env safe)                                |
-| `npm run test:db`                 | Full database boundary suite on a disposable local Supabase stack (Docker)      |
-| `npm run seed`                    | Reseed the **dev** project from `mock/*.json` (guarded against non-dev targets) |
-| `npm run gen:types`               | Regenerate `types/database.types.ts` from the linked project                    |
-| `npm run archive`                 | Safe source zip via `git archive` (see Repository hygiene)                      |
+| Command                                       | Purpose                                                   |
+| --------------------------------------------- | --------------------------------------------------------- |
+| `yarn dev` / `build` / `start`                | Develop, build, serve                                     |
+| `yarn tsc --noEmit` / `lint` / `format:check` | Static checks                                             |
+| `yarn check:messages`                         | EN/UZ/RU message parity                                   |
+| `yarn test`                                   | Unit tests                                                |
+| `yarn test:db`                                | Disposable PostgreSQL auth, RLS, replay and import checks |
+| `yarn test:e2e`                               | Production-build browser smoke tests                      |
+| `yarn db:migrate`                             | Migrate a fresh target or apply subsequent migrations     |
+| `yarn db:import` / `media:import`             | Explicit one-time legacy transfer                         |
+| `yarn auth:secrets`                           | Generate private auth/signing secrets locally             |
+| `yarn gen:types`                              | Generate public database types; requires Docker           |
+| `yarn archive`                                | Produce a sanitized source archive                        |
 
 ## Documentation map
 

@@ -7,7 +7,7 @@
  * kyc_admin_read / pledges_admin_read policies open those tables to admins.
  */
 
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
 export type KycDecision = "verified" | "rejected";
 export type AccountStatus = "active" | "suspended";
@@ -18,8 +18,8 @@ export async function reviewKyc(
   decision: KycDecision,
   reason?: string,
 ) {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_review_kyc", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_review_kyc", {
     p_profile_id: profileId,
     p_decision: decision,
     ...(reason !== undefined ? { p_reason: reason } : {}),
@@ -33,8 +33,8 @@ export async function setAccountStatus(
   profileId: string,
   status: AccountStatus,
 ) {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_set_user_status", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_set_user_status", {
     p_profile_id: profileId,
     p_status: status,
   });
@@ -47,8 +47,8 @@ export async function getUserEmails(
   profileIds: string[],
 ): Promise<Map<string, string>> {
   if (profileIds.length === 0) return new Map();
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_user_emails", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_user_emails", {
     p_profile_ids: profileIds,
   });
   if (error) throw error;

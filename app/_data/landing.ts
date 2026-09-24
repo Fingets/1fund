@@ -1,5 +1,5 @@
-import { createPublicClient } from "@/utils/supabase/public";
-import { hasUsableSupabaseEnv } from "@/utils/supabase/public-env";
+import { createPublicClient } from "@/utils/backend/public";
+import { hasUsableBackendEnv } from "@/utils/backend/public-env";
 import type { LandingStats } from "@/constants/landing-stats";
 
 /**
@@ -11,7 +11,7 @@ import type { LandingStats } from "@/constants/landing-stats";
  * number here is RESERVED SUPPORTER INTEREST (the `campaign_interest_stats`
  * view over `campaign_reservations`), never "funds raised".
  *
- * Guarded by hasUsableSupabaseEnv(): dummy-env builds short-circuit to empty
+ * Guarded by hasUsableBackendEnv(): dummy-env builds short-circuit to empty
  * data; with usable env a failed read THROWS — under ISR a throwing
  * revalidation keeps serving the last good page instead of publishing an
  * empty marketplace.
@@ -69,8 +69,8 @@ const EMPTY: LandingData = {
 };
 
 export async function getLandingData(): Promise<LandingData> {
-  if (!hasUsableSupabaseEnv()) return EMPTY;
-  const supabase = createPublicClient();
+  if (!hasUsableBackendEnv()) return EMPTY;
+  const backend = createPublicClient();
 
   const [
     campaignsRes,
@@ -79,22 +79,22 @@ export async function getLandingData(): Promise<LandingData> {
     supportersRes,
     publicRefsRes,
   ] = await Promise.all([
-    supabase
+    backend
       .from("campaigns")
       .select(
         "id, slug, name, short_description, category, funding_goal, deadline, created_at, tags",
       )
       .eq("status", "active"),
-    supabase
+    backend
       .from("campaign_interest_stats")
       .select("campaign_id, reserved_interest_amount, reservers_count"),
-    supabase
+    backend
       .from("testimonials")
       .select("id, name, role, project_supported, feedback")
       .eq("published", true)
       .order("sort_order", { ascending: true }),
-    supabase.rpc("public_registered_supporter_count"),
-    supabase
+    backend.rpc("public_registered_supporter_count"),
+    backend
       .from("campaigns")
       .select("slug, name")
       .in("status", ["active", "successful", "ended"]),
@@ -204,9 +204,9 @@ export async function getLandingData(): Promise<LandingData> {
  * the public /campaigns/[slug] page will actually render) for the sitemap.
  */
 export async function listPublicCampaignSlugs(): Promise<string[]> {
-  if (!hasUsableSupabaseEnv()) return [];
-  const supabase = createPublicClient();
-  const { data, error } = await supabase
+  if (!hasUsableBackendEnv()) return [];
+  const backend = createPublicClient();
+  const { data, error } = await backend
     .from("campaigns")
     .select("slug")
     .in("status", ["active", "successful", "ended"]);

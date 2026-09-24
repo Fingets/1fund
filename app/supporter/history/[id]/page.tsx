@@ -3,7 +3,7 @@
  *
  * Renders one real record: either a Xazna payment (TXN-…, pledges +
  * transactions) or an interest reservation (RSV-…, campaign_reservations).
- * Data comes from Supabase under the supporter's own RLS — see
+ * Data comes from Neon under the supporter's own RLS — see
  * _hooks/use-transaction-details.ts.
  *
  * The former Documents and Contract sections are intentionally not rendered:

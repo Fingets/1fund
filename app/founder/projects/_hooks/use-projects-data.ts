@@ -1,5 +1,5 @@
 /**
- * Founder's own campaigns — read from Supabase, scoped to the logged-in owner
+ * Founder's own campaigns — read from Neon, scoped to the logged-in owner
  * (RLS: campaigns are publicly readable, so we filter by owner_id explicitly).
  * Funding/backers come from the campaign_interest_stats view (never stored on
  * the row) — under the no-payment launch fundsRaised/backersCount carry
@@ -12,7 +12,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Project } from "../_types/project.types";
 
 type CampaignRow = {
@@ -30,25 +30,25 @@ type CampaignRow = {
 };
 
 /**
- * Hook to get the logged-in founder's campaigns from Supabase.
+ * Hook to get the logged-in founder's campaigns from Neon.
  */
 export function useProjectsData(): { projects: Project[]; loading: boolean } {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await backend.auth.getUser();
       if (!user) {
         if (active) setLoading(false);
         return;
       }
 
-      const { data: campaignData } = await supabase
+      const { data: campaignData } = await backend
         .from("campaigns")
         .select(
           "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags, status",
@@ -59,7 +59,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
 
       const ids = rows.map((c) => c.id);
       const { data: statsData } = ids.length
-        ? await supabase
+        ? await backend
             .from("campaign_interest_stats")
             .select("campaign_id, reserved_interest_amount, reservers_count")
             .in("campaign_id", ids)

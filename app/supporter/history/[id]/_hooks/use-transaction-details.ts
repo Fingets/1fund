@@ -1,7 +1,7 @@
 /**
  * Detail row for one support-history entry.
  *
- * Reads real Supabase data — this replaces the old mock/pledgeHistory.json
+ * Reads real Neon data — this replaces the old mock/pledgeHistory.json
  * lookup that shipped with the reservation-era build. Two record kinds share
  * this page, matched by the reference the history list links with:
  *   RSV-… -> a campaign_reservations row (no money; the no-payment flow)
@@ -12,7 +12,7 @@
 
 import { useEffect, useState } from "react";
 import { PAYMENTS_ENABLED } from "@/constants/features";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Transaction } from "../../_types/history.types";
 
 interface TransactionDetailsResult {
@@ -40,7 +40,7 @@ export function useTransactionDetails(
 
   useEffect(() => {
     let cancelled = false;
-    const supabase = createClient();
+    const backend = createClient();
 
     (async () => {
       setLoading(true);
@@ -56,7 +56,7 @@ export function useTransactionDetails(
             setTransaction(null);
             return;
           }
-          const { data, error: err } = await supabase
+          const { data, error: err } = await backend
             .from("pledges")
             .select(
               "id, txn_ref, amount, status, pledged_at, campaigns(name, slug), reward_tiers(name), transactions(gateway, gateway_ref, paid_at, receipt_url)",
@@ -102,7 +102,7 @@ export function useTransactionDetails(
             });
           }
         } else {
-          const { data, error: err } = await supabase
+          const { data, error: err } = await backend
             .from("supporter_reservation_display")
             .select(
               "reservation_id, reservation_ref, intended_amount, reservation_status, reservation_created_at, campaign_name, campaign_slug, reward_tier_name",

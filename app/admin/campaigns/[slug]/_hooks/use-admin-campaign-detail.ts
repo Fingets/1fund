@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { daysLeftUntil } from "@/utils/format";
 import {
   deleteCampaignUpdate,
@@ -46,14 +46,14 @@ export function useAdminCampaignDetail(slug: string) {
 
   useEffect(() => {
     if (!slug) return;
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     setError(false);
     setNotFound(false);
     (async () => {
       try {
-        const { data: campaign, error } = await supabase
+        const { data: campaign, error } = await backend
           .from("campaigns")
           .select(
             `id, slug, name, status, category, tags, funding_goal, deadline,
@@ -78,19 +78,19 @@ export function useAdminCampaignDetail(slug: string) {
         }
 
         const [statsRes, kycRes, telegramRes] = await Promise.all([
-          supabase
+          backend
             .from("campaign_interest_stats")
             .select("reserved_interest_amount, reservers_count")
             .eq("campaign_id", campaign.id)
             .maybeSingle(),
           campaign.owner
-            ? supabase
+            ? backend
                 .from("kyc_verifications")
                 .select("status")
                 .eq("profile_id", campaign.owner.id)
                 .maybeSingle()
             : Promise.resolve({ data: null, error: null }),
-          supabase
+          backend
             .from("campaign_telegram_channels")
             .select("invite_link")
             .eq("campaign_id", campaign.id)

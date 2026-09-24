@@ -10,7 +10,7 @@
  * truthful not-started default rather than the old hardcoded "verified" mock.
  */
 
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
 export type KycStatusValue = "pending" | "verified" | "rejected";
 
@@ -61,13 +61,13 @@ function toKycStatus(r: KycRow | null | undefined): KycStatus {
 
 /** The signed-in user's KYC status; not-started (pending/all-false) if no row. */
 export async function getMyKyc(): Promise<KycStatus> {
-  const supabase = createClient();
+  const backend = createClient();
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) return { ...NOT_STARTED };
 
-  const { data, error } = await supabase
+  const { data, error } = await backend
     .from("kyc_verifications")
     .select(
       "status, documents_submitted, identity_verified, address_verified, accredited, verified_at, rejected_reason",
@@ -80,8 +80,8 @@ export async function getMyKyc(): Promise<KycStatus> {
 
 /** Submit (or idempotently re-submit) the verification request via submit_kyc. */
 export async function submitMyKyc(): Promise<KycStatus> {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("submit_kyc");
+  const backend = createClient();
+  const { data, error } = await backend.rpc("submit_kyc");
   if (error) throw error;
   const row = (Array.isArray(data) ? data[0] : data) as KycRow | null;
   return toKycStatus(row);

@@ -36,7 +36,7 @@ export default async function Home() {
         {/* Top Navbar */}
         <TopNavbar />
 
-        {/* Landing Sections (live Supabase data; sections hide when empty) */}
+        {/* Landing Sections (live Neon data; sections hide when empty) */}
         <main>
           <HeroSection />
           <WhoWeAre />

@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   CAMPAIGNS_PAGE_SIZE,
   type AdminCampaignRow,
@@ -59,12 +59,12 @@ export function useAdminCampaignsData() {
   const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     (async () => {
       try {
-        let query = supabase
+        let query = backend
           .from("campaigns")
           .select(
             "id, slug, name, status, category, funding_goal, deadline, created_at, owner:profiles!campaigns_owner_id_fkey(name)",
@@ -94,7 +94,7 @@ export function useAdminCampaignsData() {
         const campaigns = data ?? [];
         const reservedById = new Map<string, number>();
         if (campaigns.length > 0) {
-          const { data: stats, error: statsError } = await supabase
+          const { data: stats, error: statsError } = await backend
             .from("campaign_interest_stats")
             .select("campaign_id, reserved_interest_amount")
             .in(
@@ -111,7 +111,7 @@ export function useAdminCampaignsData() {
           }
         }
 
-        const { count: submittedCount, error: queueError } = await supabase
+        const { count: submittedCount, error: queueError } = await backend
           .from("campaigns")
           .select("id", { count: "exact", head: true })
           .eq("status", "submitted");

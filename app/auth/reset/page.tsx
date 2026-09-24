@@ -15,7 +15,7 @@ import {
   PASSWORD_POLICY_ERROR_KEYS,
   PASSWORD_POLICY_REQUIREMENT_KEYS,
 } from "@/utils/password";
-import { createClient } from "@/utils/supabase/client";
+
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -23,10 +23,9 @@ import Link from "next/link";
 type LinkState = "checking" | "ready" | "invalid";
 
 /**
- * Recovery landing page: the emailed reset link signs the user in (via
- * /auth/confirm verifyOtp, or a PKCE ?code= the browser client auto-exchanges)
- * and they choose a new password here. Without a recovery session the page
- * shows a friendly expired/invalid state instead of a dead form.
+ * Better Auth redirects the emailed recovery link here with a reset token.
+ * The server validates and consumes the token when the password is submitted.
+ * A missing token or explicit error shows the expired/invalid state.
  */
 export default function ResetPasswordPage() {
   const t = useTranslations("auth.resetPassword");
@@ -42,8 +41,7 @@ export default function ResetPasswordPage() {
   const router = useRouter();
 
   useEffect(() => {
-    // Error can arrive as ?error=… (our /auth/confirm route) or in the hash
-    // (#error_code=otp_expired from Supabase's own verify endpoint).
+    // Retired recovery links also fail closed if they contain a hash error.
     const search = new URLSearchParams(window.location.search);
     const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
     if (search.get("error") || hash.get("error") || hash.get("error_code")) {
@@ -51,30 +49,7 @@ export default function ResetPasswordPage() {
       return;
     }
 
-    const supabase = createClient();
-    const markReady = () =>
-      setLinkState((s) => (s === "checking" ? "ready" : s));
-
-    // The session may already be in cookies (verifyOtp path) or still being
-    // exchanged from a ?code= param (PKCE path) — cover both.
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session) markReady();
-    });
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session) markReady();
-    });
-
-    // No session after a grace period means the link never signed us in.
-    const timer = setTimeout(
-      () => setLinkState((s) => (s === "checking" ? "invalid" : s)),
-      6000,
-    );
-    return () => {
-      subscription.unsubscribe();
-      clearTimeout(timer);
-    };
+    setLinkState(search.get("token") ? "ready" : "invalid");
   }, []);
 
   const validateForm = () => {

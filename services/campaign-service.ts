@@ -1,4 +1,4 @@
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type {
   CreateProjectFormData,
   Milestone,
@@ -31,11 +31,11 @@ export async function createCampaign(
   formData: CreateProjectFormData,
   milestones: Milestone[],
 ): Promise<{ slug: string; status: "active" | "submitted" }> {
-  const supabase = createClient();
+  const backend = createClient();
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
   const payload = {
@@ -74,7 +74,7 @@ export async function createCampaign(
     })),
   };
 
-  const { data, error } = await supabase.rpc("create_campaign_v1", {
+  const { data, error } = await backend.rpc("create_campaign_v1", {
     payload,
   });
   if (error) {
@@ -127,11 +127,11 @@ export async function updateCampaign(
   formData: CreateProjectFormData,
   milestones: Milestone[],
 ): Promise<{ slug: string; updatedAt: string }> {
-  const supabase = createClient();
+  const backend = createClient();
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
   const payload = {
@@ -163,7 +163,7 @@ export async function updateCampaign(
     })),
   };
 
-  const { data, error } = await supabase.rpc("update_campaign_v1", {
+  const { data, error } = await backend.rpc("update_campaign_v1", {
     payload,
   });
   if (error) {
@@ -206,15 +206,15 @@ export async function updateCampaign(
 export async function resubmitCampaign(
   slug: string,
 ): Promise<{ status: "submitted" | "active" }> {
-  const supabase = createClient();
+  const backend = createClient();
 
-  const { data: gateOn, error: gateError } = await supabase.rpc(
+  const { data: gateOn, error: gateError } = await backend.rpc(
     "review_gate_enabled",
   );
   if (gateError) throw gateError;
 
   const status: "submitted" | "active" = gateOn ? "submitted" : "active";
-  const { data, error } = await supabase
+  const { data, error } = await backend
     .from("campaigns")
     .update({ status })
     .eq("slug", slug)

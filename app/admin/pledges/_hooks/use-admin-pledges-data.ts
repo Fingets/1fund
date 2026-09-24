@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   PLEDGES_PAGE_SIZE,
   type AdminPledgeRow,
@@ -48,12 +48,12 @@ export function useAdminPledgesData() {
   const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     (async () => {
       try {
-        let query = supabase
+        let query = backend
           .from("pledges")
           .select(
             "id, txn_ref, amount, status, reward_fulfillment_status, pledged_at, backer:profiles!pledges_backer_id_fkey(name), campaign:campaigns!pledges_campaign_id_fkey(name, slug), tier:reward_tiers(name)",

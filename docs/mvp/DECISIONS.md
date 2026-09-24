@@ -1540,3 +1540,40 @@ admin-transition purge path is exercised by code review + typecheck (driving
 a real takedown against dev was not done — reverting a live campaign's
 status for a cache test would rewrite real dev state; the action is a thin
 composition of framework primitives).
+
+## 2026-09-24 — Complete Supabase runtime replacement
+
+The user requested replacing Supabase completely with Vercel-associated services
+and confirmed that no Uzbekistan identity-document storage exists yet; prepare
+that connection without a foreign fallback.
+
+Use Neon PostgreSQL in Frankfurt through Vercel Marketplace, Better Auth in the
+Next.js application, and Vercel Blob for public media. Vercel Postgres is no
+longer a standalone product. Custom Better Auth keeps the required password,
+email verification/reset, TOTP and recovery-code flows while PostgreSQL remains
+the authorization boundary. Every administrator now needs a live MFA-verified
+session, including when no factor was previously enrolled.
+
+Replay the immutable 37-migration history on a fresh database with compatibility
+auth/storage schemas, then apply `database/0038` and `0039`. Retain ordinary
+PostgREST query behavior through Neon Data API, exposing only `public` and
+preserving column grants. Authentication tables stay in private `identity`.
+Server-issued ES256 tokens expire after 60 seconds. Source sessions and MFA
+factors are not imported; bcrypt hashes and account IDs are preserved.
+
+Public files upload directly to Blob using scoped tokens. Passport/selfie/KYC
+bytes upload directly to a private Uzbekistan S3-compatible endpoint. Conditional
+PUT prevents overwriting evidence; HEAD verification creates a server-only
+attestation required for metadata insertion. Until a qualified UZ provider is
+configured, document operations fail closed. No source resources are deleted.
+
+The amended 2026 personal-data law and approved-country list support evaluating
+Germany for ordinary records; biometric classification, processors, backups,
+registration and the complete arrangement still require legal review. Free Neon
+capacity does not establish Vercel Hobby eligibility for this platform. Sources,
+configuration and cutover steps are in `docs/VERCEL-BACKEND.md`.
+
+Validation uses disposable PostgreSQL with the production driver and auth handler,
+including live MFA assurance and an exact 20-table legacy import. Deployed Data
+API/provider behavior is a separate required staging gate. Historical Supabase
+scripts and SQL remain only for migration/diagnostic reference.

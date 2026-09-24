@@ -1,7 +1,7 @@
 /**
- * Supporter campaign detail — Supabase resolver.
+ * Supporter campaign detail — Neon resolver.
  *
- * Resolves the campaign from Supabase by slug so ANY campaign — including one
+ * Resolves the campaign from Neon by slug so ANY campaign — including one
  * just created through the wizard — is viewable and backable on the detail page.
  * All content comes from the database: narrative, reward tiers, team, milestones,
  * updates, risks, and the creator's MyID verification flag. (The previous
@@ -10,7 +10,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   getPublicProfilesById,
   type PublicProfileSummary,
@@ -260,12 +260,12 @@ export function useSupporterCampaign(slug: string): SupporterCampaign {
   const [failure, setFailure] = useState<Error | null>(null);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let cancelled = false;
     setFailure(null);
     void (async () => {
       try {
-        const { data: campaign, error: campaignError } = await supabase
+        const { data: campaign, error: campaignError } = await backend
           .from("campaigns")
           .select(CAMPAIGN_SELECT)
           .eq("slug", slug)
@@ -279,12 +279,12 @@ export function useSupporterCampaign(slug: string): SupporterCampaign {
         const c = campaign as unknown as CampaignRow;
 
         const [statsResult, publicProfiles] = await Promise.all([
-          supabase
+          backend
             .from("campaign_interest_stats")
             .select("reserved_interest_amount, reservers_count")
             .eq("campaign_id", c.id)
             .maybeSingle(),
-          getPublicProfilesById(supabase, [c.owner_id]),
+          getPublicProfilesById(backend, [c.owner_id]),
         ]);
         if (statsResult.error) throw statsResult.error;
         if (cancelled) return;

@@ -24,7 +24,7 @@
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
 import * as Sentry from "@sentry/nextjs";
-import { createAdminClient } from "@/utils/supabase/admin";
+import { createAdminClient } from "@/utils/backend/admin";
 import { getXaznaConfig, type XaznaConfig } from "@/services/xazna/config";
 import {
   fromWireAmount,
@@ -165,12 +165,8 @@ async function handleGetInfo(
     return rpcError(id, XAZNA_ERROR.INVOICE_NOT_FOUND, "invoice is required");
   }
 
-  const supabase = createAdminClient();
-  const { data } = await supabase
-    .from("xazna_invoices")
-    .select("invoice, amount_minor, currency, status, description, expires_at")
-    .eq("invoice", invoice)
-    .maybeSingle();
+  const backend = createAdminClient();
+  const { data } = await backend.getInvoice("invoice", invoice);
 
   if (!data) {
     return rpcError(id, XAZNA_ERROR.INVOICE_NOT_FOUND, "invoice not found");
@@ -238,8 +234,8 @@ async function handlePay(
       ? new Date(paidAtRaw).toISOString()
       : new Date().toISOString();
 
-  const supabase = createAdminClient();
-  const { data, error } = await supabase.rpc("xazna_apply_payment", {
+  const backend = createAdminClient();
+  const { data, error } = await backend.rpc("xazna_apply_payment", {
     p_invoice: invoice,
     p_amount_minor: amountMinor,
     p_xazna_transaction_id: transactionId,
@@ -286,12 +282,11 @@ async function handleCheck(
     return rpcError(id, XAZNA_ERROR.UNKNOWN, "xaznaTransactionId is required");
   }
 
-  const supabase = createAdminClient();
-  const { data } = await supabase
-    .from("xazna_invoices")
-    .select("xazna_transaction_id, status")
-    .eq("xazna_transaction_id", transactionId)
-    .maybeSingle();
+  const backend = createAdminClient();
+  const { data } = await backend.getInvoice(
+    "xazna_transaction_id",
+    transactionId,
+  );
 
   if (!data) {
     return rpcError(id, XAZNA_ERROR.INVOICE_NOT_FOUND, "transaction not found");

@@ -54,7 +54,7 @@ ChartJS.register(
  * 3. Handles page layout
  */
 export default function FounderDashboard() {
-  // Data layer - the logged-in founder's campaigns + pledges from Supabase
+  // Data layer - the logged-in founder's campaigns + pledges from Neon
   const dashboardData = useDashboardData();
 
   if (dashboardData.loading) {

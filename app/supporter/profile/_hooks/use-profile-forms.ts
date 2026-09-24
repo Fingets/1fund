@@ -2,7 +2,7 @@
  * Hook for managing supporter profile form state.
  *
  * Loads the logged-in supporter's account fields from the profiles table and
- * persists edits back to it (E2.8). KYC now reads from Supabase via its own
+ * persists edits back to it (E2.8). KYC now reads from Neon via its own
  * hook (useKyc, E2.13).
  */
 

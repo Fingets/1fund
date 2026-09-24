@@ -10,9 +10,8 @@ import { useTranslations } from "next-intl";
  * When NEXT_PUBLIC_TURNSTILE_SITE_KEY is unset the component renders null and
  * reports onToken(null), so the auth pages behave exactly as before. When the
  * key is set, the widget renders and the parent gates its submit button on a
- * token. Enabling for real also requires turning on captcha protection (with
- * the matching secret key) in the Supabase dashboard Auth settings — see
- * docs/PRODUCTION-RUNBOOK.md §3.
+ * token. Set the matching TURNSTILE_SECRET_KEY for server-side validation
+ * in Better Auth; see docs/VERCEL-BACKEND.md.
  */
 
 /** Bundler-inlined at build time; empty string means the widget is dormant. */

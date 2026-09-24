@@ -1,7 +1,7 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import type { createQueryClient } from "@/utils/backend/query";
 import type { Database } from "@/types/database.types";
 
-type AppClient = SupabaseClient<Database>;
+type AppClient = ReturnType<typeof createQueryClient>;
 const PROFILE_LOOKUP_BATCH_SIZE = 100;
 
 export interface PublicProfileSummary {
@@ -16,7 +16,7 @@ export interface PublicProfileSummary {
  * and row-visibility rule; callers must not fall back to the base table.
  */
 export async function getPublicProfilesById(
-  supabase: AppClient,
+  backend: AppClient,
   profileIds: string[],
 ): Promise<Map<string, PublicProfileSummary>> {
   const ids = [...new Set(profileIds.filter(Boolean))];
@@ -29,7 +29,7 @@ export async function getPublicProfilesById(
     offset += PROFILE_LOOKUP_BATCH_SIZE
   ) {
     const batch = ids.slice(offset, offset + PROFILE_LOOKUP_BATCH_SIZE);
-    const { data, error } = await supabase
+    const { data, error } = await backend
       .from("public_profiles")
       .select("id, name, identity_verified")
       .in("id", batch);
@@ -73,7 +73,7 @@ export async function getPublicProfilesById(
  * from the anonymous public profile projection.
  */
 export async function getReservationSupporterNames(
-  supabase: AppClient,
+  backend: AppClient,
   supporterIds: string[],
 ): Promise<Map<string, string>> {
   const ids = [...new Set(supporterIds.filter(Boolean))];
@@ -87,7 +87,7 @@ export async function getReservationSupporterNames(
     offset += PROFILE_LOOKUP_BATCH_SIZE
   ) {
     const batch = ids.slice(offset, offset + PROFILE_LOOKUP_BATCH_SIZE);
-    const { data, error } = await supabase
+    const { data, error } = await backend
       .from("reservation_supporter_profiles")
       .select("id, name")
       .in("id", batch);

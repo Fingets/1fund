@@ -11,9 +11,8 @@ import { toast } from "sonner";
 import Link from "next/link";
 
 /**
- * Public "forgot password" page: takes an email and sends the Supabase
- * recovery link (which lands on /auth/confirm or /auth/reset). Supabase never
- * reveals whether the email exists, so the sent state uses neutral copy.
+ * Public recovery form: Better Auth emails a link landing on /auth/reset.
+ * The sent state uses neutral copy to avoid revealing whether an email exists.
  */
 export default function ForgotPasswordPage() {
   const t = useTranslations("auth.forgotPassword");

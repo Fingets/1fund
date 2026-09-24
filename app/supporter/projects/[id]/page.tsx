@@ -2,7 +2,7 @@
  * Project Detail Page
  *
  * Orchestration-only page component: resolves the campaign from the route via
- * the hybrid Supabase resolver (seeded campaigns keep their rich mock content;
+ * the hybrid Neon resolver (seeded campaigns keep their rich mock content;
  * any other campaign — e.g. one just created — renders its real DB data) and
  * renders the shared detail view.
  *

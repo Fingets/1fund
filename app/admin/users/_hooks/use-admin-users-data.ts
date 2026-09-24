@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { getUserEmails } from "@/services/admin-users-service";
 import {
   USERS_PAGE_SIZE,
@@ -61,12 +61,12 @@ export function useAdminUsersData() {
   );
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     (async () => {
       try {
-        let query = supabase
+        let query = backend
           .from("profiles")
           .select(
             "id, role, status, name, username, created_at, identity_verified",

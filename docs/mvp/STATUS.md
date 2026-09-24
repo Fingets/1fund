@@ -2,6 +2,31 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Backend replacement — 2026-09-24
+
+The code on `codex/vercel-backend-migration` replaces Supabase database access,
+authentication/MFA and storage with Neon + Better Auth + Vercel Blob, and prepares
+private Uzbekistan S3 storage. See `docs/VERCEL-BACKEND.md` and the latest decision.
+The 37 historical migrations are unchanged; new migrations are `database/0038`
+and `0039`. Payments remain disabled.
+
+Cloud status: a free Frankfurt Neon resource named `1fund-neon-staging` exists in
+the Vercel team. It has not been connected, migrated or populated. Production
+still uses the previous deployment. No source data or resources were deleted.
+Vercel CLI device authorization is blocked by the website's disabled Allow Access
+button. Real Data API/JWKS configuration, Blob callbacks, Resend delivery and
+provider-backed staging checks remain pending. The user has no UZ storage
+provider yet; the connection is prepared and document operations fail closed.
+
+Local verification: 163 unit tests and 14 PostgreSQL security groups pass;
+migrations replay idempotently; the development seed and exact 20-table legacy
+import pass, preserving IDs/password hashes and rejecting a populated target.
+Typecheck, lint, formatting, all 1,951 translation keys, production build and
+all 16 browser smoke tests pass. Browser bundles exclude the test credential
+values supplied during the build. These tests do not prove cloud cutover readiness.
+
+The older program/environment entries below describe the pre-migration state.
+
 ## Program state
 
 - Current program: Reservation MVP hardening

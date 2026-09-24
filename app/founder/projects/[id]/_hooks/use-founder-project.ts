@@ -1,5 +1,5 @@
 /**
- * Founder's own campaign detail — read from Supabase by slug, scoped to the
+ * Founder's own campaign detail — read from Neon by slug, scoped to the
  * logged-in owner. Returns the same `Project` shape the detail page and its
  * components already consume, so it is a drop-in swap for the old mock
  * `useProjectData`.
@@ -10,7 +10,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Project } from "../../_types/project.types";
 
 const CAMPAIGN_SELECT = `
@@ -92,18 +92,18 @@ export function useFounderProject(slug: string): {
   const refetch = useCallback(() => setVersion((v) => v + 1), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await backend.auth.getUser();
       if (!user) {
         if (active) setLoading(false);
         return;
       }
 
-      const { data: campaignData } = await supabase
+      const { data: campaignData } = await backend
         .from("campaigns")
         .select(CAMPAIGN_SELECT)
         .eq("owner_id", user.id)
@@ -120,7 +120,7 @@ export function useFounderProject(slug: string): {
 
       // No-payment launch: campaign_interest_stats (reservations) is the
       // numbers source — fundsRaised/backersCount carry reserved interest.
-      const { data: statsData } = await supabase
+      const { data: statsData } = await backend
         .from("campaign_interest_stats")
         .select("reserved_interest_amount, reservers_count")
         .eq("campaign_id", c.id)
@@ -135,7 +135,7 @@ export function useFounderProject(slug: string): {
       // successful/ended campaign has nothing to explain here.
       let moderationFeedback: Project["moderationFeedback"];
       if (c.status === "draft" || c.status === "cancelled") {
-        const { data: feedbackRow } = await supabase
+        const { data: feedbackRow } = await backend
           .from("notifications")
           .select("message, created_at")
           .eq("project_id", c.id)
@@ -155,7 +155,7 @@ export function useFounderProject(slug: string): {
       // The campaign's Telegram channel, provisioned by an admin at approval.
       // RLS scopes the row to the owner/admin/reserving supporter, so an
       // absent row simply means "no channel yet" for this owner.
-      const { data: telegramRow } = await supabase
+      const { data: telegramRow } = await backend
         .from("campaign_telegram_channels")
         .select("invite_link")
         .eq("campaign_id", c.id)

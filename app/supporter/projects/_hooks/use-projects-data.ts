@@ -1,14 +1,14 @@
 /**
  * Campaign data hook for the supporter browse grid.
  *
- * `useProjectsData` reads real campaigns from Supabase (campaigns +
+ * `useProjectsData` reads real campaigns from Neon (campaigns +
  * campaign_interest_stats + reward_tiers), addressed by `slug`. The detail page resolves
- * its campaign via `useSupporterCampaign` (the hybrid Supabase resolver), so
+ * its campaign via `useSupporterCampaign` (the hybrid Neon resolver), so
  * this file no longer owns the detail lookup.
  */
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { getPublicProfilesById } from "@/services/profile-lookup-service";
 import type { Project } from "../_types/project.types";
 
@@ -76,21 +76,21 @@ function toProject(
   };
 }
 
-/** All campaigns for the browse grid — live from Supabase. */
+/** All campaigns for the browse grid — live from Neon. */
 export function useProjectsData(): { projects: Project[]; loading: boolean } {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
   const [failure, setFailure] = useState<Error | null>(null);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     setFailure(null);
     void (async () => {
       try {
         const [campaignResult, statsResult] = await Promise.all([
-          supabase
+          backend
             .from("campaigns")
             .select(
               "id, owner_id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags, reward_tiers(amount_uzs, quantity_limit, slots_taken)",
@@ -99,7 +99,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
             // gate / cancelled takedowns) must never appear in browse.
             .in("status", ["active", "successful", "ended"])
             .order("created_at", { ascending: false }),
-          supabase
+          backend
             .from("campaign_interest_stats")
             .select("campaign_id, reserved_interest_amount, reservers_count"),
         ]);
@@ -109,7 +109,7 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
         const campaignRows = (campaignResult.data ??
           []) as unknown as CampaignRow[];
         const publicProfiles = await getPublicProfilesById(
-          supabase,
+          backend,
           campaignRows.map((campaign) => campaign.owner_id),
         );
         const statsById = new Map(

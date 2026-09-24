@@ -1,6 +1,6 @@
 /**
  * My Rewards data — the logged-in supporter's active reservations from
- * Supabase (no-payment launch: reservations carry reserved interest, not
+ * Neon (no-payment launch: reservations carry reserved interest, not
  * money).
  *
  * Queries the relationship-scoped reservation display projection and maps it
@@ -11,7 +11,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { PledgedReward } from "../_types/rewards.types";
 
 const EMPTY_REFUNDS: PledgedReward[] = [];
@@ -63,18 +63,18 @@ export function useRewardsData(): {
   const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       if (active) setError(false);
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await backend.auth.getUser();
       if (!user) {
         if (active) setLoading(false);
         return;
       }
-      const { data, error: err } = await supabase
+      const { data, error: err } = await backend
         .from("supporter_reservation_display")
         .select(
           "reservation_id, intended_amount, reservation_created_at, reservation_ref, campaign_slug, campaign_name, campaign_category, campaign_status, reward_tier_name, reward_tier_estimated_delivery",

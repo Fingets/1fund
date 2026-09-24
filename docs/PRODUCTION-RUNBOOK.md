@@ -1,3 +1,10 @@
+> **September 2026 backend replacement:** use [VERCEL-BACKEND.md](VERCEL-BACKEND.md)
+> for current provisioning, migration, backup and cutover instructions. The
+> Supabase operational procedures below are source-system history. Their blanket
+> Uzbekistan-localization assumption predates the March 2026 law amendment and
+> July 2026 approved-country list; use the cited current-law section in the new
+> runbook. The existing source backend must remain available until cutover passes.
+
 # Production Runbook
 
 Operator checklist for running 1fund beyond the dev project. Companion to

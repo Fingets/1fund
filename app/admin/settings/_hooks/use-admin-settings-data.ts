@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { updateSetting } from "@/services/admin-campaigns-service";
 import type { AdminSettingsState } from "../_types/admin-settings.types";
 
@@ -50,11 +50,11 @@ export function useAdminSettingsData() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       try {
-        const { data, error } = await supabase
+        const { data, error } = await backend
           .from("platform_settings")
           .select("key, value, updated_at")
           .in("key", ["review_gate_enabled", "platform_fee_rate"]);

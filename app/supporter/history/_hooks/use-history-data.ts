@@ -1,5 +1,5 @@
 /**
- * Support History list — the logged-in supporter's reservations from Supabase
+ * Support History list — the logged-in supporter's reservations from Neon
  * through the reservation-owner display projection, mapped onto the
  * Transaction shape the table uses. No-payment launch: rows are reserved
  * interest, not money movements.
@@ -8,7 +8,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Transaction, TransactionStatus } from "../_types/history.types";
 
 // Display-only mapping of the reservation_status data values.
@@ -42,18 +42,18 @@ export function useHistoryData(): {
   const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       if (active) setError(false);
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await backend.auth.getUser();
       if (!user) {
         if (active) setLoading(false);
         return;
       }
-      const { data, error: err } = await supabase
+      const { data, error: err } = await backend
         .from("supporter_reservation_display")
         .select(
           "reservation_id, reservation_ref, intended_amount, reservation_created_at, reservation_status, campaign_name, campaign_slug, reward_tier_name",

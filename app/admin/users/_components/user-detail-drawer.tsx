@@ -17,7 +17,7 @@ import ActionButton from "@/components/ui/action-button";
 import LoadingState from "@/components/ui/loading-state";
 import { InitialAvatar } from "@/components/ui/initial-avatar";
 import { VerificationBadge } from "@/components/ui/verification-badge";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { cn } from "@/utils/class-names";
 import { formatDate, formatNumber } from "@/utils/format";
 import { setAccountStatus } from "@/services/admin-users-service";
@@ -82,30 +82,30 @@ export function UserDetailDrawer({
   // Lazy extras fetch — runs once per selected user (drawer remounts per
   // selection via the page's key={user.id}).
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       const [profileRes, kycRes, campaignsRes, reservationsRes] =
         await Promise.all([
-          supabase
+          backend
             .from("profiles")
             .select("bio, location, phone, website")
             .eq("id", user.id)
             .maybeSingle(),
-          supabase
+          backend
             .from("kyc_verifications")
             .select(
               "status, documents_submitted, submitted_at, verified_at, rejected_reason",
             )
             .eq("profile_id", user.id)
             .maybeSingle(),
-          supabase
+          backend
             .from("campaigns")
             .select("id", { count: "exact", head: true })
             .eq("owner_id", user.id),
           // No-payment launch: activity = reservations (reservations_admin_read),
           // not pledges (which stay permanently empty).
-          supabase
+          backend
             .from("campaign_reservations")
             .select("id", { count: "exact", head: true })
             .eq("supporter_id", user.id),

@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { completeRefund } from "@/services/admin-money-service";
 import {
   REFUNDS_PAGE_SIZE,
@@ -55,12 +55,12 @@ export function useAdminRefundsData() {
   );
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     (async () => {
       try {
-        let query = supabase
+        let query = backend
           .from("refunds")
           .select(
             "id, pledge_id, transaction_id, amount, status, expected_at, completed_at, created_at, pledge:pledges!refunds_pledge_id_fkey(txn_ref, amount, backer:profiles!pledges_backer_id_fkey(name), campaign:campaigns!pledges_campaign_id_fkey(name, slug))",

@@ -12,7 +12,7 @@
  * Xazna is trusted.
  */
 
-import { createClient } from "@/utils/supabase/server";
+import { createClient } from "@/utils/backend/server";
 import { getXaznaConfig, type XaznaConfig } from "./config";
 import { assertValidMinor, toWireAmount } from "./amount";
 
@@ -107,13 +107,13 @@ export async function createXaznaInvoice(input: {
 
   assertValidMinor(input.amountMinor);
 
-  const supabase = await createClient();
+  const backend = await createClient();
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
-  const { data, error } = await supabase.rpc("create_xazna_invoice", {
+  const { data, error } = await backend.rpc("create_xazna_invoice", {
     p_campaign_id: input.campaignId,
     p_amount_minor: input.amountMinor,
     p_reward_tier_id: input.rewardTierId ?? undefined,
@@ -149,8 +149,8 @@ export async function getXaznaPaymentStatus(
     return { state: "not_found", record: null };
   }
 
-  const supabase = await createClient();
-  const { data, error } = await supabase
+  const backend = await createClient();
+  const { data, error } = await backend
     .from("xazna_invoices")
     .select(
       "invoice, status, amount_minor, currency, campaign_id, paid_at, expires_at, campaigns(name, slug), pledges(txn_ref)",

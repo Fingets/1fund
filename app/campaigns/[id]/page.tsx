@@ -2,7 +2,7 @@
  * Public Campaign Page — /campaigns/[slug]
  *
  * The shareable, login-free view of a campaign — now server-rendered from
- * Supabase (anon RLS), so anyone with the link gets real, indexable content.
+ * Neon (anon RLS), so anyone with the link gets real, indexable content.
  * The `[id]` route segment carries the campaign SLUG.
  */
 
@@ -48,7 +48,7 @@ export async function generateMetadata({
 
   // The campaign's own imagery makes the share card (Telegram is the primary
   // share channel here); the generic site image is only the fallback.
-  // Gallery images are absolute Supabase Storage URLs; OG_IMAGE is a local
+  // Gallery images are absolute Vercel Blob URLs; OG_IMAGE is a local
   // asset resolved against metadataBase.
   const gallery = Array.isArray(campaign.image_urls)
     ? (campaign.image_urls as string[]).filter((u) => typeof u === "string")

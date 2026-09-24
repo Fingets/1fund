@@ -5,9 +5,13 @@ import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
 import { PasswordInput } from "@/components/ui/password-input";
-import { signIn, SuspendedAccountError } from "@/services/auth-service";
+import {
+  signIn,
+  SuspendedAccountError,
+  MfaRequiredError,
+} from "@/services/auth-service";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/ui/turnstile";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -54,10 +58,10 @@ export default function LoginPage() {
   }, []);
 
   useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(async ({ data: { user } }) => {
+    const backend = createClient();
+    backend.auth.getUser().then(async ({ data: { user } }) => {
       if (!user) return;
-      const { data: profile } = await supabase
+      const { data: profile } = await backend
         .from("profiles")
         .select("role")
         .eq("id", user.id)
@@ -117,6 +121,10 @@ export default function LoginPage() {
         router.push("/");
       }
     } catch (e) {
+      if (e instanceof MfaRequiredError) {
+        router.push("/auth/mfa");
+        return;
+      }
       if (e instanceof SuspendedAccountError) {
         toast.error(t("suspendedToast"));
         return;

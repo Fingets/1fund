@@ -7,7 +7,7 @@ const mockEq = vi.fn(() => ({ select: mockSelect }));
 const mockUpdate = vi.fn(() => ({ eq: mockEq }));
 const mockFrom = vi.fn(() => ({ update: mockUpdate }));
 
-vi.mock("@/utils/supabase/client", () => ({
+vi.mock("@/utils/backend/client", () => ({
   createClient: () => ({ rpc: mockRpc, from: mockFrom }),
 }));
 

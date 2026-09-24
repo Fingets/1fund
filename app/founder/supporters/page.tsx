@@ -40,7 +40,7 @@ export default function SupportersPage() {
   // State management - local to page
   const [selectedProject, setSelectedProject] = useState<string>("all");
 
-  // Data layer - supporters of the logged-in founder's campaigns (Supabase)
+  // Data layer - supporters of the logged-in founder's campaigns (Neon)
   const { supporters, loading } = useSupportersData();
 
   // Filtering and calculations

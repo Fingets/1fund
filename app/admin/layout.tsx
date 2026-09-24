@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/utils/supabase/require-role";
+import { requireAdmin } from "@/utils/backend/require-role";
 import AdminLayoutClient from "./_components/admin-layout-client";
 
 // Server Component: runs requireAdmin() before any protected UI (including

@@ -8,7 +8,7 @@
  * it, so retiring the feature destroys no data and stays reversible.
  */
 
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
 
 type Row = {
@@ -42,8 +42,8 @@ const toTier = (r: Row): RewardTier => ({
 export async function getRewardTiers(
   campaignId: string,
 ): Promise<RewardTier[]> {
-  const supabase = createClient();
-  const { data, error } = await supabase
+  const backend = createClient();
+  const { data, error } = await backend
     .from("reward_tiers")
     .select(
       "id, name, amount_uzs, description, estimated_delivery, quantity_limit, slots_taken, sort_order, is_popular",
@@ -73,9 +73,9 @@ export async function saveRewardTiers(
   campaignId: string,
   tiers: RewardTier[],
 ): Promise<RewardTier[]> {
-  const supabase = createClient();
+  const backend = createClient();
 
-  const { data: current, error: ce } = await supabase
+  const { data: current, error: ce } = await backend
     .from("reward_tiers")
     .select("id")
     .eq("campaign_id", campaignId);
@@ -86,7 +86,7 @@ export async function saveRewardTiers(
 
   const toDelete = [...dbIds].filter((id) => !nextIds.has(id));
   if (toDelete.length) {
-    const { error } = await supabase
+    const { error } = await backend
       .from("reward_tiers")
       .delete()
       .in("id", toDelete);
@@ -98,7 +98,7 @@ export async function saveRewardTiers(
   // one-popular-per-campaign unique index mid-loop. The caller guarantees the
   // list has at most one popular tier.
   if (tiers.some((t) => t.isPopular)) {
-    const { error: pe } = await supabase
+    const { error: pe } = await backend
       .from("reward_tiers")
       .update({ is_popular: false })
       .eq("campaign_id", campaignId)
@@ -120,13 +120,13 @@ export async function saveRewardTiers(
       sort_order: i,
     };
     if (dbIds.has(tier.id)) {
-      const { error } = await supabase
+      const { error } = await backend
         .from("reward_tiers")
         .update(fields)
         .eq("id", tier.id);
       if (error) throw error;
     } else {
-      const { error } = await supabase
+      const { error } = await backend
         .from("reward_tiers")
         .insert({ campaign_id: campaignId, slots_taken: 0, ...fields });
       if (error) throw error;

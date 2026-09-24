@@ -5,7 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { ADMIN_NAV_GROUPS, ADMIN_NAV_SECONDARY } from "@/constants/admin-nav";
 import { Icon } from "@/utils/icon-mapping";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
 const iconName = (labelKey: string): string => {
   const iconMap: Record<string, string> = {
@@ -31,8 +31,8 @@ export default function AdminSidebar({ collapsed }: { collapsed?: boolean }) {
   const router = useRouter();
 
   const logout = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    const backend = createClient();
+    await backend.auth.signOut();
     router.replace("/login");
   };
 

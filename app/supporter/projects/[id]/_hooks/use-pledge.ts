@@ -130,7 +130,7 @@ export function usePledge(
       return;
     }
 
-    // Second step: write the reservation to Supabase, then go to confirmation.
+    // Second step: write the reservation to Neon, then go to confirmation.
     abortedRef.current = false;
     setPledgeStatus("processing");
     try {

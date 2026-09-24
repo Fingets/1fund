@@ -12,7 +12,7 @@ import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { exportToCSV } from "@/utils/csv";
 import { formatCurrency, formatDate } from "@/utils/format";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   FULFILLMENT_LABEL_KEYS,
   STATUS_LABEL_KEYS,
@@ -45,10 +45,10 @@ export function usePledgesExport(filters: AdminPledgesFilters) {
     if (exporting) return;
     setExporting(true);
     try {
-      const supabase = createClient();
+      const backend = createClient();
       const exportRows: PledgeExportRow[] = [];
       for (let chunk = 0; chunk < EXPORT_MAX_CHUNKS; chunk++) {
-        let query = supabase
+        let query = backend
           .from("pledges")
           .select(
             "id, txn_ref, amount, status, reward_fulfillment_status, pledged_at, backer:profiles!pledges_backer_id_fkey(name), campaign:campaigns!pledges_campaign_id_fkey(name, slug), tier:reward_tiers(name)",

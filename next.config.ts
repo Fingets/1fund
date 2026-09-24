@@ -7,9 +7,9 @@ import type { NextConfig } from "next";
  * else is allowlisted to what the app actually loads:
  * - img-src `https:` — poster images come from arbitrary user-pasted video
  *   URLs (e.g. i.ytimg.com thumbnails) rendered via plain <img>.
- * - media-src — uploaded promo videos play from Supabase Storage public URLs.
- * - connect-src — Supabase (REST + realtime) today; Sentry + PostHog land in
- *   the observability wave and are pre-allowed so enabling them is env-only.
+ * - media-src — uploaded promo videos play from Vercel Blob public URLs.
+ * - connect-src — Neon Data API, direct Blob/private storage uploads,
+ *   Sentry and PostHog.
  * - frame-src — utils/video-embed.ts only ever generates
  *   https://www.youtube.com/embed/… and https://player.vimeo.com/video/…
  *   iframes; without this the project hero/card video players break.
@@ -19,13 +19,16 @@ import type { NextConfig } from "next";
  * - worker-src blob: — Next dev tooling + Sentry session replay use blob
  *   workers; harmless in prod.
  */
+const privateStorageOrigin = process.env.KYC_S3_ENDPOINT
+  ? new URL(process.env.KYC_S3_ENDPOINT).origin
+  : "";
 const contentSecurityPolicy = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
-  "media-src 'self' blob: https://*.supabase.co",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.sentry.io https://*.posthog.com",
+  "media-src 'self' blob: https://*.public.blob.vercel-storage.com",
+  `connect-src 'self' https://*.neon.tech https://*.public.blob.vercel-storage.com https://*.sentry.io https://*.posthog.com ${privateStorageOrigin}`,
   "font-src 'self' data:",
   "frame-src https://www.youtube.com https://player.vimeo.com https://challenges.cloudflare.com",
   "worker-src 'self' blob:",
@@ -51,13 +54,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   images: {
-    // next/image currently only renders local /images/* assets; Supabase
-    // Storage is pre-allowed for when campaign imagery moves there. Keep this
+    // Vercel Blob serves campaign imagery and avatars. Keep this
     // list tight — runtime/user-pasted remote posters use plain <img> instead.
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "*.supabase.co",
+        hostname: "*.public.blob.vercel-storage.com",
       },
     ],
   },

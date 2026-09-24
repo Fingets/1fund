@@ -18,16 +18,16 @@
  */
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/utils/supabase/server";
+import { createClient } from "@/utils/backend/server";
 
 export async function revalidatePublicCampaignSurfaces(): Promise<void> {
   try {
-    const supabase = await createClient();
+    const backend = await createClient();
     const {
       data: { user },
-    } = await supabase.auth.getUser();
+    } = await backend.auth.getUser();
     if (!user) return;
-    const { data: profile } = await supabase
+    const { data: profile } = await backend
       .from("profiles")
       .select("role, status")
       .eq("id", user.id)

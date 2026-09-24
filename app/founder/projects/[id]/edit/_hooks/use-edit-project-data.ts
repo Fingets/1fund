@@ -9,7 +9,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { TeamMember, Milestone } from "../../../_types/project.types";
 
 export interface EditProjectInitial {
@@ -94,18 +94,18 @@ export function useEditProjectData(slug: string): {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await backend.auth.getUser();
       if (!user) {
         if (active) setLoading(false);
         return;
       }
 
-      const { data, error: err } = await supabase
+      const { data, error: err } = await backend
         .from("campaigns")
         .select(EDIT_SELECT)
         .eq("owner_id", user.id)

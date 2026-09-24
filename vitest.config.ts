@@ -7,7 +7,15 @@ const rootDir = fileURLToPath(new URL(".", import.meta.url));
 
 export default defineConfig({
   resolve: {
-    alias: [{ find: /^@\//, replacement: rootDir }],
+    alias: [
+      {
+        find: "server-only",
+        replacement: fileURLToPath(
+          new URL("./tests/support/server-only.ts", import.meta.url),
+        ),
+      },
+      { find: /^@\//, replacement: rootDir },
+    ],
   },
   test: {
     environment: "node",

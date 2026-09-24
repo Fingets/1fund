@@ -1,5 +1,5 @@
 /**
- * Supporters of the logged-in founder's campaigns — read from Supabase.
+ * Supporters of the logged-in founder's campaigns — read from Neon.
  *
  * No-payment launch: rows are active campaign_reservations (reserved interest,
  * not money). RLS lets a campaign owner read the reservations on their own
@@ -12,7 +12,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { getReservationSupporterNames } from "@/services/profile-lookup-service";
 import type { Supporter } from "../_types/supporters.types";
 
@@ -37,7 +37,7 @@ export function useSupportersData(): {
   const [failure, setFailure] = useState<Error | null>(null);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setFailure(null);
     void (async () => {
@@ -45,7 +45,7 @@ export function useSupportersData(): {
         const {
           data: { user },
           error: userError,
-        } = await supabase.auth.getUser();
+        } = await backend.auth.getUser();
         if (userError) throw userError;
         if (!user) {
           if (active) setLoading(false);
@@ -53,7 +53,7 @@ export function useSupportersData(): {
         }
 
         // The campaigns this founder owns scope which reservations are visible.
-        const { data: campaignData, error: campaignError } = await supabase
+        const { data: campaignData, error: campaignError } = await backend
           .from("campaigns")
           .select("id")
           .eq("owner_id", user.id);
@@ -69,19 +69,18 @@ export function useSupportersData(): {
           return;
         }
 
-        const { data: reservationData, error: reservationError } =
-          await supabase
-            .from("campaign_reservations")
-            .select(
-              "id, intended_amount, created_at, supporter_id, campaign:campaigns(slug, name), reward_tier:reward_tiers(name)",
-            )
-            .in("campaign_id", campaignIds)
-            .eq("status", "active")
-            .order("created_at", { ascending: false });
+        const { data: reservationData, error: reservationError } = await backend
+          .from("campaign_reservations")
+          .select(
+            "id, intended_amount, created_at, supporter_id, campaign:campaigns(slug, name), reward_tier:reward_tiers(name)",
+          )
+          .in("campaign_id", campaignIds)
+          .eq("status", "active")
+          .order("created_at", { ascending: false });
         if (reservationError) throw reservationError;
         const rows = (reservationData ?? []) as unknown as ReservationRow[];
         const supporterNames = await getReservationSupporterNames(
-          supabase,
+          backend,
           rows.map((row) => row.supporter_id),
         );
 
