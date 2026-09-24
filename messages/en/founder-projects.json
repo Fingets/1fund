@@ -124,6 +124,7 @@
       },
       "images": {
         "label": "Project Images",
+        "coverHint": "The first image is your project cover.",
         "uploadButton": "Click to upload images",
         "formatHint": "JPG, PNG, or WebP — up to {limit} MB each, max {count} images",
         "uploading": "Uploading…",

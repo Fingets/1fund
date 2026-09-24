@@ -1,0 +1,66 @@
+# Intermittent first-request identity failure
+
+Observed on 24 September 2026 while verifying project cover/gallery uploads.
+The Blob upload token, upload, callback and image delivery paths succeeded.
+An authenticated Neon Data API campaign RPC intermittently failed with
+`P0001: forbidden: not authenticated`. A repeated complete create/edit/reload
+round trip succeeded. A separate identity check returned `false` for an active
+founder on its first call, then `true` on the following eleven calls. The
+application's signed token had the correct subject, role and session claim.
+
+## Reproduction for Neon support
+
+Use an isolated test database with the native `pg_session_jwt` extension. Open
+a **new direct PostgreSQL connection** for each case. Run as the database owner
+so the diagnostic can call the provider-owned `auth` helpers. No application
+rows need to be inserted or changed. The UUID is a synthetic identity.
+
+```sql
+begin;
+select set_config(
+  'request.jwt.claims',
+  '{"sub":"00000000-0000-4000-8000-000000000001","role":"authenticated"}',
+  true
+);
+select auth.uid(),
+       nullif(current_setting('request.jwt.claims', true), '') is not null
+         as claims_present;
+rollback;
+```
+
+Expected: the synthetic UUID is returned and claims remain available. In the
+observed cold connection, identity and claims disappeared. Calling
+`select auth.uid()` **before** the transaction on another new connection makes
+the same claims work. The application `is_founder()` function showed the same
+cold/warm difference on two independent pairs of fresh connections.
+
+The requested provider correction is to initialize `pg_session_jwt` on every
+Data API database connection **before** it binds the verified request claims,
+or fix extension initialization so existing transaction-local claims survive.
+The provider must continue verifying JWT signature, audience and role. RLS,
+grants, live session checks and admin MFA must remain enforced.
+
+The extension's initialization registers `request.jwt.claims` as a custom GUC;
+its PostgREST mode then reads that setting. See the
+[official extension source](https://github.com/neondatabase/pg_session_jwt).
+The cold/warm reproduction is stronger evidence than a successful retry.
+
+## Attempted configuration and scope
+
+- The database role cannot set `session_preload_libraries`; the provider API
+  also rejects that PostgreSQL setting.
+- The documented compute `preload_libraries` configuration accepted the native
+  extension name on staging, but it did not appear in the actual loaded
+  libraries after a managed restart. That test configuration was reverted to
+  provider defaults with no additional libraries.
+- Data API schema refresh through the project-scoped key returned an access
+  error, despite matching the key's project. No additional grants were added.
+- Provider-owned `auth` functions were preserved. No production schema,
+  authentication or compute configuration changed during this investigation.
+- Disposable staging campaigns/images were removed. Manual browser file-picker
+  verification was blocked by the desktop browser control connection.
+
+After a provider fix, verify the **first** authenticated request on fresh
+connections, anonymous and cross-user denial, then campaign create, two-image
+gallery update, reload and Blob callback persistence. Do not mark this resolved
+based only on warmed connections or a retry.

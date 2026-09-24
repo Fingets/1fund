@@ -2,6 +2,36 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Responsive layouts and image uploads — 24 September 2026, PR #31
+
+- Text controls now use border-only focus, enclosing attached password buttons.
+  Standalone buttons, links, checkboxes and radios retain keyboard indicators.
+- Landing section labels and headings share a row from 640px; phone layouts
+  stack them in reading order. Corrected About column overflow, long animated
+  words, card/footer sizing, tablet dashboard navigation, profile banners and
+  the six-step project form.
+- The CSP now permits the Blob SDK upload endpoint at `https://vercel.com/api/blob/`.
+  The public Blob CDN origin alone did not allow browser uploads.
+- Founder and supporter project lists, founder detail and featured campaign
+  cards use the uploaded gallery, with the first image as cover and a legacy
+  thumbnail fallback. No database migration or old-backend change.
+- Evidence: 192 unit tests; production build, types, lint, formatting, catalogs
+  and disposable database checks in CI. Browser checks cover 320/375/640/768/1024/1366px
+  in EN/UZ/RU, grouped keyboard focus and direct PUT under CSP. CI retains
+  responsive screenshots. Real staging verifies scoped upload tokens, two
+  Blob callbacks, create/edit RPC persistence, authenticated gallery reload
+  and test-artifact cleanup. All 21 browser checks pass (run 36004721883).
+  Desktop browser control was unavailable during this run, so manual file-picker
+  verification must not be claimed.
+- Remaining blocker: a fresh Neon connection can discard `request.jwt.claims`
+  when `pg_session_jwt` first loads. Reproduced twice with fresh connections;
+  initializing the extension before binding claims succeeds on both controls.
+  Real Data API requests also intermittently return `is_founder=false` or
+  `forbidden: not authenticated` on the first call. This can still interrupt
+  project saving after upload. The UI/CSP/cover fixes do not resolve this
+  provider issue. See [the reproduction and requested fix](../NEON-FIRST-REQUEST.md).
+  No retry, RLS bypass or provider-owned function replacement was added.
+
 ## Production cutover — 24 September 2026
 
 The owner explicitly authorized switching the live link, then selected **start

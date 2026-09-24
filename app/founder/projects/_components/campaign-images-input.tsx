@@ -42,6 +42,7 @@ export function CampaignImagesInput({
       <label className="block text-sm font-medium text-foreground mb-2">
         {t("label")}
       </label>
+      <p className="mb-3 text-xs text-muted">{t("coverHint")}</p>
 
       {images.length > 0 && (
         <div className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
