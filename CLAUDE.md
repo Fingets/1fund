@@ -113,6 +113,11 @@ admins can read the other states. Child rows inherit campaign visibility.
 Telegram group links are exposed only through relationship-scoped projections.
 
 Campaign create/update and reservation create/cancel use transactional RPCs.
+Project create/edit reaches those RPCs through `/api/campaigns`, using the same
+verified-session native-JWT transaction as uploads. This avoids a cold Data API
+connection losing claims when the native helper first loads inside a guarded
+function. Preserve database timestamp precision for stale-edit checks; never
+retry campaign writes automatically. See `docs/NEON-FIRST-REQUEST.md`.
 Only active founders own campaigns, only active supporters reserve, and an
 active campaign requires a verified founder. Campaign deadlines and lifecycle
 rules remain in migrations 0034–0037. KYC submission cannot self-verify. Admin

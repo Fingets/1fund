@@ -2,6 +2,24 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Project save identity fix — 24 September 2026
+
+- Project create/edit uses `/api/campaigns` and the existing authenticated upload
+  transaction. Native JWT initialization runs before identity binding, followed
+  by the authenticated database role and existing guarded campaign RPCs.
+- Same-origin checks, verified sessions, active-user checks, founder ownership,
+  moderation gates, validation and stale-edit protection remain enforced.
+  Updates preserve PostgreSQL timestamp precision. No automatic write retries,
+  new database grants, migration or provider-owned function changes.
+- This addresses the project-save path identified in PR #31. Other direct Data
+  API paths can still encounter the provider cold-initialization issue; the
+  diagnostic now explicitly reproduces first use inside a guarded function.
+- Focused route/identity/service tests pass. Against real staging Neon, the
+  new route passed first-save creation, gallery persistence, two consecutive
+  timestamp-safe edits, stale-edit rejection, ignored forged owner IDs, and
+  anonymous/cross-origin/supporter/suspended-account denial. CI and deployed
+  upload-to-save verification remain release gates.
+
 ## Responsive layouts and image uploads — 24 September 2026, PR #31
 
 - Text controls now use border-only focus, enclosing attached password buttons.
