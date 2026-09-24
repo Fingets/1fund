@@ -8,7 +8,7 @@ import {
   SUPPORTER_NAV_SECONDARY,
 } from "@/constants/supporter-nav";
 import { Icon } from "@/utils/icon-mapping";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
 // Each nav item gets a distinct icon so the sidebar stays scannable.
 const iconName = (labelKey: string): string => {
@@ -34,8 +34,8 @@ export default function InvestorSidebar({
   const router = useRouter();
 
   const logout = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    const backend = createClient();
+    await backend.auth.signOut();
     router.replace("/login");
   };
 

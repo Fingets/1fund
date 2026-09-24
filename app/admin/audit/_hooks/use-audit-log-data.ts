@@ -12,7 +12,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   AUDIT_PAGE_SIZE,
   type AdminAuditFilters,
@@ -45,12 +45,12 @@ export function useAuditLogData() {
   }, []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     (async () => {
       try {
-        let query = supabase
+        let query = backend
           .from("admin_audit_log")
           .select(
             "id, action, target_table, target_id, details, created_at, admin:profiles!admin_audit_log_admin_id_fkey(name)",

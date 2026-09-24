@@ -1,6 +1,6 @@
 /**
  * My Rewards data — the logged-in supporter's active reservations from
- * Supabase (no-payment launch: reservations carry reserved interest, not
+ * Neon (no-payment launch: reservations carry reserved interest, not
  * money).
  *
  * Queries the relationship-scoped reservation display projection and maps it
@@ -11,10 +11,9 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { getMyPayments } from "@/services/payment-history-service";
+import { createClient } from "@/utils/backend/client";
 import type { PledgedReward } from "../_types/rewards.types";
-
-const EMPTY_REFUNDS: PledgedReward[] = [];
 
 type ReservationRow = {
   reservation_id: string;
@@ -56,6 +55,7 @@ export function useRewardsData(): {
   refresh: () => void;
 } {
   const [rewards, setRewards] = useState<PledgedReward[]>([]);
+  const [refunds, setRefunds] = useState<PledgedReward[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [fetchIndex, setFetchIndex] = useState(0);
@@ -63,18 +63,18 @@ export function useRewardsData(): {
   const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       if (active) setError(false);
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await backend.auth.getUser();
       if (!user) {
         if (active) setLoading(false);
         return;
       }
-      const { data, error: err } = await supabase
+      const { data, error: err } = await backend
         .from("supporter_reservation_display")
         .select(
           "reservation_id, intended_amount, reservation_created_at, reservation_ref, campaign_slug, campaign_name, campaign_category, campaign_status, reward_tier_name, reward_tier_estimated_delivery",
@@ -94,7 +94,54 @@ export function useRewardsData(): {
       const mapped = ((data ?? []) as unknown as ReservationRow[]).map(
         toPledgedReward,
       );
+      const paidRefunds: PledgedReward[] = [];
+      try {
+        const paid = await getMyPayments();
+        const statuses = {
+          pending: "Pending",
+          in_production: "In Production",
+          shipped: "Shipped",
+          delivered: "Delivered",
+        } as const;
+        for (const r of paid) {
+          const p = r.pledges;
+          if (!p) continue;
+          const reward: PledgedReward = {
+            id: p.id,
+            projectId: r.campaigns?.slug,
+            projectName: r.description ?? "",
+            pledgeAmount: Number(r.amount_minor) / 100,
+            rewardTier: p.reward_tiers?.name ?? "—",
+            projectStatus: r.campaigns?.status ?? "",
+            progress: 0,
+            category: r.campaigns?.category ?? "",
+            pledgeDate: r.paid_at ?? "",
+            estimatedDelivery: p.reward_tiers?.estimated_delivery ?? "",
+            rewardStatus: statuses[p.reward_fulfillment_status],
+            txnId: p.txn_ref,
+          };
+          const refund = p.refunds;
+          if (refund)
+            paidRefunds.push({
+              ...reward,
+              refundStatus:
+                refund.status === "completed"
+                  ? "Refund Completed"
+                  : "Refund Initiated",
+              refundCompletedDate: refund.completed_at ?? undefined,
+              refundExpectedDate: refund.expected_at ?? undefined,
+            });
+          else if (p.reward_tiers) mapped.push(reward);
+        }
+      } catch {
+        if (active) {
+          setError(true);
+          setLoading(false);
+        }
+        return;
+      }
       if (active) {
+        setRefunds(paidRefunds);
         setRewards(mapped);
         setLoading(false);
       }
@@ -105,5 +152,5 @@ export function useRewardsData(): {
   }, [fetchIndex]);
 
   // No refunds pre-payments — nothing was paid, so nothing can be refunded.
-  return { rewards, refunds: EMPTY_REFUNDS, loading, error, refresh };
+  return { rewards, refunds, loading, error, refresh };
 }

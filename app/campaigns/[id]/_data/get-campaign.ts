@@ -1,12 +1,12 @@
-import { createPublicClient } from "@/utils/supabase/public";
-import { hasUsableSupabaseEnv } from "@/utils/supabase/public-env";
+import { createPublicClient } from "@/utils/backend/public";
+import { hasUsableBackendEnv } from "@/utils/backend/public-env";
 import { getPublicProfilesById } from "@/services/profile-lookup-service";
 
 /**
  * Server-side reads for the public campaign page (anon RLS, cookie-less).
  * Campaigns are addressed by slug and rendered against current lifecycle RLS.
  *
- * Guarded against a missing Supabase env: when the public env vars are absent
+ * Guarded against a missing Neon env: when the public env vars are absent
  * (e.g. a build environment where they aren't wired up), the reads
  * short-circuit instead of throwing; the route renders once the env is set.
  */
@@ -20,10 +20,10 @@ const CAMPAIGN_SELECT = `
 `;
 
 export async function getPublicCampaign(slug: string) {
-  if (!hasUsableSupabaseEnv()) return null;
-  const supabase = createPublicClient();
+  if (!hasUsableBackendEnv()) return null;
+  const backend = createPublicClient();
 
-  const { data: campaign, error } = await supabase
+  const { data: campaign, error } = await backend
     .from("campaigns")
     .select(CAMPAIGN_SELECT)
     .eq("slug", slug)
@@ -39,16 +39,16 @@ export async function getPublicCampaign(slug: string) {
   if (error) throw error;
   if (!campaign) return null;
 
-  // No-payment launch: numbers come from campaign_interest_stats
+  // No-payment launch: numbers come from campaign_stats
   // (reservations) — fundsRaised/backersCount/progress carry reserved
   // interest, not money.
   const [statsRes, publicProfiles] = await Promise.all([
-    supabase
-      .from("campaign_interest_stats")
-      .select("reserved_interest_amount, reservers_count")
+    backend
+      .from("campaign_stats")
+      .select("funds_raised, backers_count")
       .eq("campaign_id", campaign.id)
       .maybeSingle(),
-    getPublicProfilesById(supabase, [campaign.owner_id]),
+    getPublicProfilesById(backend, [campaign.owner_id]),
   ]);
   // Same rule for the aggregate: a failed stats read must not render as
   // "0 soʻm reserved" — that is a misleading number, not missing data.
@@ -78,13 +78,12 @@ export async function getPublicCampaign(slug: string) {
     ),
     founderName: founder?.name ?? "—",
     founderVerified: founder?.identityVerified ?? false,
-    fundsRaised: Number(stats?.reserved_interest_amount ?? 0),
-    backersCount: Number(stats?.reservers_count ?? 0),
+    fundsRaised: Number(stats?.funds_raised ?? 0),
+    backersCount: Number(stats?.backers_count ?? 0),
     progress:
       Number(campaign.funding_goal) > 0
         ? Math.round(
-            (Number(stats?.reserved_interest_amount ?? 0) /
-              Number(campaign.funding_goal)) *
+            (Number(stats?.funds_raised ?? 0) / Number(campaign.funding_goal)) *
               100,
           )
         : 0,

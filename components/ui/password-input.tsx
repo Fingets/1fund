@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type HTMLInputAutoCompleteAttribute } from "react";
 import { useTranslations } from "next-intl";
 import { Input } from "./form-controls";
 import { Eye, EyeOff } from "lucide-react";
@@ -15,6 +15,8 @@ type PasswordInputProps = {
   helperText?: string;
   className?: string;
   disabled?: boolean;
+  autoComplete?: HTMLInputAutoCompleteAttribute;
+  name?: string;
 };
 
 export function PasswordInput({
@@ -27,6 +29,8 @@ export function PasswordInput({
   helperText,
   className,
   disabled,
+  autoComplete,
+  name,
 }: PasswordInputProps) {
   const t = useTranslations("shared.passwordInput");
   const [showPassword, setShowPassword] = useState(false);
@@ -44,11 +48,15 @@ export function PasswordInput({
           error={error}
           helperText={helperText}
           disabled={disabled}
+          autoComplete={autoComplete}
+          name={name}
           trailing={
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="flex items-center justify-center p-1 hover:opacity-70 transition-opacity"
+              disabled={disabled}
+              aria-pressed={showPassword}
+              className="flex h-10 w-10 items-center justify-center rounded-control hover:bg-background transition-colors"
               aria-label={showPassword ? t("hidePassword") : t("showPassword")}
             >
               {showPassword ? (

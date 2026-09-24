@@ -11,7 +11,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { getReservationSupporterNames } from "@/services/profile-lookup-service";
 import type { Supporter } from "@/app/founder/supporters/_types/supporters.types";
 
@@ -32,12 +32,12 @@ export function useProjectSupporters(slug: string): {
   const [failure, setFailure] = useState<Error | null>(null);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setFailure(null);
     void (async () => {
       try {
-        const { data: campaignData, error: campaignError } = await supabase
+        const { data: campaignData, error: campaignError } = await backend
           .from("campaigns")
           .select("id, name")
           .eq("slug", slug)
@@ -52,19 +52,18 @@ export function useProjectSupporters(slug: string): {
           return;
         }
 
-        const { data: reservationData, error: reservationError } =
-          await supabase
-            .from("campaign_reservations")
-            .select(
-              "id, intended_amount, created_at, supporter_id, reward_tier:reward_tiers(name)",
-            )
-            .eq("campaign_id", campaign.id)
-            .eq("status", "active")
-            .order("created_at", { ascending: false });
+        const { data: reservationData, error: reservationError } = await backend
+          .from("campaign_reservations")
+          .select(
+            "id, intended_amount, created_at, supporter_id, reward_tier:reward_tiers(name)",
+          )
+          .eq("campaign_id", campaign.id)
+          .eq("status", "active")
+          .order("created_at", { ascending: false });
         if (reservationError) throw reservationError;
         const rows = (reservationData ?? []) as unknown as ReservationRow[];
         const supporterNames = await getReservationSupporterNames(
-          supabase,
+          backend,
           rows.map((row) => row.supporter_id),
         );
 

@@ -2,11 +2,10 @@
  * Telegram Channel Section (supporter)
  *
  * The campaign's private Telegram channel, shown on the campaign page to a
- * supporter who already holds an active reservation — so they can find their
- * way back to it without digging through reservation history.
+ * supporter whose payment is confirmed, so they can find their way back to it.
  *
- * Visibility is decided by RLS (migration 0037), not by this component: a
- * visitor with no reservation never receives the link, so there is nothing to
+ * Visibility is decided by RLS (migration 0038), not by this component: an
+ * unpaid visitor never receives the link, so there is nothing to
  * render for them.
  */
 

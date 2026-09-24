@@ -1,6 +1,6 @@
 {
   "title": "Kampaniyalarni kashf eting",
-  "subtitle": "1fund platformasidagi barcha faol va yakunlangan kampaniyalar. Bron bosqichida toʻlov olinmaydi — siz qiziqishingizni bron qilasiz va aniq roziligingizsiz hech narsa yechilmaydi.",
+  "subtitle": "Loyihalarni koʻrib chiqing va Xazna orqali qoʻllab-quvvatlang. Toʻlov 1Fund hisobiga tushadi; tasdiqlangach Telegram guruhi ochiladi.",
   "filterAll": "Barcha kategoriyalar",
   "status": {
     "active": "Faol",
@@ -8,7 +8,7 @@
     "ended": "Yakunlangan"
   },
   "daysLeft": "{count, plural, other {# kun qoldi}}",
-  "reservedOfGoal": "{goal} dan {reserved} bron qilindi",
+  "reservedOfGoal": "{goal} dan {reserved} toʻlangan",
   "supporters": "{count, plural, other {# homiy}}",
   "empty": "Hozircha kampaniyalar yoʻq — tez orada qaytib koʻring."
 }

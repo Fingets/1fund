@@ -72,7 +72,7 @@ export function usePledge(
   const handlePledge = () => {
     if (campaignEnded) return;
     abortedRef.current = false;
-    if (myReservation) {
+    if (myReservation && !PAYMENTS_ENABLED) {
       const reservedTier =
         project.rewardTiers?.find((t) => t.id === myReservation.tierId) ?? null;
       setSelectedTier(reservedTier);
@@ -130,7 +130,7 @@ export function usePledge(
       return;
     }
 
-    // Second step: write the reservation to Supabase, then go to confirmation.
+    // Second step: write the reservation to Neon, then go to confirmation.
     abortedRef.current = false;
     setPledgeStatus("processing");
     try {
@@ -193,6 +193,6 @@ export function usePledge(
     handleBackToAmountInput,
     isPledgeDisabled,
     /** True when confirming will update an existing reservation, not create one */
-    isUpdate: Boolean(myReservation),
+    isUpdate: !PAYMENTS_ENABLED && Boolean(myReservation),
   };
 }

@@ -21,15 +21,16 @@ export function LanguageToggle({ className = "" }: { className?: string }) {
     <div
       role="group"
       aria-label={t("languageToggle.label")}
-      className={`inline-flex items-center rounded-full border border-border bg-background p-0.5 ${className}`}
+      className={`inline-flex items-center rounded-control border border-border bg-background p-0.5 ${className}`}
     >
       {TOGGLE_ORDER.map((option) => (
         <button
+          type="button"
           key={option}
           onClick={() => setLocale(option)}
           aria-pressed={locale === option}
           title={t(`languages.${option}`)}
-          className={`px-2.5 py-1 text-xs font-medium rounded-full transition-colors ${
+          className={`min-h-9 px-2.5 py-1 text-xs font-medium rounded-control transition-colors ${
             locale === option
               ? "bg-[var(--foreground)] text-[var(--background)]"
               : "text-muted hover:text-foreground"

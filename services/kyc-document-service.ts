@@ -1,6 +1,7 @@
+import { storageRequest } from "@/lib/storage/client";
 /**
- * KYC document uploads + reads — private Supabase Storage `kyc-documents`
- * bucket + `kyc_documents` metadata table (migrations 0021/0022).
+ * KYC uploads + reads: private Uzbekistan S3 storage and the PostgreSQL
+ * `kyc_documents` metadata table.
  *
  * Files are stored under the uploader's folder (`<uid>/<timestamp>-<type>-<name>`),
  * which both the storage policies (kyc_docs_storage_insert/read) and the
@@ -13,11 +14,9 @@
  * `data` actually came back.
  */
 
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
-const BUCKET = "kyc-documents";
-
-/** Per-file cap, enforced client-side and by the bucket's file_size_limit. */
+/** Per-file cap, checked here and by the server before registering evidence. */
 export const MAX_KYC_DOCUMENT_MB = 10;
 export const MAX_KYC_DOCUMENT_BYTES = MAX_KYC_DOCUMENT_MB * 1024 * 1024;
 
@@ -96,12 +95,6 @@ export function validateKycDocumentFile(
  * (but safe) tail of the original name — the full original name is preserved
  * in the metadata row.
  */
-function sanitizeFileName(name: string): string {
-  const safe = name.replace(/[^\w.-]+/g, "_").replace(/_{2,}/g, "_");
-  // Keep the tail so the extension survives truncation.
-  return safe.slice(-80) || "document";
-}
-
 /**
  * Upload one KYC document: storage object first, then the kyc_documents
  * metadata row (kyc_documents_owner_insert RLS). If the metadata insert fails
@@ -121,48 +114,32 @@ export async function uploadKycDocument(
     throw new Error(`File exceeds the ${MAX_KYC_DOCUMENT_MB} MB limit`);
   }
 
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Not authenticated");
-
-  const path = `${user.id}/${Date.now()}-${documentType}-${sanitizeFileName(file.name)}`;
-
-  const { error: uploadError } = await supabase.storage
-    .from(BUCKET)
-    .upload(path, file, {
-      contentType: file.type,
-      cacheControl: "3600",
-    });
-  if (uploadError) throw uploadError;
-
-  const { data, error } = await supabase
-    .from("kyc_documents")
-    .insert({
-      profile_id: user.id,
-      storage_path: path,
-      document_type: documentType,
-      original_name: file.name,
-      mime_type: file.type,
-      size_bytes: file.size,
-    })
-    .select(DOC_COLUMNS)
-    .single();
-  if (error) throw error;
-  if (!data) throw new Error("Document metadata insert returned no row");
+  const { url, storagePath } = await storageRequest({
+    action: "upload",
+    documentType,
+    originalName: file.name,
+    mimeType: file.type,
+    sizeBytes: file.size,
+  });
+  // File bytes travel directly to Uzbekistan, never through a Vercel function.
+  const uploaded = await fetch(url, {
+    method: "PUT",
+    headers: { "Content-Type": file.type, "If-None-Match": "*" },
+    body: file,
+  });
+  if (!uploaded.ok) throw new Error("Document upload failed");
+  const data = await storageRequest({ action: "complete", storagePath });
   return toKycDocument(data as KycDocumentRow);
 }
-
 /** The signed-in user's own documents, newest first (kyc_documents_owner_read). */
 export async function listMyKycDocuments(): Promise<KycDocument[]> {
-  const supabase = createClient();
+  const backend = createClient();
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) return [];
 
-  const { data, error } = await supabase
+  const { data, error } = await backend
     .from("kyc_documents")
     .select(DOC_COLUMNS)
     .eq("profile_id", user.id)
@@ -179,8 +156,8 @@ export async function listMyKycDocuments(): Promise<KycDocument[]> {
 export async function listKycDocumentsForProfile(
   profileId: string,
 ): Promise<KycDocument[]> {
-  const supabase = createClient();
-  const { data, error } = await supabase
+  const backend = createClient();
+  const { data, error } = await backend
     .from("kyc_documents")
     .select(DOC_COLUMNS)
     .eq("profile_id", profileId)
@@ -195,13 +172,6 @@ export async function listKycDocumentsForProfile(
  */
 export async function createKycDocumentSignedUrl(
   storagePath: string,
-  expiresInSeconds = 60,
 ): Promise<string> {
-  const supabase = createClient();
-  const { data, error } = await supabase.storage
-    .from(BUCKET)
-    .createSignedUrl(storagePath, expiresInSeconds);
-  if (error) throw error;
-  if (!data?.signedUrl) throw new Error("No signed URL returned");
-  return data.signedUrl;
+  return (await storageRequest({ action: "download", storagePath })).url;
 }

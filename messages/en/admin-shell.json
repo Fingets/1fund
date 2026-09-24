@@ -47,6 +47,9 @@
     "loadFailed": "Couldn’t check the security status of your session. Try again or sign out.",
     "retry": "Try again",
     "signOut": "Sign out",
-    "qrAlt": "QR code for your authenticator app"
+    "qrAlt": "QR code for your authenticator app",
+    "passwordLabel": "Current password",
+    "backupCodes": "Save these recovery codes somewhere private. Each code works once.",
+    "backupCodeLabel": "Recovery code"
   }
 }

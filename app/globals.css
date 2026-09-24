@@ -9,6 +9,7 @@
   --border: #e5e5e5; /* light gray borders */
   --accent: #000000; /* black accent */
   --accent-contrast: #ffffff; /* white on accent */
+  --control-radius: 0.5rem;
   --status-active-bg: #f0f0f0;
   --status-active-fg: #000000;
   --status-invited-bg: #f0f0f0;
@@ -28,6 +29,13 @@
   --color-accent-contrast: var(--accent-contrast);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --radius-control: var(--control-radius);
+}
+
+/* Shared controls keep one shape; cards and avatars have their own geometry. */
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
 }
 
 html {

@@ -5,14 +5,14 @@
  * reserved-interest aggregates.
  *
  * Reservation-era semantics: "progress" numbers are RESERVED SUPPORTER
- * INTEREST (campaign_interest_stats), never money collected.
+ * INTEREST (campaign_stats), never money collected.
  *
  * A failed read THROWS (the route renders the error boundary) — an outage
  * must not render as an empty marketplace.
  */
 
-import { createPublicClient } from "@/utils/supabase/public";
-import { hasUsableSupabaseEnv } from "@/utils/supabase/public-env";
+import { createPublicClient } from "@/utils/backend/public";
+import { hasUsableBackendEnv } from "@/utils/backend/public-env";
 
 export type CatalogueCampaign = {
   id: string;
@@ -33,20 +33,20 @@ export type CatalogueCampaign = {
 };
 
 export async function listCatalogueCampaigns(): Promise<CatalogueCampaign[]> {
-  if (!hasUsableSupabaseEnv()) return [];
-  const supabase = createPublicClient();
+  if (!hasUsableBackendEnv()) return [];
+  const backend = createPublicClient();
 
   const [campaignsRes, interestRes] = await Promise.all([
-    supabase
+    backend
       .from("campaigns")
       .select(
         "id, slug, name, short_description, category, funding_goal, deadline, created_at, status, image_urls, thumbnail_url",
       )
       .in("status", ["active", "successful", "ended"])
       .order("created_at", { ascending: false }),
-    supabase
-      .from("campaign_interest_stats")
-      .select("campaign_id, reserved_interest_amount, reservers_count"),
+    backend
+      .from("campaign_stats")
+      .select("campaign_id, funds_raised, backers_count"),
   ]);
   if (campaignsRes.error) throw campaignsRes.error;
   if (interestRes.error) throw interestRes.error;
@@ -55,8 +55,8 @@ export async function listCatalogueCampaigns(): Promise<CatalogueCampaign[]> {
     (interestRes.data ?? []).map((r) => [
       r.campaign_id,
       {
-        amount: Number(r.reserved_interest_amount ?? 0),
-        count: Number(r.reservers_count ?? 0),
+        amount: Number(r.funds_raised ?? 0),
+        count: Number(r.backers_count ?? 0),
       },
     ]),
   );

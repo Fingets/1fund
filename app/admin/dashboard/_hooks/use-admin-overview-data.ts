@@ -9,7 +9,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { EMPTY_OVERVIEW, type OverviewStats } from "../_types/overview.types";
 
 export function useAdminOverviewData(): {
@@ -22,10 +22,10 @@ export function useAdminOverviewData(): {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
-      const { data, error: rpcError } = await supabase.rpc(
+      const { data, error: rpcError } = await backend.rpc(
         "admin_get_overview_stats",
       );
       if (!active) return;

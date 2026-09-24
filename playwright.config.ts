@@ -22,6 +22,7 @@ export default defineConfig({
   reporter: "list",
   use: {
     baseURL,
+    channel: process.env.PW_BROWSER_CHANNEL,
   },
   projects: [
     {

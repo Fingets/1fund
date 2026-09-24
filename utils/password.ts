@@ -1,6 +1,6 @@
 /**
- * Shared password policy (client-side; mirror it in the Supabase dashboard's
- * Auth > password settings so the server enforces the same minimum).
+ * Password policy for client forms. Better Auth enforces the same requirements
+ * on signup, password changes and password resets in lib/auth/options.ts.
  *
  * Policy: at least 8 characters, one uppercase letter, one lowercase letter,
  * and one digit. Used by register, the auth/reset page, and both

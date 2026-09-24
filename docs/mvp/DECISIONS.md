@@ -1540,3 +1540,117 @@ admin-transition purge path is exercised by code review + typecheck (driving
 a real takedown against dev was not done — reverting a live campaign's
 status for a cache test would rewrite real dev state; the action is a thin
 composition of framework primitives).
+
+## 2026-09-24 — Complete Supabase runtime replacement
+
+The user requested replacing Supabase completely with Vercel-associated services
+and confirmed that no Uzbekistan identity-document storage exists yet; prepare
+that connection without a foreign fallback.
+
+Use Neon PostgreSQL in Frankfurt through Vercel Marketplace, Better Auth in the
+Next.js application, and Vercel Blob for public media. Vercel Postgres is no
+longer a standalone product. Custom Better Auth keeps the required password,
+email verification/reset, TOTP and recovery-code flows while PostgreSQL remains
+the authorization boundary. Every administrator now needs a live MFA-verified
+session, including when no factor was previously enrolled.
+
+Replay the immutable 37-migration history on a fresh database with compatibility
+identity tables and a storage registry, then apply `database/0038` and `0039`. Retain ordinary
+PostgREST query behavior through Neon Data API, exposing only `public` and
+preserving column grants. Authentication tables stay in private `identity`.
+Server-issued ES256 tokens expire after 60 seconds. Source sessions and MFA
+factors are not imported; bcrypt hashes and account IDs are preserved.
+
+Public files upload directly to Blob using scoped tokens. Passport/selfie/KYC
+bytes upload directly to a private Uzbekistan S3-compatible endpoint. Conditional
+PUT prevents overwriting evidence; HEAD verification creates a server-only
+attestation required for metadata insertion. Until a qualified UZ provider is
+configured, document operations fail closed. No source resources are deleted.
+
+The amended 2026 personal-data law and approved-country list support evaluating
+Germany for ordinary records; biometric classification, processors, backups,
+registration and the complete arrangement still require legal review. Free Neon
+capacity does not establish Vercel Hobby eligibility for this platform. Sources,
+configuration and cutover steps are in `docs/VERCEL-BACKEND.md`.
+
+Validation uses disposable PostgreSQL with the production driver and auth handler,
+including live MFA assurance and an exact 20-table legacy import. Deployed Data
+API/provider behavior is a separate required staging gate. Historical Supabase
+scripts and SQL remain only for migration/diagnostic reference.
+
+### Production provisioning and Neon compatibility — 24 September 2026
+
+The owner expanded the deployment scope to production. Production and Preview
+use separate Neon databases, Blob stores and auth/signing secrets. Production
+uses the verified canonical `www.1fund.uz` origin. Pin application functions to
+Frankfurt beside the databases; a preview build must never be promoted with
+staging credentials into production. Validate a separate production deployment
+before assigning the live domains.
+
+The first real Neon migration revealed that `pg_session_jwt` creates its `auth`
+schema under the provider's `cloud_admin` owner. The application cannot create
+compatibility tables there. Keep those tables in private `identity` instead;
+remap only `auth.users`/`auth.mfa_factors` references during historical replay and
+checksum the executed SQL. Do not change the historical source files, alter
+provider-owned helpers, or broaden schema access. All 39 migrations now apply on
+the real production target; identity/profile privacy and finance/admin boundaries
+were checked there without importing customer data.
+
+### Private test release, provider recovery and auth design — 24 September 2026
+
+The owner declined a paid Vercel upgrade and chose a test release for now. Do not
+merge/cut over the live site or buy hosting. The owner also confirmed a MyID
+contract but no technical access; request the contracted web method and sandbox
+access before implementing it. Provider-hosted identity capture may avoid storing
+raw identity evidence in 1Fund, subject to the contract and legal review. Keep
+MyID disabled and manual storage fail-closed in the meantime.
+
+Neon Data API must be enabled before application roles are created. Its documented
+skip_auth_schema option did not resolve the old target's role collision, and
+roles were also copied onto a pre-migration recovery branch. Preserve both. A
+fresh Free 1fund-neon-live resource was initialized API-first and all 40 migrations
+applied; it is not connected to a live Vercel environment. Staging also has all
+40 migrations and real Data API checks now pass. Bootstrap avoids regranting
+provider-owned role membership. Migration 0040 grants only SET on anon to the
+existing Data API authenticator, without INHERIT or service-role access.
+
+Use one 8px control radius and shared button/field styles across auth and common
+controls. Auth screens share a responsive layout and explicit field/busy states.
+Role selection uses explanatory radio cards, while password/MFA/email controls
+preserve the existing authentication behavior. Remove landing affordances that
+pretended to work. See docs/AUTH-DESIGN-REVIEW.md for scope and evidence.
+
+Matching public/admin hosts represent a shared origin, as the environment
+contract allows. Only a different admin host activates dedicated-host isolation.
+Regression tests cover both; database and MFA enforcement remain mandatory.
+
+### Real checkout, manual refunds and paid group access — 24 September 2026
+
+The owner explicitly superseded the no-payment posture: keep checkout available,
+attempt the real Xazna path and show actual failures. Continue on the existing
+Neon/Better Auth migration branch, not the old Supabase working copy. The sole
+payment destination is 1Fund’s merchant account; refunds are manual bank work.
+Reservations do not confer private Telegram access. Only an authenticated bank
+callback can create paid financial records and the accompanying notification.
+
+0043 restores only guarded invoice initiation to active supporters. Legacy
+create_pledge and direct finance writes stay revoked. Invoice retries reuse the
+same intent, inventory holds prevent overselling, and paid public aggregates
+exclude reservations. This payment instruction does not itself switch the live
+domain away from the earlier deployment. See BANK-SETUP.md for bank inputs.
+
+### Live Neon cutover with a fresh database — 24 September 2026
+
+The owner subsequently authorized switching the production link to the new
+backend. The old Supabase hostname no longer resolved, preventing a source
+inventory or export. Given the explicit choice, the owner selected **start fresh
+on Neon and preserve the old backend**. Do not infer that old records were copied
+or delete any old resources. Production now uses the prepared `1fund-neon-live`
+database; staging remains separate. Existing accounts must be created again.
+
+Deploy a build made with production configuration, not staging credentials. The
+live cutover does not assert successful bank or identity-provider acceptance:
+missing bank setup remains a real error and private identity uploads remain
+unavailable without the required provider. No plan upgrade was authorized or
+purchased. Preserve the earlier deployment, but its unreachable database means
+restoring its alias alone would not restore a healthy application.

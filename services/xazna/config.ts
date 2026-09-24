@@ -166,6 +166,6 @@ export function isXaznaConfigured(): boolean {
  */
 export function isXaznaPaymentEnabled(): boolean {
   return (
-    process.env.NEXT_PUBLIC_PAYMENTS_ENABLED === "true" && isXaznaConfigured()
+    process.env.NEXT_PUBLIC_PAYMENTS_ENABLED !== "false" && isXaznaConfigured()
   );
 }

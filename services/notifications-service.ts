@@ -1,5 +1,5 @@
 /**
- * Notifications — the current user's feed from Supabase (E2.11).
+ * Notifications — the current user's feed from Neon (E2.11).
  *
  * RLS (notifications_read / notifications_update) scopes select + the
  * mark-as-read writes to the recipient (user_id = auth.uid()), so no explicit
@@ -8,7 +8,7 @@
  * consuming page prefixes /founder or /supporter).
  */
 
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Notification, NotificationType } from "@/types/notification";
 
 type NotificationRow = {
@@ -36,8 +36,8 @@ function toNotification(r: NotificationRow): Notification {
 
 /** The current user's notifications, newest first (RLS scopes to the recipient). */
 export async function listNotifications(): Promise<Notification[]> {
-  const supabase = createClient();
-  const { data, error } = await supabase
+  const backend = createClient();
+  const { data, error } = await backend
     .from("notifications")
     .select(
       "id, type, title, message, read, created_at, campaign:campaigns!notifications_project_id_fkey(slug, name)",
@@ -49,8 +49,8 @@ export async function listNotifications(): Promise<Notification[]> {
 
 /** Mark one notification read (notifications_update: recipient only). */
 export async function markNotificationRead(id: string): Promise<void> {
-  const supabase = createClient();
-  const { error } = await supabase
+  const backend = createClient();
+  const { error } = await backend
     .from("notifications")
     .update({ read: true })
     .eq("id", id);
@@ -59,8 +59,8 @@ export async function markNotificationRead(id: string): Promise<void> {
 
 /** Mark all of the current user's unread notifications read (RLS-scoped). */
 export async function markAllNotificationsRead(): Promise<void> {
-  const supabase = createClient();
-  const { error } = await supabase
+  const backend = createClient();
+  const { error } = await backend
     .from("notifications")
     .update({ read: true })
     .eq("read", false);

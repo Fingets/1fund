@@ -70,6 +70,7 @@ export default async function XaznaReturnPage({
       amountLabel={amountLabel}
       txnRef={record?.txnRef ?? null}
       invoice={record?.invoice ?? null}
+      telegramLink={record?.telegramLink ?? null}
     />
   );
 }

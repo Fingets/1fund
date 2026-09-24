@@ -17,7 +17,7 @@
     "needsChanges": "Needs changes",
     "takenDown": "Taken down",
     "fundingProgress": "Reservation Progress",
-    "raised": "{amount} reserved",
+    "raised": "{amount} paid",
     "goal": "Goal: {amount}",
     "supporters": "Supporters",
     "daysLeft": "Days Left",

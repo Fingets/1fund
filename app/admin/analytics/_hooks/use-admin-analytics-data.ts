@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { PAYMENTS_ENABLED } from "@/constants/features";
 import type {
   BucketSize,
@@ -67,7 +67,7 @@ export function useAdminAnalyticsData() {
   const [topBackers, setTopBackers] = useState<TopBackerRow[]>([]);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     (async () => {
@@ -89,28 +89,28 @@ export function useAdminAnalyticsData() {
           backersRes,
         ] = await Promise.all([
           PAYMENTS_ENABLED
-            ? supabase.rpc("admin_analytics_timeseries", {
+            ? backend.rpc("admin_analytics_timeseries", {
                 p_metric: "pledged_amount",
                 p_from: pFrom,
                 p_to: pTo,
                 p_bucket: bucket,
               })
             : skipped,
-          supabase.rpc("admin_analytics_signups_by_role", {
+          backend.rpc("admin_analytics_signups_by_role", {
             p_from: pFrom,
             p_to: pTo,
             p_bucket: bucket,
           }),
-          supabase.rpc("admin_analytics_campaign_success"),
+          backend.rpc("admin_analytics_campaign_success"),
           PAYMENTS_ENABLED
-            ? supabase.rpc("admin_analytics_category_breakdown")
+            ? backend.rpc("admin_analytics_category_breakdown")
             : skipped,
-          supabase.rpc("admin_analytics_kyc_funnel"),
+          backend.rpc("admin_analytics_kyc_funnel"),
           PAYMENTS_ENABLED
-            ? supabase.rpc("admin_analytics_top_campaigns", { p_limit: 10 })
+            ? backend.rpc("admin_analytics_top_campaigns", { p_limit: 10 })
             : skipped,
           PAYMENTS_ENABLED
-            ? supabase.rpc("admin_analytics_top_backers", { p_limit: 10 })
+            ? backend.rpc("admin_analytics_top_backers", { p_limit: 10 })
             : skipped,
         ]);
         const firstError = [

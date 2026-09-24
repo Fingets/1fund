@@ -47,6 +47,9 @@
     "loadFailed": "Seansingizning xavfsizlik holatini tekshirib boʻlmadi. Qayta urinib koʻring yoki chiqing.",
     "retry": "Qayta urinish",
     "signOut": "Chiqish",
-    "qrAlt": "Autentifikator ilovasi uchun QR kod"
+    "qrAlt": "Autentifikator ilovasi uchun QR kod",
+    "passwordLabel": "Joriy parol",
+    "backupCodes": "Tiklash kodlarini xavfsiz joyda saqlang. Har bir kod bir marta ishlaydi.",
+    "backupCodeLabel": "Tiklash kodi"
   }
 }

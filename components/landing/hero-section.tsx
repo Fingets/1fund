@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
+import { buttonClassName } from "@/components/ui/button";
 import AnimatedText from "@/components/ui/animated-text";
 
 export default function HeroSection() {
@@ -100,7 +101,7 @@ export default function HeroSection() {
                 href="#campaigns"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative bg-[var(--foreground)] text-white px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
+                className={buttonClassName()}
               >
                 <span className="relative z-10">{t("browseCampaigns")}</span>
               </motion.a>
@@ -108,11 +109,9 @@ export default function HeroSection() {
                 href="/register"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="relative border border-[var(--foreground)] bg-transparent text-foreground px-10 py-4 text-sm font-normal hover:opacity-90 transition-opacity"
+                className={buttonClassName("outline")}
               >
                 <span className="relative z-10">{t("startCampaign")}</span>
-                {/* Double outline effect */}
-                <span className="absolute inset-0 border border-[var(--foreground)] translate-x-[2px] translate-y-[2px] opacity-50"></span>
               </motion.a>
             </div>
           </motion.div>

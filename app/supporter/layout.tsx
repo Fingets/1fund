@@ -1,4 +1,4 @@
-import { requireSupporter } from "@/utils/supabase/require-role";
+import { requireSupporter } from "@/utils/backend/require-role";
 import SupporterLayoutClient from "./_components/supporter-layout-client";
 
 // Server Component: runs requireSupporter() before any protected UI

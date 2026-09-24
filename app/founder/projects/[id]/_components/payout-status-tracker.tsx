@@ -6,9 +6,8 @@
  * failed campaigns see the all-or-nothing refund notice instead.
  *
  * When the campaign has been settled (A4), the founder's own payouts row
- * (payouts_read RLS) drives the stage and the exact gross/fee/net; until
- * then the stage falls back to the original days-elapsed estimate with the
- * public 7% fee.
+ * (payouts_read RLS) drives the stage and exact gross/fee/net. Without a
+ * recorded settlement, the page shows a pending notice.
  */
 
 "use client";
@@ -19,26 +18,11 @@ import { useTranslations } from "next-intl";
 import { useDateFormat } from "@/hooks/use-date-format";
 import { Icon } from "@/utils/icon-mapping";
 import { formatCurrency } from "@/utils/format";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Project } from "../../_types/project.types";
-
-const PLATFORM_FEE_RATE = 0.07;
 
 /** Translation keys under founderProjectDetail.payout.steps, in pipeline order */
 const PAYOUT_STEP_KEYS = ["ended", "processing", "sent", "received"] as const;
-
-function daysSince(dateIso: string): number {
-  const ms = Date.now() - new Date(dateIso).getTime();
-  return Math.floor(ms / (1000 * 60 * 60 * 24));
-}
-
-/** Estimate: 0 ended, 1 processing (days 1–5), 2 sent (6–8), 3 received */
-function currentStepIndex(daysSinceEnd: number): number {
-  if (daysSinceEnd < 1) return 0;
-  if (daysSinceEnd <= 5) return 1;
-  if (daysSinceEnd <= 8) return 2;
-  return 3;
-}
 
 interface PayoutRow {
   status: "ended" | "processing" | "sent" | "received";
@@ -55,28 +39,32 @@ const PAYOUT_STATUS_STEP: Record<PayoutRow["status"], number> = {
 };
 
 /** The founder's own payout row for this campaign (by slug), if settled. */
-function usePayoutRow(slug: string): PayoutRow | null {
+function usePayoutRow(slug: string) {
   const [row, setRow] = useState<PayoutRow | null>(null);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
-      const { data } = await supabase
+      const { data, error: queryError } = await backend
         .from("payouts")
         .select(
           "status, gross_amount, platform_fee_amount, net_amount, campaign:campaigns!inner(slug)",
         )
         .eq("campaign.slug", slug)
         .maybeSingle();
-      if (active && data) setRow(data as unknown as PayoutRow);
+      if (active) {
+        setError(Boolean(queryError));
+        setRow(data as unknown as PayoutRow | null);
+      }
     })();
     return () => {
       active = false;
     };
   }, [slug]);
 
-  return row;
+  return { row, error };
 }
 
 interface PayoutStatusTrackerProps {
@@ -88,13 +76,19 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
   const { formatLongDate } = useDateFormat();
   const { campaignEndDate, fundsRaised, fundingGoal } = project;
   // project.id carries the campaign slug (the route token everywhere)
-  const payout = usePayoutRow(project.id);
+  const { row: payout, error } = usePayoutRow(project.id);
 
   // Only for ended campaigns
   if (!campaignEndDate || new Date(campaignEndDate) > new Date()) {
     return null;
   }
 
+  if (error)
+    return (
+      <p role="alert" className="text-sm text-red-600">
+        {t("loadError")}
+      </p>
+    );
   const goalReached = fundsRaised >= fundingGoal;
   const endDateLabel = formatLongDate(campaignEndDate);
 
@@ -119,17 +113,16 @@ export function PayoutStatusTracker({ project }: PayoutStatusTrackerProps) {
     );
   }
 
-  // Real settlement row when present; days-elapsed estimate until then.
-  const grossAmount = payout ? Number(payout.gross_amount) : fundsRaised;
-  const platformFee = payout
-    ? Number(payout.platform_fee_amount)
-    : Math.round(fundsRaised * PLATFORM_FEE_RATE);
-  const netAmount = payout
-    ? Number(payout.net_amount)
-    : grossAmount - platformFee;
-  const activeStep = payout
-    ? PAYOUT_STATUS_STEP[payout.status]
-    : currentStepIndex(daysSince(campaignEndDate));
+  if (!payout)
+    return (
+      <p className="rounded-xl border border-border p-5 text-sm text-muted">
+        {t("awaitingSettlement")}
+      </p>
+    );
+  const grossAmount = Number(payout.gross_amount);
+  const platformFee = Number(payout.platform_fee_amount);
+  const netAmount = Number(payout.net_amount);
+  const activeStep = PAYOUT_STATUS_STEP[payout.status];
 
   return (
     <motion.div

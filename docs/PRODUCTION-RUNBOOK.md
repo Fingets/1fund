@@ -1,3 +1,10 @@
+> **September 2026 backend replacement:** use [VERCEL-BACKEND.md](VERCEL-BACKEND.md)
+> for current provisioning, migration, backup and cutover instructions. The
+> Supabase operational procedures below are source-system history. Their blanket
+> Uzbekistan-localization assumption predates the March 2026 law amendment and
+> July 2026 approved-country list; use the cited current-law section in the new
+> runbook. The existing source backend must remain available until cutover passes.
+
 # Production Runbook
 
 Operator checklist for running 1fund beyond the dev project. Companion to
@@ -216,23 +223,16 @@ moment"` — the daily-backup restore is **dashboard-only**: Database →
 
 ## 6. MyID activation (later)
 
-Manual document review is the launch KYC path
-(`services/verification-provider.ts`). To activate MyID after access is
-granted (NDA → test → commercial, https://myid.uz/en/connect-myid/):
+The owner has a MyID contract but no technical access yet. Follow
+[MYID-SETUP.md](MYID-SETUP.md) to request the contracted product and sandbox access.
+The current class is a placeholder; keep `MYID_ENABLED=false` until implemented
+and tested. The earlier callback-secret proposal was not based on a confirmed
+product: MyID's documented redirect flow uses a server-side authorization-code
+exchange and session-bound state. Use the protocol for the actual contract.
 
-1. Obtain credentials; set `MYID_BASE_URL`, `MYID_CLIENT_ID`,
-   `MYID_CLIENT_SECRET`, `MYID_CALLBACK_SECRET` (production values only in
-   production).
-2. Implement `MyIdVerificationProvider.startVerification` + the signed
-   callback handler (verify `MYID_CALLBACK_SECRET`; on success set
-   `profiles.identity_verified` and append a `myid` row to
-   `verification_provider_events` — same trail as manual review).
-3. Test the full flow on **staging** with MyID test access.
-4. Flip `MYID_ENABLED=true` in production + redeploy.
-   `getActiveVerificationProvider()` switches to MyID automatically; manual
-   review stays available as fallback.
-5. Rotate `MYID_CALLBACK_SECRET` on a schedule (and immediately on staff
-   change or suspected leak); rotation = update env + redeploy.
+Prefer provider-hosted capture where supported. Do not store raw identity images
+in foreign services. Manual review requires a configured Uzbekistan store and
+must not become an automatic foreign-storage fallback.
 
 ## 7. Admin MFA (TOTP)
 

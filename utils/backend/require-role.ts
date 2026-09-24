@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/utils/supabase/server";
-import type { User, SupabaseClient } from "@supabase/supabase-js";
-import type { Database } from "@/types/database.types";
+import { createClient } from "@/utils/backend/server";
+type BackendClient = Awaited<ReturnType<typeof createClient>>;
+type User = NonNullable<
+  Awaited<ReturnType<BackendClient["auth"]["getUser"]>>["data"]["user"]
+>;
 
 type ActiveProfile = {
   id: string;
@@ -20,20 +22,20 @@ type ActiveProfile = {
  * RLS and SECURITY DEFINER RPCs remain the final authority (ADR-002). These
  * helpers are intentionally conservative — network/DB errors are treated as
  * "not authenticated" (redirect to /login) rather than thrown, so a
- * misconfigured or unreachable Supabase project degrades to the same safe
+ * misconfigured or unreachable backend degrades to the same safe
  * redirect proxy.ts already falls back to, instead of a 500.
  */
 
 export async function requireUser(): Promise<{
   user: User;
-  supabase: SupabaseClient<Database>;
+  backend: BackendClient;
 }> {
-  const supabase = await createClient();
+  const backend = await createClient();
   let user: User | null = null;
   try {
     const {
       data: { user: fetchedUser },
-    } = await supabase.auth.getUser();
+    } = await backend.auth.getUser();
     user = fetchedUser;
   } catch {
     user = null;
@@ -41,18 +43,18 @@ export async function requireUser(): Promise<{
   if (!user) {
     redirect("/login");
   }
-  return { user, supabase };
+  return { user, backend };
 }
 
 export async function requireActiveUser(): Promise<{
   user: User;
-  supabase: SupabaseClient<Database>;
+  backend: BackendClient;
   profile: ActiveProfile;
 }> {
-  const { user, supabase } = await requireUser();
+  const { user, backend } = await requireUser();
   let profile: ActiveProfile | null = null;
   try {
-    const { data } = await supabase
+    const { data } = await backend
       .from("profiles")
       .select("id, role, name, status")
       .eq("id", user.id)
@@ -70,7 +72,7 @@ export async function requireActiveUser(): Promise<{
   if (profile.status !== "active") {
     redirect("/login?suspended=1");
   }
-  return { user, supabase, profile };
+  return { user, backend, profile };
 }
 
 export async function requireFounder() {

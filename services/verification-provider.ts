@@ -12,7 +12,7 @@
  * here is a typed placeholder: it stays disabled and never makes network
  * calls until credentials exist and startVerification is implemented.
  *
- * Dependency-free by design: no Supabase client, no fetch — providers only
+ * Dependency-free by design: no Neon client, no fetch — providers only
  * read process.env. Wiring a provider to the DB happens at the call site.
  */
 

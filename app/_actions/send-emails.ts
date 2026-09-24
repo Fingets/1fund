@@ -18,7 +18,7 @@
  * flow (fire-and-forget senders).
  */
 
-import { createClient } from "@/utils/supabase/server";
+import { createClient } from "@/utils/backend/server";
 import { sendOperationalEmail } from "@/services/email-service";
 import { formatCurrency } from "@/utils/format";
 
@@ -42,10 +42,10 @@ export async function sendReservationConfirmationEmail(input: {
   isUpdate: boolean;
 }): Promise<void> {
   try {
-    const supabase = await createClient();
+    const backend = await createClient();
     const {
       data: { user },
-    } = await supabase.auth.getUser();
+    } = await backend.auth.getUser();
     if (!user?.email) return;
 
     const amount = formatCurrency(input.amount);
@@ -119,15 +119,15 @@ export async function sendModerationDecisionEmail(input: {
     const copy = DECISION_COPY[input.decision];
     if (!copy) return;
 
-    const supabase = await createClient();
-    const { data: campaign, error: campaignError } = await supabase
+    const backend = await createClient();
+    const { data: campaign, error: campaignError } = await backend
       .from("campaigns")
       .select("name, owner_id")
       .eq("id", input.campaignId)
       .maybeSingle();
     if (campaignError || !campaign) return;
 
-    const { data, error } = await supabase.rpc("admin_user_emails", {
+    const { data, error } = await backend.rpc("admin_user_emails", {
       p_profile_ids: [campaign.owner_id],
     });
     if (error) return; // non-admin caller or transient failure — no email

@@ -9,7 +9,7 @@
  * feature hooks under the *_admin_read policies.
  */
 
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
 export interface SettleResult {
   outcome: "successful" | "ended";
@@ -24,8 +24,8 @@ export interface SettleResult {
 export async function settleCampaign(
   campaignId: string,
 ): Promise<SettleResult> {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_settle_campaign", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_settle_campaign", {
     p_campaign_id: campaignId,
   });
   if (error) throw error;
@@ -34,8 +34,8 @@ export async function settleCampaign(
 
 /** Advance a payout one step: processing → sent → received. */
 export async function advancePayout(payoutId: string) {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_advance_payout", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_advance_payout", {
     p_payout_id: payoutId,
   });
   if (error) throw error;
@@ -44,8 +44,8 @@ export async function advancePayout(payoutId: string) {
 
 /** Dispute-path refund for a single pledge (reason required, audited). */
 export async function initiateRefund(pledgeId: string, reason: string) {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_initiate_refund", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_initiate_refund", {
     p_pledge_id: pledgeId,
     p_reason: reason,
   });
@@ -55,8 +55,8 @@ export async function initiateRefund(pledgeId: string, reason: string) {
 
 /** Complete an initiated refund — flips the pledge to 'refunded'. */
 export async function completeRefund(refundId: string) {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_complete_refund", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_complete_refund", {
     p_refund_id: refundId,
   });
   if (error) throw error;
@@ -74,8 +74,8 @@ export async function setPledgeFulfillment(
   pledgeId: string,
   status: FulfillmentStatus,
 ) {
-  const supabase = createClient();
-  const { data, error } = await supabase.rpc("admin_set_pledge_fulfillment", {
+  const backend = createClient();
+  const { data, error } = await backend.rpc("admin_set_pledge_fulfillment", {
     p_pledge_id: pledgeId,
     p_status: status,
   });

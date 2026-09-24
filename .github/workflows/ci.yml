@@ -44,24 +44,13 @@ jobs:
         # Pure-logic vitest suite (tests/unit) — no env or network needed.
         run: npm test
 
+      - name: PostgreSQL authorization and migration tests
+        run: yarn test:db
+
       - name: Build
-        # The public Supabase env vars only need to be PRESENT for the build:
-        # utils/supabase/{client,server,public}.ts read process.env inside
-        # functions (never at module scope), and the two build-time public
-        # reads (app/_data/landing.ts, app/campaigns/[id]/_data/get-campaign.ts)
-        # tolerate an unreachable endpoint — supabase-js resolves fetch
-        # failures as `{ data: null, error }`, and both modules null-coalesce,
-        # so the pages prerender with empty data instead of failing the build.
-        # (They even short-circuit entirely when the env is absent.)
-        #
-        # To prerender against the real project instead (e.g. to bake real
-        # campaign slugs into generateStaticParams), configure repo secrets
-        # and swap in:
-        #   NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-        #   NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+        # Dummy URL keeps public prerendering independent of live data.
         env:
-          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy
+          NEXT_PUBLIC_NEON_DATA_API_URL: https://example.invalid/rest/v1
         run: npm run build
 
   secret-scan:
@@ -120,8 +109,11 @@ jobs:
     # dummy URL, and DB-backed sections render their empty states (the smoke
     # assertions deliberately avoid campaign data).
     env:
-      NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: dummy
+      NEXT_PUBLIC_NEON_DATA_API_URL: https://example.invalid/rest/v1
+      # Public test canaries, never real credentials. Detect accidental
+      # substitution of server-only values into browser bundles.
+      BETTER_AUTH_SECRET: test-only-auth-build-canary-0000000000000000
+      BLOB_READ_WRITE_TOKEN: test-only-blob-build-canary-0000000000000000
     steps:
       - name: Checkout
         uses: actions/checkout@v4

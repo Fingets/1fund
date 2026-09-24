@@ -23,8 +23,8 @@
     "videoTitle": "1fund taqdimot videosi",
     "heading": "Mualliflarni homiylar bilan bogʻlaymiz",
     "paragraph1": "Biz ijodiy loyihalarni ularning roʻyobga chiqishini istagan insonlar bilan bogʻlaymiz. Mualliflar maqsadli summa va mukofotlar bilan kampaniyalar e’lon qiladi; homiylar oʻzlari ishongan gʻoyalarni qoʻllab-quvvatlaydi va kampaniya muvaffaqiyatga erishganda eksklyuziv mukofotlar oladi — Oʻzbekiston boʻylab.",
-    "paragraph2": "Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: loyiha faqat unga yetarlicha homiy ishonganda oldinga siljiydi. Hozircha kampaniyani qoʻllab-quvvatlash — qiziqishingizni band qilish demak: bu bepul, hech qanday toʻlov olinmaydi. Toʻlovlar ishga tushgach, har qanday toʻlovdan oldin homiylar bilan bogʻlanamiz.",
-    "aboutUs": "Biz haqimizda"
+    "paragraph2": "Qoʻllab-quvvatlovchilar Xazna orqali 1Fund hisobiga toʻlaydi. Bank tasdiqlagach, loyihaning yopiq Telegram guruhiga kirish ochiladi. Zarur qaytarish jamoamiz tomonidan bank bilan qoʻlda amalga oshiriladi.",
+    "exploreProjects": "Loyihalarni koʻrish"
   },
   "howItWorks": {
     "label": "Qanday ishlaydi",
@@ -37,16 +37,16 @@
         "description": "Mahalliy mualliflarning gʻoyalarini kashf eting — texnologiya, oziq-ovqat, moda, ta’lim va boshqalar."
       },
       "step2": {
-        "title": "Mukofotni band qiling",
-        "description": "Oʻzingizga yoqqan mukofot darajasini tanlang va qiziqishingizni band qiling — bepul, toʻlovsiz va karta ma’lumotlarisiz."
+        "title": "Mukofotni tanlang va toʻlang",
+        "description": "Miqdorni tekshiring va Xazna orqali 1Fund hisobiga toʻlang."
       },
       "step3": {
-        "title": "Loyiha qoʻllab-quvvatlov toʻplaydi",
-        "description": "Band qilingan qiziqish muallifga gʻoyasiga haqiqiy talab borligini koʻrsatadi. Kampaniya moliyalashtirish bosqichiga oʻtsa, har qanday toʻlovdan oldin siz bilan bogʻlanamiz."
+        "title": "Toʻlov tasdigʻini oling",
+        "description": "Bank tasdigʻi qoʻllab-quvvatlashingizni qayd etadi va yopiq guruhni ochadi."
       },
       "step4": {
-        "title": "Nazorat sizda",
-        "description": "Band qilish — bu toʻlov emas. Uni istalgan vaqtda bekor qilishingiz mumkin, sizning aniq tasdigʻingizsiz esa hech narsa yechib olinmaydi."
+        "title": "Loyiha guruhiga qoʻshiling",
+        "description": "Telegram orqali asoschi va 1Fund bilan yangiliklar, mukofotlar va qoʻlda qaytarish soʻrovlarini muhokama qiling."
       }
     },
     "creators": {
@@ -60,7 +60,7 @@
       },
       "step3": {
         "title": "Haqiqiy talabni isbotlang",
-        "description": "Homiylar gʻoyangizga qiziqishini band qilishini kuzating. Toʻlovlar ishga tushgach, muvaffaqiyatli kampaniyalar mablagʻni 7% platforma komissiyasi chegirilgan holda oladi."
+        "description": "Tasdiqlangan qoʻllab-quvvatlashni kuzating va yopiq guruhda yangiliklarni ulashing."
       },
       "step4": {
         "title": "Mukofotlarni yetkazib bering",
@@ -70,15 +70,15 @@
     "strip": {
       "prefix": "Har bir kampaniya",
       "highlight": "“hammasi yoki hech narsa”",
-      "suffix": ": loyiha faqat yetarlicha qoʻllab-quvvatlov toʻplasagina moliyalashtirish tomon harakatlanadi — qiziqishni band qilish esa doim bepul."
+      "suffix": ": maqsadga erishilmasa, jamoa bank bilan qoʻlda qaytarishni tashkil qiladi."
     }
   },
   "stats": {
     "ariaLabel": "Platforma statistikasi",
     "projectsLive": "faol kampaniyalar",
     "supporters": "roʻyxatdan oʻtgan homiylar",
-    "reservedInterest": "homiylar qiziqishi sifatida band qilingan",
-    "live": "Platformaning jonli koʻrsatkichlari — bu bosqichda pul yigʻilmaydi"
+    "reservedInterest": "tasdiqlangan toʻlovlar",
+    "live": "Tasdiqlangan toʻlovlar asosidagi raqamlar"
   },
   "whyChooseUs": {
     "label": "Nega aynan biz",
@@ -89,8 +89,8 @@
         "description": "Har bir muallif shaxsini tasdiqlashdan oʻtadi, har bir kampaniya esa e’lon qilinishidan oldin jamoamiz tomonidan koʻrib chiqiladi."
       },
       "payments": {
-        "title": "Qoʻllab-quvvatlash bepul",
-        "description": "Qiziqishni band qilish hech qanday xarajat talab qilmaydi — toʻlovlar ishga tushgach esa, biror narsa yechib olinishidan oldin siz bilan bogʻlanamiz."
+        "title": "Xazna orqali toʻlang",
+        "description": "Bank sahifasiga oʻtishdan oldin aniq miqdorni tekshiring."
       },
       "language": {
         "title": "Koʻp tilli",
@@ -104,7 +104,7 @@
   },
   "partners": {
     "label": "Hamkorlar",
-    "heading": "Toʻlovlar Oʻzbekistonning ishonchli toʻlov hamkorlari bilan birga ishga tushadi."
+    "heading": "Xazna orqali toʻlovlar"
   },
   "recentlyLaunched": {
     "label": "Yaqinda boshlangan",
@@ -116,9 +116,9 @@
   "featuredCampaign": {
     "label": "Kampaniya tavsiyasi",
     "liveNow": "Hozir faol",
-    "percentReserved": "maqsadning {progress}% band qilindi",
+    "percentReserved": "Maqsadning {progress}% toʻlangan",
     "daysLeft": "{count, plural, one {# kun qoldi} other {# kun qoldi}}",
-    "interestOfGoal": "{goal} maqsaddan {reserved} homiylar qiziqishi sifatida band qilindi",
+    "interestOfGoal": "{goal} dan {reserved} toʻlangan",
     "interestedCount": "{count, plural, one {# ta homiy qiziqish bildirdi} other {# ta homiy qiziqish bildirdi}}",
     "supportThisCampaign": "Bu kampaniyani qoʻllab-quvvatlash",
     "browseAll": "Barcha kampaniyalarni koʻrish"
@@ -126,7 +126,7 @@
   "featured": {
     "label": "Tanlangan kampaniyalar",
     "heading": "Sizga oʻxshagan insonlar qoʻllab-quvvatlagan mahalliy gʻoyalar.",
-    "percentReserved": "maqsadning {progress}% band qilindi",
+    "percentReserved": "Maqsadning {progress}% toʻlangan",
     "daysLeft": "{count, plural, one {# kun qoldi} other {# kun qoldi}}",
     "goal": "Maqsad: {goal}",
     "interestedCount": "{count, plural, one {# ta homiy qiziqish bildirdi} other {# ta homiy qiziqish bildirdi}}",
@@ -158,7 +158,7 @@
   "cta": {
     "label": "Mualliflar uchun",
     "heading": "Mahsulot gʻoyangiz bormi? Uni 1fund orqali ishga tushiring.",
-    "body": "Maqsadli summani belgilang, mukofot darajalarini tuzing va muddatni tanlang. Homiylar qiziqishini bepul band qiladi — toʻlovlar ishga tushgach esa, jamiyatingiz sizni kreditsiz va ulush bermasdan qoʻllab-quvvatlaydi.",
+    "body": "Maqsad, mukofot va muddatni belgilang. Tasdiqlangan qoʻllab-quvvatlash va Telegramdagi muloqot orqali hamjamiyat yarating.",
     "startCampaign": "Kampaniya boshlash"
   },
   "faq": {
@@ -167,15 +167,15 @@
     "items": {
       "howItWorks": {
         "question": "Platforma qanday ishlaydi?",
-        "answer": "Mualliflar maqsadli summa, muddat va mukofot darajalari bilan kampaniyalar e’lon qiladi. Siz kampaniyalarni koʻrib chiqasiz, oʻzingizga yoqqan mukofot darajasini tanlaysiz va qiziqishingizni band qilasiz — bepul, hech qanday toʻlovsiz. Kampaniya moliyalashtirish bosqichiga oʻtsa, har qanday toʻlovdan oldin siz bilan bogʻlanamiz."
+        "answer": "Loyiha va mukofotni tanlang, miqdorni tekshiring va Xazna orqali toʻlang. Bank tasdiqlagach yopiq Telegram guruhi ochiladi."
       },
       "pledgeSafety": {
         "question": "Kampaniyani qoʻllab-quvvatlaganimda biror narsa toʻlaymanmi?",
-        "answer": "Yoʻq. Qiziqishni band qilish mutlaqo bepul — pul yechib olinmaydi, karta ma’lumotlari soʻralmaydi. Siz band qilgan loyiha moliyalashtirish bosqichiga oʻtsa, avval siz bilan bogʻlanamiz va tasdigʻingizsiz hech narsa yechib olinmaydi. Bundan tashqari, kampaniya e’lon qilinishidan oldin har bir muallifning shaxsini tekshiramiz."
+        "answer": "Ha. Xazna orqali 1Fund hisobiga toʻlovni tasdiqlaysiz. Oldingi versiyadagi bandlov toʻlov emas va guruhga kirish huquqini bermaydi."
       },
       "missedGoal": {
         "question": "Kampaniya maqsadiga erishmasa nima boʻladi?",
-        "answer": "Siz hech narsa yoʻqotmaysiz — sizdan pul olinmagan. Har bir kampaniya “hammasi yoki hech narsa” tamoyilida ishlaydi: loyiha muddatgacha yetarlicha qoʻllab-quvvatlov toʻplasagina moliyalashtirish tomon harakatlanadi. Aks holda avtomatik ravishda hech narsa sodir boʻlmaydi — sizdan hech qachon pul yechilmagan va istalgan vaqtda bandlovingizni bekor qilib, boshqa loyihalarni qoʻllab-quvvatlashingiz mumkin."
+        "answer": "Loyiha maqsadiga erishmasa, 1Fund jamoasi bank bilan qoʻlda qaytarishni tashkil qiladi. Soʻrovni Telegram guruhida muhokama qiling yoki yordam xizmatiga murojaat qiling. Qaytarish avtomatik emas."
       },
       "verification": {
         "question": "Mualliflar qanday tekshiriladi?",
@@ -202,13 +202,11 @@
       "termsConditions": "Foydalanish shartlari",
       "codeOfConduct": "Xulq-atvor kodeksi"
     },
-    "newsletter": {
-      "title": "Yangiliklardan xabardor boʻling",
-      "description": "Yangi kampaniyalar va mukofotlar haqida bildirishnomalar oling.",
-      "emailPlaceholder": "Elektron pochtangizni kiriting",
-      "subscribe": "Obuna boʻlish",
-      "success": "Obuna boʻlganingiz uchun rahmat!"
-    },
-    "copyright": "© 2024 1fund. Barcha huquqlar himoyalangan."
+    "copyright": "© 2024 1fund. Barcha huquqlar himoyalangan.",
+    "updates": {
+      "title": "Biz bilan aloqada boʻling",
+      "description": "Loyihalar va platforma yangiliklari uchun Telegram’da 1Fund’ni kuzating.",
+      "follow": "Telegram’da kuzatish"
+    }
   }
 }

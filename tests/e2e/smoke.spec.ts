@@ -18,7 +18,9 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-test("landing page tells the reserve-interest story", async ({ page }) => {
+test("landing page explains real Xazna payments and manual refunds", async ({
+  page,
+}) => {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
 
@@ -35,8 +37,9 @@ test("landing page tells the reserve-interest story", async ({ page }) => {
     page.getByRole("link", { name: /browse campaigns/i }).first(),
   ).toBeVisible();
 
-  // Reserve-interest copy must be present ("free, with no payment taken").
-  await expect(page.locator("body")).toContainText(/no payment/i);
+  // The public copy matches the enabled payment path.
+  await expect(page.locator("body")).toContainText(/Xazna/i);
+  await expect(page.locator("body")).toContainText(/manually with the bank/i);
 
   // No payment rails may be promised in the page's own copy: the partners
   // marquee (Payme/Uzcard/Humo) is deliberately removed from the landing
@@ -114,9 +117,7 @@ test("sitemap.xml responds with XML", async ({ request }) => {
   expect(response.headers()["content-type"] ?? "").toMatch(/xml/i);
 });
 
-test("admin pledges surface is unreachable while payments are off", async ({
-  page,
-}) => {
+test("admin pledges require an authenticated session", async ({ page }) => {
   // NOT PAY-001 EVIDENCE. Two layers hide this legacy money surface: proxy.ts
   // redirects any unauthenticated /admin/* request to /login, and the page
   // itself calls notFound() while PAYMENTS_ENABLED is false. A fresh
@@ -131,7 +132,7 @@ test("admin pledges surface is unreachable while payments are off", async ({
   await expect(page.locator('input[type="email"]')).toBeVisible();
 });
 
-test("xazna merchant API refuses to act while payments are off", async ({
+test("enabled Xazna endpoint returns an error when bank setup is missing", async ({
   request,
 }) => {
   // PAY-007 evidence (the "unconfigured endpoint fails safely" half). The
@@ -164,9 +165,7 @@ test("xazna merchant API refuses to act while payments are off", async ({
   expect(body.result).toBeNull();
 });
 
-test("xazna checkout route is not reachable while payments are off", async ({
-  page,
-}) => {
+test("checkout requires a supporter session", async ({ page }) => {
   // NOT PAY-001 EVIDENCE — same limitation as the /admin/pledges spec above.
   // The review page redirects back to the campaign when PAYMENTS_ENABLED is
   // false, but proxy.ts gates /supporter/* first, so an unauthenticated request
@@ -191,22 +190,20 @@ test("supporter reservation history is unreachable without a session", async ({
   await expect(page.locator('input[type="email"]')).toBeVisible();
 });
 
-test("FAQ states no payment is collected and describes a missed goal accurately", async ({
+test("FAQ explains manual bank refunds and confirmed payment", async ({
   page,
 }) => {
-  // PAY-005 evidence: the FAQ answer must not claim reservations "lapse"
-  // automatically — no expiry/settlement job exists yet (0036), so that
-  // claim would be false. It must also keep stating plainly that reserving
-  // is free and nothing is ever charged without confirmation.
+  // Refund requests do not claim automatic bank transfers.
   await page.goto("/");
   await page.getByRole("button", { name: /reach\s+its\s+goal/i }).click();
 
   const faq = page.locator("#faq");
-  await expect(faq).toContainText(/never\s+charged/i);
+  await expect(faq).toContainText(/manually\s+with\s+the\s+bank/i);
+  await expect(faq).toContainText(/not\s+automatic/i);
   await expect(faq).not.toContainText(/lapses/i);
 
   await page
     .getByRole("button", { name: /pay\s+anything\s+when\s+I\s+support/i })
     .click();
-  await expect(faq).toContainText(/no\s+money\s+is\s+collected/i);
+  await expect(faq).toContainText(/confirm\s+a\s+payment\s+through\s+Xazna/i);
 });

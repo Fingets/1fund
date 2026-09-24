@@ -1,7 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
 
 const mockCreateClient = vi.fn();
-vi.mock("@/utils/supabase/server", () => ({
+vi.mock("@/utils/backend/server", () => ({
   createClient: () => mockCreateClient(),
 }));
 
@@ -19,7 +19,7 @@ const {
   requireFounder,
   requireSupporter,
   requireAdmin,
-} = await import("@/utils/supabase/require-role");
+} = await import("@/utils/backend/require-role");
 
 type StubProfile = {
   id: string;

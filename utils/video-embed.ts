@@ -29,7 +29,7 @@ export function getVideoEmbedURL(url: string): string | null {
   const vimeoId = getVimeoVideoId(url);
   if (vimeoId) return `https://player.vimeo.com/video/${vimeoId}`;
 
-  // Direct file — tolerate a query string (e.g. Supabase Storage URLs).
+  // Direct file — tolerate a query string (e.g. Vercel Blob URLs).
   if (url.match(/\.(mp4|webm|ogg|mov)(\?|$)/i)) return url;
 
   return null;

@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   createTestimonial,
   deleteTestimonial,
@@ -36,11 +36,11 @@ export function useAdminTestimonialsData() {
   const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       try {
-        const { data, error } = await supabase
+        const { data, error } = await backend
           .from("testimonials")
           .select("*")
           .order("sort_order")

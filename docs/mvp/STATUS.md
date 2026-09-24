@@ -2,6 +2,137 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Production cutover — 24 September 2026
+
+The owner explicitly authorized switching the live link, then selected **start
+fresh on Neon and preserve the old backend**. This supersedes the private-only
+release restriction recorded below. The old Supabase hostname does not resolve;
+no old accounts, projects or media were imported or deleted.
+
+- `https://www.1fund.uz` now serves the Neon/Better Auth/Vercel Blob application.
+  Production uses `1fund-neon-live` (`weathered-sunset-57981861`), with all 44
+  migrations, separate production credentials and checkout enabled. Staging is
+  unchanged. No paid plan was purchased.
+- Initial production release: application source `d0df104`, deployment
+  `dpl_DjPsgAiofteLvfHk3qQWuGVfUzMo`. Built with production configuration using
+  `--prod --skip-domain`, checked, then promoted to the live domain.
+- The public landing, login, registration, catalogue and terms routes return 200. The live signing key matches production, and a live 60-second anonymous
+  token reads the production Neon API. Private profiles return 403. A nonexistent
+  sign-in returns 401 and its rate-limit record appears in the production Neon
+  database, proving the deployed auth database connection. No test account was
+  created. Protected supporter history redirects to login.
+- The unconfigured bank callback returns HTTP 503 / merchant unavailable; no
+  fake confirmation or real charge was generated. Bank setup, MyID/private UZ
+  storage and full authenticated vendor acceptance journeys remain unfinished.
+- GitHub CI, browser smoke and secret scanning pass for `d0df104` (run
+  35990632454). `.vercelignore` now excludes every local `.env*` file except the
+  example contract. The cancelled preparation upload was removed; the successful
+  deployment manifest contains no local secret files.
+- Prior deployment `dpl_ExjLG4ZPQLvFVAMeZfULqQwCypea` is preserved. It depends on
+  the unreachable old backend, so it is not a currently healthy rollback target.
+  Any rollback after new Neon writes requires data reconciliation.
+
+## Payment update — 24 September 2026
+
+- Work continues in the existing Neon migration worktree and draft PR #28.
+- Real Xazna checkout is enabled by default and in Vercel Preview. Missing bank
+  configuration and failed requests produce errors, never fake confirmations.
+- Database/0041–0044 applied to staging and prepared future-production Neon:
+  44 migrations on each. Real API reads verify paid totals, payment-history
+  joins, private-group denial and existing profile/auth boundaries.
+- Confirmed payment exposes the private Telegram invite and creates an in-app
+  notification. Reservations do not grant access. Refunds are manual bank work.
+- Paid history/rewards use actual records. Old sample histories and elapsed-time
+  payout estimates are removed. Public campaign totals count confirmed money.
+- Public API signatures are unchanged; generated types were not hand-edited.
+- Verification: 184 unit tests, disposable PostgreSQL payment checks and
+  15 existing backend security groups, idempotent migration/import tests,
+  typecheck, lint, formatting, all 1,973 locale keys, and production build passed.
+  GitHub CI, browser smoke and secret scanning pass for application head 46e5ffa
+  (run 35988809679). Its Vercel Preview deployment is READY. The deployed landing
+  page exposes the updated Xazna/manual-refund information. Authenticated bank
+  acceptance testing remains pending; browser smoke uses a disposable build.
+- Bank credentials are absent. No real bank charge or refund was performed.
+  See docs/BANK-SETUP.md. Live-domain cutover remains separate.
+
+## Backend replacement and test release — 24 September 2026
+
+The owner chose a **private test release**, declining a Vercel Pro upgrade for
+now. Keep draft PR #28 on codex/vercel-backend-migration; do not merge, switch
+live domains, buy a plan, or delete source resources. The live site remains on
+the previous Supabase deployment. The owner subsequently requested real checkout; see the payment update above.
+
+Runtime code replaces Supabase with Neon, Better Auth and Vercel Blob. The 37
+historical migrations are unchanged; new migrations are database/0038–0040.
+Private manual identity uploads require a verified Uzbekistan S3 provider and
+fail closed without one. The owner has a **MyID contract but no technical access**;
+MYID_ENABLED remains false. See docs/MYID-SETUP.md for the sandbox-access request
+and proposed provider-hosted capture flow. No private identity data was moved.
+
+### Cloud state
+
+- Preview: 1fund-neon-staging (dawn-resonance-59728551), Frankfurt, all 40
+  migrations applied and Data API schema refreshed. The exact preview origin,
+  separate JWKS and audience 1fund-data are configured; only public is exposed
+  and automatic broad schema grants are disabled.
+- Original production preparation: 1fund-neon-production
+  (holy-haze-13789543), 39 migrations, no imported accounts. Data API activation
+  returns 412 for the existing authenticated role, including with the documented
+  skip_auth_schema option. Its unused production-cutover branch is also preserved.
+- Future production: new Free 1fund-neon-live (weathered-sunset-57981861),
+  Frankfurt, created **without a Vercel environment connection**. Data API was
+  enabled first, then all 40 migrations applied and the schema refreshed. Do not
+  point the live site here until launch is separately resumed and verified.
+- Real Data API checks pass on staging and future production: public campaigns
+  return 200; anonymous private profiles return 403; identity schema is hidden;
+  wrong audience and forged signatures are rejected. This is read-only API
+  evidence, not a completed application/role-flow or source-data migration.
+- Separate staging/production Blob stores and signing/auth secrets remain
+  configured. Temporary broad Neon OAuth was revoked and its local credential
+  removed. Retained API keys are project-scoped; secrets stay ignored locally.
+- Resend auth.1fund.uz is Verified. Both environments use
+  1Fund <no-reply@auth.1fund.uz>. The owner-approved delivery check was delivered
+  at 08:15 UTC on 24 September. Deployed signup/reset delivery remains untested.
+
+### Interface and routing
+
+Login, registration, recovery/reset and MFA use one responsive authentication
+layout, with consistent 8px control corners, 48px primary controls, visible focus,
+password-manager autocomplete, role descriptions and inline validation. Shared
+inputs, selects, textareas and action buttons use the same control tokens.
+Landing CTAs follow the same system; the fake newsletter success, placeholder
+social links and inactive video/about controls are removed in favor of real links.
+UZ, RU and EN catalogs are maintained together. Native translation review remains
+pending. See docs/AUTH-DESIGN-REVIEW.md for the design rationale and visual checks.
+
+A shared Preview public/admin origin previously redirected registration into the
+admin area. The proxy now treats matching hosts as a shared origin while keeping
+separate-admin-host isolation; two regression tests cover both configurations.
+
+### Verification and remaining gates
+
+165 unit tests and 15 disposable PostgreSQL security groups pass, along with
+idempotent migration replay and exact 20-table legacy import/seed checks. All
+40 migrations also applied to the real staging and fresh future-production
+resources. Typecheck, production build against real staging reads, lint,
+formatting, all 1,963 locale keys, and all 16 production-build browser smoke tests
+pass. The smoke run used installed Chrome because the Playwright headless binary
+is absent locally. GitHub CI, browser smoke and secret scanning all pass for
+0073e26 (run 35980112911). Its Vercel Preview deployment is READY; login,
+registration and the empty campaign catalogue render in the browser with no
+console errors observed. The deployed session endpoint returns 200. A token
+issued by the deployed app has the expected anon role, 60-second lifetime and
+1fund-data audience, and successfully reads the real staging Data API (200).
+The follow-up footer correction makes section links work from the catalogue too.
+
+Before a live cutover: confirm commercial hosting eligibility; implement and
+verify MyID or qualified Uzbekistan storage; complete deployed signup/reset and
+role workflows, Blob callbacks, source backup/import reconciliation and restore
+drill; build independently with production credentials and check that deployment
+before assigning live domains. Preserve the old backend for rollback.
+
+The older program/environment entries below describe the pre-migration state.
+
 ## Program state
 
 - Current program: Reservation MVP hardening

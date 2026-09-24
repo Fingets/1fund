@@ -1,4 +1,4 @@
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Database } from "@/types/database.types";
 
 type ProfilePatch = Database["public"]["Tables"]["profiles"]["Update"];
@@ -45,15 +45,15 @@ type SocialLinks = { facebook?: string; twitter?: string; linkedin?: string };
 
 /** The logged-in user's profile, or null if not authenticated. */
 export async function getMyProfile(): Promise<ProfileData | null> {
-  const supabase = createClient();
+  const backend = createClient();
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) return null;
 
   // A failed read must throw, not fall through to an empty profile: rendering
   // an empty form here invites the user to "save" blanks over their real data.
-  const { data, error } = await supabase
+  const { data, error } = await backend
     .from("profiles")
     .select(
       "name, phone, location, bio, avatar_url, banner_url, website, username, social_links",
@@ -93,10 +93,10 @@ export async function getMyProfile(): Promise<ProfileData | null> {
 
 /** Update the logged-in user's profile (only the provided fields). */
 export async function updateMyProfile(u: ProfileUpdate): Promise<void> {
-  const supabase = createClient();
+  const backend = createClient();
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
   const patch: ProfilePatch = {};
@@ -116,7 +116,7 @@ export async function updateMyProfile(u: ProfileUpdate): Promise<void> {
     u.twitter !== undefined ||
     u.linkedin !== undefined
   ) {
-    const { data: cur } = await supabase
+    const { data: cur } = await backend
       .from("profiles")
       .select("social_links")
       .eq("id", user.id)
@@ -129,7 +129,7 @@ export async function updateMyProfile(u: ProfileUpdate): Promise<void> {
     };
   }
 
-  const { error } = await supabase
+  const { error } = await backend
     .from("profiles")
     .update(patch)
     .eq("id", user.id);
@@ -143,15 +143,15 @@ export interface Preferences {
 
 /** The logged-in user's notification preferences, or null if unauthenticated. */
 export async function getMyPreferences(): Promise<Preferences | null> {
-  const supabase = createClient();
+  const backend = createClient();
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) return null;
 
   // Throw on failure rather than answering with defaults — a later save would
   // quietly overwrite the user's stored preferences with those defaults.
-  const { data, error } = await supabase
+  const { data, error } = await backend
     .from("profiles")
     .select("email_notifications, login_alerts")
     .eq("id", user.id)
@@ -168,10 +168,10 @@ export async function getMyPreferences(): Promise<Preferences | null> {
 export async function updateMyPreferences(
   p: Partial<Preferences>,
 ): Promise<void> {
-  const supabase = createClient();
+  const backend = createClient();
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
   const patch: ProfilePatch = {};
@@ -179,7 +179,7 @@ export async function updateMyPreferences(
     patch.email_notifications = p.emailNotifications;
   if (p.loginAlerts !== undefined) patch.login_alerts = p.loginAlerts;
 
-  const { error } = await supabase
+  const { error } = await backend
     .from("profiles")
     .update(patch)
     .eq("id", user.id);

@@ -1,10 +1,10 @@
 /**
  * Admin campaigns list — one server page of 50 campaigns per fetch.
  *
- * campaigns + campaign_interest_stats are world-readable under RLS, so the
+ * campaigns + campaign_stats are world-readable under RLS, so the
  * browser client queries them directly (search/status/category filters +
  * `.range()` pagination with an exact count). Displayed figures are RESERVED
- * INTEREST (no-payment launch) from the campaign_interest_stats view, merged
+ * INTEREST (no-payment launch) from the campaign_stats view, merged
  * in with one batched `.in()` query. The review queue badge is a head-only
  * count of submitted campaigns.
  */
@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   CAMPAIGNS_PAGE_SIZE,
   type AdminCampaignRow,
@@ -59,12 +59,12 @@ export function useAdminCampaignsData() {
   const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     (async () => {
       try {
-        let query = supabase
+        let query = backend
           .from("campaigns")
           .select(
             "id, slug, name, status, category, funding_goal, deadline, created_at, owner:profiles!campaigns_owner_id_fkey(name)",
@@ -94,9 +94,9 @@ export function useAdminCampaignsData() {
         const campaigns = data ?? [];
         const reservedById = new Map<string, number>();
         if (campaigns.length > 0) {
-          const { data: stats, error: statsError } = await supabase
-            .from("campaign_interest_stats")
-            .select("campaign_id, reserved_interest_amount")
+          const { data: stats, error: statsError } = await backend
+            .from("campaign_stats")
+            .select("campaign_id, funds_raised")
             .in(
               "campaign_id",
               campaigns.map((c) => c.id),
@@ -104,14 +104,11 @@ export function useAdminCampaignsData() {
           if (statsError) throw statsError;
           for (const s of stats ?? []) {
             if (s.campaign_id)
-              reservedById.set(
-                s.campaign_id,
-                Number(s.reserved_interest_amount ?? 0),
-              );
+              reservedById.set(s.campaign_id, Number(s.funds_raised ?? 0));
           }
         }
 
-        const { count: submittedCount, error: queueError } = await supabase
+        const { count: submittedCount, error: queueError } = await backend
           .from("campaigns")
           .select("id", { count: "exact", head: true })
           .eq("status", "submitted");

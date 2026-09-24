@@ -2,7 +2,7 @@
  * Founder dashboard — derived from the logged-in founder's own campaigns.
  *
  * No-payment launch: every number comes from reservations. One pass (campaigns
- * owned by me + their campaign_interest_stats rollups + the active
+ * owned by me + their campaign_stats rollups + the active
  * reservations on them, readable via reservations_owner_read) powers every
  * surface: the summary totals (totalFundsRaised now carries reserved
  * interest), the funding-progress line (cumulative monthly reserved amounts),
@@ -13,7 +13,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useDateFormat } from "@/hooks/use-date-format";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { formatCurrency } from "@/utils/format";
 import { getReservationSupporterNames } from "@/services/profile-lookup-service";
 import type {
@@ -70,7 +70,7 @@ const ZERO_ANALYTICS = {
 };
 
 /**
- * Hook to get the founder's dashboard data from Supabase.
+ * Hook to get the founder's dashboard data from Neon.
  */
 export function useDashboardData(): FounderDashboardData & {
   loading: boolean;
@@ -87,7 +87,7 @@ export function useDashboardData(): FounderDashboardData & {
   const [failure, setFailure] = useState<Error | null>(null);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setFailure(null);
     void (async () => {
@@ -95,14 +95,14 @@ export function useDashboardData(): FounderDashboardData & {
         const {
           data: { user },
           error: userError,
-        } = await supabase.auth.getUser();
+        } = await backend.auth.getUser();
         if (userError) throw userError;
         if (!user) {
           if (active) setState((s) => ({ ...s, loading: false }));
           return;
         }
 
-        const { data: campaignData, error: campaignError } = await supabase
+        const { data: campaignData, error: campaignError } = await backend
           .from("campaigns")
           .select("id, status, name, slug")
           .eq("owner_id", user.id);
@@ -119,16 +119,16 @@ export function useDashboardData(): FounderDashboardData & {
 
         const [statsResult, reservationResult] = await Promise.all([
           campaignIds.length
-            ? supabase
-                .from("campaign_interest_stats")
-                .select("campaign_id, reserved_interest_amount")
+            ? backend
+                .from("campaign_stats")
+                .select("campaign_id, funds_raised")
                 .in("campaign_id", campaignIds)
             : Promise.resolve({
-                data: [] as { reserved_interest_amount: number | null }[],
+                data: [] as { funds_raised: number | null }[],
                 error: null,
               }),
           campaignIds.length
-            ? supabase
+            ? backend
                 .from("campaign_reservations")
                 .select(
                   "id, intended_amount, created_at, supporter_id, campaign:campaigns(slug, name)",
@@ -142,12 +142,12 @@ export function useDashboardData(): FounderDashboardData & {
         if (reservationResult.error) throw reservationResult.error;
 
         const stats = (statsResult.data ?? []) as {
-          reserved_interest_amount: number | null;
+          funds_raised: number | null;
         }[];
         const reservations = (reservationResult.data ??
           []) as unknown as ReservationRow[];
         const supporterNames = await getReservationSupporterNames(
-          supabase,
+          backend,
           reservations.map((reservation) => reservation.supporter_id),
         );
 
@@ -155,7 +155,7 @@ export function useDashboardData(): FounderDashboardData & {
           totalProjects: campaigns.length,
           // Carries reserved interest (no money moves pre-payments).
           totalFundsRaised: stats.reduce(
-            (s, r) => s + Number(r.reserved_interest_amount ?? 0),
+            (s, r) => s + Number(r.funds_raised ?? 0),
             0,
           ),
           activeCampaigns: campaigns.filter((c) => c.status === "active")

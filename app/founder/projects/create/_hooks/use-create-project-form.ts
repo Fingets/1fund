@@ -368,7 +368,7 @@ export function useCreateProjectForm() {
           return;
         }
       }
-      // Real write: insert the campaign + tiers/milestones/team into Supabase.
+      // Real write: insert the campaign + tiers/milestones/team into Neon.
       const { status } = await createCampaign(
         { ...formData, videoURL },
         milestones,

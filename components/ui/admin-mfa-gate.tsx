@@ -3,13 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
-  ADMIN_MFA_REQUIRED,
   challengeAndVerify,
   enrollTotp,
   getAssuranceLevel,
-  listTotpFactors,
   type TotpEnrollment,
 } from "@/services/admin-mfa-service";
 
@@ -18,21 +16,18 @@ import {
  * passed. It blocks the admin UI until the session reaches AAL2:
  *
  *  - already aal2                    → children render untouched
- *  - aal1 + a verified TOTP factor   → 6-digit challenge screen (ALWAYS —
- *    since 0023, is_admin() refuses aal1 sessions once a factor exists, so
- *    skipping the challenge would render an admin UI full of empty reads)
+ *  - aal1 + a verified TOTP factor   → 6-digit challenge screen
  *  - aal1 + no factor                → TOTP enrollment (QR + manual secret)
- *    when NEXT_PUBLIC_ADMIN_MFA_REQUIRED is "true"; pass-through otherwise
- *    (the local-dev default — demo admins have no factor).
  *
- * The DB backstop is is_admin() (migration 0023): it requires aal2 whenever
- * the caller has a verified MFA factor, so this gate is UX, not the boundary.
+ * is_admin() independently checks the live, MFA-verified server session.
+ * This gate guides enrollment; PostgreSQL enforces authorization.
  */
 
 type GateState =
   | { phase: "loading" }
   | { phase: "passed" }
   | { phase: "challenge"; factorId: string }
+  | { phase: "password" }
   | { phase: "enroll"; enrollment: TotpEnrollment }
   | { phase: "error" };
 
@@ -49,6 +44,7 @@ export default function AdminMfaGate({
   // challenged regardless, or the 0023 DB gate leaves them with empty reads.
   const [state, setState] = useState<GateState>({ phase: "loading" });
   const [code, setCode] = useState("");
+  const [password, setPassword] = useState("");
   const [verifying, setVerifying] = useState(false);
   const [codeInvalid, setCodeInvalid] = useState(false);
 
@@ -57,25 +53,19 @@ export default function AdminMfaGate({
     setCode("");
     setCodeInvalid(false);
     try {
-      const { currentLevel } = await getAssuranceLevel();
+      const { currentLevel, nextLevel } = await getAssuranceLevel();
       if (currentLevel === "aal2") {
         if (activeRef.current) setState({ phase: "passed" });
         return;
       }
-      const factors = await listTotpFactors();
-      if (factors.length > 0) {
+      if (nextLevel === "aal2") {
         if (activeRef.current)
-          setState({ phase: "challenge", factorId: factors[0].id });
+          setState({ phase: "challenge", factorId: "totp" });
         return;
       }
       // No factor: enrollment is forced only where the env flag demands it
       // (production); dev/demo admins pass through un-enrolled.
-      if (!ADMIN_MFA_REQUIRED) {
-        if (activeRef.current) setState({ phase: "passed" });
-        return;
-      }
-      const enrollment = await enrollTotp();
-      if (activeRef.current) setState({ phase: "enroll", enrollment });
+      if (activeRef.current) setState({ phase: "password" });
     } catch {
       if (activeRef.current) setState({ phase: "error" });
     }
@@ -118,8 +108,8 @@ export default function AdminMfaGate({
 
   // Same escape hatch as the shell sidebar's logout.
   const signOut = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    const backend = createClient();
+    await backend.auth.signOut();
     router.replace("/login");
   };
 
@@ -199,6 +189,46 @@ export default function AdminMfaGate({
           </span>
         </div>
 
+        {state.phase === "password" && (
+          <form
+            className="space-y-4"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              if (verifying) return;
+              setVerifying(true);
+              setCodeInvalid(false);
+              try {
+                const enrollment = await enrollTotp(password);
+                setPassword("");
+                setState({ phase: "enroll", enrollment });
+              } catch {
+                setCodeInvalid(true);
+              } finally {
+                setVerifying(false);
+              }
+            }}
+          >
+            <h1 className="text-xl font-semibold">{t("title")}</h1>
+            <label htmlFor="mfa-password">{t("passwordLabel")}</label>
+            <input
+              id="mfa-password"
+              type="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full rounded-xl border border-border p-3"
+            />
+            {codeInvalid && <p role="alert">{t("loadFailed")}</p>}
+            <button
+              disabled={verifying}
+              className="w-full rounded-xl bg-accent p-3 text-white"
+            >
+              {t("verify")}
+            </button>
+            {signOutButton}
+          </form>
+        )}
         {state.phase === "error" && (
           <div className="space-y-4">
             <h1 className="text-xl font-semibold text-foreground">
@@ -237,7 +267,7 @@ export default function AdminMfaGate({
               <p className="text-sm font-medium text-foreground">
                 {t("scanQr")}
               </p>
-              {/* QR is an SVG data URI from GoTrue — next/image can't take
+              {/* QR is a locally generated data URI — next/image can't take
                   data: URIs, so a plain img is required here. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -252,6 +282,10 @@ export default function AdminMfaGate({
                 {state.enrollment.secret}
               </code>
             </div>
+            <p className="text-sm">{t("backupCodes")}</p>
+            <code className="block whitespace-pre-wrap text-sm">
+              {state.enrollment.backupCodes.join("\n")}
+            </code>
             {codeInput}
             {signOutButton}
           </div>

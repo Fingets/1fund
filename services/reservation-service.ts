@@ -1,4 +1,4 @@
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Project } from "@/app/supporter/projects/_types/project.types";
 
 /**
@@ -15,11 +15,11 @@ export async function createReservation(
   intendedAmount: number,
   rewardTierId?: string,
 ): Promise<{ reservationRef: string }> {
-  const supabase = createClient();
+  const backend = createClient();
 
   const {
     data: { user },
-  } = await supabase.auth.getUser();
+  } = await backend.auth.getUser();
   if (!user) throw new Error("Not authenticated");
 
   // The resolver (use-supporter-campaign) always carries the campaign uuid.
@@ -29,7 +29,7 @@ export async function createReservation(
   const campaignId = project.campaignId;
   if (!campaignId) throw new Error("Campaign id missing from project");
 
-  const { data, error } = await supabase.rpc("create_reservation", {
+  const { data, error } = await backend.rpc("create_reservation", {
     p_campaign_id: campaignId,
     p_intended_amount: intendedAmount,
     ...(rewardTierId ? { p_reward_tier_id: rewardTierId } : {}),
@@ -43,8 +43,8 @@ export async function createReservation(
 
 /** Cancel one of the caller's own active reservations. */
 export async function cancelReservation(reservationId: string): Promise<void> {
-  const supabase = createClient();
-  const { error } = await supabase.rpc("cancel_reservation", {
+  const backend = createClient();
+  const { error } = await backend.rpc("cancel_reservation", {
     p_reservation_id: reservationId,
   });
   if (error) throw error;

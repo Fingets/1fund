@@ -8,7 +8,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { useDateFormat } from "@/hooks/use-date-format";
 import type {
   SupporterDashboardData,
@@ -60,12 +60,12 @@ export function useSupporterDashboard(): SupporterDashboard {
   const [now] = useState(() => Date.now());
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await backend.auth.getUser();
       if (!user) {
         if (active) setState({ ...EMPTY, loading: false });
         return;
@@ -73,7 +73,7 @@ export function useSupporterDashboard(): SupporterDashboard {
 
       // Active reservations only — a cancelled reservation is no longer
       // support, so it drops out of every dashboard number.
-      const { data: reservationData } = await supabase
+      const { data: reservationData } = await backend
         .from("supporter_reservation_display")
         .select(
           "reservation_id, intended_amount, reservation_created_at, reward_tier_id, reward_tier_name, campaign_id, campaign_slug, campaign_name, campaign_category, campaign_status, campaign_funding_goal",
@@ -86,13 +86,13 @@ export function useSupporterDashboard(): SupporterDashboard {
 
       const [{ data: statsData }, { data: updatesData }] = await Promise.all([
         campaignIds.length
-          ? supabase
-              .from("campaign_interest_stats")
-              .select("campaign_id, reserved_interest_amount")
+          ? backend
+              .from("campaign_stats")
+              .select("campaign_id, funds_raised")
               .in("campaign_id", campaignIds)
           : Promise.resolve({ data: [] }),
         campaignIds.length
-          ? supabase
+          ? backend
               .from("campaign_updates")
               .select(
                 "id, title, body, created_at, campaign:campaigns(slug, name)",
@@ -106,10 +106,7 @@ export function useSupporterDashboard(): SupporterDashboard {
       const reservedById = new Map(
         (statsData ?? []).map((s) => [
           (s as { campaign_id: string | null }).campaign_id,
-          Number(
-            (s as { reserved_interest_amount: number | null })
-              .reserved_interest_amount ?? 0,
-          ),
+          Number((s as { funds_raised: number | null }).funds_raised ?? 0),
         ]),
       );
       const progressFor = (row: ReservationRow): number => {

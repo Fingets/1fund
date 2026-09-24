@@ -1,6 +1,6 @@
 {
   "title": "Discover Campaigns",
-  "subtitle": "Browse every live and completed campaign on 1fund. No payment is collected at the reservation stage — you reserve your interest, and nothing is charged without your explicit confirmation.",
+  "subtitle": "Explore campaigns and support a project through Xazna. Your payment goes to 1Fund’s account; Telegram access opens after confirmation.",
   "filterAll": "All categories",
   "status": {
     "active": "Active",
@@ -8,7 +8,7 @@
     "ended": "Ended"
   },
   "daysLeft": "{count, plural, one {# day left} other {# days left}}",
-  "reservedOfGoal": "{reserved} of {goal} reserved",
+  "reservedOfGoal": "{reserved} of {goal} paid",
   "supporters": "{count, plural, one {# supporter} other {# supporters}}",
   "empty": "No campaigns here yet — check back soon."
 }

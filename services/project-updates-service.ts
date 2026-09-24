@@ -1,4 +1,4 @@
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { CampaignUpdate } from "@/app/founder/projects/_types/project.types";
 
 type Row = { id: string; title: string; body: string; created_at: string };
@@ -14,8 +14,8 @@ const toUpdate = (r: Row): CampaignUpdate => ({
 export async function listCampaignUpdates(
   campaignId: string,
 ): Promise<CampaignUpdate[]> {
-  const supabase = createClient();
-  const { data, error } = await supabase
+  const backend = createClient();
+  const { data, error } = await backend
     .from("campaign_updates")
     .select("id, title, body, created_at")
     .eq("campaign_id", campaignId)
@@ -34,8 +34,8 @@ export async function postCampaignUpdate(
   campaignId: string,
   update: { title: string; body: string },
 ): Promise<CampaignUpdate[]> {
-  const supabase = createClient();
-  const { error } = await supabase.from("campaign_updates").insert({
+  const backend = createClient();
+  const { error } = await backend.from("campaign_updates").insert({
     campaign_id: campaignId,
     title: update.title,
     body: update.body,

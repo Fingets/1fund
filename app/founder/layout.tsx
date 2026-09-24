@@ -1,4 +1,4 @@
-import { requireFounder } from "@/utils/supabase/require-role";
+import { requireFounder } from "@/utils/backend/require-role";
 import FounderLayoutClient from "./_components/founder-layout-client";
 
 // Server Component: runs requireFounder() before any protected UI (including

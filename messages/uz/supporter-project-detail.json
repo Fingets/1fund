@@ -23,14 +23,14 @@
   },
   "stats": {
     "fundingGoal": "Maqsadli summa",
-    "raised": "Bron qilingan",
+    "raised": "Toʻlangan mablagʻ",
     "supporters": "Qoʻllab-quvvatlovchilar",
     "daysLeft": "Qolgan kunlar",
     "creator": "Muallif"
   },
   "fundingProgress": {
-    "title": "Bronlar jarayoni",
-    "raisedOfGoal": "{goal} dan {raised} bron qilindi"
+    "title": "Mablagʻ yigʻish jarayoni",
+    "raisedOfGoal": "{goal} dan {raised} toʻlangan"
   },
   "rewards": {
     "title": "Mukofotni tanlang",
@@ -40,7 +40,7 @@
     "slotsLeft": "{limit} tadan {left} ta qoldi",
     "soldOut": "Sotib boʻlindi",
     "unlimited": "Cheksiz",
-    "chargedOnlyIfGoalMet": "Hozir toʻlov olinmaydi — siz faqat qiziqishingizni bron qilasiz"
+    "chargedOnlyIfGoalMet": "Xazna orqali toʻlang. Zarur qaytarish bank bilan qoʻlda amalga oshiriladi."
   },
   "video": {
     "title": "Loyiha tanishtiruv videosi",
@@ -69,10 +69,10 @@
     "title": "Xavf-xatarlar va qiyinchiliklar"
   },
   "pledgeModal": {
-    "title": "Qoʻllab-quvvatlashni bron qilish",
+    "title": "Loyihani qoʻllab-quvvatlash",
     "updateTitle": "Broningizni yangilash",
     "updatingNote": "Siz allaqachon {amount} bron qilgansiz. Saqlash mavjud broningizni yangilaydi — ikkinchi bron yaratilmaydi.",
-    "amountLabel": "Bron summasi (soʻm)",
+    "amountLabel": "Toʻlov miqdori (UZS)",
     "amountPlaceholder": "Summani kiriting",
     "minimumPledge": "Eng kam summa:",
     "invalidAmount": "Iltimos, 0 dan katta summa kiriting.",
@@ -80,12 +80,12 @@
     "continue": "Davom etish",
     "cancel": "Bekor qilish",
     "review": {
-      "pledgeAmount": "Bron summasi",
+      "pledgeAmount": "Toʻlov miqdori",
       "project": "Loyiha",
-      "noPaymentNote": "Hozir toʻlov olinmaydi. Siz qiziqishingizni bron qilyapsiz — loyiha moliyalashtirish bosqichiga oʻtsa, biror toʻlovdan oldin siz bilan bogʻlanamiz.",
+      "noPaymentNote": "Toʻlovni tekshiring va Xazna orqali 1Fund hisobiga toʻlang. Bank toʻlovni tasdiqlagach, yopiq Telegram guruhiga kirish ochiladi.",
       "reward": "Mukofot",
       "estimatedDelivery": "Yetkazib berish:",
-      "confirm": "Qiziqishni bron qilish",
+      "confirm": "Toʻlovga oʻtish",
       "confirmUpdate": "Bronni yangilash",
       "back": "Orqaga"
     },
@@ -110,11 +110,11 @@
     "shareTitle": "Men 1fund platformasida {name} kampaniyasini qoʻllab-quvvatladim — siz ham qoʻshiling!",
     "backToCampaign": "Kampaniyaga qaytish",
     "browseMore": "Boshqa kampaniyalarni koʻrish",
-    "telegramTitle": "Loyihaning Telegram kanaliga qoʻshiling",
-    "telegramDescription": "Bronigiz kampaniyaning yopiq kanaliga kirish huquqini beradi."
+    "telegramTitle": "Loyihaning yopiq Telegram guruhiga qoʻshiling",
+    "telegramDescription": "Tasdiqlangan toʻlov sizga loyiha yangiliklari, savollar va pulni qoʻlda qaytarish masalalarini muhokama qilish uchun yopiq guruhga kirish imkonini beradi."
   },
   "telegram": {
-    "title": "Yopiq Telegram kanali",
-    "description": "Siz bu kampaniyani bron qildingiz, shuning uchun uning yopiq Telegram kanaliga qoʻshila olasiz."
+    "title": "Yopiq Telegram guruhi",
+    "description": "Tasdiqlangan toʻlov sizga loyiha yangiliklari, savollar va pulni qoʻlda qaytarish masalalarini muhokama qilish uchun yopiq guruhga kirish imkonini beradi."
   }
 }

@@ -12,6 +12,7 @@
  */
 
 "use client";
+import { PAYMENTS_ENABLED } from "@/constants/features";
 
 import { ProjectHeroMedia } from "./project-hero-media";
 import { ProjectHeader } from "./project-header";
@@ -82,10 +83,10 @@ export function ProjectDetailView({
           tags={content.tags}
           campaignEnded={campaignEnded}
           onSupportClick={handlePledge}
-          hasReservation={Boolean(myReservation)}
+          hasReservation={!PAYMENTS_ENABLED && Boolean(myReservation)}
         />
 
-        {myReservation && !campaignEnded && (
+        {myReservation && !PAYMENTS_ENABLED && !campaignEnded && (
           <ExistingReservationCard
             reservation={myReservation}
             campaignName={project.name}

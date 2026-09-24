@@ -17,7 +17,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { advancePayout, settleCampaign } from "@/services/admin-money-service";
 import { formatCurrency } from "@/utils/format";
 import type {
@@ -39,13 +39,13 @@ export function useAdminPayoutsData() {
   const refresh = useCallback(() => setFetchIndex((i) => i + 1), []);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     (async () => {
       try {
         const [queueRes, payoutsRes] = await Promise.all([
-          supabase
+          backend
             .from("campaigns")
             .select(
               "id, slug, name, funding_goal, deadline, owner:profiles!campaigns_owner_id_fkey(name)",
@@ -53,7 +53,7 @@ export function useAdminPayoutsData() {
             .eq("status", "active")
             .lt("deadline", new Date().toISOString())
             .order("deadline"),
-          supabase
+          backend
             .from("payouts")
             .select(
               "id, gross_amount, platform_fee_rate, platform_fee_amount, net_amount, status, settled_at, sent_at, received_at, campaign:campaigns!payouts_campaign_id_fkey(name, slug), creator:profiles!payouts_creator_id_fkey(name)",
@@ -69,7 +69,7 @@ export function useAdminPayoutsData() {
           { funds_raised: number | null; backers_count: number | null }
         >();
         if (campaigns.length > 0) {
-          const { data: stats, error: statsError } = await supabase
+          const { data: stats, error: statsError } = await backend
             .from("campaign_stats")
             .select("campaign_id, funds_raised, backers_count")
             .in(

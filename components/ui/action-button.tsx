@@ -1,6 +1,7 @@
 "use client";
 
 import { Icon } from "@/utils/icon-mapping";
+import { Button } from "./button";
 
 type Props = {
   label: string;
@@ -30,17 +31,15 @@ export default function ActionButton({
     }
     if (onClick) onClick();
   };
-  const base =
-    variant === "outline"
-      ? "inline-flex items-center gap-2 rounded-xl border border-border bg-[var(--surface)] px-5 py-2.5 text-sm font-medium hover:bg-[var(--accent)]/10"
-      : variant === "soft"
-        ? "inline-flex items-center gap-2 rounded-xl bg-[var(--accent)]/15 px-5 py-2.5 text-sm font-medium text-foreground hover:bg-[var(--accent)]/25"
-        : "inline-flex items-center gap-2 rounded-xl bg-[var(--accent)] px-5 py-2.5 text-sm font-medium text-[var(--accent-contrast)] shadow-sm hover:opacity-90";
-  const cls = className ? `${base} ${className}` : base;
   return (
-    <button onClick={handle} className={cls} disabled={disabled}>
+    <Button
+      onClick={handle}
+      className={className}
+      disabled={disabled}
+      variant={variant}
+    >
       {icon && <Icon name={icon} size={16} className="flex-shrink-0" />}
       {label}
-    </button>
+    </Button>
   );
 }

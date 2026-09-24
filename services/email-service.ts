@@ -2,12 +2,11 @@
  * Operational email boundary (Resend) — **SERVER-ONLY**.
  *
  * Never import this from client components or client hooks: it reads the
- * server-only RESEND_API_KEY. It deliberately imports no Supabase client.
+ * server-only RESEND_API_KEY. It deliberately imports no database client.
  *
  * Scope: FUTURE operational messages only (e.g. "your campaign was approved",
  * reservation digests). Auth emails — signup confirmation, password reset —
- * are sent by Supabase via its SMTP settings (Supabase dashboard → Auth →
- * SMTP), not through this module.
+ * are sent by Better Auth through lib/auth/options.ts, not this module.
  *
  * Safe-by-default: when RESEND_API_KEY or RESEND_FROM is unset (the normal
  * state until operational email launches), sending is a logged no-op that

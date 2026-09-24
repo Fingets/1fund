@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 /**
  * Phase 4 (server-side route protection) evidence. These specs are
- * dummy-Supabase-env-safe like tests/e2e/smoke.spec.ts (CI builds against a
+ * dummy-backend-env-safe like tests/e2e/smoke.spec.ts (CI builds against a
  * placeholder project, so no authenticated-session fixtures are available
  * here — that coverage is unit-tested directly in
  * tests/unit/require-role.test.ts, mocking each persona: no session, wrong
@@ -34,12 +34,28 @@ for (const [route, role] of [
 }
 
 test("browser bundle contains no service-role secret or admin-client utility", async () => {
-  // BOUNDARY-001: the service-role key (utils/supabase/admin.ts) must never
-  // reach client code. Statically scan every built client chunk for the env
-  // var name and the factory function name — either appearing here would
-  // mean the service-role client (or its key) got bundled for the browser.
+  // Application-only server identifiers must not reach client bundles.
+  // The official Blob/Better Auth browser SDKs include generic environment
+  // lookup names in shared code, so those two names alone are not a leak.
+  // Scan configured secret VALUES too; CI supplies harmless build canaries.
   const chunkDir = join(process.cwd(), ".next", "static", "chunks");
-  const forbidden = ["SUPABASE_SERVICE_ROLE_KEY", "createAdminClient"];
+  const forbidden = [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "createAdminClient",
+    "DATA_API_PRIVATE_JWK",
+    "KYC_S3_SECRET_ACCESS_KEY",
+    "DATABASE_URL",
+  ];
+  const secrets = [
+    "DATA_API_PRIVATE_JWK",
+    "BETTER_AUTH_SECRET",
+    "BLOB_READ_WRITE_TOKEN",
+    "KYC_S3_SECRET_ACCESS_KEY",
+    "DATABASE_URL",
+  ].flatMap((name) => {
+    const value = process.env[name];
+    return value && value.length >= 20 ? [{ name, value }] : [];
+  });
   const offenders: string[] = [];
 
   function scan(dir: string) {
@@ -54,6 +70,10 @@ test("browser bundle contains no service-role secret or admin-client utility", a
           if (contents.includes(needle)) {
             offenders.push(`${full} contains "${needle}"`);
           }
+        }
+        for (const { name, value } of secrets) {
+          if (contents.includes(value))
+            offenders.push(`${full} contains the value of ${name}`);
         }
       }
     }

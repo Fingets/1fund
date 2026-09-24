@@ -1,6 +1,6 @@
 {
   "title": "Qaytarimlar",
-  "subtitle": "Boshlangan qaytarimlarni kuzating va mablagʻ homiyga qaytgach ularni yakunlangan deb belgilang",
+  "subtitle": "Bank orqali qoʻlda qaytariladigan mablagʻlarni kuzating. Faqat bank pul qaytganini tasdiqlagach, yakunlangan deb belgilang.",
   "filters": {
     "statusLabel": "Holat",
     "all": "Barcha holatlar"
@@ -28,7 +28,7 @@
   },
   "confirm": {
     "title": "Qaytarim yakunlangan deb belgilansinmi?",
-    "body": "{backer} uchun {amount} qaytarim toʻlangan deb qayd etiladi va hissa qaytarilgan holatiga oʻtadi.",
+    "body": "Bank {backer} ga {amount} qaytarganini tasdiqlang. Bu amal faqat qoʻlda bajarilgan qaytarishni qayd etadi; pul yubormaydi.",
     "confirm": "Yakunlangan deb belgilash",
     "cancel": "Bekor qilish"
   },

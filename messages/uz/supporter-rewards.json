@@ -10,7 +10,7 @@
     },
     "refunds": {
       "title": "Pul qaytarish",
-      "subtitle": "Maqsadiga erishmagan kampaniyalar. Toʻlovlar ishga tushgach, muvaffaqiyatsiz kampaniyalarga qilingan har bir toʻlov toʻliq qaytariladi."
+      "subtitle": "Zarur qaytarishlarni 1Fund jamoasi bank bilan qoʻlda amalga oshiradi. Soʻrovingizni loyiha Telegram guruhida muhokama qiling yoki yordam xizmatiga murojaat qiling."
     }
   },
   "rewardCard": {
@@ -28,7 +28,7 @@
       "socialImpact": "Ijtimoiy ta’sir",
       "creative": "Ijod"
     },
-    "pledgedLine": "Bron: {amount} · {date}",
+    "pledgedLine": "{amount} qoʻllab-quvvatlandi · {date}",
     "expectedDelivery": "Taxminiy yetkazib berish sanasi:"
   },
   "refundCard": {
@@ -36,29 +36,29 @@
       "refundInitiated": "Qaytarish boshlandi",
       "refundCompleted": "Qaytarish yakunlandi"
     },
-    "tierPledgedLine": "{tier} · bron: {amount}",
+    "tierPledgedLine": "{tier} · {amount} toʻlangan",
     "steps": {
-      "goalNotReached": "Maqsadga erishilmadi",
+      "goalNotReached": "Qaytarish soʻraldi",
       "refundInitiated": "Qaytarish boshlandi",
       "refundCompleted": "Qaytarish yakunlandi"
     },
     "completedNote": "{date} kuni toʻliq qaytarildi.",
-    "pendingNote": "toʻliq qaytariladi. Hech qanday komissiya olinmaydi.",
-    "pendingNoteWithDate": "{date} kuniga qadar toʻliq qaytariladi. Hech qanday komissiya olinmaydi."
+    "pendingNote": "bank orqali qoʻlda qaytarishni kutmoqda. Soʻrovni Telegram guruhida muhokama qiling yoki yordam xizmatiga murojaat qiling.",
+    "pendingNoteWithDate": "bank orqali qoʻlda qaytarishni kutmoqda. Taxminiy sana: {date}. Yakunlanganini bank tasdiqlashi kerak."
   },
   "history": {
     "header": {
       "title": "Homiylik tarixi",
-      "description": "Kampaniyalardagi barcha bronlaringizni koʻring",
+      "description": "Tasdiqlangan toʻlovlaringiz va oldingi bandlovlaringiz",
       "exportCsv": "CSV yuklab olish"
     },
     "empty": {
-      "title": "Bronlar topilmadi",
-      "description": "Hozircha bronlar yoʻq. Kampaniyani qoʻllab-quvvatlasangiz, u shu yerda koʻrinadi."
+      "title": "Qoʻllab-quvvatlash tarixi hali yoʻq",
+      "description": "Loyihani qoʻllab-quvvatlang va u shu yerda koʻrinadi."
     },
-    "searchPlaceholder": "Bronlarni qidirish…",
+    "searchPlaceholder": "Tarixdan qidirish…",
     "columns": {
-      "transactionId": "Bron raqami",
+      "transactionId": "Raqam",
       "campaign": "Kampaniya",
       "type": "Turi",
       "date": "Sana",
@@ -91,7 +91,7 @@
       "refunded": "Qaytarilgan"
     },
     "csv": {
-      "transactionId": "Bron raqami",
+      "transactionId": "Raqam",
       "projectName": "Loyiha nomi",
       "fundingType": "Moliyalashtirish turi",
       "date": "Sana",
@@ -102,7 +102,7 @@
   },
   "detail": {
     "header": {
-      "pledgeAmount": "Bron summasi",
+      "pledgeAmount": "Miqdor",
       "date": "Sana",
       "rewardTier": "Mukofot darajasi"
     },

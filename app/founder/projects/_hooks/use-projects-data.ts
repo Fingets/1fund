@@ -1,7 +1,7 @@
 /**
- * Founder's own campaigns — read from Supabase, scoped to the logged-in owner
+ * Founder's own campaigns — read from Neon, scoped to the logged-in owner
  * (RLS: campaigns are publicly readable, so we filter by owner_id explicitly).
- * Funding/backers come from the campaign_interest_stats view (never stored on
+ * Funding/backers come from the campaign_stats view (never stored on
  * the row) — under the no-payment launch fundsRaised/backersCount carry
  * reserved interest (reservations), not money.
  *
@@ -12,7 +12,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import type { Project } from "../_types/project.types";
 
 type CampaignRow = {
@@ -30,25 +30,25 @@ type CampaignRow = {
 };
 
 /**
- * Hook to get the logged-in founder's campaigns from Supabase.
+ * Hook to get the logged-in founder's campaigns from Neon.
  */
 export function useProjectsData(): { projects: Project[]; loading: boolean } {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await backend.auth.getUser();
       if (!user) {
         if (active) setLoading(false);
         return;
       }
 
-      const { data: campaignData } = await supabase
+      const { data: campaignData } = await backend
         .from("campaigns")
         .select(
           "id, slug, name, short_description, category, funding_goal, deadline, thumbnail_url, video_url, tags, status",
@@ -59,9 +59,9 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
 
       const ids = rows.map((c) => c.id);
       const { data: statsData } = ids.length
-        ? await supabase
-            .from("campaign_interest_stats")
-            .select("campaign_id, reserved_interest_amount, reservers_count")
+        ? await backend
+            .from("campaign_stats")
+            .select("campaign_id, funds_raised, backers_count")
             .in("campaign_id", ids)
         : { data: [] as { campaign_id: string }[] };
 
@@ -69,8 +69,8 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
         (statsData ?? []).map((s) => [
           (s as { campaign_id: string | null }).campaign_id,
           s as {
-            reserved_interest_amount: number | null;
-            reservers_count: number | null;
+            funds_raised: number | null;
+            backers_count: number | null;
           },
         ]),
       );
@@ -83,13 +83,13 @@ export function useProjectsData(): { projects: Project[]; loading: boolean } {
           description: c.short_description,
           fundingType: "reward",
           fundingGoal: Number(c.funding_goal),
-          fundsRaised: Number(stats?.reserved_interest_amount ?? 0),
+          fundsRaised: Number(stats?.funds_raised ?? 0),
           images: c.thumbnail_url ? [c.thumbnail_url] : [],
           videoURL: c.video_url ?? undefined,
           category: c.category ?? undefined,
           tags: Array.isArray(c.tags) ? (c.tags as string[]) : [],
           campaignEndDate: c.deadline,
-          backersCount: Number(stats?.reservers_count ?? 0),
+          backersCount: Number(stats?.backers_count ?? 0),
           storedStatus: c.status,
         };
       });

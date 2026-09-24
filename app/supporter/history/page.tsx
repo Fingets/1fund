@@ -41,7 +41,7 @@ import type { Transaction } from "./_types/history.types";
 export default function SupportHistoryPage() {
   const t = useTranslations("supporterRewards.history");
 
-  // Data layer - the logged-in supporter's reservations from Supabase
+  // Data layer - the logged-in supporter's reservations from Neon
   const { transactions, loading, error, refresh } = useHistoryData();
 
   // Cancel-reservation flow (active reservations only — no money moved)

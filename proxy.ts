@@ -1,9 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { updateSession } from "@/utils/supabase/middleware";
+import { updateSession } from "@/utils/backend/middleware";
 
 // Next 16 "proxy" convention (formerly middleware): isolates the admin back
 // office onto its own host (env-driven, off in local dev), then refreshes the
-// Supabase session and gates /founder/* + /supporter/* + /admin/* auth.
+// Better Auth session and gates /founder/* + /supporter/* + /admin/* auth.
 
 /**
  * Paths a visitor may reach on the dedicated admin host: the back office
@@ -13,6 +13,9 @@ import { updateSession } from "@/utils/supabase/middleware";
  */
 const ADMIN_HOST_ALLOWED_PREFIXES = [
   "/admin",
+  "/api/auth",
+  "/api/backend",
+  "/api/storage",
   "/login",
   "/auth",
   "/forgot-password",
@@ -35,7 +38,18 @@ function getAdminHost(): string | null {
     const withScheme = adminUrl.includes("://")
       ? adminUrl
       : `https://${adminUrl}`;
-    return new URL(withScheme).host.toLowerCase();
+    const host = new URL(withScheme).host.toLowerCase();
+    // Preview and local environments may share one origin for every role.
+    // Treat it as dedicated only when it differs from the public app host;
+    // otherwise /register and public pages would redirect to /admin/login.
+    const publicUrl = process.env.NEXT_PUBLIC_APP_URL;
+    if (publicUrl) {
+      const publicHost = new URL(
+        publicUrl.includes("://") ? publicUrl : `https://${publicUrl}`,
+      ).host.toLowerCase();
+      if (host === publicHost) return null;
+    }
+    return host;
   } catch {
     return null;
   }

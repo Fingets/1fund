@@ -22,7 +22,7 @@ import { isValidTelegramInvite } from "@/utils/telegram-link";
 interface TelegramJoinButtonProps {
   /** Authorized invite link, or null/undefined when there is none. */
   inviteLink: string | null | undefined;
-  /** `solid` for the primary post-reservation moment, `outline` elsewhere. */
+  /** `solid` for the primary post-payment moment, `outline` elsewhere. */
   variant?: "solid" | "outline";
   className?: string;
 }

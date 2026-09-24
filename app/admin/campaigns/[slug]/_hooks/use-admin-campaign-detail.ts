@@ -1,7 +1,7 @@
 /**
  * Admin campaign detail — one campaign by slug with owner, tiers, updates,
  * milestones, and team embedded, plus derived interest figures
- * (campaign_interest_stats view — fundsRaised/backersCount/progress carry
+ * (campaign_stats view — fundsRaised/backersCount/progress carry
  * reserved interest under the no-payment launch) and the owner's KYC status
  * (kyc_verifications is admin-readable).
  * Moderation writes go through the SECURITY DEFINER RPCs in
@@ -13,7 +13,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { daysLeftUntil } from "@/utils/format";
 import {
   deleteCampaignUpdate,
@@ -46,14 +46,14 @@ export function useAdminCampaignDetail(slug: string) {
 
   useEffect(() => {
     if (!slug) return;
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     setError(false);
     setNotFound(false);
     (async () => {
       try {
-        const { data: campaign, error } = await supabase
+        const { data: campaign, error } = await backend
           .from("campaigns")
           .select(
             `id, slug, name, status, category, tags, funding_goal, deadline,
@@ -78,19 +78,19 @@ export function useAdminCampaignDetail(slug: string) {
         }
 
         const [statsRes, kycRes, telegramRes] = await Promise.all([
-          supabase
-            .from("campaign_interest_stats")
-            .select("reserved_interest_amount, reservers_count")
+          backend
+            .from("campaign_stats")
+            .select("funds_raised, backers_count")
             .eq("campaign_id", campaign.id)
             .maybeSingle(),
           campaign.owner
-            ? supabase
+            ? backend
                 .from("kyc_verifications")
                 .select("status")
                 .eq("profile_id", campaign.owner.id)
                 .maybeSingle()
             : Promise.resolve({ data: null, error: null }),
-          supabase
+          backend
             .from("campaign_telegram_channels")
             .select("invite_link")
             .eq("campaign_id", campaign.id)
@@ -158,12 +158,12 @@ export function useAdminCampaignDetail(slug: string) {
               name: member.name,
               role: member.role,
             })),
-          fundsRaised: statsRes.data?.reserved_interest_amount ?? 0,
-          backersCount: statsRes.data?.reservers_count ?? 0,
+          fundsRaised: statsRes.data?.funds_raised ?? 0,
+          backersCount: statsRes.data?.backers_count ?? 0,
           progress:
             Number(campaign.funding_goal) > 0
               ? Math.round(
-                  (Number(statsRes.data?.reserved_interest_amount ?? 0) /
+                  (Number(statsRes.data?.funds_raised ?? 0) /
                     Number(campaign.funding_goal)) *
                     100,
                 )

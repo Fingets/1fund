@@ -152,7 +152,7 @@ export function useTransactionColumns({
                   {t("cancel.action")}
                 </button>
               )}
-              {/* The detail page now reads real Supabase records for both
+              {/* The detail page now reads real Neon records for both
                   reservations (RSV-…) and Xazna payments (TXN-…), so it is
                   available regardless of the payments flag. */}
               <Link href={`/supporter/history/${transaction.transactionId}`}>

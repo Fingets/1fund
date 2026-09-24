@@ -8,7 +8,7 @@ import {
   FOUNDER_NAV_SECONDARY,
 } from "@/constants/founder-nav";
 import { Icon } from "@/utils/icon-mapping";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
 const iconName = (labelKey: string): string => {
   const iconMap: Record<string, string> = {
@@ -30,8 +30,8 @@ export default function FounderSidebar({ collapsed }: { collapsed?: boolean }) {
   const router = useRouter();
 
   const logout = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
+    const backend = createClient();
+    await backend.auth.signOut();
     router.replace("/login");
   };
 

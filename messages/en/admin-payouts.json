@@ -17,7 +17,7 @@
     "settleAction": "Settle…",
     "confirm": {
       "title": "Settle this campaign?",
-      "body": "“{name}” raised {raised} of its {goal} goal. Settlement is final: if the goal is met, the platform fee is deducted at settlement and a payout is created; otherwise every pledge is refunded.",
+      "body": "“{name}” raised {raised} of its {goal} goal. Settlement records a payout if the goal is met, or refund requests if it is not. Refunds must be arranged manually with the bank; this action does not return money.",
       "confirm": "Settle",
       "cancel": "Cancel"
     }

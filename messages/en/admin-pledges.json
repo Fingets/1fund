@@ -39,11 +39,11 @@
     "refund": "Refund…"
   },
   "refundModal": {
-    "title": "Initiate refund",
+    "title": "Record refund request",
     "label": "Reason",
     "placeholder": "Explain why this pledge is being refunded…",
     "validation": "A reason is required.",
-    "confirm": "Initiate refund",
+    "confirm": "Record refund request",
     "cancel": "Cancel"
   },
   "drawer": {

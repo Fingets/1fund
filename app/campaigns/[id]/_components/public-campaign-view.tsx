@@ -2,7 +2,7 @@
  * Public Campaign View
  *
  * Public chrome (1fund brand + log in / get started) wrapping a real,
- * Supabase-backed campaign passed in from the server page. Composes the SAME
+ * Neon-backed campaign passed in from the server page. Composes the SAME
  * reward-based detail components the supporter page uses (hero media, header,
  * stats, progress, reward tiers, description, team, updates, risks) so the two
  * views stay in lockstep. The Support / «Выбрать» actions route a visitor to

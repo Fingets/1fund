@@ -1,10 +1,10 @@
 /**
  * The campaign's private Telegram channel, for the supporter campaign page.
  *
- * There is deliberately no "do I have a reservation?" check here: RLS on
- * `campaign_telegram_channels` (migration 0037) returns a row only to the
- * campaign owner, an authorized admin, or a supporter holding an ACTIVE
- * reservation on a publicly visible campaign. A visitor who has not reserved
+ * There is deliberately no client-side payment eligibility check here: RLS on
+ * `campaign_telegram_channels` (migration 0038) returns a row only to the
+ * active campaign owner, an authorized admin, or an active supporter with a
+ * confirmed paid invoice on a publicly visible campaign. An unpaid visitor
  * simply receives nothing, so the database — not this hook — is what decides
  * who sees the invite.
  *

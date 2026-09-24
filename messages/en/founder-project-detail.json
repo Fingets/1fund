@@ -36,8 +36,8 @@
     "daysValue": "{count, plural, one {# day} other {# days}}"
   },
   "fundingProgress": {
-    "title": "Reservation Progress",
-    "raised": "{amount} reserved",
+    "title": "Funding progress",
+    "raised": "{amount} paid",
     "goal": "{amount} goal"
   },
   "payout": {
@@ -45,7 +45,7 @@
     "failedBody": "Your campaign ended on {date} at {raised} of its {goal} goal. Under the all-or-nothing model, the campaign doesn’t go ahead and no fees apply. You can refine your idea and launch a new campaign anytime.",
     "title": "Payout Status",
     "subtitle": "Campaign ended {date} — reached {percent}% of its goal",
-    "feeBreakdown": "{gross} reserved − 7% platform fee ({fee})",
+    "feeBreakdown": "{gross} paid − platform fee ({fee})",
     "currentBadge": "Current",
     "steps": {
       "ended": {
@@ -64,7 +64,9 @@
         "title": "Received",
         "description": "Funds arrive in your account"
       }
-    }
+    },
+    "awaitingSettlement": "Settlement has not been recorded yet. The 1Fund team will confirm the payout status.",
+    "loadError": "Could not load the payout status. Please try again."
   },
   "performance": {
     "title": "Campaign Performance Score",
@@ -209,7 +211,7 @@
     "deadline": "Deadline: {date}"
   },
   "telegram": {
-    "title": "Private Telegram channel",
-    "description": "Your campaign’s channel is ready. Join it to reach the supporters who reserved."
+    "title": "Private Telegram group",
+    "description": "Your project’s private group is ready. Join to reach supporters whose payments are confirmed."
   }
 }

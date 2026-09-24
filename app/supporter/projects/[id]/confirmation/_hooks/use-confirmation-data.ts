@@ -9,7 +9,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { useSupporterCampaign } from "../../_hooks/use-supporter-campaign";
 import type { Project } from "../../../_types/project.types";
 import type { RewardTier } from "@/app/founder/projects/_types/project.types";
@@ -83,12 +83,12 @@ export function useConfirmationData(): ConfirmationData {
     }
 
     setReservationLoading(true);
-    const supabase = createClient();
+    const backend = createClient();
     let cancelled = false;
 
     void (async () => {
       try {
-        const { data, error } = await supabase
+        const { data, error } = await backend
           .from("supporter_reservation_display")
           .select(
             "intended_amount, campaign_id, campaign_slug, campaign_name, campaign_category, campaign_funding_goal, reward_tier_name, reward_tier_description, reward_tier_estimated_delivery, reward_tier_amount_uzs",
@@ -107,7 +107,7 @@ export function useConfirmationData(): ConfirmationData {
           // Authorized by the active reservation this page confirms. A missing
           // row means no channel was provisioned — the button simply won't
           // render; a genuine failure falls through to the catch below.
-          const { data: channel, error: channelError } = await supabase
+          const { data: channel, error: channelError } = await backend
             .from("campaign_telegram_channels")
             .select("invite_link")
             .eq("campaign_id", row.campaign_id)

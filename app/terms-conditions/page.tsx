@@ -26,7 +26,9 @@ export default function TermsConditionsPage() {
             <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
               Terms & Conditions
             </h1>
-            <p className="text-base text-muted">Last updated: June 11, 2026</p>
+            <p className="text-base text-muted">
+              Last updated: September 24, 2026
+            </p>
           </motion.div>
 
           {/* Content */}
@@ -70,10 +72,8 @@ export default function TermsConditionsPage() {
                   goal and deadline
                 </li>
                 <li>
-                  Collecting reservations of supporter interest in campaigns. No
-                  payment is collected at this stage; when payments launch,
-                  pledges will be processed through licensed third-party payment
-                  providers
+                  Processing supporter payments through Xazna into 1Fund’s
+                  account
                 </li>
                 <li>
                   Operating an all-or-nothing funding model: a campaign only
@@ -165,18 +165,15 @@ export default function TermsConditionsPage() {
                   5.1 Nature of a Reservation and a Pledge
                 </h3>
                 <p className="text-base text-foreground leading-relaxed">
-                  At the current stage of the platform, supporting a campaign
-                  means reserving your interest: no money is collected, no
-                  payment details are required, and a reservation is not a
-                  binding payment obligation. You may cancel a reservation at
-                  any time, and no payment will ever be taken without your
-                  explicit confirmation.
+                  Supporters review the amount and explicitly pay through Xazna
+                  into 1Fund’s account. Earlier reservations remain expressions
+                  of interest, not payments. Only bank-confirmed payments unlock
+                  the project’s private Telegram group.
                 </p>
                 <p className="text-base text-foreground leading-relaxed">
-                  When payments launch, a pledge will be a contribution to a
-                  creator&apos;s campaign in exchange for a promised reward. It
-                  is not an investment and not a retail purchase from 1fund. You
-                  acknowledge that:
+                  A pledge is a contribution to a creator&apos;s campaign in
+                  exchange for a promised reward. It is not an investment and
+                  not a retail purchase from 1fund. You acknowledge that:
                 </p>
                 <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                   <li>
@@ -203,17 +200,12 @@ export default function TermsConditionsPage() {
                   5.2 All-or-Nothing Funding
                 </h3>
                 <p className="text-base text-foreground leading-relaxed">
-                  Every campaign sets a funding goal and a deadline. At the
-                  current reservation stage, no funds are collected, so no
-                  refunds are necessary — if a campaign does not gather enough
-                  support by its deadline, nothing happens automatically: no
-                  money was ever collected, and supporters may keep or cancel
-                  their reservations at any time. When payments launch: if the
-                  goal is reached by the deadline, the creator will receive the
-                  funds raised (less the platform fee) and become obligated to
-                  fulfill the promised rewards; if the goal is not reached, the
-                  campaign fails and all pledges will be refunded to supporters
-                  in full.
+                  Every campaign sets a funding goal and a deadline. If the goal
+                  is reached, the creator is responsible for fulfilling the
+                  promised rewards. If the goal is missed, full refunds are
+                  arranged manually by the 1Fund team with the bank. Refunds are
+                  not automatic; supporters can discuss requests in the
+                  project’s private Telegram group or contact support.
                 </p>
               </div>
 
@@ -275,20 +267,16 @@ export default function TermsConditionsPage() {
                 7. Fees and Payments
               </h2>
               <p className="text-base text-foreground leading-relaxed">
-                Using the platform is currently free of charge: reserving
-                interest in a campaign involves no payment, and no fees are
-                collected from supporters or creators at this stage.
+                The checkout shows the amount payable through Xazna. Payment is
+                recorded only after confirmation from the bank. We do not store
+                your card details.
               </p>
               <p className="text-base text-foreground leading-relaxed">
-                When payments launch: if a campaign reaches its funding goal,
-                1fund will deduct a 7% platform fee from the total amount raised
-                before transferring funds to the creator, and supporters will
-                pay a 2% payment processing fee on top of their pledge. If a
-                campaign does not reach its goal, no fees will be charged and
-                all pledges will be refunded in full. Payment processing will be
-                handled by licensed third-party payment processors, and you will
-                agree to their terms and conditions. Fees will be disclosed
-                before you complete any transaction.
+                For successful campaigns, the configured platform fee is
+                deducted from creator proceeds. Any required refund is handled
+                manually with the bank. Creating a refund request in 1Fund does
+                not itself transfer money; the team records completion after the
+                bank processes the refund.
               </p>
             </section>
 

@@ -1,6 +1,6 @@
 /**
- * Campaign promo-video uploads — Supabase Storage `campaign-videos` bucket
- * (created in migration 0012).
+ * Campaign promo-video uploads to Vercel Blob, authorized by PostgreSQL
+ * `campaign-videos` storage policies.
  *
  * Files are stored under the uploader's folder (`<uid>/<timestamp>-<uuid>.<ext>`),
  * which the bucket's RLS policies key on. The returned public URL is what gets
@@ -9,11 +9,11 @@
  * link does.
  */
 
-import { createClient } from "@/utils/supabase/client";
+import { uploadPublicMedia, removePublicMedia } from "@/lib/storage/client";
 
 const BUCKET = "campaign-videos";
 
-/** Per-file cap, enforced client-side and by the bucket's file_size_limit. */
+/** Per-file cap, enforced here and by the signed Blob upload token. */
 export const MAX_VIDEO_MB = 50;
 export const MAX_VIDEO_BYTES = MAX_VIDEO_MB * 1024 * 1024;
 
@@ -46,51 +46,10 @@ export function validateVideoFile(
 
 /** Upload a founder's promo video; resolves to the file's public URL. */
 export async function uploadCampaignVideo(file: File): Promise<string> {
-  const supabase = createClient();
-
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Not authenticated");
-
   const ext = ACCEPTED_VIDEO_TYPES[file.type];
   if (!ext) throw new Error(`Unsupported video type: ${file.type}`);
-
-  const path = `${user.id}/${Date.now()}-${crypto.randomUUID()}.${ext}`;
-  const { error } = await supabase.storage.from(BUCKET).upload(path, file, {
-    contentType: file.type,
-    cacheControl: "3600",
-  });
-  if (error) throw error;
-
-  return supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  return uploadPublicMedia(BUCKET, file, ext);
 }
-
-/**
- * Best-effort cleanup of an uploaded video once it's been replaced, removed,
- * or orphaned by a failed save. No-op for external URLs (YouTube/Vimeo/other
- * hosts), skipped while any campaign still references the URL (founders can
- * paste an uploaded video's URL into another of their campaigns), and never
- * throws — a leftover object must not fail the save flow that triggered it.
- */
 export async function deleteCampaignVideo(url: string): Promise<void> {
-  try {
-    const marker = `/storage/v1/object/public/${BUCKET}/`;
-    const idx = url.indexOf(marker);
-    if (idx === -1) return;
-    const path = decodeURIComponent(
-      url.slice(idx + marker.length).split("?")[0],
-    );
-
-    const supabase = createClient();
-    const { count, error } = await supabase
-      .from("campaigns")
-      .select("id", { count: "exact", head: true })
-      .eq("video_url", url);
-    if (error || (count ?? 0) > 0) return;
-
-    await supabase.storage.from(BUCKET).remove([path]);
-  } catch {
-    // best-effort only
-  }
+  await removePublicMedia(url).catch(() => {});
 }

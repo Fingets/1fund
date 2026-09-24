@@ -15,7 +15,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { formatNumber } from "@/utils/format";
 import {
   HISTORY_LIMIT,
@@ -59,7 +59,7 @@ export function useAnnouncementsData() {
   const [fetchIndex, setFetchIndex] = useState(0);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     setLoading(true);
     (async () => {
@@ -68,7 +68,7 @@ export function useAnnouncementsData() {
         // re-read the history.
         if (fetchIndex === 0) {
           const countActive = (role?: "founder" | "supporter") => {
-            const query = supabase
+            const query = backend
               .from("profiles")
               .select("id", { count: "exact", head: true })
               .eq("status", "active");
@@ -92,7 +92,7 @@ export function useAnnouncementsData() {
 
         // History straight from the RPC's audit trail (admin-readable under
         // RLS). Capped at the latest HISTORY_LIMIT — no pagination.
-        const { data, error } = await supabase
+        const { data, error } = await backend
           .from("admin_audit_log")
           .select("id, created_at, details")
           .eq("action", "broadcast_notification")
@@ -126,8 +126,8 @@ export function useAnnouncementsData() {
       message: string,
       audience: BroadcastAudience,
     ): Promise<boolean> => {
-      const supabase = createClient();
-      const { data, error } = await supabase.rpc(
+      const backend = createClient();
+      const { data, error } = await backend.rpc(
         "admin_broadcast_notification",
         {
           p_title: title,

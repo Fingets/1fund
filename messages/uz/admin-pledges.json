@@ -39,11 +39,11 @@
     "refund": "Qaytarish…"
   },
   "refundModal": {
-    "title": "Qaytarimni boshlash",
+    "title": "Qaytarish soʻrovini qayd etish",
     "label": "Sabab",
     "placeholder": "Bu hissa nima uchun qaytarilayotganini tushuntiring…",
     "validation": "Sabab majburiy.",
-    "confirm": "Qaytarimni boshlash",
+    "confirm": "Qaytarish soʻrovini qayd etish",
     "cancel": "Bekor qilish"
   },
   "drawer": {

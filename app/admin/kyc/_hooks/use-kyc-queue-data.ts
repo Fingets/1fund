@@ -14,7 +14,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { reviewKyc, type KycDecision } from "@/services/admin-users-service";
 import {
   EMPTY_TAB_COUNTS,
@@ -27,7 +27,7 @@ import {
 const QUEUE_COLUMNS =
   "id, profile_id, status, documents_submitted, identity_verified, address_verified, submitted_at, verified_at, rejected_reason, profiles(name, username, role, avatar_url, created_at)";
 
-/** Supabase errors are plain objects, not Error instances — read .message safely. */
+/** Neon errors are plain objects, not Error instances — read .message safely. */
 export function toErrorMessage(e: unknown): string {
   if (e instanceof Error) return e.message;
   if (
@@ -63,10 +63,10 @@ export function useKycQueueData() {
   // (setTab / setPage / refresh / applyDecision) rather than in the effect —
   // setState synchronously inside an effect trips react-hooks/set-state-in-effect.
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
-      let pageQuery = supabase
+      let pageQuery = backend
         .from("kyc_verifications")
         .select(QUEUE_COLUMNS, { count: "exact" })
         .eq("status", tab);
@@ -76,7 +76,7 @@ export function useKycQueueData() {
       const from = page * KYC_PAGE_SIZE;
 
       const countFor = (status: KycQueueTab) => {
-        let query = supabase
+        let query = backend
           .from("kyc_verifications")
           .select("id", { count: "exact", head: true })
           .eq("status", status);

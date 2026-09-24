@@ -1,7 +1,7 @@
 /**
- * Supporter campaign detail — Supabase resolver.
+ * Supporter campaign detail — Neon resolver.
  *
- * Resolves the campaign from Supabase by slug so ANY campaign — including one
+ * Resolves the campaign from Neon by slug so ANY campaign — including one
  * just created through the wizard — is viewable and backable on the detail page.
  * All content comes from the database: narrative, reward tiers, team, milestones,
  * updates, risks, and the creator's MyID verification flag. (The previous
@@ -10,7 +10,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   getPublicProfilesById,
   type PublicProfileSummary,
@@ -121,11 +121,11 @@ type CampaignRow = {
   campaign_updates: UpdateRow[];
 };
 
-// No-payment launch: campaign_interest_stats (reservations) is the numbers
+// No-payment launch: campaign_stats (reservations) is the numbers
 // source — fundsRaised/backersCount/progress carry reserved interest, not money.
 type StatsRow = {
-  reserved_interest_amount: number | null;
-  reservers_count: number | null;
+  funds_raised: number | null;
+  backers_count: number | null;
 };
 
 const CAMPAIGN_SELECT = `
@@ -166,7 +166,7 @@ function toProject(
     .sort((a, b) => Number(a.amount_uzs) - Number(b.amount_uzs))
     .map(mapTier);
   const limited = tiers.filter((t) => t.quantityLimit != null);
-  const reserved = Number(stats?.reserved_interest_amount ?? 0);
+  const reserved = Number(stats?.funds_raised ?? 0);
   const goal = Number(c.funding_goal);
   return {
     id: c.slug,
@@ -185,7 +185,7 @@ function toProject(
     founder: founder?.name ?? "—",
     creatorVerified: founder?.identityVerified ?? false,
     rewardTiers: tiers,
-    backersCount: Number(stats?.reservers_count ?? 0),
+    backersCount: Number(stats?.backers_count ?? 0),
     minimumContribution: tiers.length
       ? Math.min(...tiers.map((t) => t.amountUZS))
       : undefined,
@@ -260,12 +260,12 @@ export function useSupporterCampaign(slug: string): SupporterCampaign {
   const [failure, setFailure] = useState<Error | null>(null);
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let cancelled = false;
     setFailure(null);
     void (async () => {
       try {
-        const { data: campaign, error: campaignError } = await supabase
+        const { data: campaign, error: campaignError } = await backend
           .from("campaigns")
           .select(CAMPAIGN_SELECT)
           .eq("slug", slug)
@@ -279,12 +279,12 @@ export function useSupporterCampaign(slug: string): SupporterCampaign {
         const c = campaign as unknown as CampaignRow;
 
         const [statsResult, publicProfiles] = await Promise.all([
-          supabase
-            .from("campaign_interest_stats")
-            .select("reserved_interest_amount, reservers_count")
+          backend
+            .from("campaign_stats")
+            .select("funds_raised, backers_count")
             .eq("campaign_id", c.id)
             .maybeSingle(),
-          getPublicProfilesById(supabase, [c.owner_id]),
+          getPublicProfilesById(backend, [c.owner_id]),
         ]);
         if (statsResult.error) throw statsResult.error;
         if (cancelled) return;

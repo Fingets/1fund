@@ -1,7 +1,7 @@
 /**
  * Hook for the Rewards management tab.
  *
- * Reads/writes the reward_tiers table in Supabase, resolving the real campaign
+ * Reads/writes the reward_tiers table in Neon, resolving the real campaign
  * from the route slug; every add / edit / delete is diffed onto the rows by
  * saveRewardTiers (RLS tiers_write is owner-only). Falls back to the
  * statically passed tiers if the campaign can't be resolved.
@@ -10,7 +10,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   getRewardTiers,
   saveRewardTiers,
@@ -38,8 +38,8 @@ export function useRewardTiers(projectId: string, initialTiers: RewardTier[]) {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const supabase = createClient();
-      const { data: campaign } = await supabase
+      const backend = createClient();
+      const { data: campaign } = await backend
         .from("campaigns")
         .select("id")
         .eq("slug", projectId)

@@ -7,7 +7,7 @@ import { LanguageToggle } from "@/components/ui/language-toggle";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
 export default function FounderShell({
   children,
@@ -24,17 +24,17 @@ export default function FounderShell({
   }>({ status: "loading", name: null });
 
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       const {
         data: { user },
-      } = await supabase.auth.getUser();
+      } = await backend.auth.getUser();
       if (!user) {
         router.replace("/login");
         return;
       }
-      const { data: profile } = await supabase
+      const { data: profile } = await backend
         .from("profiles")
         .select("role, name, status")
         .eq("id", user.id)
@@ -46,7 +46,7 @@ export default function FounderShell({
       // Suspended accounts are signed out (writes are already blocked at the
       // DB — this is the UX half of the A2 suspension enforcement).
       if (profile.status !== "active") {
-        await supabase.auth.signOut();
+        await backend.auth.signOut();
         router.replace("/login?suspended=1");
         return;
       }

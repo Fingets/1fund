@@ -13,7 +13,7 @@
  */
 
 import { useCallback, useEffect, useState } from "react";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 
 export interface MyReservation {
   id: string;
@@ -46,17 +46,17 @@ export function useMyReservation(campaignId: string | undefined): {
 
     let cancelled = false;
     setLoading(true);
-    const supabase = createClient();
+    const backend = createClient();
     void (async () => {
       try {
         const {
           data: { user },
-        } = await supabase.auth.getUser();
+        } = await backend.auth.getUser();
         if (!user) {
           if (!cancelled) setReservation(null);
           return;
         }
-        const { data, error: err } = await supabase
+        const { data, error: err } = await backend
           .from("campaign_reservations")
           .select(
             "id, reservation_ref, intended_amount, reward_tier_id, reward_tier_name_snapshot",

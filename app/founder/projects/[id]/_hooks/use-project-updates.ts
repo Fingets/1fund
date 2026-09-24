@@ -1,7 +1,7 @@
 /**
  * Hook for campaign updates on the founder project detail page.
  *
- * Reads/writes the campaign_updates table in Supabase, resolving the real
+ * Reads/writes the campaign_updates table in Neon, resolving the real
  * campaign from the route slug; posting goes through the updates_write RLS
  * policy (owner only). Because the supporter dashboard feed and the public
  * campaign page read the same table, a posted update surfaces there immediately
@@ -11,7 +11,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import {
   listCampaignUpdates,
   postCampaignUpdate,
@@ -31,8 +31,8 @@ export function useProjectUpdates(projectId: string) {
     setLoading(true);
     setError(false);
     (async () => {
-      const supabase = createClient();
-      const { data: campaign } = await supabase
+      const backend = createClient();
+      const { data: campaign } = await backend
         .from("campaigns")
         .select("id")
         .eq("slug", projectId)

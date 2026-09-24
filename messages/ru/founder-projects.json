@@ -17,7 +17,7 @@
     "needsChanges": "Требуются изменения",
     "takenDown": "Снят с публикации",
     "fundingProgress": "Прогресс бронирования",
-    "raised": "зарезервировано {amount}",
+    "raised": "Оплачено {amount}",
     "goal": "Цель: {amount}",
     "supporters": "Сторонники",
     "daysLeft": "Осталось дней",

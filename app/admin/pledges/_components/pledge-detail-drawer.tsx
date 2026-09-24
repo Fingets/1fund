@@ -17,7 +17,7 @@ import Drawer from "@/components/ui/drawer";
 import ActionButton from "@/components/ui/action-button";
 import LoadingState from "@/components/ui/loading-state";
 import { Select } from "@/components/ui/form-controls";
-import { createClient } from "@/utils/supabase/client";
+import { createClient } from "@/utils/backend/client";
 import { cn } from "@/utils/class-names";
 import { formatCurrency, formatDate } from "@/utils/format";
 import { setPledgeFulfillment } from "@/services/admin-money-service";
@@ -60,16 +60,16 @@ export function PledgeDetailDrawer({
   // Lazy extras fetch — runs once per selected pledge (drawer remounts per
   // selection via the page's key={pledge.id}).
   useEffect(() => {
-    const supabase = createClient();
+    const backend = createClient();
     let active = true;
     (async () => {
       const [transactionRes, refundRes] = await Promise.all([
-        supabase
+        backend
           .from("transactions")
           .select("gateway, status, paid_at")
           .eq("pledge_id", pledge.id)
           .maybeSingle(),
-        supabase
+        backend
           .from("refunds")
           .select("status, expected_at, completed_at")
           .eq("pledge_id", pledge.id)

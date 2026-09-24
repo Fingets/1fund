@@ -1,5 +1,6 @@
 "use client";
-import { ReactNode, useId } from "react";
+import { ReactNode, useId, type HTMLInputAutoCompleteAttribute } from "react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/utils/class-names";
 
 /**
@@ -31,6 +32,7 @@ type InputProps = BaseProps & {
   leading?: ReactNode;
   trailing?: ReactNode;
   maxLength?: number;
+  autoComplete?: HTMLInputAutoCompleteAttribute;
 };
 
 export function Input({
@@ -49,6 +51,7 @@ export function Input({
   leading,
   trailing,
   maxLength,
+  autoComplete,
 }: InputProps) {
   const autoId = useId();
   const controlId = id ?? autoId;
@@ -56,7 +59,7 @@ export function Input({
   const describedBy = error || helperText ? descriptionId : undefined;
 
   return (
-    <div className={cn("space-y-1", className)}>
+    <div className={cn("space-y-2", className)}>
       {label && (
         <label htmlFor={controlId} className="text-sm font-medium">
           {label}
@@ -65,8 +68,9 @@ export function Input({
       )}
       <div
         className={cn(
-          "flex items-center gap-2 rounded-2xl border bg-background/60",
-          "border-border focus-within:border-[var(--accent)]/50",
+          "flex min-h-12 items-center gap-2 rounded-control border bg-surface transition-colors",
+          "border-border focus-within:border-foreground focus-within:ring-2 focus-within:ring-foreground/10",
+          error && "border-red-600",
           disabled && "opacity-50 cursor-not-allowed",
         )}
       >
@@ -80,10 +84,11 @@ export function Input({
           type={type}
           disabled={disabled}
           maxLength={maxLength}
+          autoComplete={autoComplete}
           aria-required={required || undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
-          className="flex-1 bg-transparent px-4 py-2.5 outline-none"
+          className="min-w-0 flex-1 rounded-control bg-transparent px-3.5 py-3 text-base outline-none focus-visible:outline-none sm:text-sm"
         />
         {trailing && <div className="pr-3 text-foreground/70">{trailing}</div>}
       </div>
@@ -148,8 +153,9 @@ export function Select({
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy}
           className={cn(
-            "w-full appearance-none rounded-2xl border bg-background/60 px-4 py-2.5 pr-10 outline-none",
-            "border-border focus:border-[var(--accent)]/50",
+            "min-h-12 w-full appearance-none rounded-control border bg-surface px-3.5 py-3 pr-10 text-base outline-none sm:text-sm",
+            "border-border focus:border-foreground focus:ring-2 focus:ring-foreground/10",
+            error && "border-red-600",
             disabled && "opacity-50 cursor-not-allowed",
           )}
         >
@@ -161,18 +167,7 @@ export function Select({
           ))}
         </select>
         <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-foreground/60">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            className="h-4 w-4"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M6 9l6 6 6-6" />
-          </svg>
+          <ChevronDown size={16} aria-hidden="true" />
         </span>
       </div>
       {error ? (
@@ -235,8 +230,9 @@ export function Textarea({
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          "w-full rounded-2xl border bg-background/60 px-4 py-2.5 outline-none resize-y",
-          "border-border focus:border-[var(--accent)]/50",
+          "w-full rounded-control border bg-surface px-3.5 py-3 text-base outline-none resize-y sm:text-sm",
+          "border-border focus:border-foreground focus:ring-2 focus:ring-foreground/10",
+          error && "border-red-600",
           disabled && "opacity-50 cursor-not-allowed",
         )}
       />
