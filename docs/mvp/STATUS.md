@@ -28,11 +28,29 @@ disabled finance writes and denial of a forged administrator session. Staging
 has not been migrated. Vercel CLI authorization works after the clock correction.
 
 The live domain still serves the previous deployment; no source resources were
-deleted. Neon account-link verification still blocks console/Data API setup after
-the owner's first confirmation; a newer verification link was provided. Real
-Data API/JWKS configuration, Blob callbacks, Resend delivery, source backup/import
-and provider-backed end-to-end checks remain pending. No UZ storage provider is
-configured; its connection is prepared and document operations fail closed.
+deleted. Neon account linking is now complete: opening the confirmation link in
+the original browser session resolved the misleading "already verified" error.
+Staging Data API is enabled with only `public` exposed, automatic public-schema
+grants disabled, the staging public JWKS registered with audience `1fund-data`,
+and the staging app origin allowed. Its URL is configured in Vercel Preview.
+Staging migrations and real API authorization checks remain pending.
+
+Production Data API activation returns HTTP 412, `authenticated role already
+exists`, because application migrations created that role before API activation.
+Do not drop or replace the role or its policies. Neon's current API supports
+`skip_auth_schema`; investigate that supported initialization path using the
+existing JWT extension and roles before making any SQL permission changes.
+Production API/JWKS setup is therefore still incomplete.
+
+The owner approved Resend's terms and its $0 Free plan. `1fund-auth-email` is
+installed for `auth.1fund.uz` in Ireland and connected to Production and Preview.
+`RESEND_API_KEY` is stored as Secret and `EMAIL_FROM` is
+`1Fund <no-reply@auth.1fund.uz>` in both. The sending domain is not verified:
+three DNS records must be added at Eskiz, whose console needs owner sign-in.
+See `docs/EMAIL-SETUP.md` for the exact records. Email delivery is not tested.
+Blob callbacks, source backup/import and provider-backed end-to-end checks remain
+pending. No UZ storage provider is configured; its connection is prepared and
+document operations fail closed.
 
 Local verification: 163 unit tests and 14 PostgreSQL security groups pass;
 migrations replay idempotently; the development seed and exact 20-table legacy
