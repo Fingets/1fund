@@ -56,6 +56,23 @@ for (const locale of ["en", "uz", "ru"]) {
           .locator("#about")
           .evaluate((el) => el.scrollWidth - el.clientWidth),
       ).toBeLessThanOrEqual(1);
+      if ([320, 768, 1366].includes(width)) {
+        const section = headers.filter({
+          hasText:
+            locale === "en"
+              ? "Why Choose Us"
+              : locale === "uz"
+                ? "Nega"
+                : "Почему",
+        });
+        if (await section.count()) {
+          await section.scrollIntoViewIfNeeded();
+          await page.screenshot({
+            path: `test-results/responsive-${locale}-${width}.png`,
+            animations: "disabled",
+          });
+        }
+      }
     }
   });
 }
@@ -65,7 +82,7 @@ test("password focus uses one border around the field and reveal button", async 
 }) => {
   await page.addInitScript(() => localStorage.setItem("locale", "en"));
   await page.goto("/login");
-  const password = page.locator('input[type="password"]');
+  const password = page.getByLabel("Password*", { exact: true });
   const frame = password.locator("..");
   await password.focus();
   await expect(frame).toHaveCSS("border-color", "rgb(0, 0, 0)");
@@ -83,7 +100,7 @@ test("password focus uses one border around the field and reveal button", async 
   await expect(
     page.getByRole("button", { name: "Hide password", exact: true }),
   ).toBeVisible();
-  await expect(frame.locator("input")).toHaveAttribute("type", "text");
+  await expect(password).toHaveAttribute("type", "text");
 });
 
 test("browser policy permits direct Blob PUT uploads", async ({ page }) => {
