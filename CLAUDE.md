@@ -4,7 +4,7 @@ Guidance for coding agents working on 1Fund. `AGENTS.md` points here.
 
 ## Project and current backend
 
-1Fund is a reservation-based crowdfunding MVP built with Next.js 16, React 19,
+1Fund is a crowdfunding MVP built with Next.js 16, React 19,
 TypeScript and Tailwind CSS v4. Founder, supporter and administrator areas are
 implemented. **Real Xazna checkout is enabled** by the owner’s September 24 instruction.
 Missing bank credentials produce an error; never fabricate success. Reservations
@@ -168,7 +168,7 @@ Pure CSS variables defined in `app/globals.css` (`--background`, `--foreground`,
 
 ### Display currency (supporter-only)
 
-Supporters can view amounts in UZS (canonical) or an approximate USD. `hooks/use-currency.ts` (`useCurrency()` → `{currency, setCurrency, format}`) mirrors the locale hook: `useSyncExternalStore` on `localStorage` key `currency`, **no provider** (each consumer subscribes independently). `format(amountUZS)` always takes a canonical UZS amount and renders it in the active currency; USD converts at a fixed mock rate (`constants/currency.ts` `UZS_PER_USD`) and is prefixed `≈` to signal an estimate. `components/ui/currency-toggle.tsx` lives in the supporter header. Applied to **informational/portfolio** supporter amounts only — reservation intent/confirmation amounts, the CSV export, and all founder-side amounts stay canonical UZS by design. There is no live pledge modal or real checkout in the no-payment MVP. When you add a supporter money display, use `useCurrency().format` rather than importing `formatCurrency` directly.
+Supporters can view amounts in UZS (canonical) or an approximate USD. `hooks/use-currency.ts` (`useCurrency()` → `{currency, setCurrency, format}`) mirrors the locale hook: `useSyncExternalStore` on `localStorage` key `currency`, **no provider** (each consumer subscribes independently). `format(amountUZS)` always takes a canonical UZS amount and renders it in the active currency; USD converts at a fixed mock rate (`constants/currency.ts` `UZS_PER_USD`) and is prefixed `≈` to signal an estimate. `components/ui/currency-toggle.tsx` lives in the supporter header. Applied to **informational/portfolio** supporter amounts only — checkout, reservation intent/confirmation amounts, the CSV export, and all founder-side amounts stay canonical UZS by design. When you add a supporter money display, use `useCurrency().format` rather than importing `formatCurrency` directly.
 
 ### Other conventions
 
@@ -181,16 +181,16 @@ Supporters can view amounts in UZS (canonical) or an approximate USD. `hooks/use
 ## Gotchas / dead references
 
 - **Package identity:** `package.json` names this application `1fund-web`.
-- **Public finance copy is reservation-truthful (audited in release-plan Phase 6, 2026-08-09)** — the FAQ, How It Works, and legal pages describe reservations in the current tense and keep all fee/refund terms (7% creator fee, 2% processing fee, all-or-nothing refunds) under explicit “when payments launch” framing, preserved for lawyer review. The audit fixed the last two false mechanism claims (the “reservations simply lapse” wording in terms §5.2 and the create-wizard deadline helper — no lapse mechanism exists). The dormant settlement RPC reads `platform_settings.platform_fee_rate` (currently 0.07), but that setting is not an MVP source of truth. Platform stats live in `constants/landing-stats.ts`.
+- **Public finance copy follows the September 24 payment decision** — Xazna collects into 1Fund’s merchant account, private Telegram access follows confirmed payment, and refunds are manual bank operations. Never promise automatic refunds or invent payment, refund or payout completion. Settlement fees come from the stored platform setting and actual payout records; public payment totals exclude reservations. Platform stats live in `constants/landing-stats.ts`.
 - **RLS writes can fail silently** — if you add a client write to a table that has no matching `insert`/`update` policy, it's rejected (read-only tables like `kyc_verifications` / `transactions` are write-locked by design). Add an explicit policy or route the write through a `SECURITY DEFINER` RPC (see `0002`/`0003`/`0004`). The same applies to **`storage.objects`**: a new bucket needs explicit storage policies (see `0012`/`0016`/`0024`) or every API access is silently rejected. (Campaign image, team photo, and avatar uploads are all real Storage uploads since `0024`.)
 - **Mock content is seed-only** — `scripts/seed-neon.mjs` imports `mock/*.json` to populate DEV. Runtime pages and services read Neon; do not reintroduce direct mock imports into application code.
-- **Payments are OFF:** the UI flag and migration 0032 block ordinary-client money paths. Xazna also requires provider credentials. Enabling payments requires a separate readiness program; never infer readiness from a configured credential.
+- **Real checkout is enabled:** migration 0043 permits guarded invoice creation; migration 0032 still blocks legacy pledge and settlement writes. Missing bank configuration produces an error. A configured credential alone does not prove bank acceptance testing passed.
 - **Observability is env-gated** — Sentry (`instrumentation.ts` + `instrumentation-client.ts` + `sentry.{server,edge}.config.ts`, no-ops without `SENTRY_DSN`/`NEXT_PUBLIC_SENTRY_DSN`; `withSentryConfig`/source maps deliberately not wired yet) and PostHog (`components/layout/analytics-consent.tsx`, initializes only after cookie-consent accept AND `NEXT_PUBLIC_POSTHOG_KEY`). Error pages: `app/error.tsx` + `app/global-error.tsx` (hardcoded UZ+EN copy — no i18n inside error boundaries).
 - Legal pages (`terms-conditions`, `privacy-policy`, `code-of-conduct`) carry a `NOTE (launch checklist)` doc comment above the page component: final wording needs lawyer review before launch.
 
 ## Reservation MVP execution program
 
-The current delivery objective is a secure reservation-based MVP. Real payment collection remains disabled until a separate payment-readiness program is approved.
+The original reservation-only objective is retained in the roadmap documents as historical context. The owner’s September 24 decision in `docs/mvp/DECISIONS.md` supersedes its no-payment restrictions. The current private test release uses real Xazna checkout, paid-only supporter Telegram access and manual bank refunds. Live-domain cutover remains separate.
 
 Before architecture, database, authorization, campaign lifecycle, reservation, payment, KYC, or launch work, read:
 
@@ -214,7 +214,7 @@ For larger work, also read:
 - PostgreSQL/RLS/RPCs are the final authorization boundary.
 - Never solve authorization only with frontend redirects.
 - Do not modify historical migrations; add corrective migrations.
-- Keep real payments and legacy pledge writes disabled for the reservation MVP.
+- Keep legacy pledge and direct financial writes disabled; real payments use guarded Xazna invoices and authenticated bank callbacks only.
 - Do not let browser code choose financial status, captured amounts, transaction references, or settlement state.
 - Every security-sensitive rule requires automated database coverage.
 - Do not continue into the next roadmap item after completing the requested task.

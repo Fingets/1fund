@@ -15,10 +15,13 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 - Paid history/rewards use actual records. Old sample histories and elapsed-time
   payout estimates are removed. Public campaign totals count confirmed money.
 - Public API signatures are unchanged; generated types were not hand-edited.
-- Verification so far: 184 unit tests, disposable PostgreSQL payment checks and
+- Verification: 184 unit tests, disposable PostgreSQL payment checks and
   15 existing backend security groups, idempotent migration/import tests,
-  typecheck, message parity, and production build passed. Final deployment and
-  final lint/format checks are being completed.
+  typecheck, lint, formatting, all 1,973 locale keys, and production build passed.
+  GitHub CI, browser smoke and secret scanning pass for application head 46e5ffa
+  (run 35988809679). Its Vercel Preview deployment is READY. The deployed landing
+  page exposes the updated Xazna/manual-refund information. Authenticated bank
+  acceptance testing remains pending; browser smoke uses a disposable build.
 - Bank credentials are absent. No real bank charge or refund was performed.
   See docs/BANK-SETUP.md. Live-domain cutover remains separate.
 
@@ -27,7 +30,7 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
 The owner chose a **private test release**, declining a Vercel Pro upgrade for
 now. Keep draft PR #28 on codex/vercel-backend-migration; do not merge, switch
 live domains, buy a plan, or delete source resources. The live site remains on
-the previous Supabase deployment. The owner subsequently requested real checkout; see the payment update below.
+the previous Supabase deployment. The owner subsequently requested real checkout; see the payment update above.
 
 Runtime code replaces Supabase with Neon, Better Auth and Vercel Blob. The 37
 historical migrations are unchanged; new migrations are database/0038–0040.
