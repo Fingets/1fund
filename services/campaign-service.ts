@@ -12,6 +12,22 @@ import type {
  */
 export class CampaignValidationError extends Error {}
 
+async function saveCampaign(payload: object, method: "POST" | "PATCH") {
+  const response = await fetch("/api/campaigns", {
+    method,
+    credentials: "same-origin",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ payload }),
+  });
+  const result: {
+    data?: { slug?: string; status?: string; updated_at?: string }[];
+    error?: { message: string };
+  } = await response.json();
+  if (!response.ok && !result.error)
+    throw new Error("Project could not be saved");
+  return result;
+}
+
 /**
  * Create a campaign (E2.3 → PR 2A — the founder's first real write, now
  * atomic).
@@ -31,13 +47,6 @@ export async function createCampaign(
   formData: CreateProjectFormData,
   milestones: Milestone[],
 ): Promise<{ slug: string; status: "active" | "submitted" }> {
-  const backend = createClient();
-
-  const {
-    data: { user },
-  } = await backend.auth.getUser();
-  if (!user) throw new Error("Not authenticated");
-
   const payload = {
     name: formData.name,
     short_description: formData.shortDescription,
@@ -74,14 +83,12 @@ export async function createCampaign(
     })),
   };
 
-  const { data, error } = await backend.rpc("create_campaign_v1", {
-    payload,
-  });
+  const { data, error } = await saveCampaign(payload, "POST");
   if (error) {
     if (error.message?.startsWith("validation:")) {
       throw new CampaignValidationError(error.message);
     }
-    throw error;
+    throw new Error(error.message);
   }
 
   const row = Array.isArray(data) ? data[0] : data;
@@ -127,13 +134,6 @@ export async function updateCampaign(
   formData: CreateProjectFormData,
   milestones: Milestone[],
 ): Promise<{ slug: string; updatedAt: string }> {
-  const backend = createClient();
-
-  const {
-    data: { user },
-  } = await backend.auth.getUser();
-  if (!user) throw new Error("Not authenticated");
-
   const payload = {
     campaign_id: campaignId,
     expected_updated_at: expectedUpdatedAt,
@@ -163,9 +163,7 @@ export async function updateCampaign(
     })),
   };
 
-  const { data, error } = await backend.rpc("update_campaign_v1", {
-    payload,
-  });
+  const { data, error } = await saveCampaign(payload, "PATCH");
   if (error) {
     if (error.message?.startsWith("validation:")) {
       throw new CampaignValidationError(error.message);
@@ -173,7 +171,7 @@ export async function updateCampaign(
     if (error.message?.startsWith("conflict:")) {
       throw new CampaignConflictError(error.message);
     }
-    throw error;
+    throw new Error(error.message);
   }
 
   const row = Array.isArray(data) ? data[0] : data;
