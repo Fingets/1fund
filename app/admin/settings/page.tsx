@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import PageHeader from "@/components/ui/page-header";
 import LoadingState from "@/components/ui/loading-state";
 import { useAdminSettingsData } from "./_hooks/use-admin-settings-data";
-import { PlatformFeeCard, ReviewGateCard } from "./_components";
+import { LanguageCard, PlatformFeeCard, ReviewGateCard } from "./_components";
 import { PAYMENTS_ENABLED } from "@/constants/features";
 
 export default function AdminSettingsPage() {
@@ -27,6 +27,7 @@ export default function AdminSettingsPage() {
     <div className="space-y-6">
       <PageHeader title={t("title")} subtitle={t("subtitle")} />
       <div className="max-w-3xl space-y-6">
+        <LanguageCard />
         <ReviewGateCard
           enabled={gateEnabled}
           updatedAt={gateUpdatedAt}

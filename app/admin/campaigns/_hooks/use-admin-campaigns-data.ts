@@ -67,7 +67,7 @@ export function useAdminCampaignsData() {
         let query = backend
           .from("campaigns")
           .select(
-            "id, slug, name, status, category, funding_goal, deadline, created_at, owner:profiles!campaigns_owner_id_fkey(name)",
+            "id, slug, name, status, category, funding_goal, deadline, created_at, owner:profiles!campaigns_owner_id_fkey(name, identity_verified)",
             { count: "exact" },
           );
         // Strip the PostgREST filter metacharacters instead of escaping —
@@ -121,6 +121,7 @@ export function useAdminCampaignsData() {
             slug: c.slug,
             name: c.name,
             ownerName: c.owner?.name ?? null,
+            ownerVerified: c.owner?.identity_verified ?? false,
             status: c.status,
             category: c.category,
             fundingGoal: c.funding_goal,

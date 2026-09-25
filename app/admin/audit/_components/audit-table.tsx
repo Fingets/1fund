@@ -160,6 +160,7 @@ export function AuditTable({
       rowMenu={(entry) => [
         {
           label: t("actions.details"),
+          iconName: "eye",
           onSelect: () => onSelect(entry),
         },
       ]}

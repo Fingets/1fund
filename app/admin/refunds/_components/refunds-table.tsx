@@ -187,6 +187,7 @@ export function RefundsTable({
             ? [
                 {
                   label: t("actions.markCompleted"),
+                  iconName: "check-circle",
                   onSelect: () => setConfirmTarget(refund),
                 },
               ]

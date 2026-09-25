@@ -139,5 +139,11 @@
     "save": "Save link",
     "cancel": "Cancel",
     "updated": "Telegram channel link updated"
+  },
+  "verification": {
+    "requiredLabel": "Founder verification needed",
+    "title": "Verify the founder before approval",
+    "description": "The founder must upload and submit their identity documents, then an admin must approve them in KYC review. Return here afterward to add the Telegram link and approve the project.",
+    "review": "Review founder verification"
   }
 }

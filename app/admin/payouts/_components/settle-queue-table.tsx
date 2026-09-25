@@ -150,6 +150,7 @@ export function SettleQueueTable({ rows, onSettle }: SettleQueueTableProps) {
         rowMenu={(campaign) => [
           {
             label: t("queue.settleAction"),
+            iconName: "check-circle",
             onSelect: () => setConfirmTarget(campaign),
           },
         ]}

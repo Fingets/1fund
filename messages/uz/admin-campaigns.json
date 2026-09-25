@@ -139,5 +139,11 @@
     "save": "Havolani saqlash",
     "cancel": "Bekor qilish",
     "updated": "Telegram kanali havolasi yangilandi"
+  },
+  "verification": {
+    "requiredLabel": "Muassisni tasdiqlash kerak",
+    "title": "Loyihani tasdiqlashdan oldin muassisni tekshiring",
+    "description": "Muassis shaxsini tasdiqlovchi hujjatlarni yuklashi va tekshiruvga yuborishi kerak. Keyin administrator ularni KYC boʻlimida tasdiqlaydi. Shundan soʻng Telegram havolasini kiritish va loyihani tasdiqlash uchun bu yerga qayting.",
+    "review": "Muassis hujjatlarini tekshirish"
   }
 }

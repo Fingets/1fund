@@ -42,12 +42,12 @@ export function CampaignsFilters({ filters, onFiltersChange }: Props) {
   ];
 
   return (
-    <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+    <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:flex-wrap lg:items-end">
       <Input
         value={filters.search}
         onChange={(value) => onFiltersChange({ ...filters, search: value })}
         placeholder={t("searchPlaceholder")}
-        className="flex-1 sm:max-w-xs"
+        className="min-w-0 flex-1 lg:min-w-40"
       />
       <Select
         label={t("statusLabel")}
@@ -59,7 +59,7 @@ export function CampaignsFilters({ filters, onFiltersChange }: Props) {
           })
         }
         options={statusOptions}
-        className="sm:w-48"
+        className="min-w-0 lg:w-40"
       />
       <Select
         label={t("categoryLabel")}
@@ -68,7 +68,7 @@ export function CampaignsFilters({ filters, onFiltersChange }: Props) {
           onFiltersChange({ ...filters, categoryFilter: value })
         }
         options={categoryOptions}
-        className="sm:w-48"
+        className="min-w-0 lg:w-40"
       />
     </div>
   );

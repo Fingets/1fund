@@ -32,5 +32,9 @@
     "loadFailed": "Could not load platform settings. Refresh to try again.",
     "gateSaved": "Review gate setting saved",
     "feeSaved": "Platform fee saved"
+  },
+  "language": {
+    "title": "Language",
+    "description": "Choose the language for your admin workspace. Your choice is saved in this browser."
   }
 }

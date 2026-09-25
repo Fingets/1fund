@@ -1,20 +1,23 @@
 /**
  * Campaigns Table Component
  * Server-paginated DataTable (one page of 50) with a per-row menu offering the
- * legal moderation transitions for the row's status: approve / send back
- * (submitted), take down (active), reinstate (cancelled). Writes go through
+ * legal moderation transitions. Approval/reinstatement opens campaign detail
+ * to review verification and collect Telegram details. Other writes go through
  * the admin_set_campaign_status RPC via services/admin-campaigns-service.
  */
 
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import DataTable, { type ColumnDef } from "@/components/ui/data-table";
+import DataTable, {
+  type ColumnDef,
+  type RowMenuItem,
+} from "@/components/ui/data-table";
 import DataEmpty from "@/components/ui/data-empty";
-import ConfirmationModal from "@/components/ui/confirmation-modal";
 import { cn } from "@/utils/class-names";
 import { formatCurrency, formatDate, formatPercentage } from "@/utils/format";
 import {
@@ -37,16 +40,13 @@ interface CampaignsTableProps {
   onRefresh: () => void;
 }
 
-type ConfirmAction = "approve" | "reinstate";
 type ReasonAction = "sendBack" | "takedown";
 
 /** Toast key per action, matched to the RPC's target status. */
 const ACTIONS: Record<
-  ConfirmAction | ReasonAction,
+  ReasonAction,
   { newStatus: ModerationStatus; toastKey: string }
 > = {
-  approve: { newStatus: "active", toastKey: "approved" },
-  reinstate: { newStatus: "active", toastKey: "reinstated" },
   sendBack: { newStatus: "draft", toastKey: "sentBack" },
   takedown: { newStatus: "cancelled", toastKey: "takenDown" },
 };
@@ -60,10 +60,6 @@ export function CampaignsTable({
 }: CampaignsTableProps) {
   const t = useTranslations("adminCampaigns");
   const router = useRouter();
-  const [confirmTarget, setConfirmTarget] = useState<{
-    row: AdminCampaignRow;
-    action: ConfirmAction;
-  } | null>(null);
   const [reasonTarget, setReasonTarget] = useState<{
     row: AdminCampaignRow;
     action: ReasonAction;
@@ -79,24 +75,23 @@ export function CampaignsTable({
         size: 220,
         cell: ({ row }) => (
           <div className="min-w-0">
-            <div className="truncate font-medium text-foreground">
+            <Link
+              href={`/admin/campaigns/${row.original.slug}`}
+              className="block break-words font-medium text-foreground hover:text-accent"
+            >
               {row.original.name}
-            </div>
+            </Link>
             <div className="truncate text-xs text-muted">
-              {row.original.slug}
+              {row.original.ownerName ?? "—"}
             </div>
+            {!row.original.ownerVerified &&
+              (row.original.status === "submitted" ||
+                row.original.status === "cancelled") && (
+                <span className="block text-xs text-amber-700">
+                  {t("verification.requiredLabel")}
+                </span>
+              )}
           </div>
-        ),
-      },
-      {
-        id: "owner",
-        header: () => t("table.headers.owner"),
-        enableSorting: false,
-        size: 150,
-        cell: ({ row }) => (
-          <span className="block truncate text-muted">
-            {row.original.ownerName ?? "—"}
-          </span>
         ),
       },
       {
@@ -107,7 +102,7 @@ export function CampaignsTable({
         cell: ({ row }) => (
           <span
             className={cn(
-              "inline-flex rounded-full border px-3 py-1 text-xs font-medium",
+              "inline-flex max-w-full rounded-full border px-2 py-1 text-xs font-medium",
               STATUS_PILL_CLASSES[row.original.status],
             )}
           >
@@ -115,15 +110,6 @@ export function CampaignsTable({
               ? t(`statusLabels.${STATUS_LABEL_KEYS[row.original.status]}`)
               : row.original.status}
           </span>
-        ),
-      },
-      {
-        id: "category",
-        header: () => t("table.headers.category"),
-        enableSorting: false,
-        size: 120,
-        cell: ({ row }) => (
-          <span className="text-muted">{row.original.category ?? "—"}</span>
         ),
       },
       {
@@ -143,17 +129,6 @@ export function CampaignsTable({
         ),
       },
       {
-        id: "goal",
-        header: () => t("table.headers.goal"),
-        enableSorting: false,
-        size: 140,
-        cell: ({ row }) => (
-          <span className="text-muted">
-            {formatCurrency(row.original.fundingGoal)}
-          </span>
-        ),
-      },
-      {
         id: "deadline",
         header: () => t("table.headers.deadline"),
         enableSorting: false,
@@ -164,31 +139,19 @@ export function CampaignsTable({
           </span>
         ),
       },
-      {
-        id: "created",
-        header: () => t("table.headers.created"),
-        enableSorting: false,
-        size: 130,
-        cell: ({ row }) => (
-          <span className="text-muted">
-            {formatDate(row.original.createdAt)}
-          </span>
-        ),
-      },
     ],
     [t],
   );
 
   const runAction = async (
     row: AdminCampaignRow,
-    action: ConfirmAction | ReasonAction,
+    action: ReasonAction,
     reason?: string,
   ) => {
     setWorking(true);
     try {
       await setCampaignStatus(row.id, ACTIONS[action].newStatus, reason);
       toast.success(t(`toasts.${ACTIONS[action].toastKey}`));
-      setConfirmTarget(null);
       setReasonTarget(null);
       onRefresh();
     } catch (e) {
@@ -199,17 +162,21 @@ export function CampaignsTable({
   };
 
   if (rows.length === 0) {
-    return <DataEmpty title={t("table.empty")} icon="folder" />;
+    return <DataEmpty title={t("table.empty")} icon="products" />;
   }
 
-  const confirmKey =
-    confirmTarget?.action === "approve" ? "confirmApprove" : "confirmReinstate";
   const reasonKey =
     reasonTarget?.action === "sendBack" ? "reasonSendBack" : "reasonTakedown";
 
   return (
     <>
       <DataTable
+        compact
+        columnClassNames={{
+          status: "w-28 sm:w-36",
+          raised: "hidden xl:table-cell xl:w-44",
+          deadline: "hidden lg:table-cell lg:w-32",
+        }}
         columns={columns}
         data={rows}
         pageSize={CAMPAIGNS_PAGE_SIZE}
@@ -219,66 +186,63 @@ export function CampaignsTable({
         totalRows={totalCount}
         onPageIndexChange={onPageChange}
         rowMenu={(campaign) => {
-          const items: {
-            label: string;
-            onSelect: () => void;
-            tone?: "danger";
-          }[] = [
+          const openDetails = () =>
+            router.push(`/admin/campaigns/${campaign.slug}`);
+          const items: RowMenuItem[] = [
             {
               label: t("actions.open"),
-              onSelect: () => router.push(`/admin/campaigns/${campaign.slug}`),
-            },
-            {
-              label: t("actions.viewPublic"),
-              onSelect: () =>
-                window.open(`/campaigns/${campaign.slug}`, "_blank"),
+              iconName: "eye",
+              onSelect: openDetails,
             },
           ];
+          if (["active", "successful", "ended"].includes(campaign.status)) {
+            items.push({
+              label: t("actions.viewPublic"),
+              iconName: "external-link",
+              onSelect: () =>
+                window.open(
+                  `/campaigns/${campaign.slug}`,
+                  "_blank",
+                  "noopener,noreferrer",
+                ),
+            });
+          }
+          if (
+            campaign.status === "submitted" ||
+            campaign.status === "cancelled"
+          ) {
+            // Review founder verification and the Telegram link in the detail flow.
+            items.push({
+              label: t(
+                campaign.ownerVerified
+                  ? `actions.${campaign.status === "submitted" ? "approve" : "reinstate"}`
+                  : "verification.review",
+              ),
+              iconName: campaign.ownerVerified
+                ? "check-circle"
+                : "shield-check",
+              onSelect: openDetails,
+            });
+          }
           if (campaign.status === "submitted") {
-            items.push(
-              {
-                label: t("actions.approve"),
-                onSelect: () =>
-                  setConfirmTarget({ row: campaign, action: "approve" }),
-              },
-              {
-                label: t("actions.sendBack"),
-                onSelect: () =>
-                  setReasonTarget({ row: campaign, action: "sendBack" }),
-              },
-            );
+            items.push({
+              label: t("actions.sendBack"),
+              iconName: "rotate-ccw",
+              onSelect: () =>
+                setReasonTarget({ row: campaign, action: "sendBack" }),
+            });
           } else if (campaign.status === "active") {
             items.push({
               label: t("actions.takedown"),
-              tone: "danger" as const,
+              iconName: "ban",
+              tone: "danger",
               onSelect: () =>
                 setReasonTarget({ row: campaign, action: "takedown" }),
-            });
-          } else if (campaign.status === "cancelled") {
-            items.push({
-              label: t("actions.reinstate"),
-              onSelect: () =>
-                setConfirmTarget({ row: campaign, action: "reinstate" }),
             });
           }
           return items;
         }}
       />
-      {confirmTarget && (
-        <ConfirmationModal
-          open
-          title={t(`${confirmKey}.title`)}
-          description={t(`${confirmKey}.body`, {
-            name: confirmTarget.row.name,
-          })}
-          confirmText={t(`${confirmKey}.confirm`)}
-          cancelText={t(`${confirmKey}.cancel`)}
-          loading={working}
-          onConfirm={() => runAction(confirmTarget.row, confirmTarget.action)}
-          onCancel={() => setConfirmTarget(null)}
-          iconName="check"
-        />
-      )}
       {reasonTarget && (
         <ReasonModal
           open

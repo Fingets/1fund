@@ -88,7 +88,13 @@
       "uploadSuccess": "Document uploaded",
       "uploadFailed": "Couldn’t upload the document. Please try again.",
       "docUnsupportedType": "Only JPEG, PNG, or PDF files are accepted",
-      "docTooLarge": "The file is larger than {limit} MB"
+      "docTooLarge": "The file is larger than {limit} MB",
+      "docEmpty": "This document is empty. Choose a file with content.",
+      "uploadSessionExpired": "Your session has expired. Sign in again, then upload your document.",
+      "uploadForbidden": "Your account cannot upload verification documents. Contact support to check your account access.",
+      "uploadUnavailable": "Document storage is unavailable. Contact support so we can restore uploads.",
+      "uploadNetworkFailed": "The upload could not reach the server. Check your connection and try again.",
+      "uploadMetadataFailed": "The file was uploaded, but its verification record could not be saved. Please try again or contact support if this continues."
     }
   },
   "payment": {

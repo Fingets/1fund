@@ -9,7 +9,10 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import DataTable, { type ColumnDef } from "@/components/ui/data-table";
+import DataTable, {
+  type ColumnDef,
+  type RowMenuItem,
+} from "@/components/ui/data-table";
 import DataEmpty from "@/components/ui/data-empty";
 import LoadingState from "@/components/ui/loading-state";
 import { InitialAvatar } from "@/components/ui/initial-avatar";
@@ -192,18 +195,22 @@ export function KycQueueTable({
       totalRows={totalCount}
       onPageIndexChange={onPageChange}
       rowMenu={(row) => {
-        const items: {
-          label: string;
-          onSelect: () => void;
-          tone?: "default" | "danger";
-        }[] = [{ label: t("actions.review"), onSelect: () => onReview(row) }];
+        const items: RowMenuItem[] = [
+          {
+            label: t("actions.review"),
+            iconName: "eye",
+            onSelect: () => onReview(row),
+          },
+        ];
         if (row.status === "pending") {
           items.push({
             label: t("actions.approve"),
+            iconName: "check-circle",
             onSelect: () => onApprove(row),
           });
           items.push({
             label: t("actions.reject"),
+            iconName: "x",
             onSelect: () => onReject(row),
             tone: "danger",
           });

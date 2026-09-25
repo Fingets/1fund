@@ -26,8 +26,15 @@ const iconName = (labelKey: string): string => {
   return iconMap[labelKey] || "default";
 };
 
-export default function AdminSidebar({ collapsed }: { collapsed?: boolean }) {
+export default function AdminSidebar({
+  collapsed,
+  onToggle,
+}: {
+  collapsed?: boolean;
+  onToggle?: () => void;
+}) {
   const t = useTranslations("adminShell.sidebar");
+  const tHeader = useTranslations("adminShell.header");
   const pathname = usePathname();
   const router = useRouter();
 
@@ -38,13 +45,7 @@ export default function AdminSidebar({ collapsed }: { collapsed?: boolean }) {
   };
 
   return (
-    <aside
-      className={
-        collapsed
-          ? "h-full w-20 bg-[var(--surface)]"
-          : "h-full w-64 bg-[var(--surface)]"
-      }
-    >
+    <aside className="h-full w-full bg-surface">
       <div className="flex h-full flex-col">
         <div
           className={`flex items-center gap-2 border-b border-border py-6 ${collapsed ? "justify-center px-2" : "px-4"}`}
@@ -60,8 +61,8 @@ export default function AdminSidebar({ collapsed }: { collapsed?: boolean }) {
         <div
           className={
             collapsed
-              ? "flex-1 overflow-y-auto px-2 pb-4 mt-6"
-              : "flex-1 overflow-y-auto px-4 pb-4 mt-6"
+              ? "sidebar-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-2 py-4"
+              : "sidebar-scrollbar min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-3 py-4"
           }
         >
           {ADMIN_NAV_GROUPS.map((group) => (
@@ -79,6 +80,9 @@ export default function AdminSidebar({ collapsed }: { collapsed?: boolean }) {
                     <Link
                       key={item.href + item.labelKey}
                       href={item.href}
+                      aria-label={t(`nav.${item.labelKey}`)}
+                      title={collapsed ? t(`nav.${item.labelKey}`) : undefined}
+                      aria-current={active ? "page" : undefined}
                       className={
                         (collapsed
                           ? "flex items-center gap-0 rounded-xl px-3 py-3 text-sm transition justify-center "
@@ -105,13 +109,50 @@ export default function AdminSidebar({ collapsed }: { collapsed?: boolean }) {
         </div>
 
         {/* Secondary Navigation */}
-        <div className="px-4 pb-3 border-t border-border pt-3">
+        <div
+          className={
+            (collapsed ? "px-2" : "px-3") +
+            " shrink-0 pb-3 border-t border-border pt-3"
+          }
+        >
+          {onToggle && (
+            <button
+              type="button"
+              onClick={onToggle}
+              aria-expanded={!collapsed}
+              aria-controls="admin-sidebar"
+              aria-label={
+                collapsed
+                  ? tHeader("expandSidebar")
+                  : tHeader("collapseSidebar")
+              }
+              title={
+                collapsed
+                  ? tHeader("expandSidebar")
+                  : tHeader("collapseSidebar")
+              }
+              className={
+                (collapsed ? "justify-center px-3" : "px-4") +
+                " mb-2 flex w-full items-center gap-3 rounded-xl border border-border py-2.5 text-sm text-muted transition hover:bg-foreground/5"
+              }
+            >
+              <Icon
+                name={collapsed ? "panel-open" : "panel-close"}
+                size={20}
+                className="shrink-0"
+              />
+              {!collapsed && <span>{tHeader("collapseSidebar")}</span>}
+            </button>
+          )}
           {ADMIN_NAV_SECONDARY.map((item) => {
             const active = pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-label={t(`nav.${item.labelKey}`)}
+                title={collapsed ? t(`nav.${item.labelKey}`) : undefined}
+                aria-current={active ? "page" : undefined}
                 className={
                   (collapsed
                     ? "flex items-center gap-0 rounded-xl px-3 py-3 text-sm transition justify-center mb-1 "
@@ -146,6 +187,8 @@ export default function AdminSidebar({ collapsed }: { collapsed?: boolean }) {
           {collapsed && (
             <button
               onClick={logout}
+              aria-label={t("logout")}
+              title={t("logout")}
               className="flex items-center justify-center rounded-xl px-3 py-3 text-sm transition w-full text-red-600 hover:bg-[var(--foreground)]/5"
             >
               <Icon name="logout" size={20} />

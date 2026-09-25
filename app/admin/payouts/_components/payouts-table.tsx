@@ -10,7 +10,10 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import DataTable, { type ColumnDef } from "@/components/ui/data-table";
+import DataTable, {
+  type ColumnDef,
+  type RowMenuItem,
+} from "@/components/ui/data-table";
 import DataEmpty from "@/components/ui/data-empty";
 import { cn } from "@/utils/class-names";
 import { formatCurrency, formatDate, formatPercentage } from "@/utils/format";
@@ -169,15 +172,17 @@ export function PayoutsTable({ rows, onAdvance }: PayoutsTableProps) {
       columns={columns}
       data={rows}
       rowMenu={(payout) => {
-        const items: { label: string; onSelect: () => void }[] = [];
+        const items: RowMenuItem[] = [];
         if (payout.status === "processing") {
           items.push({
             label: t("pipeline.markSent"),
+            iconName: "send",
             onSelect: () => runAdvance(payout),
           });
         } else if (payout.status === "sent") {
           items.push({
             label: t("pipeline.markReceived"),
+            iconName: "check-circle",
             onSelect: () => runAdvance(payout),
           });
         }
