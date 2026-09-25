@@ -21,8 +21,12 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   available yet" on 25 September. This identifies missing private UZ storage
   configuration, consistent with the backend-replacement decision. Error feedback
   improves in this release; working live uploads still require that provider.
-- Verification and production deployment results will be recorded in this PR.
-
+- Local checks: 229 unit tests, typecheck and all 1,977 locale keys pass.
+  Browser checks with the current components pass at 320/390/768/1024/1440px
+  in EN/UZ/RU, including sidebar expansion, verification-before-approval,
+  distinct action icons and menu bounds. No page errors or horizontal overflow
+  were observed. The temporary component fixture was removed before release.
+- Required CI and the production deployment are tracked in PR #34.
 
 ## SEO technical quick wins — 24 September 2026
 
