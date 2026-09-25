@@ -184,7 +184,8 @@ begin
   perform public._log_admin_action('review_kyc','kyc_verifications',v_row.id,
     jsonb_build_object('profile_id',p_profile_id,'decision','revoked','submission_id',p_expected_ref));
   insert into public.verification_provider_events(profile_id,provider,provider_ref,status,details)
-    values(p_profile_id,'manual',p_expected_ref,'failed',jsonb_build_object('decision','revoked','reviewer_id',auth.uid()));
+    values(p_profile_id,'manual',p_expected_ref,'failed',
+      jsonb_build_object('decision','revoked','reviewer_id',auth.uid(),'reason',btrim(p_reason)));
   insert into public.notifications(user_id,type,title,message)
     values(p_profile_id,'kyc_update','Identity review required','Open Settings > Verification to see the requested corrections.');
 end $$;

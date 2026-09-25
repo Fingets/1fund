@@ -399,12 +399,27 @@ function VerificationForm({
           <KycDocumentList documents={history} />
         </div>
       )}
-      {data.submissions.length > 0 && (
+      {(data.submissions.length > 0 || data.revocations.length > 0) && (
         <details className="rounded-xl border border-border p-4">
           <summary className="cursor-pointer font-medium">
             {t("form.history")}
           </summary>
           <ul className="mt-3 space-y-3">
+            {data.revocations.map((event) => (
+              <li
+                key={event.id}
+                className="border-t border-border pt-3 text-sm"
+              >
+                <p>
+                  {t("form.revokedOn", {
+                    date: formatLongDate(event.created_at),
+                  })}
+                </p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-muted">
+                  {event.reason}
+                </p>
+              </li>
+            ))}
             {data.submissions.map((s) => (
               <li key={s.id} className="border-t border-border pt-3 text-sm">
                 <p>

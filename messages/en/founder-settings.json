@@ -97,6 +97,7 @@
       "uploadMetadataFailed": "The file was uploaded, but its verification record could not be saved. Please try again or contact support if this continues."
     },
     "form": {
+      "revokedOn": "Verification revoked on {date}",
       "details": "Your legal identity",
       "legalName": "Full name as shown on your ID",
       "company": "I am acting for a registered company",

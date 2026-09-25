@@ -40,9 +40,11 @@ onboarding is complete.
    payment/payout implications through their existing procedures.
 
 The record includes the exact evidence IDs, consent version/time, submitted
-details, reviewer, method, checklist, decision and reason. Audit/provider events
-contain references and decisions, not document bytes, legal names or rejection
-text. Downloads use 60-second signed URLs; application responses use no-store.
+details, reviewer, method, checklist, decision and reason. Audit events contain
+references and decisions, not document bytes, legal names or rejection text.
+Private provider events preserve revocation feedback after resubmission; only the
+owner and MFA-authenticated admins can read it. Downloads use 60-second signed
+URLs; application responses use no-store.
 
 ## Real-data release gates
 

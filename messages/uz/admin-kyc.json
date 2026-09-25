@@ -92,6 +92,7 @@
     "rejected": "Rad etilgan soʻrovlar yoʻq"
   },
   "review": {
+    "revokedOn": "Tasdiq bekor qilingan sana: {date}",
     "refresh": "Navbatni yangilash",
     "close": "Tekshiruvni yopish",
     "scope": "Bu tekshiruv asoschining shaxsini tasdiqlaydi. Manzil, kampaniya sifati va moliyaviy natijalar tekshirilmaydi.",

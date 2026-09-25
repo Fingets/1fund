@@ -4,6 +4,7 @@ import type {
   FounderKycInput,
   KycReviewChecklist,
   KycSubmission,
+  KycRevocation,
 } from "@/types/kyc";
 
 async function request<T>(path: string, body?: object): Promise<T> {
@@ -30,6 +31,7 @@ export async function getFounderVerification() {
     kyc: KycRow | null;
     documents: KycDocumentRow[];
     submissions: KycSubmission[];
+    revocations: KycRevocation[];
     uploadsAvailable: boolean;
   }>("/api/kyc");
   return {
@@ -41,6 +43,7 @@ export async function getFounderVerification() {
 export async function getReviewSubmission(id: string) {
   const data = await request<{
     submission: KycSubmission;
+    revocations: KycRevocation[];
     documents: KycDocumentRow[];
   }>(`/api/kyc?submission=${encodeURIComponent(id)}`);
   return { ...data, documents: data.documents.map(toKycDocument) };

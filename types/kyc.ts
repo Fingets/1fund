@@ -2,6 +2,11 @@ import type { Tables } from "./database.types";
 export type KycSubmission = Omit<Tables<"kyc_submissions">, "checklist"> & {
   checklist: Record<string, boolean>;
 };
+export type KycRevocation = {
+  id: string;
+  created_at: string;
+  reason: string | null;
+};
 
 export type KycReviewChecklist = {
   method: "video_call" | "in_person" | "";

@@ -302,6 +302,21 @@ export function KycReviewDrawer({
                     </button>
                   </fieldset>
                 )}
+              {data.revocations.map((event) => (
+                <div
+                  key={event.id}
+                  className="rounded-lg border border-border p-3 text-sm"
+                >
+                  <p>
+                    {t("review.revokedOn", {
+                      date: formatLongDate(event.created_at),
+                    })}
+                  </p>
+                  <p className="mt-1 whitespace-pre-wrap break-words text-muted">
+                    {event.reason}
+                  </p>
+                </div>
+              ))}
               {data.submission.reviewed_at && (
                 <div className="space-y-2 rounded-lg border border-border p-3 text-sm">
                   <p>

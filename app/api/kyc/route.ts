@@ -77,7 +77,15 @@ export async function GET(request: Request) {
           "select * from public.kyc_documents where id=any($1::uuid[]) order by created_at",
           [rows[0].document_ids],
         );
-        return { submission: rows[0], documents: docs.rows };
+        const revocations = await db.query(
+          "select id,created_at,details->>'reason' as reason from public.verification_provider_events where profile_id=$1 and provider_ref=$2 and details->>'decision'='revoked' order by created_at desc",
+          [rows[0].profile_id, submissionId],
+        );
+        return {
+          submission: rows[0],
+          documents: docs.rows,
+          revocations: revocations.rows,
+        };
       }
       // One transaction/identity: these queries are deliberately sequential on a pg client.
       const kyc = await db.query(
@@ -92,6 +100,10 @@ export async function GET(request: Request) {
         "select * from public.kyc_submissions where profile_id=$1 order by submitted_at desc",
         [userId],
       );
+      const revocations = await db.query(
+        "select id,created_at,details->>'reason' as reason from public.verification_provider_events where profile_id=$1 and details->>'decision'='revoked' order by created_at desc",
+        [userId],
+      );
       let uploadsAvailable = false;
       try {
         kycStorage();
@@ -103,6 +115,7 @@ export async function GET(request: Request) {
         kyc: kyc.rows[0] ?? null,
         documents: docs.rows,
         submissions: submissions.rows,
+        revocations: revocations.rows,
         uploadsAvailable,
       };
     });

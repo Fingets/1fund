@@ -97,6 +97,7 @@
       "uploadMetadataFailed": "Fayl yuklandi, ammo tasdiqlash yozuvini saqlab boʻlmadi. Qayta urinib koʻring yoki muammo takrorlansa, yordam xizmatiga murojaat qiling."
     },
     "form": {
+      "revokedOn": "Tasdiq bekor qilingan sana: {date}",
       "details": "Shaxsingiz haqidagi ma’lumotlar",
       "legalName": "Hujjatdagi toʻliq ism-familiyangiz",
       "company": "Roʻyxatdan oʻtgan kompaniya nomidan ish yuritaman",

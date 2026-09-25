@@ -481,7 +481,45 @@ export async function runKycChecks() {
     ),
     /kyc_stale_review/,
   );
-  await evidence(founder);
+  const fresh = await evidence(founder);
+  await submit(founder, [fresh.id]);
+  const revocations = await actor(
+    founder,
+    "select details from public.verification_provider_events where profile_id=$1 and details->>'decision'='revoked'",
+    [founder],
+  );
+  assert.equal(revocations.rows[0].details.reason, "New review needed");
+  assert.equal(
+    (
+      await actor(
+        other,
+        "select * from public.verification_provider_events where profile_id=$1",
+        [founder],
+      )
+    ).rowCount,
+    0,
+  );
+  assert.equal(
+    (
+      await actor(
+        admin,
+        "select * from public.verification_provider_events where profile_id=$1",
+        [founder],
+      )
+    ).rowCount,
+    0,
+  );
+  assert.equal(
+    (
+      await actor(
+        admin,
+        "select * from public.verification_provider_events where profile_id=$1 and details->>'decision'='revoked'",
+        [founder],
+        session,
+      )
+    ).rowCount,
+    1,
+  );
   console.log(
     "PASS KYC revocation preserves review history, removes the badge and blocks new campaign approval",
   );

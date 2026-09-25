@@ -26,7 +26,7 @@ This file is the handoff point between Claude Code/Codex sessions. Update it in 
   retention planning and release procedures.
 - Final local checks: 237 unit tests; complete disposable PostgreSQL security,
   payment, KYC and migration checks; production build; typecheck; ESLint;
-  Prettier; all 2,056 EN/UZ/RU message keys; and `git diff --check` pass.
+  Prettier; all 2,058 EN/UZ/RU message keys; and `git diff --check` pass.
 - No live migration/deployment was performed. Private UZ storage and an approved
   retention/privacy policy remain prerequisites for real document collection;
   the owner confirmed no approved policy. Retention reporting is read-only,

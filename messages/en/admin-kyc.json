@@ -92,6 +92,7 @@
     "rejected": "No rejected requests"
   },
   "review": {
+    "revokedOn": "Verification revoked on {date}",
     "refresh": "Refresh queue",
     "close": "Close review",
     "scope": "This review checks the founder’s identity. Address, campaign quality and financial outcomes are outside its scope.",
