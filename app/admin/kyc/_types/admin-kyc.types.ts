@@ -26,6 +26,7 @@ export interface KycApplicantProfile {
 export interface KycQueueRow {
   id: string;
   profile_id: string;
+  provider_ref: string | null;
   status: KycQueueTab;
   documents_submitted: boolean;
   identity_verified: boolean;

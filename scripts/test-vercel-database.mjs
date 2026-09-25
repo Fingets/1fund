@@ -7,6 +7,7 @@ import { createServer } from "node:net";
 import { migrateDatabase } from "./migrate-database.mjs";
 import { identityPool } from "../lib/auth/options.ts";
 import { runPaymentChecks } from "../tests/backend/payments.mjs";
+import { runKycChecks } from "../tests/backend/kyc.mjs";
 import { runBackendChecks } from "../tests/backend/security.mjs";
 import { runMigrationChecks } from "../tests/backend/migration.mjs";
 import { closeDatabase } from "../tests/backend/close-database.mjs";
@@ -43,6 +44,7 @@ try {
   await migrateDatabase();
   await runBackendChecks();
   await runPaymentChecks();
+  await runKycChecks();
 } finally {
   await identityPool()
     .end()

@@ -129,7 +129,7 @@ export interface KycDocument {
   createdAt: string;
 }
 
-type KycDocumentRow = {
+export type KycDocumentRow = {
   id: string;
   profile_id: string;
   storage_path: string;
@@ -144,7 +144,7 @@ type KycDocumentRow = {
 const DOC_COLUMNS =
   "id, profile_id, storage_path, document_type, original_name, mime_type, size_bytes, status, created_at";
 
-function toKycDocument(r: KycDocumentRow): KycDocument {
+export function toKycDocument(r: KycDocumentRow): KycDocument {
   return {
     id: r.id,
     profileId: r.profile_id,

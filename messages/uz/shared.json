@@ -3,7 +3,8 @@
     "label": "Hammasi yoki hech narsa: loyiha faqat maqsadiga erishsagina davom etadi"
   },
   "verificationBadge": {
-    "label": "Tasdiqlangan muallif"
+    "label": "Shaxs tekshirilgan",
+    "scope": "Asoschining shaxsi tekshirilgan. Bu kampaniya yetkazib berilishi, sifati yoki daromadni kafolatlamaydi."
   },
   "comingSoon": {
     "title": "Tez orada",
@@ -70,6 +71,24 @@
       "submitted": "Tasdiqlash soʻrovi yuborildi",
       "submitFailed": "Tasdiqlash soʻrovini yuborib boʻlmadi. Qaytadan urinib koʻring.",
       "loadFailed": "Tasdiqlash holatini yuklab boʻlmadi. Sahifani yangilang."
+    },
+    "errors": {
+      "consentRequired": "Yuborishdan oldin roziligingizni tasdiqlang.",
+      "invalidDetails": "Ism-familiya va kompaniya ma’lumotlarini tekshiring.",
+      "documentsRequired": "Birdan toʻrttagacha turli hujjatni tanlang.",
+      "identityRequired": "Pasport yoki ID kartani kiriting.",
+      "companyDocumentRequired": "Kompaniyaning roʻyxatdan oʻtishi va vakolatni tasdiqlovchi hujjatlarni kiriting.",
+      "documentMissing": "Hujjat topilmadi yoki mavjud emas. Sahifani yangilang va qayta yuklang.",
+      "requestLocked": "Bu soʻrov tekshirilmoqda yoki tasdiqlangan. Holatni koʻrish uchun yangilang.",
+      "emailRequired": "Shaxsni tekshirishni soʻrashdan oldin elektron pochtangizni tasdiqlang.",
+      "founderRequired": "Shaxsni tekshirish faol asoschi hisoblari uchun mavjud.",
+      "staleReview": "Bu soʻrov allaqachon oʻzgargan. Oynani yoping va navbatni yangilang.",
+      "checklistRequired": "Barcha majburiy tekshiruvlarni bajaring va uchrashuv usulini tanlang.",
+      "reasonRequired": "1 000 belgigacha aniq sabab kiriting.",
+      "reviewerRequired": "Administrator sifatida kiring va ikki bosqichli autentifikatsiyadan oʻting.",
+      "accountInactive": "Bu hisob faol emas va tasdiqlanmaydi.",
+      "submissionMissing": "Bu soʻrov mavjud emas. Navbatni yangilang.",
+      "failed": "Soʻrovni bajarib boʻlmadi. Qayta urinib koʻring."
     }
   },
   "loyalty": {
@@ -105,6 +124,7 @@
     },
     "item": {
       "viewProject": "Loyihani koʻrish →",
+      "viewVerification": "Tekshiruvni koʻrish",
       "markAsRead": "Oʻqilgan deb belgilash"
     }
   },
@@ -114,5 +134,16 @@
     "emailUs": "Bizga email yozing",
     "telegram": "Telegram orqali yozing",
     "menuLabel": "Yordam va qoʻllab-quvvatlash"
+  },
+  "supporterVerification": {
+    "title": "Hisobni tasdiqlash",
+    "confirmed": "Elektron pochta tasdiqlangan",
+    "unconfirmed": "Elektron pochta tasdiqlanmagan",
+    "scope": "MVP bosqichida qoʻllab-quvvatlovchilar uchun elektron pochtani tasdiqlash yetarli. Ulardan shaxsni tasdiqlovchi hujjatlar soʻramaymiz.",
+    "paymentScope": "Toʻlov provayderi alohida tekshiruvlarni talab qilishi mumkin. Elektron pochtani tasdiqlash shaxsni tekshirish emas.",
+    "resend": "Tasdiqlash xatini yuborish",
+    "sending": "Yuborilmoqda…",
+    "sent": "Pochtangizni tekshiring, manzilni tasdiqlang va ushbu sahifani yangilang.",
+    "failed": "Xatni yuborib boʻlmadi. Qayta urinib koʻring."
   }
 }

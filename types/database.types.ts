@@ -7,36 +7,6 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.5"
-  }
-  graphql_public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json
-          operationName?: string
-          query?: string
-          variables?: Json
-        }
-        Returns: Json
-      }
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
   public: {
     Tables: {
       admin_audit_log: {
@@ -44,7 +14,7 @@ export type Database = {
           action: string
           admin_id: string
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           target_id: string | null
           target_table: string | null
@@ -53,7 +23,7 @@ export type Database = {
           action: string
           admin_id: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           target_id?: string | null
           target_table?: string | null
@@ -62,7 +32,7 @@ export type Database = {
           action?: string
           admin_id?: string
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           target_id?: string | null
           target_table?: string | null
@@ -317,7 +287,7 @@ export type Database = {
           funding_goal: number
           funding_type: Database["public"]["Enums"]["funding_type"]
           id: string
-          image_urls: Json
+          image_urls: NonNullable<Json>
           market: string | null
           mission: string | null
           name: string
@@ -328,7 +298,7 @@ export type Database = {
           slug: string
           solution: string | null
           status: Database["public"]["Enums"]["campaign_status"]
-          tags: Json
+          tags: NonNullable<Json>
           thumbnail_url: string | null
           traction: string | null
           updated_at: string
@@ -343,7 +313,7 @@ export type Database = {
           funding_goal: number
           funding_type?: Database["public"]["Enums"]["funding_type"]
           id?: string
-          image_urls?: Json
+          image_urls?: NonNullable<Json>
           market?: string | null
           mission?: string | null
           name: string
@@ -354,7 +324,7 @@ export type Database = {
           slug: string
           solution?: string | null
           status?: Database["public"]["Enums"]["campaign_status"]
-          tags?: Json
+          tags?: NonNullable<Json>
           thumbnail_url?: string | null
           traction?: string | null
           updated_at?: string
@@ -369,7 +339,7 @@ export type Database = {
           funding_goal?: number
           funding_type?: Database["public"]["Enums"]["funding_type"]
           id?: string
-          image_urls?: Json
+          image_urls?: NonNullable<Json>
           market?: string | null
           mission?: string | null
           name?: string
@@ -380,7 +350,7 @@ export type Database = {
           slug?: string
           solution?: string | null
           status?: Database["public"]["Enums"]["campaign_status"]
-          tags?: Json
+          tags?: NonNullable<Json>
           thumbnail_url?: string | null
           traction?: string | null
           updated_at?: string
@@ -450,6 +420,72 @@ export type Database = {
           },
           {
             foreignKeyName: "kyc_documents_reviewed_by_fkey"
+            columns: ["reviewed_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      kyc_submissions: {
+        Row: {
+          checklist: NonNullable<Json>
+          company_name: string | null
+          company_number: string | null
+          consent_version: string
+          document_ids: string[]
+          id: string
+          legal_name: string
+          profile_id: string
+          reason: string | null
+          review_method: string | null
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: Database["public"]["Enums"]["kyc_status"]
+          submitted_at: string
+        }
+        Insert: {
+          checklist?: NonNullable<Json>
+          company_name?: string | null
+          company_number?: string | null
+          consent_version: string
+          document_ids: string[]
+          id?: string
+          legal_name: string
+          profile_id: string
+          reason?: string | null
+          review_method?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["kyc_status"]
+          submitted_at?: string
+        }
+        Update: {
+          checklist?: NonNullable<Json>
+          company_name?: string | null
+          company_number?: string | null
+          consent_version?: string
+          document_ids?: string[]
+          id?: string
+          legal_name?: string
+          profile_id?: string
+          reason?: string | null
+          review_method?: string | null
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: Database["public"]["Enums"]["kyc_status"]
+          submitted_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "kyc_submissions_profile_id_fkey"
+            columns: ["profile_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "kyc_submissions_reviewed_by_fkey"
             columns: ["reviewed_by"]
             isOneToOne: false
             referencedRelation: "profiles"
@@ -642,17 +678,17 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
         Insert: {
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -747,11 +783,11 @@ export type Database = {
           min_investment: number | null
           name: string
           phone: string | null
-          preferred_industries: Json
-          preferred_stages: Json
+          preferred_industries: NonNullable<Json>
+          preferred_stages: NonNullable<Json>
           project_description: string | null
           role: Database["public"]["Enums"]["user_role"]
-          social_links: Json
+          social_links: NonNullable<Json>
           status: Database["public"]["Enums"]["account_status"]
           updated_at: string
           username: string | null
@@ -776,11 +812,11 @@ export type Database = {
           min_investment?: number | null
           name: string
           phone?: string | null
-          preferred_industries?: Json
-          preferred_stages?: Json
+          preferred_industries?: NonNullable<Json>
+          preferred_stages?: NonNullable<Json>
           project_description?: string | null
           role: Database["public"]["Enums"]["user_role"]
-          social_links?: Json
+          social_links?: NonNullable<Json>
           status?: Database["public"]["Enums"]["account_status"]
           updated_at?: string
           username?: string | null
@@ -805,11 +841,11 @@ export type Database = {
           min_investment?: number | null
           name?: string
           phone?: string | null
-          preferred_industries?: Json
-          preferred_stages?: Json
+          preferred_industries?: NonNullable<Json>
+          preferred_stages?: NonNullable<Json>
           project_description?: string | null
           role?: Database["public"]["Enums"]["user_role"]
-          social_links?: Json
+          social_links?: NonNullable<Json>
           status?: Database["public"]["Enums"]["account_status"]
           updated_at?: string
           username?: string | null
@@ -1068,7 +1104,7 @@ export type Database = {
       verification_provider_events: {
         Row: {
           created_at: string
-          details: Json
+          details: NonNullable<Json>
           id: string
           profile_id: string
           provider: Database["public"]["Enums"]["verification_provider"]
@@ -1077,7 +1113,7 @@ export type Database = {
         }
         Insert: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           profile_id: string
           provider: Database["public"]["Enums"]["verification_provider"]
@@ -1086,7 +1122,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          details?: Json
+          details?: NonNullable<Json>
           id?: string
           profile_id?: string
           provider?: Database["public"]["Enums"]["verification_provider"]
@@ -1293,16 +1329,22 @@ export type Database = {
           isSetofReturn: false
         }
       }
-      admin_analytics_campaign_success: { Args: never; Returns: Json }
+      admin_analytics_campaign_success: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       admin_analytics_category_breakdown: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           campaigns: number
           category: string
           pledged: number
         }[]
       }
-      admin_analytics_kyc_funnel: { Args: never; Returns: Json }
+      admin_analytics_kyc_funnel: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       admin_analytics_signups_by_role: {
         Args: { p_bucket?: string; p_from: string; p_to: string }
         Returns: {
@@ -1371,7 +1413,10 @@ export type Database = {
         Args: { p_reason: string; p_update_id: string }
         Returns: undefined
       }
-      admin_get_overview_stats: { Args: never; Returns: Json }
+      admin_get_overview_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       admin_initiate_refund: {
         Args: { p_pledge_id: string; p_reason: string }
         Returns: {
@@ -1431,7 +1476,7 @@ export type Database = {
           funding_goal: number
           funding_type: Database["public"]["Enums"]["funding_type"]
           id: string
-          image_urls: Json
+          image_urls: NonNullable<Json>
           market: string | null
           mission: string | null
           name: string
@@ -1442,7 +1487,7 @@ export type Database = {
           slug: string
           solution: string | null
           status: Database["public"]["Enums"]["campaign_status"]
-          tags: Json
+          tags: NonNullable<Json>
           thumbnail_url: string | null
           traction: string | null
           updated_at: string
@@ -1521,11 +1566,11 @@ export type Database = {
           min_investment: number | null
           name: string
           phone: string | null
-          preferred_industries: Json
-          preferred_stages: Json
+          preferred_industries: NonNullable<Json>
+          preferred_stages: NonNullable<Json>
           project_description: string | null
           role: Database["public"]["Enums"]["user_role"]
-          social_links: Json
+          social_links: NonNullable<Json>
           status: Database["public"]["Enums"]["account_status"]
           updated_at: string
           username: string | null
@@ -1544,7 +1589,7 @@ export type Database = {
         Returns: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
         SetofOptions: {
           from: "*"
@@ -1562,7 +1607,7 @@ export type Database = {
       }
       campaign_deadline_from_date: { Args: { p_date: string }; Returns: string }
       campaign_interest_rollup: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           campaign_id: string
           reserved_interest_amount: number
@@ -1653,40 +1698,151 @@ export type Database = {
           invoice_id: string
         }[]
       }
-      is_active_user: { Args: never; Returns: boolean }
-      is_admin: { Args: never; Returns: boolean }
+      dearmor: { Args: { "": string }; Returns: string }
+      fips_mode: { Args: Record<PropertyKey, never>; Returns: boolean }
+      gen_random_uuid: { Args: Record<PropertyKey, never>; Returns: string }
+      gen_salt: { Args: { "": string }; Returns: string }
+      is_active_user: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_campaign_open: { Args: { p_campaign_id: string }; Returns: boolean }
-      is_founder: { Args: never; Returns: boolean }
-      is_supporter: { Args: never; Returns: boolean }
+      is_founder: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_supporter: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_valid_telegram_invite: { Args: { p_link: string }; Returns: boolean }
       owns_campaign: { Args: { p_campaign_id: string }; Returns: boolean }
+      pgp_armor_headers: {
+        Args: { "": string }
+        Returns: Record<string, unknown>[]
+      }
       public_profile_rows: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
           identity_verified: boolean
           name: string
         }[]
       }
-      public_registered_supporter_count: { Args: never; Returns: number }
+      public_registered_supporter_count: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      regexp_match:
+        | { Args: { pattern: string; string: string }; Returns: string[] }
+        | {
+            Args: { flags: string; pattern: string; string: string }
+            Returns: string[]
+          }
+      regexp_matches:
+        | { Args: { pattern: string; string: string }; Returns: string[][] }
+        | {
+            Args: { flags: string; pattern: string; string: string }
+            Returns: string[][]
+          }
+      regexp_replace:
+        | {
+            Args: { pattern: string; replacement: string; string: string }
+            Returns: string
+          }
+        | {
+            Args: {
+              flags: string
+              pattern: string
+              replacement: string
+              string: string
+            }
+            Returns: string
+          }
+      regexp_split_to_array:
+        | { Args: { pattern: string; string: string }; Returns: string[] }
+        | {
+            Args: { flags: string; pattern: string; string: string }
+            Returns: string[]
+          }
+      regexp_split_to_table:
+        | { Args: { pattern: string; string: string }; Returns: string[] }
+        | {
+            Args: { flags: string; pattern: string; string: string }
+            Returns: string[]
+          }
       reservation_supporter_profile_rows: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
           name: string
         }[]
       }
-      review_gate_enabled: { Args: never; Returns: boolean }
+      review_founder_kyc: {
+        Args: {
+          p_checklist?: Json
+          p_decision: string
+          p_reason?: string
+          p_submission_id: string
+        }
+        Returns: {
+          accredited: boolean
+          address_verified: boolean
+          created_at: string
+          documents_submitted: boolean
+          id: string
+          identity_verified: boolean
+          profile_id: string
+          provider: string | null
+          provider_ref: string | null
+          rejected_reason: string | null
+          status: Database["public"]["Enums"]["kyc_status"]
+          submitted_at: string | null
+          updated_at: string
+          verified_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "kyc_verifications"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      review_gate_enabled: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      revoke_founder_kyc: {
+        Args: { p_expected_ref: string; p_profile_id: string; p_reason: string }
+        Returns: undefined
+      }
       reward_tier_private_rows: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           campaign_id: string
           telegram_link: string
           tier_id: string
         }[]
       }
+      submit_founder_kyc: {
+        Args: { p_payload: Json }
+        Returns: {
+          accredited: boolean
+          address_verified: boolean
+          created_at: string
+          documents_submitted: boolean
+          id: string
+          identity_verified: boolean
+          profile_id: string
+          provider: string | null
+          provider_ref: string | null
+          rejected_reason: string | null
+          status: Database["public"]["Enums"]["kyc_status"]
+          submitted_at: string | null
+          updated_at: string
+          verified_at: string | null
+        }
+        SetofOptions: {
+          from: "*"
+          to: "kyc_verifications"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       submit_kyc: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           accredited: boolean
           address_verified: boolean
@@ -1711,7 +1867,7 @@ export type Database = {
         }
       }
       supporter_reservation_display_rows: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           campaign_category: string
           campaign_funding_goal: number
@@ -1753,7 +1909,10 @@ export type Database = {
           txn_ref: string
         }[]
       }
-      xazna_expire_stale_invoices: { Args: never; Returns: number }
+      xazna_expire_stale_invoices: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
     }
     Enums: {
       account_status: "active" | "suspended" | "deleted"
@@ -1920,9 +2079,6 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
   public: {
     Enums: {
       account_status: ["active", "suspended", "deleted"],

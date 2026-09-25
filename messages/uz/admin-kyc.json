@@ -67,7 +67,7 @@
   },
   "approveConfirm": {
     "title": "Tasdiqlansinmi?",
-    "body": "{name} uchun shaxs va manzil tasdiqlangan deb belgilanadi. Asoschilar uchun bu loyihalarini tasdiqlash imkonini ochadi.",
+    "body": "{name} shaxsi tekshirilgan deb belgilanadi va kampaniyani alohida koʻrib chiqish mumkin boʻladi. Manzil tasdiqlanmaydi.",
     "confirm": "Tasdiqlash",
     "cancel": "Bekor qilish"
   },
@@ -90,5 +90,43 @@
     "pending": "Kutilayotgan soʻrovlar yoʻq",
     "verified": "Tasdiqlangan foydalanuvchilar hali yoʻq",
     "rejected": "Rad etilgan soʻrovlar yoʻq"
+  },
+  "review": {
+    "refresh": "Navbatni yangilash",
+    "close": "Tekshiruvni yopish",
+    "scope": "Bu tekshiruv asoschining shaxsini tasdiqlaydi. Manzil, kampaniya sifati va moliyaviy natijalar tekshirilmaydi.",
+    "arrangeCall": "Arizachining aloqa ma’lumotlari orqali qisqa videoqoʻngʻiroq yoki uchrashuv belgilang. Qoʻngʻiroqni yozib olmang.",
+    "legacy": "Bu eski yozuvda hujjatlar toʻplami qayd etilmagan. Yangi tasdiq uchun asoschi yangilangan shakldan foydalanishi kerak.",
+    "legalName": "Rasmiy ism-familiya",
+    "company": "Kompaniya va roʻyxat raqami",
+    "consent": "Rozilik versiyasi",
+    "openEveryDocument": "Tasdiqlashdan oldin har bir faylni ochib tekshiring. Hujjatlardan faqat tekshiruv jarayonida foydalaning.",
+    "opening": "Ochilmoqda…",
+    "opened": "Ochilgan",
+    "method": "Arizachi bilan qanday uchrashdingiz?",
+    "chooseMethod": "Usulni tanlang",
+    "videoCall": "Jonli videoqoʻngʻiroq",
+    "inPerson": "Yuzma-yuz uchrashuv",
+    "checks": {
+      "document_valid": "Hujjat oʻqiladi, muddati oʻtmagan va haqiqiy koʻrinadi.",
+      "name_matches": "Kiritilgan ism-familiya hujjatga mos keladi.",
+      "person_matches": "Arizachi bilan jonli uchrashdim va uni hujjatdagi surat bilan solishtirdim.",
+      "company_authority_verified": "Kompaniya roʻyxati va arizachining uning nomidan ish yuritish vakolatini tekshirdim."
+    },
+    "reviewedOn": "Tekshirilgan sana: {date}",
+    "reviewer": "Tekshiruvchi ID raqami",
+    "savedChecks": "Qayd etilgan tekshiruvlar",
+    "revokeScope": "Bekor qilish shaxs tasdigʻini olib tashlaydi va yangi kampaniyalar tasdiqlanishini toʻxtatadi. Faol kampaniyalarni alohida koʻrib chiqing.",
+    "campaigns": "Kampaniyalarni ochish",
+    "reason": "Sabab va keyingi qadamlar (asoschiga koʻrinadi)",
+    "revoke": "Tasdiqni bekor qilish",
+    "requestChanges": "Tuzatish soʻrash",
+    "confirmTitle": "Tekshiruv qarori saqlansinmi?",
+    "confirmApprove": "Aynan shu hujjatlar boʻyicha barcha shaxs tekshiruvlarini bajarganingizni tasdiqlang. Manzil tasdiqlanmaydi.",
+    "confirmRevoke": "Asoschi shaxsini qayta tekshirtirishi kerak. Mavjud kampaniyalar uchun alohida moderatsiya qarori kerak.",
+    "confirmChanges": "Asoschi ushbu sababni oladi va tuzatilgan ma’lumotlar hamda yangi hujjatlarni yuborishi mumkin.",
+    "confirm": "Qarorni saqlash",
+    "saved": "Tekshiruv qarori saqlandi",
+    "popupBlocked": "Hujjatni ochish uchun ushbu saytda qalqib chiquvchi oynalarga ruxsat bering."
   }
 }

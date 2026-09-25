@@ -18,6 +18,7 @@ const ADMIN_HOST_ALLOWED_PREFIXES = [
   "/api/auth",
   "/api/backend",
   "/api/storage",
+  "/api/kyc",
   "/login",
   "/auth",
   "/forgot-password",

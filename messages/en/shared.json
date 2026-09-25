@@ -3,7 +3,8 @@
     "label": "All-or-nothing: this project only goes ahead if it reaches its goal"
   },
   "verificationBadge": {
-    "label": "Verified creator"
+    "label": "Identity checked",
+    "scope": "The founder’s identity was checked. This does not guarantee campaign delivery, quality or returns."
   },
   "comingSoon": {
     "title": "Coming Soon",
@@ -70,6 +71,24 @@
       "submitted": "Verification request submitted",
       "submitFailed": "Couldn’t submit your verification request. Please try again.",
       "loadFailed": "Couldn’t load your verification status. Please refresh."
+    },
+    "errors": {
+      "consentRequired": "Please confirm your consent before submitting.",
+      "invalidDetails": "Check your legal name and company details.",
+      "documentsRequired": "Select between one and four different documents.",
+      "identityRequired": "Include a passport or ID card.",
+      "companyDocumentRequired": "Include company registration and authority evidence.",
+      "documentMissing": "A document is missing or no longer available. Refresh and upload it again.",
+      "requestLocked": "This request is already under review or approved. Refresh to see its status.",
+      "emailRequired": "Confirm your email address before requesting identity verification.",
+      "founderRequired": "Identity review is available to active founder accounts.",
+      "staleReview": "This request has already changed. Close the review and refresh the queue.",
+      "checklistRequired": "Complete every required identity check and choose how you met the applicant.",
+      "reasonRequired": "Enter a clear reason, up to 1,000 characters.",
+      "reviewerRequired": "Sign in as an administrator and complete two-factor authentication.",
+      "accountInactive": "This account is inactive and cannot be approved.",
+      "submissionMissing": "This submission is unavailable. Refresh the queue.",
+      "failed": "The request could not be completed. Please retry."
     }
   },
   "loyalty": {
@@ -105,6 +124,7 @@
     },
     "item": {
       "viewProject": "View Project →",
+      "viewVerification": "View verification",
       "markAsRead": "Mark as read"
     }
   },
@@ -114,5 +134,16 @@
     "emailUs": "Email us",
     "telegram": "Message us on Telegram",
     "menuLabel": "Help & support"
+  },
+  "supporterVerification": {
+    "title": "Account verification",
+    "confirmed": "Email confirmed",
+    "unconfirmed": "Email not confirmed",
+    "scope": "Supporters only need a confirmed email for this MVP. We do not request identity documents from supporter accounts.",
+    "paymentScope": "Payments may require separate checks by the payment provider. Email confirmation is not an identity check.",
+    "resend": "Send confirmation email",
+    "sending": "Sending…",
+    "sent": "Check your inbox, confirm your email, then refresh this page.",
+    "failed": "The email could not be sent. Please retry."
   }
 }

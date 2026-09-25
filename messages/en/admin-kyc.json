@@ -67,7 +67,7 @@
   },
   "approveConfirm": {
     "title": "Approve verification?",
-    "body": "This marks {name}’s identity and address as verified. For creators, this unlocks campaign approval.",
+    "body": "This marks {name}’s identity as checked and allows a separate campaign approval review. It does not verify their address.",
     "confirm": "Approve",
     "cancel": "Cancel"
   },
@@ -90,5 +90,43 @@
     "pending": "No pending requests",
     "verified": "No verified users yet",
     "rejected": "No rejected requests"
+  },
+  "review": {
+    "refresh": "Refresh queue",
+    "close": "Close review",
+    "scope": "This review checks the founder’s identity. Address, campaign quality and financial outcomes are outside its scope.",
+    "arrangeCall": "Arrange a short video call or an in-person check using the applicant’s contact details. Do not record the call.",
+    "legacy": "This older record has no fixed document submission. New approvals require the founder to use the updated verification form.",
+    "legalName": "Legal name",
+    "company": "Company and registration number",
+    "consent": "Consent version",
+    "openEveryDocument": "Open every attached file and check it before approving. Keep documents within the review process.",
+    "opening": "Opening…",
+    "opened": "Opened",
+    "method": "How did you meet the applicant?",
+    "chooseMethod": "Select a method",
+    "videoCall": "Live video call",
+    "inPerson": "In person",
+    "checks": {
+      "document_valid": "The ID is readable, current and appears authentic.",
+      "name_matches": "The submitted legal name matches the ID.",
+      "person_matches": "I met the applicant live and matched them to the ID photo.",
+      "company_authority_verified": "I checked the company registration and the applicant’s authority to act for it."
+    },
+    "reviewedOn": "Reviewed on {date}",
+    "reviewer": "Reviewer ID",
+    "savedChecks": "Recorded review checks",
+    "revokeScope": "Revocation removes the identity badge and blocks new campaign approval. Review any live campaigns separately.",
+    "campaigns": "Open campaigns",
+    "reason": "Reason and next steps (visible to the founder)",
+    "revoke": "Revoke verification",
+    "requestChanges": "Request changes",
+    "confirmTitle": "Save this review decision?",
+    "confirmApprove": "Confirm that you completed all identity checks for these exact documents. Address verification will remain unset.",
+    "confirmRevoke": "The founder will need another identity review. Existing campaigns require a separate moderation decision.",
+    "confirmChanges": "The founder will receive this reason and can submit corrected details with new documents.",
+    "confirm": "Save decision",
+    "saved": "Review decision saved",
+    "popupBlocked": "Allow popups for this site to open the document."
   }
 }

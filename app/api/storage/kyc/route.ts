@@ -18,7 +18,7 @@ export const runtime = "nodejs";
 const input = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("upload"),
-    documentType: z.enum(["passport", "address", "selfie", "other"]),
+    documentType: z.enum(["passport", "other"]),
     originalName: z.string().min(1).max(255),
     mimeType: z.enum(["image/jpeg", "image/png", "application/pdf"]),
     sizeBytes: z
@@ -148,6 +148,8 @@ export async function POST(request: Request) {
       headers: { "Cache-Control": "private, no-store" },
     });
   } catch (error) {
-    return storageFailure(error);
+    const response = storageFailure(error);
+    response.headers.set("Cache-Control", "private, no-store");
+    return response;
   }
 }

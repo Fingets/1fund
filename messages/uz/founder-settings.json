@@ -35,7 +35,7 @@
       "title": "Asoschi sifatida tasdiqlanish",
       "description": "Shaxsingizni tasdiqlovchi hujjatlarni yuklang — 1fund jamoasi ularni qoʻlda koʻrib chiqadi",
       "infoTitle": "Qoʻlda tekshiruv qanday ishlaydi",
-      "infoBody": "Jamoamiz har bir hujjatni qoʻlda, odatda bir necha ish kuni ichida koʻrib chiqadi. Fayllaringiz maxfiy saqlanadi va faqat sizga hamda tekshiruv jamoasiga koʻrinadi.",
+      "infoBody": "Jamoamiz keyingi ish kunigacha javob berishga intiladi. Shaxsingizni hujjat bilan solishtirish uchun qisqa videoqoʻngʻiroq yoki yuzma-yuz uchrashuv belgilaymiz. Hujjatlar maxfiy boʻlib, ularni faqat siz va vakolatli tekshiruvchilar koʻra oladi. Bu tekshiruvda manzilingiz tasdiqlanmaydi.",
       "verifiedOn": "{date} kuni tasdiqlangan",
       "underReview": "Hujjatlaringiz topshirildi va qoʻlda koʻrib chiqilishini kutmoqda. Qaror qabul qilingach sizga xabar beramiz.",
       "rejectionHeading": "Rad etish sababi",
@@ -95,6 +95,26 @@
       "uploadUnavailable": "Hujjatlar ombori hozir ishlamayapti. Yuklashni tiklash uchun yordam xizmatiga murojaat qiling.",
       "uploadNetworkFailed": "Server bilan bogʻlanib boʻlmadi. Internet aloqangizni tekshirib, qayta urinib koʻring.",
       "uploadMetadataFailed": "Fayl yuklandi, ammo tasdiqlash yozuvini saqlab boʻlmadi. Qayta urinib koʻring yoki muammo takrorlansa, yordam xizmatiga murojaat qiling."
+    },
+    "form": {
+      "details": "Shaxsingiz haqidagi ma’lumotlar",
+      "legalName": "Hujjatdagi toʻliq ism-familiyangiz",
+      "company": "Roʻyxatdan oʻtgan kompaniya nomidan ish yuritaman",
+      "companyName": "Kompaniyaning rasmiy nomi",
+      "companyNumber": "Kompaniyaning roʻyxat raqami",
+      "documentHint": "Amal qilish muddati tugamagan pasport yoki ID kartaning aniq nusxasini yuklang. Zarur boʻlsa, ikkala tomonini kiriting. Kompaniya uchun roʻyxatdan oʻtish va vakolatni tasdiqlovchi hujjatlar ham kerak. Toʻrttagacha fayl tanlang.",
+      "uploadId": "Pasport yoki ID yuklash",
+      "uploadCompany": "Kompaniya hujjatlarini yuklash",
+      "selectDocuments": "Soʻrovga kiritiladigan fayllar (4 tagacha)",
+      "consent": "Ma’lumotlar toʻgʻriligini tasdiqlayman va 1Fund ushbu hujjatlardan shaxsimni qoʻlda tekshirish uchun foydalanishiga roziman.",
+      "privacy": "Maxfiylik siyosatini oʻqish",
+      "submitted": "Soʻrovingiz tekshiruvga yuborildi.",
+      "verifiedScope": "Shaxsingiz tekshirildi. Kampaniya alohida tasdiqlanadi; shaxsni tekshirish yetkazib berish yoki daromadni kafolatlamaydi.",
+      "replacementHint": "Ma’lumotlarni tuzating va soʻralgan hujjatlarning yangi nusxalarini yuklang. Oldingi soʻrovlar tekshiruv tarixida saqlanadi.",
+      "storageUnavailable": "Hujjat yuklash vaqtincha mavjud emas. Keyinroq qayting yoki jamoamizga murojaat qiling.",
+      "contactSupport": "Aloqa ma’lumotlari",
+      "submittedDocuments": "Yuborilgan hujjatlar",
+      "history": "Tekshiruv tarixi"
     }
   },
   "payment": {

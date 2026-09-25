@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/form-controls";
@@ -13,7 +12,7 @@ import {
 } from "@/services/profile-service";
 import { changePassword } from "@/services/auth-service";
 import { validatePassword, PASSWORD_POLICY_ERROR_KEYS } from "@/utils/password";
-import { useKyc } from "@/hooks/use-kyc";
+import SupporterVerificationCard from "@/components/ui/supporter-verification-card";
 import { PAYMENTS_ENABLED } from "@/constants/features";
 import { PaymentTabContent } from "./_components";
 
@@ -32,8 +31,6 @@ export default function SupporterSettingsPage() {
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [loading, setLoading] = useState(false);
-  const { kyc } = useKyc();
-  const kycVerified = kyc?.status === "verified";
 
   // Load the persisted email-notifications preference (the toggle lives on the
   // Preferences tab, so a brief default before this resolves is not visible).
@@ -237,44 +234,7 @@ export default function SupporterSettingsPage() {
         </div>
       )}
 
-      {/* Verification (KYC) */}
-      {activeTab === "verification" && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm space-y-4"
-        >
-          <h2 className="text-xl font-bold text-foreground">
-            {t("verification.title")}
-          </h2>
-          <p className="text-sm text-muted leading-relaxed">
-            {t("verification.description")}
-          </p>
-          <div className="flex items-center justify-between rounded-xl border border-border bg-background p-4">
-            <div>
-              <div className="font-semibold text-foreground">
-                {t("verification.statusLabel")}
-              </div>
-              <div
-                className={`text-sm ${kycVerified ? "text-emerald-600" : "text-amber-600"}`}
-              >
-                {kycVerified
-                  ? t("verification.verified")
-                  : t("verification.notVerified")}
-              </div>
-            </div>
-            {!kycVerified && (
-              <Link
-                href="/supporter/profile"
-                className="px-4 py-2 rounded-lg bg-[var(--foreground)] text-[var(--background)] text-sm hover:opacity-90 transition-opacity"
-              >
-                {t("verification.startVerification")}
-              </Link>
-            )}
-          </div>
-        </motion.div>
-      )}
+      {activeTab === "verification" && <SupporterVerificationCard />}
 
       {/* Payment */}
       {PAYMENTS_ENABLED && activeTab === "payment" && (

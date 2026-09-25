@@ -2,6 +2,27 @@
 
 Use this file for decisions that affect architecture, security boundaries, domain semantics, migration strategy, or delivery scope.
 
+### Manual founder KYC on the current Neon backend — 25 September 2026
+
+The owner asked to finish founder, supporter and admin verification and confirmed
+that the current Vercel/Neon backend should be used. Do not reintroduce Supabase.
+Use manual founder ID review with versioned consent, legal/company details and a
+fixed set of attested private documents. Supporters confirm email only.
+
+An MFA-authenticated administrator must record document validity, name match and
+a live identity match (video call or in person), plus company authority when
+applicable. Approval establishes identity only; campaign review remains separate.
+Rejection requires actionable feedback and a new evidence submission. Repeated or
+stale reviews fail; old profile-wide approve/no-argument submit paths are retired.
+Revocation removes the badge and blocks new campaign approvals while preserving
+the original review; existing campaigns require separate moderation.
+
+The owner has no approved retention/storage policy. Do not invent a period or
+enable automatic deletion. The optional report requires explicit proposed periods
+and is read-only. Real document collection requires an approved policy and private
+Uzbekistan storage. See docs/KYC-OPERATIONS.md. No live deployment is implied by
+this implementation decision.
+
 ## Decision template
 
 ```md

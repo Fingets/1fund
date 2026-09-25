@@ -40,5 +40,12 @@ describe("public and dedicated admin host routing", () => {
       new NextRequest("https://admin.example.test/robots.txt"),
     );
     expect(await robots.text()).toBe("User-agent: *\nDisallow: /\n");
+    for (const path of ["/api/kyc", "/api/storage/kyc"]) {
+      const response = await proxy(
+        new NextRequest(`https://admin.example.test${path}`),
+      );
+      expect(response.headers.get("location")).toBeNull();
+      expect(response.headers.get("x-middleware-next")).toBe("1");
+    }
   });
 });

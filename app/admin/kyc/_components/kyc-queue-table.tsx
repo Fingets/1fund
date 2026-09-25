@@ -47,8 +47,6 @@ type Props = {
   totalCount: number;
   onPageChange: (page: number) => void;
   onReview: (row: KycQueueRow) => void;
-  onApprove: (row: KycQueueRow) => void;
-  onReject: (row: KycQueueRow) => void;
 };
 
 export function KycQueueTable({
@@ -59,8 +57,6 @@ export function KycQueueTable({
   totalCount,
   onPageChange,
   onReview,
-  onApprove,
-  onReject,
 }: Props) {
   const t = useTranslations("adminKyc");
 
@@ -127,10 +123,6 @@ export function KycQueueTable({
             <FlagChip
               ok={row.original.identity_verified}
               label={t("flags.identity")}
-            />
-            <FlagChip
-              ok={row.original.address_verified}
-              label={t("flags.address")}
             />
           </div>
         ),
@@ -202,19 +194,6 @@ export function KycQueueTable({
             onSelect: () => onReview(row),
           },
         ];
-        if (row.status === "pending") {
-          items.push({
-            label: t("actions.approve"),
-            iconName: "check-circle",
-            onSelect: () => onApprove(row),
-          });
-          items.push({
-            label: t("actions.reject"),
-            iconName: "x",
-            onSelect: () => onReject(row),
-            tone: "danger",
-          });
-        }
         return items;
       }}
     />

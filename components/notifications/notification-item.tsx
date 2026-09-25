@@ -66,6 +66,15 @@ export function NotificationItem({
               {timeAgo(notification.timestamp)}
             </span>
             <div className="flex items-center gap-2">
+              {notification.type === "kyc_update" &&
+                projectBasePath.startsWith("/founder/") && (
+                  <Link
+                    href="/founder/settings#verification"
+                    className="text-xs text-accent hover:underline"
+                  >
+                    {t("viewVerification")}
+                  </Link>
+                )}
               {notification.projectId && (
                 <Link
                   href={`${projectBasePath}/${notification.projectId}`}

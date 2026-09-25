@@ -1,6 +1,6 @@
 /**
- * Verification (MyID) Badge
- * Trust badge shown for a campaign creator who has passed MyID identity
+ * Identity verification badge
+ * Trust badge shown for a campaign creator who has passed identity
  * verification. Mirrors AllOrNothingBadge's shape but uses a distinct sky/blue
  * palette so the two trust signals read as separate ("identity verified" vs
  * "money safe"). Render only when the creator is actually verified.
@@ -27,6 +27,7 @@ export function VerificationBadge({
   const t = useTranslations("shared.verificationBadge");
   return (
     <span
+      title={t("scope")}
       className={cn(
         "border border-sky-200 bg-sky-50 text-xs font-medium text-sky-700",
         variant === "pill" &&
