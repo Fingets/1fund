@@ -3,7 +3,7 @@ import { storageRequest } from "@/lib/storage/client";
  * KYC uploads + reads: private Uzbekistan S3 storage and the PostgreSQL
  * `kyc_documents` metadata table.
  *
- * Files are stored under the uploader's folder (`<uid>/<timestamp>-<type>-<name>`),
+ * Files are stored under the uploader's folder (`<uid>/<uuid>`),
  * which both the storage policies (kyc_docs_storage_insert/read) and the
  * kyc_documents_owner_insert RLS policy key on. The bucket is PRIVATE: owners
  * and admins read files only via short-lived signed URLs — there is no public
@@ -31,7 +31,89 @@ export const ACCEPTED_KYC_DOCUMENT_TYPES = [
 ] as const;
 
 /** `accept` attribute value for the document file inputs. */
-export const KYC_DOCUMENT_FILE_ACCEPT = ACCEPTED_KYC_DOCUMENT_TYPES.join(",");
+export const KYC_DOCUMENT_FILE_ACCEPT = [
+  ...ACCEPTED_KYC_DOCUMENT_TYPES,
+  ".jpg",
+  ".jpeg",
+  ".png",
+  ".pdf",
+].join(",");
+
+export type KycUploadErrorKey =
+  | "docUnsupportedType"
+  | "docTooLarge"
+  | "docEmpty"
+  | "uploadSessionExpired"
+  | "uploadForbidden"
+  | "uploadUnavailable"
+  | "uploadNetworkFailed"
+  | "uploadMetadataFailed"
+  | "uploadFailed";
+
+class KycUploadError extends Error {
+  constructor(readonly messageKey: KycUploadErrorKey) {
+    super(messageKey);
+  }
+}
+
+/** Return safe, actionable copy, never raw Storage/SQL errors or document paths. */
+export function kycUploadErrorKey(error: unknown): KycUploadErrorKey {
+  if (error instanceof KycUploadError) return error.messageKey;
+  const details =
+    error && typeof error === "object"
+      ? (error as {
+          message?: string;
+          code?: string;
+          status?: number;
+          statusCode?: string | number;
+        })
+      : {};
+  const message =
+    typeof details.message === "string" ? details.message.toLowerCase() : "";
+  const status = Number(details.statusCode ?? details.status);
+  if (
+    status === 401 ||
+    /jwt expired|invalid jwt|not authenticated|session missing|sign in to continue/.test(
+      message,
+    )
+  )
+    return "uploadSessionExpired";
+  if (
+    details.code === "42501" ||
+    status === 403 ||
+    /row-level security|permission denied|unauthorized/.test(message)
+  )
+    return "uploadForbidden";
+  if (status === 413 || /maximum allowed size|payload too large/.test(message))
+    return "docTooLarge";
+  if (/mime type|content type/.test(message)) return "docUnsupportedType";
+  if (
+    status === 503 ||
+    /bucket not found|relation .* does not exist|schema cache/.test(message)
+  )
+    return "uploadUnavailable";
+  if (/failed to fetch|fetch failed|network|load failed/.test(message))
+    return "uploadNetworkFailed";
+  return "uploadFailed";
+}
+
+function documentMimeType(file: File): string | undefined {
+  if ((ACCEPTED_KYC_DOCUMENT_TYPES as readonly string[]).includes(file.type))
+    return file.type;
+  if (file.type === "image/jpg") return "image/jpeg";
+  // Some file pickers supply no MIME type (or a generic binary type).
+  // Inspect the file signature before uploading any inferred type below.
+  if (file.type && file.type !== "application/octet-stream") return undefined;
+  const extension = file.name.split(".").pop()?.toLowerCase();
+  return (
+    {
+      jpg: "image/jpeg",
+      jpeg: "image/jpeg",
+      png: "image/png",
+      pdf: "application/pdf",
+    } as Record<string, string>
+  )[extension ?? ""];
+}
 
 export interface KycDocument {
   id: string;
@@ -82,19 +164,15 @@ function toKycDocument(r: KycDocumentRow): KycDocument {
  */
 export function validateKycDocumentFile(
   file: File,
-): "docUnsupportedType" | "docTooLarge" | null {
-  if (!(ACCEPTED_KYC_DOCUMENT_TYPES as readonly string[]).includes(file.type)) {
+): "docUnsupportedType" | "docTooLarge" | "docEmpty" | null {
+  if (!documentMimeType(file)) {
     return "docUnsupportedType";
   }
   if (file.size > MAX_KYC_DOCUMENT_BYTES) return "docTooLarge";
+  if (file.size === 0) return "docEmpty";
   return null;
 }
 
-/**
- * Storage object keys reject many special characters; keep a recognizable
- * (but safe) tail of the original name — the full original name is preserved
- * in the metadata row.
- */
 /**
  * Upload one KYC document: storage object first, then the kyc_documents
  * metadata row (kyc_documents_owner_insert RLS). If the metadata insert fails
@@ -107,29 +185,47 @@ export async function uploadKycDocument(
   documentType: KycDocumentType,
 ): Promise<KycDocument> {
   const validation = validateKycDocumentFile(file);
-  if (validation === "docUnsupportedType") {
-    throw new Error(`Unsupported document type: ${file.type || "unknown"}`);
-  }
-  if (validation === "docTooLarge") {
-    throw new Error(`File exceeds the ${MAX_KYC_DOCUMENT_MB} MB limit`);
+  if (validation) throw new KycUploadError(validation);
+  const mimeType = documentMimeType(file)!;
+  if (mimeType !== file.type) {
+    const bytes = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+    const signature =
+      mimeType === "application/pdf"
+        ? [0x25, 0x50, 0x44, 0x46, 0x2d]
+        : mimeType === "image/png"
+          ? [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
+          : [0xff, 0xd8, 0xff];
+    if (!signature.every((byte, index) => bytes[index] === byte))
+      throw new KycUploadError("docUnsupportedType");
   }
 
   const { url, storagePath } = await storageRequest({
     action: "upload",
     documentType,
     originalName: file.name,
-    mimeType: file.type,
+    mimeType,
     sizeBytes: file.size,
   });
+  if (!url || !storagePath) throw new KycUploadError("uploadFailed");
   // File bytes travel directly to Uzbekistan, never through a Vercel function.
   const uploaded = await fetch(url, {
     method: "PUT",
-    headers: { "Content-Type": file.type, "If-None-Match": "*" },
+    headers: { "Content-Type": mimeType, "If-None-Match": "*" },
     body: file,
   });
-  if (!uploaded.ok) throw new Error("Document upload failed");
-  const data = await storageRequest({ action: "complete", storagePath });
-  return toKycDocument(data as KycDocumentRow);
+  if (!uploaded.ok) {
+    throw new KycUploadError(kycUploadErrorKey({ status: uploaded.status }));
+  }
+  try {
+    const data = await storageRequest({ action: "complete", storagePath });
+    if (!data?.id) throw new KycUploadError("uploadMetadataFailed");
+    return toKycDocument(data as KycDocumentRow);
+  } catch (error) {
+    const key = kycUploadErrorKey(error);
+    throw new KycUploadError(
+      key === "uploadFailed" ? "uploadMetadataFailed" : key,
+    );
+  }
 }
 /** The signed-in user's own documents, newest first (kyc_documents_owner_read). */
 export async function listMyKycDocuments(): Promise<KycDocument[]> {

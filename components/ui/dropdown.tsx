@@ -6,17 +6,18 @@ import { useTranslations } from "next-intl";
 import { cn } from "@/utils/class-names";
 import { Icon } from "@/utils/icon-mapping";
 
-type Item = {
+export type DropdownItem = {
   label: string;
   onSelect: () => void;
   disabled?: boolean;
   tone?: "default" | "danger";
   icon?: React.ReactNode;
+  iconName?: string;
 };
 
 type DropdownProps = {
   trigger?: React.ReactNode;
-  items: Item[];
+  items: DropdownItem[];
   align?: "left" | "right";
 };
 
@@ -50,8 +51,21 @@ export default function Dropdown({
       const btn = ref.current.querySelector("button");
       if (!btn) return;
       const rect = btn.getBoundingClientRect();
-      const x = align === "right" ? rect.right - 150 : rect.left;
-      const y = rect.bottom + 8;
+      const width = menuRef.current?.offsetWidth ?? 200;
+      const height = menuRef.current?.offsetHeight ?? 0;
+      const x = Math.max(
+        8,
+        Math.min(
+          align === "right" ? rect.right - width : rect.left,
+          window.innerWidth - width - 8,
+        ),
+      );
+      const y = Math.max(
+        8,
+        rect.bottom + 8 + height > window.innerHeight
+          ? rect.top - height - 8
+          : rect.bottom + 8,
+      );
       setCoords({ top: y, left: x });
     };
     document.addEventListener("mousedown", onDoc);
@@ -65,14 +79,16 @@ export default function Dropdown({
       window.removeEventListener("resize", place);
       window.removeEventListener("scroll", place, true);
     };
-  }, [align]);
+  }, [align, open]);
 
   return (
     <div ref={ref} className="relative inline-block">
       <button
+        type="button"
         onClick={() => setOpen((v) => !v)}
         className="h-8 w-8 inline-flex items-center justify-center rounded-full border border-border bg-[var(--surface)] hover:bg-[var(--accent)]/10"
         aria-label={t("openMenu")}
+        aria-expanded={open}
       >
         {trigger ?? <Icon name="dots" size={16} />}
       </button>
@@ -80,12 +96,13 @@ export default function Dropdown({
         coords &&
         createPortal(
           <div
-            className="fixed z-50 min-w-[170px] rounded-2xl border border-border bg-[var(--surface)] p-1.5 shadow-xl"
+            className="fixed z-50 w-52 max-w-[calc(100vw-16px)] rounded-xl border border-border bg-surface p-1.5 shadow-xl"
             style={{ top: coords.top, left: coords.left }}
             ref={menuRef}
           >
             {items.map((it) => (
               <button
+                type="button"
                 key={it.label}
                 onClick={() => {
                   if (it.disabled) return;
@@ -96,13 +113,16 @@ export default function Dropdown({
                 className={cn(
                   "flex w-full items-center gap-2 rounded px-2.5 py-2 text-left text-sm",
                   it.tone === "danger"
-                    ? "text-[var(--status-disabled-fg)] hover:bg-[var(--status-disabled-bg)]"
+                    ? "text-red-600 hover:bg-red-50"
                     : "hover:bg-[var(--accent)]/10",
                   it.disabled && "opacity-50 cursor-not-allowed",
                 )}
               >
-                <span className="inline-flex h-4 w-4 items-center justify-center">
-                  {it.icon ?? <Icon name={menuIconName(it.label)} size={16} />}
+                <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center">
+                  {it.icon ??
+                    (it.iconName && (
+                      <Icon name={it.iconName} size={16} aria-hidden="true" />
+                    ))}
                 </span>
                 <span>{it.label}</span>
               </button>
@@ -112,17 +132,4 @@ export default function Dropdown({
         )}
     </div>
   );
-}
-
-function menuIconName(label: string) {
-  switch (label.toLowerCase()) {
-    case "view":
-      return "eye";
-    case "edit":
-      return "edit";
-    case "delete":
-      return "trash";
-    default:
-      return "dot";
-  }
 }

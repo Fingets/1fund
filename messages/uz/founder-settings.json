@@ -88,7 +88,13 @@
       "uploadSuccess": "Hujjat yuklandi",
       "uploadFailed": "Hujjatni yuklab boʻlmadi. Qaytadan urinib koʻring.",
       "docUnsupportedType": "Faqat JPEG, PNG yoki PDF fayllar qabul qilinadi",
-      "docTooLarge": "Fayl hajmi {limit} MB dan katta"
+      "docTooLarge": "Fayl hajmi {limit} MB dan katta",
+      "docEmpty": "Bu hujjat boʻsh. Maʼlumotlari bor faylni tanlang.",
+      "uploadSessionExpired": "Sessiyangiz tugagan. Qayta kiring va hujjatni yuklang.",
+      "uploadForbidden": "Hisobingizga tasdiqlash hujjatlarini yuklashga ruxsat berilmagan. Hisobingiz ruxsatlarini tekshirish uchun yordam xizmatiga murojaat qiling.",
+      "uploadUnavailable": "Hujjatlar ombori hozir ishlamayapti. Yuklashni tiklash uchun yordam xizmatiga murojaat qiling.",
+      "uploadNetworkFailed": "Server bilan bogʻlanib boʻlmadi. Internet aloqangizni tekshirib, qayta urinib koʻring.",
+      "uploadMetadataFailed": "Fayl yuklandi, ammo tasdiqlash yozuvini saqlab boʻlmadi. Qayta urinib koʻring yoki muammo takrorlansa, yordam xizmatiga murojaat qiling."
     }
   },
   "payment": {

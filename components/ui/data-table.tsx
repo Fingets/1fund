@@ -13,17 +13,12 @@ import {
   ColumnFiltersState,
 } from "@tanstack/react-table";
 import { useTranslations } from "next-intl";
-import Dropdown from "@/components/ui/dropdown";
+import Dropdown, { type DropdownItem } from "@/components/ui/dropdown";
 import { Icon } from "@/utils/icon-mapping";
 import { cn } from "@/utils/class-names";
 
 /** Shape consumed by the row "⋯" menu (structurally matches Dropdown items). */
-type RowMenuItem = {
-  label: string;
-  onSelect: () => void;
-  disabled?: boolean;
-  tone?: "default" | "danger";
-};
+export type RowMenuItem = DropdownItem;
 
 type DataTableProps<TData> = {
   columns: ColumnDef<TData, unknown>[];
@@ -34,6 +29,9 @@ type DataTableProps<TData> = {
   showPagination?: boolean;
   selectable?: boolean;
   rowMenu?: (row: TData) => RowMenuItem[];
+  /** Fit the available width; column classes control responsive visibility. */
+  compact?: boolean;
+  columnClassNames?: Record<string, string>;
   /**
    * Server-side pagination: `data` holds ONE page and the caller owns the page
    * state (fetching with .range() under the API max_rows cap). All four props
@@ -54,6 +52,8 @@ export default function DataTable<TData>({
   showPagination = true,
   selectable = false,
   rowMenu,
+  compact = false,
+  columnClassNames,
   manualPagination = false,
   pageIndex = 0,
   pageCount,
@@ -159,10 +159,15 @@ export default function DataTable<TData>({
     : table.getFilteredRowModel().rows.length;
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 space-y-4">
       {/* Table */}
       <div className="overflow-x-auto rounded-2xl border border-border bg-[var(--surface)] shadow-sm">
-        <table className="w-full min-w-[640px] text-sm table-fixed">
+        <table
+          className={cn(
+            "w-full text-sm table-fixed",
+            !compact && "min-w-[640px]",
+          )}
+        >
           <thead className="bg-transparent">
             {table.getHeaderGroups().map((headerGroup) => (
               <tr key={headerGroup.id}>
@@ -175,18 +180,23 @@ export default function DataTable<TData>({
                         header.column.id === "menu"
                         ? "px-2"
                         : "px-4",
+                      columnClassNames?.[header.column.id],
                     )}
-                    style={{
-                      width: header.getSize()
-                        ? `${header.getSize()}px`
-                        : undefined,
-                      minWidth: header.getSize()
-                        ? `${header.getSize()}px`
-                        : undefined,
-                      maxWidth: header.getSize()
-                        ? `${header.getSize()}px`
-                        : undefined,
-                    }}
+                    style={
+                      compact && header.column.id !== "menu"
+                        ? undefined
+                        : {
+                            width: header.getSize()
+                              ? `${header.getSize()}px`
+                              : undefined,
+                            minWidth: header.getSize()
+                              ? `${header.getSize()}px`
+                              : undefined,
+                            maxWidth: header.getSize()
+                              ? `${header.getSize()}px`
+                              : undefined,
+                          }
+                    }
                   >
                     {header.isPlaceholder ? null : (
                       <div
@@ -243,18 +253,23 @@ export default function DataTable<TData>({
                         cell.column.id === "select" || cell.column.id === "menu"
                           ? "px-2"
                           : "px-4",
+                        columnClassNames?.[cell.column.id],
                       )}
-                      style={{
-                        width: cell.column.getSize()
-                          ? `${cell.column.getSize()}px`
-                          : undefined,
-                        minWidth: cell.column.getSize()
-                          ? `${cell.column.getSize()}px`
-                          : undefined,
-                        maxWidth: cell.column.getSize()
-                          ? `${cell.column.getSize()}px`
-                          : undefined,
-                      }}
+                      style={
+                        compact && cell.column.id !== "menu"
+                          ? undefined
+                          : {
+                              width: cell.column.getSize()
+                                ? `${cell.column.getSize()}px`
+                                : undefined,
+                              minWidth: cell.column.getSize()
+                                ? `${cell.column.getSize()}px`
+                                : undefined,
+                              maxWidth: cell.column.getSize()
+                                ? `${cell.column.getSize()}px`
+                                : undefined,
+                            }
+                      }
                     >
                       {flexRender(
                         cell.column.columnDef.cell,
@@ -271,7 +286,7 @@ export default function DataTable<TData>({
 
       {/* Pagination */}
       {showPagination && (
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="text-sm text-foreground/70">
             {t("showingResults", {
               from: table.getState().pagination.pageIndex * pageSize + 1,
@@ -282,7 +297,7 @@ export default function DataTable<TData>({
               total: totalCount,
             })}
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => table.setPageIndex(0)}
               disabled={!table.getCanPreviousPage()}

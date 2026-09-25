@@ -205,16 +205,19 @@ export function UsersTable({
         rowMenu={(user) => [
           {
             label: t("actions.viewDetails"),
+            iconName: "eye",
             onSelect: () => onViewDetails(user),
           },
           user.status === "suspended"
             ? {
                 label: t("actions.reactivate"),
+                iconName: "user-check",
                 onSelect: () => setPending({ user, nextStatus: "active" }),
                 disabled: user.role === "admin",
               }
             : {
                 label: t("actions.suspend"),
+                iconName: "user-x",
                 tone: "danger" as const,
                 onSelect: () => setPending({ user, nextStatus: "suspended" }),
                 disabled: user.role === "admin",

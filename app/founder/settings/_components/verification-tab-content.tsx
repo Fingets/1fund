@@ -27,6 +27,7 @@ import {
   listMyKycDocuments,
   uploadKycDocument,
   validateKycDocumentFile,
+  kycUploadErrorKey,
   type KycDocument,
   type KycDocumentType,
 } from "@/services/kyc-document-service";
@@ -91,8 +92,10 @@ export function VerificationTabContent({
       const doc = await uploadKycDocument(file, type);
       setDocuments((prev) => [doc, ...(prev ?? [])]);
       toast.success(t("toasts.uploadSuccess"));
-    } catch {
-      toast.error(t("toasts.uploadFailed"));
+    } catch (error) {
+      toast.error(
+        t(`toasts.${kycUploadErrorKey(error)}`, { limit: MAX_KYC_DOCUMENT_MB }),
+      );
     } finally {
       setUploadingType(null);
     }

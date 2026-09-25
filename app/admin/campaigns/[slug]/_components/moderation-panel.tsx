@@ -12,6 +12,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import ActionButton from "@/components/ui/action-button";
@@ -42,6 +43,7 @@ const ACTIONS: Record<
 type Props = {
   status: CampaignStatus;
   name: string;
+  ownerVerified: boolean;
   /** Existing channel link, prefilled when reinstating a cancelled campaign. */
   telegramLink?: string | null;
   /** Should run the transition and refetch; rejects (throws) on failure. */
@@ -55,6 +57,7 @@ type Props = {
 export function ModerationPanel({
   status,
   name,
+  ownerVerified,
   telegramLink,
   onApply,
 }: Props) {
@@ -105,6 +108,18 @@ export function ModerationPanel({
             : status}
         </span>
       </div>
+      {!ownerVerified && (status === "submitted" || status === "cancelled") && (
+        <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+          <p className="font-medium">{t("verification.title")}</p>
+          <p>{t("verification.description")}</p>
+          <Link
+            href="/admin/kyc"
+            className="inline-flex font-semibold underline underline-offset-4"
+          >
+            {t("verification.review")}
+          </Link>
+        </div>
+      )}
       {status === "submitted" && (
         <div className="space-y-3">
           <ActionButton
@@ -112,7 +127,7 @@ export function ModerationPanel({
             icon="check"
             className="w-full justify-center"
             onClick={() => setActivateAction("approve")}
-            disabled={working}
+            disabled={working || !ownerVerified}
           />
           <ActionButton
             label={t("actions.sendBack")}
@@ -137,7 +152,7 @@ export function ModerationPanel({
           label={t("actions.reinstate")}
           className="w-full justify-center"
           onClick={() => setActivateAction("reinstate")}
-          disabled={working}
+          disabled={working || !ownerVerified}
         />
       )}
       {activateAction && (

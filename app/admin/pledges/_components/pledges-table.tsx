@@ -13,7 +13,10 @@
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import DataTable, { type ColumnDef } from "@/components/ui/data-table";
+import DataTable, {
+  type ColumnDef,
+  type RowMenuItem,
+} from "@/components/ui/data-table";
 import DataEmpty from "@/components/ui/data-empty";
 import Modal from "@/components/ui/modal";
 import ActionButton from "@/components/ui/action-button";
@@ -183,13 +186,10 @@ export function PledgesTable({
         totalRows={totalCount}
         onPageIndexChange={onPageChange}
         rowMenu={(pledge) => {
-          const items: {
-            label: string;
-            onSelect: () => void;
-            tone?: "danger";
-          }[] = [
+          const items: RowMenuItem[] = [
             {
               label: t("actions.details"),
+              iconName: "eye",
               onSelect: () => onSelectPledge(pledge),
             },
           ];
@@ -197,6 +197,7 @@ export function PledgesTable({
           if (pledge.status === "authorized" || pledge.status === "captured") {
             items.push({
               label: t("actions.refund"),
+              iconName: "rotate-ccw",
               tone: "danger" as const,
               onSelect: () => setRefundTarget(pledge),
             });

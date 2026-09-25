@@ -1,7 +1,6 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
-import { LanguageToggle } from "@/components/ui/language-toggle";
 
 /**
  * Admin header — the founder/supporter header minus the surfaces that don't
@@ -37,15 +36,15 @@ export default function AdminHeader({
           onClick={onToggleSidebar}
           className="hidden lg:flex h-9 w-9 items-center justify-center rounded-full border border-border hover:bg-[var(--foreground)]/5 transition-colors"
           aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
+          title={collapsed ? t("expandSidebar") : t("collapseSidebar")}
+          aria-expanded={!collapsed}
+          aria-controls="admin-sidebar"
         >
-          <Icon name="menu" size={16} />
+          <Icon name={collapsed ? "panel-open" : "panel-close"} size={18} />
         </button>
         <div className="hidden lg:block text-sm text-muted">{t("title")}</div>
       </div>
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        <div className="hidden lg:flex items-center gap-3">
-          <LanguageToggle />
-        </div>
         {/* Signed-in admin chip */}
         <div className="flex h-9 items-center gap-2 rounded-full border border-border px-3">
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)]/20 text-[10px] font-medium text-accent">

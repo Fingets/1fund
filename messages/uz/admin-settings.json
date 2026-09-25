@@ -32,5 +32,9 @@
     "loadFailed": "Platforma sozlamalari yuklanmadi. Qayta urinish uchun sahifani yangilang.",
     "gateSaved": "Koʻrib chiqish darvozasi sozlamasi saqlandi",
     "feeSaved": "Platforma toʻlovi saqlandi"
+  },
+  "language": {
+    "title": "Til",
+    "description": "Admin paneli tilini tanlang. Tanlovingiz ushbu brauzerda saqlanadi."
   }
 }

@@ -33,6 +33,7 @@ export interface AdminCampaignRow {
   slug: string;
   name: string;
   ownerName: string | null;
+  ownerVerified: boolean;
   status: CampaignStatus;
   category: string | null;
   fundingGoal: number;

@@ -31,6 +31,15 @@ export async function removePublicMedia(url: string) {
   });
   if (!response.ok) throw new Error("Unable to remove file");
 }
+export class StorageRequestError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
 export async function storageRequest(body: Record<string, unknown>) {
   const response = await fetch("/api/storage/kyc", {
     method: "POST",
@@ -38,6 +47,10 @@ export async function storageRequest(body: Record<string, unknown>) {
     body: JSON.stringify(body),
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "Document request failed");
+  if (!response.ok)
+    throw new StorageRequestError(
+      result.error || "Document request failed",
+      response.status,
+    );
   return result;
 }

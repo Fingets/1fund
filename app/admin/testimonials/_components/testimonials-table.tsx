@@ -162,19 +162,23 @@ export function TestimonialsTable({
         rowMenu={(row) => [
           {
             label: t("actions.edit"),
+            iconName: "edit",
             onSelect: () => onEdit(row),
           },
           row.published
             ? {
                 label: t("actions.unpublish"),
+                iconName: "eye-off",
                 onSelect: () => onTogglePublished(row.id, false),
               }
             : {
                 label: t("actions.publish"),
+                iconName: "globe",
                 onSelect: () => onTogglePublished(row.id, true),
               },
           {
             label: t("actions.delete"),
+            iconName: "trash",
             tone: "danger" as const,
             onSelect: () => setPendingDelete(row),
           },

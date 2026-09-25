@@ -4,7 +4,6 @@ import AdminHeader from "@/components/ui/admin-header";
 import AdminSidebar from "@/components/ui/admin-sidebar";
 import AdminMfaGate from "@/components/ui/admin-mfa-gate";
 import MobileNavDrawer from "@/components/ui/mobile-nav-drawer";
-import { LanguageToggle } from "@/components/ui/language-toggle";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -89,12 +88,16 @@ export default function AdminShell({
         {/* Body: persistent sidebar (lg+) + scrollable main */}
         <div className="flex min-h-0 flex-1 gap-3 sm:gap-4">
           <div
+            id="admin-sidebar"
             className={
               (collapsed ? "w-20" : "w-64") +
               " hidden shrink-0 overflow-hidden rounded-2xl border border-border bg-[var(--surface)] shadow-sm transition-[width] duration-200 lg:block"
             }
           >
-            <AdminSidebar collapsed={collapsed} />
+            <AdminSidebar
+              collapsed={collapsed}
+              onToggle={() => setCollapsed((value) => !value)}
+            />
           </div>
           <main className="min-w-0 flex-1 overflow-y-auto rounded-2xl border border-border bg-[var(--surface)] shadow-sm p-4 hide-scrollbar sm:p-6">
             {children}
@@ -111,17 +114,13 @@ export default function AdminShell({
             <div
               className="min-h-0 flex-1"
               onClick={(e) => {
-                // Close the drawer when a nav link or logout is tapped, but not
-                // when toggling language in the footer below
+                // Close the drawer when a nav link or logout is tapped.
                 if ((e.target as HTMLElement).closest("a, button")) {
                   setMobileNavOpen(false);
                 }
               }}
             >
               <AdminSidebar collapsed={false} />
-            </div>
-            <div className="flex flex-wrap items-center gap-2 border-t border-border p-4">
-              <LanguageToggle />
             </div>
           </div>
         </MobileNavDrawer>

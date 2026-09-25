@@ -87,6 +87,7 @@ export default function AdminCampaignDetailPage() {
               <ModerationPanel
                 status={data.status}
                 name={data.name}
+                ownerVerified={data.owner?.identityVerified ?? false}
                 telegramLink={data.telegramLink}
                 onApply={applyStatus}
               />

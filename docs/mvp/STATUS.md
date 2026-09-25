@@ -2,6 +2,32 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Admin usability and verification feedback — 25 September 2026
+
+- Branch `codex/admin-production-fixes`, based on current production `e70c690`.
+  The owner explicitly requested production deployment. Changes from the older
+  working copy were ported onto the current Neon backend and responsive shell.
+- Campaign approval/reinstatement explains the founder-verification prerequisite
+  before asking for Telegram details. Table activation opens the complete detail
+  flow. Existing database verification and moderation rules remain enforced.
+- Campaign tables show fewer columns on narrow screens. Admin row actions use
+  explicit icons in every locale. Sidebar scrolling is themed, expansion has a
+  labelled control, and language selection lives in Settings.
+- Private-document validation accepts valid files with missing browser MIME
+  metadata, rejects empty files, and distinguishes session, permission, storage,
+  network and completion errors. The current signed direct-to-Uzbekistan upload
+  and server attestation flow is preserved. No migration or authorization change.
+- Production `/api/storage/kyc` returned 503 with "Identity uploads are not
+  available yet" on 25 September. This identifies missing private UZ storage
+  configuration, consistent with the backend-replacement decision. Error feedback
+  improves in this release; working live uploads still require that provider.
+- Local checks: 229 unit tests, typecheck and all 1,977 locale keys pass.
+  Browser checks with the current components pass at 320/390/768/1024/1440px
+  in EN/UZ/RU, including sidebar expansion, verification-before-approval,
+  distinct action icons and menu bounds. No page errors or horizontal overflow
+  were observed. The temporary component fixture was removed before release.
+- Required CI and the production deployment are tracked in PR #34.
+
 ## SEO technical quick wins — 24 September 2026
 
 - Branch `feat/seo-technical-quick-wins`; decision recorded in DECISIONS.md
