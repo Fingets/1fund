@@ -53,8 +53,8 @@
     },
     "creators": {
       "step1": {
-        "title": "Shaxsingizni tasdiqlang",
-        "description": "Homiylar kampaniyangiz haqiqiy ekanini bilishi uchun tezkor identifikatsiyadan (KYC) oʻting."
+        "title": "Profilingizni yarating",
+        "description": "Qoʻllab-quvvatlovchilarga oʻzingiz va amalga oshirmoqchi boʻlgan gʻoyangiz haqida aytib bering."
       },
       "step2": {
         "title": "Kampaniyangizni yarating",
@@ -87,8 +87,8 @@
     "heading": "Oʻzbekistondagi mualliflar va homiylar uchun yaratilgan",
     "features": {
       "secure": {
-        "title": "Xavfsiz va tasdiqlangan",
-        "description": "Har bir muallif shaxsini tasdiqlashdan oʻtadi, har bir kampaniya esa e’lon qilinishidan oldin jamoamiz tomonidan koʻrib chiqiladi."
+        "title": "Koʻrib chiqilgan kampaniyalar",
+        "description": "Jamoamiz har bir kampaniyani e’lon qilishdan oldin koʻrib chiqadi."
       },
       "payments": {
         "title": "Xazna orqali toʻlang",

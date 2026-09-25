@@ -4,6 +4,12 @@ These rules are non-negotiable. Implementations may change, but these outcomes m
 
 Every invariant must be enforced at the strongest applicable boundary and must have automated evidence.
 
+The owner’s 25 September 2026 verification pause removes identity-verification
+prerequisites from campaign activation and checkout until policy approval.
+KYC collection/review is closed; existing private records stay protected.
+Email confirmation, admin MFA, active roles, ownership, moderation and financial
+integrity rules remain mandatory. See [KYC operations](../KYC-OPERATIONS.md).
+
 ## 1. Identity and session invariants
 
 ### AUTH-001

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import TopNavbar from "@/components/landing/top-navbar";
 import FooterWithCTA from "@/components/landing/footer-with-cta";
 
@@ -210,7 +211,9 @@ export default function CodeOfConductPage() {
               <ul className="list-disc list-inside space-y-2 text-base text-foreground ml-4">
                 <li>Crowdfunding and payment services regulations</li>
                 <li>Anti-money laundering (AML) requirements</li>
-                <li>Know Your Customer (KYC) obligations</li>
+                {IDENTITY_VERIFICATION_ENABLED && (
+                  <li>Know Your Customer (KYC) obligations</li>
+                )}
                 <li>Tax reporting requirements</li>
                 <li>Consumer protection laws</li>
                 <li>Intellectual property laws</li>

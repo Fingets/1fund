@@ -1,68 +1,36 @@
-/**
- * Shared KYC state for the founder + supporter profile verification surfaces.
- *
- * Loads the signed-in user's real KYC status from Supabase and exposes a
- * submit() that calls the submit_kyc RPC (optimistically replaced by the
- * returned row) with role-neutral toasts. One hook serves both roles so the
- * "am I verified" story is identical on both profiles.
- */
-
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
-import { toast } from "sonner";
-import {
-  getMyKyc,
-  submitMyKyc,
-  NOT_STARTED,
-  type KycStatus,
-} from "@/services/kyc-service";
+import { useEffect, useState } from "react";
+import { getMyKyc, type KycStatus } from "@/services/kyc-service";
 
+/** Founder status only; load failures must never look like a new application. */
 export function useKyc() {
-  const t = useTranslations("shared.kyc");
-  // Latest `t` for use inside the mount-only load effect without making it a
-  // reactive dependency (next-intl's t is not guaranteed stable across renders).
-  const tRef = useRef(t);
-  tRef.current = t;
   const [kyc, setKyc] = useState<KycStatus | null>(null);
   const [loading, setLoading] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
-
+  const [error, setError] = useState(false);
+  const [version, setVersion] = useState(0);
   useEffect(() => {
     let active = true;
-    (async () => {
-      try {
-        const data = await getMyKyc();
-        if (active) setKyc(data);
-      } catch {
-        // Don't strand the UI on the loader: fall back to not-started (which
-        // exposes the submit path) and surface the failure.
+    getMyKyc()
+      .then((data) => {
         if (active) {
-          setKyc({ ...NOT_STARTED });
-          toast.error(tRef.current("toasts.loadFailed"));
+          setKyc(data);
+          setError(false);
         }
-      } finally {
+      })
+      .catch(() => {
+        if (active) setError(true);
+      })
+      .finally(() => {
         if (active) setLoading(false);
-      }
-    })();
+      });
     return () => {
       active = false;
     };
-  }, []);
-
-  const submit = async () => {
-    if (submitting) return;
-    setSubmitting(true);
-    try {
-      setKyc(await submitMyKyc());
-      toast.success(t("toasts.submitted"));
-    } catch {
-      toast.error(t("toasts.submitFailed"));
-    } finally {
-      setSubmitting(false);
-    }
+  }, [version]);
+  const refresh = () => {
+    setLoading(true);
+    setVersion((v) => v + 1);
   };
-
-  return { kyc, loading, submitting, submit };
+  return { kyc, loading, error, refresh };
 }

@@ -6,6 +6,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { InitialAvatar } from "@/components/ui/initial-avatar";
@@ -51,17 +52,19 @@ export function OwnerCard({ owner, kycStatus }: Props) {
         <div className="text-muted">
           {t("detail.memberSince", { date: formatDate(owner.createdAt) })}
         </div>
-        <div className="flex items-center gap-2">
-          <span className="text-muted">{t("detail.kycStatus")}</span>
-          <span
-            className={cn(
-              "inline-flex rounded-full border px-3 py-1 text-xs font-medium",
-              KYC_PILL_CLASSES[kycStatus],
-            )}
-          >
-            {t(`kycLabels.${kycStatus}`)}
-          </span>
-        </div>
+        {IDENTITY_VERIFICATION_ENABLED && (
+          <div className="flex items-center gap-2">
+            <span className="text-muted">{t("detail.kycStatus")}</span>
+            <span
+              className={cn(
+                "inline-flex rounded-full border px-3 py-1 text-xs font-medium",
+                KYC_PILL_CLASSES[kycStatus],
+              )}
+            >
+              {t(`kycLabels.${kycStatus}`)}
+            </span>
+          </div>
+        )}
       </div>
       <Link
         href="/admin/users"

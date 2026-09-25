@@ -16,7 +16,10 @@ import {
 } from "chart.js";
 import PageHeader from "@/components/ui/page-header";
 import LoadingState from "@/components/ui/loading-state";
-import { PAYMENTS_ENABLED } from "@/constants/features";
+import {
+  PAYMENTS_ENABLED,
+  IDENTITY_VERIFICATION_ENABLED,
+} from "@/constants/features";
 import { useAdminAnalyticsData } from "./_hooks/use-admin-analytics-data";
 import {
   AnalyticsControls,
@@ -86,12 +89,14 @@ export default function AdminAnalyticsPage() {
             <SignupsChart data={signups} bucket={bucket} />
           </div>
           <SuccessRateCards success={success} />
-          <div
-            className={`grid grid-cols-1 gap-4 ${PAYMENTS_ENABLED ? "xl:grid-cols-2" : ""}`}
-          >
-            {PAYMENTS_ENABLED && <CategoryBreakdownChart data={categories} />}
-            <KycFunnel funnel={funnel} />
-          </div>
+          {(PAYMENTS_ENABLED || IDENTITY_VERIFICATION_ENABLED) && (
+            <div
+              className={`grid grid-cols-1 gap-4 ${PAYMENTS_ENABLED && IDENTITY_VERIFICATION_ENABLED ? "xl:grid-cols-2" : ""}`}
+            >
+              {PAYMENTS_ENABLED && <CategoryBreakdownChart data={categories} />}
+              {IDENTITY_VERIFICATION_ENABLED && <KycFunnel funnel={funnel} />}
+            </div>
+          )}
           {PAYMENTS_ENABLED && (
             <TopTables campaigns={topCampaigns} backers={topBackers} />
           )}

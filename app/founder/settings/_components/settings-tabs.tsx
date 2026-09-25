@@ -6,7 +6,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { PAYMENTS_ENABLED } from "@/constants/features";
+import {
+  PAYMENTS_ENABLED,
+  IDENTITY_VERIFICATION_ENABLED,
+} from "@/constants/features";
 import type { SettingsTab } from "../_types/settings.types";
 
 interface SettingsTabsProps {
@@ -19,7 +22,9 @@ export function SettingsTabs({ activeTab, onTabChange }: SettingsTabsProps) {
 
   const tabs: { value: SettingsTab; label: string }[] = [
     { value: "security", label: t("security") },
-    { value: "verification", label: t("verification") },
+    ...(IDENTITY_VERIFICATION_ENABLED
+      ? [{ value: "verification" as SettingsTab, label: t("verification") }]
+      : []),
     // Payment methods are mock-only — hidden for the no-payment launch
     ...(PAYMENTS_ENABLED
       ? [{ value: "payment" as SettingsTab, label: t("payment") }]

@@ -10,7 +10,7 @@ export async function runPaymentChecks() {
       [id, `${id}@example.test`, role === "founder" ? "founder" : "supporter"],
     );
     await pool.query(
-      "update public.profiles set role=$2,identity_verified=true where id=$1",
+      "update public.profiles set role=$2,identity_verified=false where id=$1",
       [id, role],
     );
     return id;

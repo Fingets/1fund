@@ -12,22 +12,6 @@ import { createClient } from "@/utils/backend/client";
 export type KycDecision = "verified" | "rejected";
 export type AccountStatus = "active" | "suspended";
 
-/** Approve or reject a user's KYC request (reason required when rejecting). */
-export async function reviewKyc(
-  profileId: string,
-  decision: KycDecision,
-  reason?: string,
-) {
-  const backend = createClient();
-  const { data, error } = await backend.rpc("admin_review_kyc", {
-    p_profile_id: profileId,
-    p_decision: decision,
-    ...(reason !== undefined ? { p_reason: reason } : {}),
-  });
-  if (error) throw error;
-  return Array.isArray(data) ? data[0] : data;
-}
-
 /** Suspend or reactivate an account. */
 export async function setAccountStatus(
   profileId: string,

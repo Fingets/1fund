@@ -1,13 +1,9 @@
 /**
- * KYC verification — read + submit (E2.13).
+ * Founder verification summary protected by PostgreSQL RLS.
  *
  * Reads use the existing kyc_read RLS (select where auth.uid() = profile_id).
- * The table has NO client write policy by design ("users can't self-verify"),
- * so submitting goes through the SECURITY DEFINER `submit_kyc` RPC
- * (migration 0004): it upserts only the submission fields (status -> pending,
- * documents_submitted, submitted_at) and can never set the verifier-controlled
- * flags. handle_new_user creates no kyc row, so a "no row" read maps to the
- * truthful not-started default rather than the old hardcoded "verified" mock.
+ * Mutations use founder-kyc-service and the guarded submission/review API.
+ * Only a successful read with no row maps to not-started.
  */
 
 import { createClient } from "@/utils/backend/client";
@@ -25,7 +21,7 @@ export interface KycStatus {
   rejectedReason: string | null;
 }
 
-/** Not-started default: no row yet (or unauthenticated / read failure). */
+/** Not-started default: the authenticated founder has no verification row yet. */
 export const NOT_STARTED: KycStatus = {
   status: "pending",
   documentsSubmitted: false,
@@ -36,7 +32,7 @@ export const NOT_STARTED: KycStatus = {
   rejectedReason: null,
 };
 
-type KycRow = {
+export type KycRow = {
   status: string;
   documents_submitted: boolean;
   identity_verified: boolean;
@@ -46,7 +42,7 @@ type KycRow = {
   rejected_reason: string | null;
 };
 
-function toKycStatus(r: KycRow | null | undefined): KycStatus {
+export function toKycStatus(r: KycRow | null | undefined): KycStatus {
   if (!r) return { ...NOT_STARTED };
   return {
     status: r.status as KycStatusValue,
@@ -65,7 +61,7 @@ export async function getMyKyc(): Promise<KycStatus> {
   const {
     data: { user },
   } = await backend.auth.getUser();
-  if (!user) return { ...NOT_STARTED };
+  if (!user) throw new Error("Session unavailable");
 
   const { data, error } = await backend
     .from("kyc_verifications")
@@ -76,13 +72,4 @@ export async function getMyKyc(): Promise<KycStatus> {
     .maybeSingle();
   if (error) throw error;
   return toKycStatus(data as KycRow | null);
-}
-
-/** Submit (or idempotently re-submit) the verification request via submit_kyc. */
-export async function submitMyKyc(): Promise<KycStatus> {
-  const backend = createClient();
-  const { data, error } = await backend.rpc("submit_kyc");
-  if (error) throw error;
-  const row = (Array.isArray(data) ? data[0] : data) as KycRow | null;
-  return toKycStatus(row);
 }

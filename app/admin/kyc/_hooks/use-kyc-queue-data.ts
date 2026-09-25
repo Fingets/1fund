@@ -4,18 +4,15 @@
  * Reads kyc_verifications (+ the applicant profile via the profile_id FK)
  * with the browser client — the kyc_admin_read RLS policy opens the table to
  * the signed-in admin — plus three cheap head-count queries for the tab
- * badges. Decisions go through the admin_review_kyc SECURITY DEFINER RPC
- * (services/admin-users-service) and then refetch, since a decision changes
+ * badges. Decisions use the fixed-submission review API and then refetch,
+ * since a decision changes
  * which tab the row belongs to.
  */
 
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
-import { toast } from "sonner";
+import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/utils/backend/client";
-import { reviewKyc, type KycDecision } from "@/services/admin-users-service";
 import {
   EMPTY_TAB_COUNTS,
   KYC_PAGE_SIZE,
@@ -25,7 +22,7 @@ import {
 } from "../_types/admin-kyc.types";
 
 const QUEUE_COLUMNS =
-  "id, profile_id, status, documents_submitted, identity_verified, address_verified, submitted_at, verified_at, rejected_reason, profiles(name, username, role, avatar_url, created_at)";
+  "id, profile_id, provider_ref, status, documents_submitted, identity_verified, address_verified, submitted_at, verified_at, rejected_reason, profiles(name, username, role, avatar_url, created_at)";
 
 /** Neon errors are plain objects, not Error instances — read .message safely. */
 export function toErrorMessage(e: unknown): string {
@@ -42,15 +39,6 @@ export function toErrorMessage(e: unknown): string {
 }
 
 export function useKycQueueData() {
-  const t = useTranslations("adminKyc");
-  // Latest `t` for use inside the fetch effect without making it a reactive
-  // dependency (next-intl's t is not guaranteed stable across renders).
-  // Synced in an effect — writing a ref during render trips react-hooks/refs.
-  const tRef = useRef(t);
-  useEffect(() => {
-    tRef.current = t;
-  });
-
   const [tab, setTabState] = useState<KycQueueTab>("pending");
   const [page, setPage] = useState(0);
   const [rows, setRows] = useState<KycQueueRow[]>([]);
@@ -58,6 +46,7 @@ export function useKycQueueData() {
   const [tabCounts, setTabCounts] = useState<KycTabCounts>(EMPTY_TAB_COUNTS);
   const [loading, setLoading] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [error, setError] = useState(false);
 
   // `loading` starts true and is re-armed by the event-side setters below
   // (setTab / setPage / refresh / applyDecision) rather than in the effect —
@@ -96,19 +85,22 @@ export function useKycQueueData() {
       );
       if (!active) return;
 
+      if (
+        pageRes.error ||
+        pendingRes.error ||
+        verifiedRes.error ||
+        rejectedRes.error
+      ) {
+        setError(true);
+        setLoading(false);
+        return;
+      }
+      setError(false);
       setTabCounts({
         pending: pendingRes.count ?? 0,
         verified: verifiedRes.count ?? 0,
         rejected: rejectedRes.count ?? 0,
       });
-
-      if (pageRes.error) {
-        toast.error(tRef.current("toasts.loadFailed"));
-        setRows([]);
-        setTotalCount(0);
-        setLoading(false);
-        return;
-      }
 
       const data = (pageRes.data ?? []) as unknown as KycQueueRow[];
       const count = pageRes.count ?? 0;
@@ -123,7 +115,12 @@ export function useKycQueueData() {
       setRows(data);
       setTotalCount(count);
       setLoading(false);
-    })();
+    })().catch(() => {
+      if (active) {
+        setError(true);
+        setLoading(false);
+      }
+    });
     return () => {
       active = false;
     };
@@ -146,19 +143,6 @@ export function useKycQueueData() {
     setRefreshKey((k) => k + 1);
   }, []);
 
-  /**
-   * Approve or reject via the admin RPC, then refetch (decisions change tab
-   * membership). Throws on failure — the caller owns the toasts.
-   */
-  const applyDecision = useCallback(
-    async (profileId: string, decision: KycDecision, reason?: string) => {
-      await reviewKyc(profileId, decision, reason);
-      setLoading(true);
-      setRefreshKey((k) => k + 1);
-    },
-    [],
-  );
-
   return {
     rows,
     totalCount,
@@ -169,6 +153,6 @@ export function useKycQueueData() {
     setPage: changePage,
     loading,
     refresh,
-    applyDecision,
+    error,
   };
 }

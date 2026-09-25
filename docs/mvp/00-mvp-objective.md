@@ -1,5 +1,9 @@
 # 1Fund Reservation MVP Objective
 
+Historical roadmap: the owner’s September 24 payment decision and September 25
+identity-verification pause supersede the no-payment and required-KYC portions
+below. See [DECISIONS.md](DECISIONS.md) and [STATUS.md](STATUS.md).
+
 ## 1. Purpose
 
 The objective is to release a secure and operable crowdfunding marketplace MVP that validates campaign supply and supporter demand without collecting real money.

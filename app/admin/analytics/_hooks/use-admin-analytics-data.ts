@@ -11,7 +11,10 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 import { createClient } from "@/utils/backend/client";
-import { PAYMENTS_ENABLED } from "@/constants/features";
+import {
+  PAYMENTS_ENABLED,
+  IDENTITY_VERIFICATION_ENABLED,
+} from "@/constants/features";
 import type {
   BucketSize,
   CampaignSuccess,
@@ -105,7 +108,9 @@ export function useAdminAnalyticsData() {
           PAYMENTS_ENABLED
             ? backend.rpc("admin_analytics_category_breakdown")
             : skipped,
-          backend.rpc("admin_analytics_kyc_funnel"),
+          IDENTITY_VERIFICATION_ENABLED
+            ? backend.rpc("admin_analytics_kyc_funnel")
+            : skipped,
           PAYMENTS_ENABLED
             ? backend.rpc("admin_analytics_top_campaigns", { p_limit: 10 })
             : skipped,

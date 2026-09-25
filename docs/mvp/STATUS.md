@@ -2,6 +2,61 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Identity verification paused — 25 September 2026
+
+- The owner’s latest decision supersedes the manual KYC rollout below until
+  Uzbekistan storage and operating policy are agreed. Existing review code and
+  private records are preserved; no users are marked verified as a workaround.
+- Founder/supporter verification tabs and profile cards, admin queue/navigation,
+  metrics/user columns, badges, KYC notifications and public verification claims
+  are hidden. EN/UZ/RU copy describes actual campaign moderation.
+- `/admin/kyc` and KYC HTTP APIs are unavailable. Migration 0046 blocks KYC
+  submissions/decisions and direct document intake, while allowing approval,
+  reinstatement and checkout for unverified active founders. Email confirmation,
+  admin MFA, other role/lifecycle checks and bank settlement remain enforced.
+- The release requires migrations through **0046** before the paused UI is
+  deployed. No live database migration or deployment has been performed by this
+  change. [KYC operations](../KYC-OPERATIONS.md) explains deliberate reactivation.
+- Local verification passes: 248 unit tests (including rendered settings and
+  moderation controls), disposable PostgreSQL security/dormant KYC/paused intake
+  and eligibility/payment/migration checks, production build with TypeScript,
+  ESLint, Prettier, 2,058 message keys in EN/UZ/RU and `git diff --check`.
+  Hosted browser smoke checks are added for hidden public claims and closed APIs;
+  their result is tracked on the PR. No local preview server was started.
+
+## Complete manual KYC workflow — 25 September 2026
+
+- Branch `codex/complete-manual-kyc`, based on current main `40031f5`, in
+  the isolated `founder-supporter-admin-kyc` worktree. The stale Supabase working
+  copy and unrelated changes were preserved.
+- Founder legal/company details, versioned consent, selected private evidence,
+  fixed submissions, status/history, rejection corrections and new submissions.
+  Supporter verification uses the real Better Auth email-confirmation state.
+- Admins open the exact submission, attest ID/name/live-person checks plus company
+  authority when applicable, choose live video/in-person review, then approve or
+  request changes. Revocation preserves history and blocks new campaign approval.
+  Address/accreditation are never automatically marked verified.
+- Migration `database/0045_manual_kyc_submissions.sql` enforces the workflow in
+  PostgreSQL, including active-founder/MFA boundaries and stale-review rejection.
+  Old broad RPCs are retired; legacy pending requests need resubmission.
+  Existing real Xazna payment behavior is preserved.
+- `/api/kyc` uses the existing authenticated Neon transaction and is allowed on
+  the dedicated admin host. Private reads/errors use no-store. In-app KYC
+  notifications link directly to founder verification settings.
+- All new copy is provided in EN/UZ/RU. Database types were regenerated from
+  migrations. See [KYC operations](../KYC-OPERATIONS.md) for review, migration,
+  retention planning and release procedures.
+- Final local checks: 237 unit tests; complete disposable PostgreSQL security,
+  payment, KYC and migration checks; production build; typecheck; ESLint;
+  Prettier; all 2,058 EN/UZ/RU message keys; and `git diff --check` pass.
+- No live migration/deployment was performed. Private UZ storage and an approved
+  retention/privacy policy remain prerequisites for real document collection;
+  the owner confirmed no approved policy. Retention reporting is read-only,
+  configurable and has no default period or deletion behavior.
+- Browser verification remains unconfirmed: automatic approval review rejected
+  the local preview-server launch as “blocked by policy.” The temporary preview
+  route was removed. Deployed Neon/private-provider acceptance remains required.
+
 ## Admin usability and verification feedback — 25 September 2026
 
 - Branch `codex/admin-production-fixes`, based on current production `e70c690`.

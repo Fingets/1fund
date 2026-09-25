@@ -2,6 +2,17 @@ import { test, expect } from "@playwright/test";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
+test("paused KYC endpoints return 404 without opening a data or storage connection", async ({
+  request,
+}) => {
+  for (const route of ["/api/kyc", "/api/storage/kyc"]) {
+    const response = await request.post(route, { data: { action: "upload" } });
+    expect(response.status()).toBe(404);
+    expect(response.headers()["cache-control"]).toContain("no-store");
+  }
+  expect((await request.get("/api/kyc")).status()).toBe(404);
+});
+
 /**
  * Phase 4 (server-side route protection) evidence. These specs are
  * dummy-backend-env-safe like tests/e2e/smoke.spec.ts (CI builds against a

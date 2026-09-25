@@ -35,7 +35,7 @@
       "title": "Creator verification",
       "description": "Upload your identity documents for manual review by the 1fund team",
       "infoTitle": "How manual review works",
-      "infoBody": "Our team reviews every document by hand, usually within a few business days. Your files are stored privately and are visible only to you and the review team.",
+      "infoBody": "Our team aims to respond by the next business day. We will arrange a short video call or an in-person check to match you to your ID. Documents are private and accessible only to you and authorized reviewers. We do not verify your address in this review.",
       "verifiedOn": "Verified on {date}",
       "underReview": "Your documents have been submitted and are waiting for manual review. We’ll notify you once a decision is made.",
       "rejectionHeading": "Rejection reason",
@@ -95,6 +95,27 @@
       "uploadUnavailable": "Document storage is unavailable. Contact support so we can restore uploads.",
       "uploadNetworkFailed": "The upload could not reach the server. Check your connection and try again.",
       "uploadMetadataFailed": "The file was uploaded, but its verification record could not be saved. Please try again or contact support if this continues."
+    },
+    "form": {
+      "revokedOn": "Verification revoked on {date}",
+      "details": "Your legal identity",
+      "legalName": "Full name as shown on your ID",
+      "company": "I am acting for a registered company",
+      "companyName": "Registered company name",
+      "companyNumber": "Company registration number",
+      "documentHint": "Upload a clear, unexpired passport or ID card. Include both sides if needed. Company applicants must also provide registration and authority evidence. Select up to four files.",
+      "uploadId": "Upload passport or ID",
+      "uploadCompany": "Upload company evidence",
+      "selectDocuments": "Files to include in this request (up to 4)",
+      "consent": "I confirm these details are accurate and authorize 1Fund to use these documents for manual identity review.",
+      "privacy": "Read the privacy policy",
+      "submitted": "Your request has been submitted for review.",
+      "verifiedScope": "Your identity has been checked. Campaign approval is a separate review; identity verification does not guarantee delivery or returns.",
+      "replacementHint": "Correct the details and upload new copies of the requested documents. Previous submissions are kept as review history.",
+      "storageUnavailable": "Identity uploads are temporarily unavailable. Please return later or contact our team.",
+      "contactSupport": "Contact details",
+      "submittedDocuments": "Submitted documents",
+      "history": "Review history"
     }
   },
   "payment": {

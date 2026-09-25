@@ -2,7 +2,10 @@
 // (messages/en/admin-shell.json) and are translated at the render site.
 // Entries are added phase-by-phase as the admin features land.
 
-import { PAYMENTS_ENABLED } from "@/constants/features";
+import {
+  PAYMENTS_ENABLED,
+  IDENTITY_VERIFICATION_ENABLED,
+} from "@/constants/features";
 
 // Sidebar navigation groups (unfiltered master list)
 const ALL_ADMIN_NAV_GROUPS = [
@@ -51,7 +54,14 @@ const ALL_ADMIN_NAV_GROUPS = [
 // (rather than per-item) keeps an empty "Money" header from rendering.
 export const ADMIN_NAV_GROUPS = ALL_ADMIN_NAV_GROUPS.filter(
   (group) => PAYMENTS_ENABLED || group.titleKey !== "money",
-);
+)
+  .map((group) => ({
+    ...group,
+    items: group.items.filter(
+      (item) => IDENTITY_VERIFICATION_ENABLED || item.href !== "/admin/kyc",
+    ),
+  }))
+  .filter((group) => group.items.length > 0);
 
 export const ADMIN_NAV_SECONDARY: { labelKey: string; href: string }[] = [
   { labelKey: "settings", href: "/admin/settings" },

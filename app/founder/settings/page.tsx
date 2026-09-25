@@ -15,7 +15,10 @@
 
 import { useEffect } from "react";
 import LoadingState from "@/components/ui/loading-state";
-import { PAYMENTS_ENABLED } from "@/constants/features";
+import {
+  PAYMENTS_ENABLED,
+  IDENTITY_VERIFICATION_ENABLED,
+} from "@/constants/features";
 import {
   SettingsHeader,
   SettingsTabs,
@@ -54,7 +57,10 @@ export default function FounderSettingsPage() {
 
   // Deep link from the profile verification widget (/founder/settings#verification)
   useEffect(() => {
-    if (window.location.hash === "#verification") {
+    if (
+      IDENTITY_VERIFICATION_ENABLED &&
+      window.location.hash === "#verification"
+    ) {
       setActiveTab("verification");
     }
   }, [setActiveTab]);
@@ -85,7 +91,7 @@ export default function FounderSettingsPage() {
         />
       )}
 
-      {activeTab === "verification" && (
+      {IDENTITY_VERIFICATION_ENABLED && activeTab === "verification" && (
         <VerificationTabContent loading={loading} />
       )}
 

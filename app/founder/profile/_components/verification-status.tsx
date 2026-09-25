@@ -1,9 +1,5 @@
 /**
- * Verification Status Component
- * Shows the founder's real KYC status (E2.13). Submitting now requires real
- * document uploads, which live in Settings → Verification — this widget links
- * there instead of firing submit_kyc directly (the RPC refuses without
- * uploaded documents since migration 0021).
+ * Founder verification summary and link to the full submission flow.
  */
 
 "use client";
@@ -12,6 +8,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { useKyc } from "@/hooks/use-kyc";
+import LoadErrorState from "@/components/ui/load-error-state";
 
 interface VerificationStatusProps {
   delay?: number;
@@ -21,7 +18,8 @@ export function VerificationStatus({ delay = 0.2 }: VerificationStatusProps) {
   const t = useTranslations("founderMisc.profile.verification");
   const tShared = useTranslations("shared.kyc");
   const tLoader = useTranslations("shared.loader");
-  const { kyc, loading } = useKyc();
+  const { kyc, loading, error, refresh } = useKyc();
+  if (error) return <LoadErrorState onRetry={refresh} />;
 
   // Badge: verified > submitted-and-pending > not started.
   const badge = !kyc

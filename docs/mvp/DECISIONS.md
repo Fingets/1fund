@@ -2,6 +2,27 @@
 
 Use this file for decisions that affect architecture, security boundaries, domain semantics, migration strategy, or delivery scope.
 
+### Manual founder KYC on the current Neon backend — 25 September 2026
+
+The owner asked to finish founder, supporter and admin verification and confirmed
+that the current Vercel/Neon backend should be used. Do not reintroduce Supabase.
+Use manual founder ID review with versioned consent, legal/company details and a
+fixed set of attested private documents. Supporters confirm email only.
+
+An MFA-authenticated administrator must record document validity, name match and
+a live identity match (video call or in person), plus company authority when
+applicable. Approval establishes identity only; campaign review remains separate.
+Rejection requires actionable feedback and a new evidence submission. Repeated or
+stale reviews fail; old profile-wide approve/no-argument submit paths are retired.
+Revocation removes the badge and blocks new campaign approvals while preserving
+the original review; existing campaigns require separate moderation.
+
+The owner has no approved retention/storage policy. Do not invent a period or
+enable automatic deletion. The optional report requires explicit proposed periods
+and is read-only. Real document collection requires an approved policy and private
+Uzbekistan storage. See docs/KYC-OPERATIONS.md. No live deployment is implied by
+this implementation decision.
+
 ## Decision template
 
 ```md
@@ -1654,6 +1675,25 @@ missing bank setup remains a real error and private identity uploads remain
 unavailable without the required provider. No plan upgrade was authorized or
 purchased. Preserve the earlier deployment, but its unreachable database means
 restoring its alias alone would not restore a healthy application.
+
+### Identity verification paused pending policy — 25 September 2026
+
+The owner asked to hide everything related to identity verification from founder,
+supporter, admin and public interfaces until deciding Uzbekistan storage and
+verification policy. Workflows must function without KYC in the meantime.
+This supersedes previous verified-founder requirements, including the completed
+but unreleased manual KYC implementation in this branch.
+
+Keep the implementation and private records dormant, with an explicit false
+application flag and a migration-owned database function. Migration 0046 removes
+only the identity prerequisite from approval/reinstatement and invoice creation,
+blocks KYC RPCs and direct upload/metadata intake, and never fabricates a verified
+profile. Close HTTP intake/review/download routes, hide stale notifications and
+badges, and remove public claims that creators pass identity checks. Account email
+confirmation, admin MFA, active roles, ownership, campaign moderation, Telegram
+setup and bank-controlled settlement remain required. Reactivation needs another
+owner decision and coordinated database/application changes; storage credentials
+alone must not enable collection. See [KYC operations](../KYC-OPERATIONS.md).
 
 ### Canonical domain and an honest crawl surface (SEO) — 24 September 2026
 

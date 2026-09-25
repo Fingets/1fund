@@ -59,6 +59,12 @@ test("landing page explains real Xazna payments and manual refunds", async ({
   });
   expect(platformCopy).not.toContain("Payme");
   expect(platformCopy).not.toContain("Uzcard");
+  expect(platformCopy).not.toMatch(
+    /KYC|identity verification|verified creators|verify your identity/i,
+  );
+  await expect(
+    page.getByRole("button", { name: /how are creators verified/i }),
+  ).toHaveCount(0);
 });
 
 test("security headers are set on the document response", async ({
