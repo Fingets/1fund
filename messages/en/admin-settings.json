@@ -36,5 +36,24 @@
   "language": {
     "title": "Language",
     "description": "Choose the language for your admin workspace. Your choice is saved in this browser."
+  },
+  "profile": {
+    "nameFallback": "Administrator",
+    "roleBadge": "Platform administrator",
+    "twoFactorBadgeOn": "Two-factor on",
+    "twoFactorBadgeOff": "Two-factor not set up",
+    "loadFailed": "Could not load your profile. Refresh to try again.",
+    "account": {
+      "title": "Account",
+      "email": "Email",
+      "role": "Role",
+      "roleValue": "Administrator",
+      "status": "Account status",
+      "statusActive": "Active",
+      "twoFactor": "Two-factor authentication",
+      "twoFactorOn": "On",
+      "twoFactorOff": "Not set up",
+      "memberSince": "Member since"
+    }
   }
 }

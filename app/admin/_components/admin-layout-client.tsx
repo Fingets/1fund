@@ -17,7 +17,7 @@ export default function AdminLayoutClient({
     "/admin/kyc",
     "/admin/campaigns",
     "/admin/testimonials",
-    "/admin/settings",
+    "/admin/profile",
     "/admin/pledges",
     "/admin/payouts",
     "/admin/refunds",

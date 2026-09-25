@@ -36,5 +36,24 @@
   "language": {
     "title": "Til",
     "description": "Admin paneli tilini tanlang. Tanlovingiz ushbu brauzerda saqlanadi."
+  },
+  "profile": {
+    "nameFallback": "Administrator",
+    "roleBadge": "Platforma administratori",
+    "twoFactorBadgeOn": "Ikki bosqichli himoya yoqilgan",
+    "twoFactorBadgeOff": "Ikki bosqichli himoya sozlanmagan",
+    "loadFailed": "Profilingiz yuklanmadi. Qayta urinish uchun sahifani yangilang.",
+    "account": {
+      "title": "Hisob",
+      "email": "Email",
+      "role": "Rol",
+      "roleValue": "Administrator",
+      "status": "Hisob holati",
+      "statusActive": "Faol",
+      "twoFactor": "Ikki bosqichli autentifikatsiya",
+      "twoFactorOn": "Yoqilgan",
+      "twoFactorOff": "Sozlanmagan",
+      "memberSince": "Roʻyxatdan oʻtgan sana"
+    }
   }
 }

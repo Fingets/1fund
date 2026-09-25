@@ -64,5 +64,5 @@ export const ADMIN_NAV_GROUPS = ALL_ADMIN_NAV_GROUPS.filter(
   .filter((group) => group.items.length > 0);
 
 export const ADMIN_NAV_SECONDARY: { labelKey: string; href: string }[] = [
-  { labelKey: "settings", href: "/admin/settings" },
+  { labelKey: "profile", href: "/admin/profile" },
 ];

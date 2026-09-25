@@ -15,6 +15,12 @@ export class MfaRequiredError extends Error {
     this.name = "MfaRequiredError";
   }
 }
+export class EmailNotVerifiedError extends Error {
+  constructor() {
+    super("email not verified");
+    this.name = "EmailNotVerifiedError";
+  }
+}
 export class PasswordPolicyError extends Error {
   constructor() {
     super("password does not meet the policy");
@@ -56,6 +62,9 @@ export async function signIn(
     { email, password },
     { headers: captchaHeaders(captchaToken) },
   );
+  // Only reachable with the correct password; the server has already mailed
+  // a fresh confirmation link (emailVerification.sendOnSignIn).
+  if (error?.code === "EMAIL_NOT_VERIFIED") throw new EmailNotVerifiedError();
   throwAuthError(error);
   if (data && "twoFactorRedirect" in data && data.twoFactorRedirect)
     throw new MfaRequiredError();

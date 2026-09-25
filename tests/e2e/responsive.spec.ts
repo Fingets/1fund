@@ -20,10 +20,22 @@ for (const locale of ["en", "uz", "ru"]) {
         await header.scrollIntoViewIfNeeded();
         const layout = await header.evaluate((el) => {
           const label = el.children[0].getBoundingClientRect();
-          const heading = el.querySelector("h2")!.getBoundingClientRect();
+          const h2 = el.querySelector("h2")!;
+          const heading = h2.getBoundingClientRect();
           return {
-            label: { top: label.top, bottom: label.bottom, right: label.right },
-            heading: { top: heading.top, left: heading.left },
+            label: {
+              top: label.top,
+              bottom: label.bottom,
+              left: label.left,
+              right: label.right,
+            },
+            heading: {
+              top: heading.top,
+              left: heading.left,
+              right: heading.right,
+            },
+            container: el.getBoundingClientRect(),
+            textAlign: getComputedStyle(h2).textAlign,
             overflow: el.scrollWidth - el.clientWidth,
           };
         });
@@ -36,6 +48,15 @@ for (const locale of ["en", "uz", "ru"]) {
           expect(Math.abs(layout.label.top - layout.heading.top)).toBeLessThan(
             24,
           );
+          // Label hugs the left edge; the heading is right-aligned and ends
+          // at the right edge instead of starting mid-row.
+          expect(
+            Math.abs(layout.label.left - layout.container.left),
+          ).toBeLessThanOrEqual(1);
+          expect(
+            Math.abs(layout.heading.right - layout.container.right),
+          ).toBeLessThanOrEqual(1);
+          expect(layout.textAlign).toBe("right");
         } else {
           expect(layout.label.bottom).toBeLessThanOrEqual(layout.heading.top);
         }

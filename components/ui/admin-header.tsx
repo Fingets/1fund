@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
 
@@ -45,15 +46,20 @@ export default function AdminHeader({
         <div className="hidden lg:block text-sm text-muted">{t("title")}</div>
       </div>
       <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-        {/* Signed-in admin chip */}
-        <div className="flex h-9 items-center gap-2 rounded-full border border-border px-3">
+        {/* Signed-in admin chip — opens the profile, like the founder avatar */}
+        <Link
+          href="/admin/profile"
+          aria-label={t("openProfile")}
+          title={t("openProfile")}
+          className="flex h-9 items-center gap-2 rounded-full border border-border px-3 transition-colors hover:bg-[var(--foreground)]/5"
+        >
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--accent)]/20 text-[10px] font-medium text-accent">
             {userName ? userName.charAt(0).toUpperCase() : "A"}
           </span>
           <span className="hidden sm:block max-w-32 truncate text-xs font-medium">
             {userName ?? t("title")}
           </span>
-        </div>
+        </Link>
       </div>
     </header>
   );

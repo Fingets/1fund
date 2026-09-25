@@ -5,6 +5,11 @@ import { twoFactor } from "better-auth/plugins";
 import { hashPassword, verifyPassword } from "better-auth/crypto";
 import { compare } from "bcryptjs";
 import { PostgresDialect } from "kysely";
+import {
+  AUTH_LINK_TTL_SECONDS,
+  sendAuthEmail,
+  withConfirmationCallback,
+} from "./email";
 
 let pool: Pool | undefined;
 export function identityPool() {
@@ -14,25 +19,6 @@ export function identityPool() {
     connectionString: process.env.DATABASE_URL,
     max: 5,
   }));
-}
-
-async function sendAuthEmail(to: string, subject: string, url: string) {
-  if (!process.env.RESEND_API_KEY || !process.env.EMAIL_FROM)
-    throw new Error("Authentication email delivery is not configured");
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: process.env.EMAIL_FROM,
-      to,
-      subject,
-      text: `${subject}\n\n${url}`,
-    }),
-  });
-  if (!response.ok) throw new Error("Authentication email delivery failed");
 }
 
 export function authOptions() {
@@ -91,6 +77,7 @@ export function authOptions() {
       minPasswordLength: 8,
       maxPasswordLength: 128,
       revokeSessionsOnPasswordReset: true,
+      resetPasswordTokenExpiresIn: AUTH_LINK_TTL_SECONDS,
       password: {
         hash: hashPassword,
         // Preserve existing password hashes during the one-time account import.
@@ -111,10 +98,14 @@ export function authOptions() {
       }: {
         user: { email: string };
         url: string;
-      }) => sendAuthEmail(user.email, "Reset your 1Fund password", url),
+      }) => sendAuthEmail(user.email, "reset", url),
     },
     emailVerification: {
       sendOnSignUp: true,
+      // A correct password on an unconfirmed account mails a fresh link, so a
+      // missed or expired signup email never locks the account out.
+      sendOnSignIn: true,
+      expiresIn: AUTH_LINK_TTL_SECONDS,
       autoSignInAfterVerification: false,
       sendVerificationEmail: async ({
         user,
@@ -122,7 +113,7 @@ export function authOptions() {
       }: {
         user: { email: string };
         url: string;
-      }) => sendAuthEmail(user.email, "Confirm your 1Fund email", url),
+      }) => sendAuthEmail(user.email, "verify", withConfirmationCallback(url)),
     },
     plugins: [
       twoFactor({

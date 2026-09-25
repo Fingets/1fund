@@ -2,6 +2,39 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Landing headings, email delivery, admin profile — 25 September 2026
+
+- Branch `claude/landing-admin-profile-fixes`, based on production main
+  `a3d768e`, in the isolated `D:/work/projects/1fund-fixes` worktree. The
+  stale Supabase-era root checkout was not touched. No migration.
+- Landing section headings: label on the left, description right-aligned at
+  the right edge from 640px; stacked on phones. The label no longer wraps
+  under its dot when the heading is long.
+- Email (owner report: “mail not working fully”). Four defects fixed:
+  - Operational mail read only `RESEND_FROM`, which production never set, so
+    campaign approval/rejection notices were logged no-ops (seen in production
+    logs at 05:54 UTC today). It now falls back to `EMAIL_FROM`.
+  - An expired/invalid confirmation link redirected to
+    `/login?confirmed=1&error=…`, and the login page said “Email confirmed”.
+    Any `error` now wins.
+  - A missed or expired signup email had no recovery path. Signing in with
+    the correct password now mails a fresh link (`sendOnSignIn`) and says so.
+  - Auth mail was English plain text with a bare link. It is now UZ/RU/EN HTML
+    with a text alternative and a stated one-hour expiry; provider failures log
+    the Resend status without the token link or recipient.
+- Admin: Settings moved into a new `/admin/profile` (identity card, account
+  details, language, platform settings); `/admin/settings` redirects there; the
+  header chip links to it. The duplicate sidebar collapse button was removed —
+  the header toggle collapses the sidebar, as in the founder shell.
+- Local verification: typecheck, ESLint, Prettier, 2,075 message keys in
+  EN/UZ/RU, 259 unit tests (11 new), the disposable PostgreSQL/Better Auth
+  suite (including resend-on-sign-in and no resend on a wrong password),
+  production build, and 26 browser smoke tests (new right-alignment checks in
+  EN/UZ/RU at 640–1366px) all pass. The admin profile and sidebar were checked
+  in screenshots of the real components with sample data at 390/1024/1440px
+  (temporary fixture, removed). Not verified: a live admin session against
+  production, and real inbox delivery of the new HTML mail.
+
 ## Identity verification paused — 25 September 2026
 
 - The owner’s latest decision supersedes the manual KYC rollout below until

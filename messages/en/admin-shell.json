@@ -15,7 +15,7 @@
       "kyc": "KYC review",
       "campaigns": "Campaigns",
       "testimonials": "Testimonials",
-      "settings": "Settings",
+      "profile": "Profile",
       "pledges": "Pledges",
       "payouts": "Payouts",
       "refunds": "Refunds",
@@ -30,7 +30,8 @@
     "expandSidebar": "Expand sidebar",
     "collapseSidebar": "Collapse sidebar",
     "openMenu": "Open menu",
-    "navMenu": "Navigation menu"
+    "navMenu": "Navigation menu",
+    "openProfile": "Open your profile"
   },
   "mfa": {
     "title": "Set up two-factor authentication",

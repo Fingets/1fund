@@ -15,7 +15,7 @@
       "kyc": "KYC tekshiruvi",
       "campaigns": "Kampaniyalar",
       "testimonials": "Fikr-mulohazalar",
-      "settings": "Sozlamalar",
+      "profile": "Profil",
       "pledges": "Hissalar",
       "payouts": "Toʻlovlar",
       "refunds": "Qaytarimlar",
@@ -30,7 +30,8 @@
     "expandSidebar": "Yon panelni yoyish",
     "collapseSidebar": "Yon panelni yigʻish",
     "openMenu": "Menyuni ochish",
-    "navMenu": "Navigatsiya menyusi"
+    "navMenu": "Navigatsiya menyusi",
+    "openProfile": "Profilingizni ochish"
   },
   "mfa": {
     "title": "Ikki bosqichli autentifikatsiyani sozlash",

@@ -8,9 +8,14 @@
  * reservation digests). Auth emails — signup confirmation, password reset —
  * are sent by Better Auth through lib/auth/options.ts, not this module.
  *
- * Safe-by-default: when RESEND_API_KEY or RESEND_FROM is unset (the normal
- * state until operational email launches), sending is a logged no-op that
- * resolves to { sent: false, reason } — it never throws on missing config.
+ * Sender: RESEND_FROM when set, otherwise the auth sender EMAIL_FROM — both
+ * send from the same verified Resend domain. Production configures only
+ * EMAIL_FROM, and reading RESEND_FROM alone silently dropped every
+ * operational message there.
+ *
+ * Safe-by-default: when the key or both senders are unset, sending is a
+ * logged no-op that resolves to { sent: false, reason } — it never throws on
+ * missing config.
  */
 
 const RESEND_ENDPOINT = "https://api.resend.com/emails";
@@ -37,12 +42,12 @@ export async function sendOperationalEmail(
   email: OperationalEmail,
 ): Promise<SendResult> {
   const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM;
+  const from = process.env.RESEND_FROM || process.env.EMAIL_FROM;
 
   if (!apiKey || !from) {
     const reason = !apiKey
       ? "RESEND_API_KEY is not configured"
-      : "RESEND_FROM is not configured";
+      : "RESEND_FROM/EMAIL_FROM is not configured";
     console.warn(
       `[email-service] no-op (${reason}); skipped "${email.subject}"`,
     );

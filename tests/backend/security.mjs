@@ -37,7 +37,8 @@ export async function runBackendChecks() {
   globalThis.fetch = async (input, init) => {
     if (input === "https://api.resend.com/emails") {
       const message = JSON.parse(init.body);
-      emailLinks.push(message.text.split("\n\n").at(-1));
+      assert.match(message.html, /<a href="/);
+      emailLinks.push(message.text.match(/https?:\/\/\S+/)[0]);
       return Response.json({ id: randomUUID() });
     }
     return originalFetch(input, init);
@@ -159,15 +160,26 @@ export async function runBackendChecks() {
         callbackURL: "/login?confirmed=1",
       });
       assert.equal(signup.response.ok, true, JSON.stringify(signup.data));
+      const sentBeforeSignIn = emailLinks.length;
+      const unverified = await request("/sign-in/email", {
+        email: "founder@example.test",
+        password: "TestPassword123",
+      });
+      assert.equal(unverified.response.ok, false);
+      assert.equal(unverified.data?.code, "EMAIL_NOT_VERIFIED");
+      // A missed/expired signup email is recoverable: the correct password
+      // mails a fresh link that returns to the sign-in page.
+      assert.equal(emailLinks.length, sentBeforeSignIn + 1);
       assert.equal(
-        (
-          await request("/sign-in/email", {
-            email: "founder@example.test",
-            password: "TestPassword123",
-          })
-        ).response.ok,
-        false,
+        new URL(emailLinks.at(-1)).searchParams.get("callbackURL"),
+        "/login?confirmed=1",
       );
+      // A wrong password never triggers a resend.
+      await request("/sign-in/email", {
+        email: "founder@example.test",
+        password: "WrongPassword123",
+      });
+      assert.equal(emailLinks.length, sentBeforeSignIn + 1);
       const link = new URL(emailLinks.at(-1));
       const verified = await request(
         `/verify-email?token=${encodeURIComponent(link.searchParams.get("token"))}`,

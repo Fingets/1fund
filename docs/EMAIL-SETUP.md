@@ -5,11 +5,31 @@ Resend's Free plan was installed through Vercel Marketplace on 24 September
 `1fund-auth-email`, connected to Production and Preview. The sending domain is
 `auth.1fund.uz`, hosted by Resend in Ireland (`eu-west-1`).
 
-The application already sends email verification and password-reset messages
-through Resend in `lib/auth/options.ts`. Both Vercel environments have
-`RESEND_API_KEY` stored as Secret and
+The application sends email verification and password-reset messages through
+Resend (`lib/auth/email.ts`, wired in `lib/auth/options.ts`). Both Vercel
+environments have `RESEND_API_KEY` stored as Secret and
 `EMAIL_FROM=1Fund <no-reply@auth.1fund.uz>`. Environment changes apply to future
-deployments; this setup has not switched the live site to the new backend.
+deployments.
+
+## Message behaviour (25 September 2026)
+
+- Auth mail is an HTML message with a plain-text alternative, in Uzbek,
+  Russian and English (the recipient's UI language is only known to their
+  browser). Links expire after one hour, as the copy states.
+- Signing in with the correct password on an unconfirmed account mails a
+  fresh confirmation link and tells the user so. Before this, a missed or
+  expired signup email left the account permanently unconfirmable.
+- A rejected confirmation link (for example `TOKEN_EXPIRED`) now shows the
+  "invalid or expired" message on `/login`. It previously showed "Email
+  confirmed", because Better Auth keeps the `?confirmed=1` callback and appends
+  `&error=`.
+- Operational mail (campaign moderation decisions; reservation confirmations
+  while payments are off) uses `RESEND_FROM` when set, otherwise `EMAIL_FROM`.
+  Production sets only `EMAIL_FROM`, so these messages were logged no-ops until
+  this change. Production logs on 25 September showed
+  `[email-service] no-op (RESEND_FROM is not configured)` for an approval.
+- Provider failures are logged as `[auth-email] Resend responded <status>`,
+  without the token link or the recipient address.
 
 ## DNS records
 

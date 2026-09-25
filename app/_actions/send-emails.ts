@@ -6,8 +6,7 @@
  * message, same posture as app/error.tsx).
  *
  * Both actions ride services/email-service.ts, which is a logged no-op until
- * RESEND_API_KEY/RESEND_FROM are configured — wiring these now means email
- * turns on with an env change, no code change (Phase 6 env contract).
+ * RESEND_API_KEY and a sender (RESEND_FROM, else EMAIL_FROM) are configured.
  *
  * Server actions are public HTTP endpoints, so each action re-derives
  * everything sensitive from the CALLER'S OWN session: the reservation

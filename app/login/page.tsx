@@ -10,6 +10,7 @@ import {
   signIn,
   SuspendedAccountError,
   MfaRequiredError,
+  EmailNotVerifiedError,
 } from "@/services/auth-service";
 import { Turnstile, TURNSTILE_ENABLED } from "@/components/ui/turnstile";
 import { createClient } from "@/utils/backend/client";
@@ -37,22 +38,23 @@ export default function LoginPage() {
   // A shell (or the server-side requireActiveUser() route guard, which
   // cannot mutate cookies during render) lands a suspended account here with
   // ?suspended=1. Sign out unconditionally on arrival so both paths end in
-  // the same fully-signed-out state; /auth/confirm lands here with
-  // ?confirmed=1 (email confirmed) or ?error=confirm_failed (invalid/expired
-  // confirmation link). window.location (not useSearchParams) keeps the page
-  // statically prerenderable without a Suspense boundary; the effect is
-  // client-only.
+  // the same fully-signed-out state. A confirmation link lands here with
+  // ?confirmed=1; when Better Auth rejects the link it keeps that callback
+  // and appends ?error=<CODE> (e.g. TOKEN_EXPIRED), and /auth/confirm uses
+  // ?error=confirm_failed — so any error must win over confirmed=1.
+  // window.location (not useSearchParams) keeps the page statically
+  // prerenderable without a Suspense boundary; the effect is client-only.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("suspended") === "1") {
       void createClient().auth.signOut();
       toast.error(t("suspendedToast"));
       router.replace("/login");
+    } else if (params.get("error")) {
+      toast.error(t("confirmErrorToast"));
+      router.replace("/login");
     } else if (params.get("confirmed") === "1") {
       toast.success(t("confirmedToast"));
-      router.replace("/login");
-    } else if (params.get("error") === "confirm_failed") {
-      toast.error(t("confirmErrorToast"));
       router.replace("/login");
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -139,6 +141,11 @@ export default function LoginPage() {
       }
       if (e instanceof SuspendedAccountError) {
         toast.error(t("suspendedToast"));
+        return;
+      }
+      if (e instanceof EmailNotVerifiedError) {
+        toast.info(t("emailNotVerified"));
+        setFormError(t("emailNotVerified"));
         return;
       }
       const errorMessage =

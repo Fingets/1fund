@@ -33,7 +33,9 @@ decision on 2026-08-09, revisit before real personal data accumulates.
 - `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_PASSWORD`
 - `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_ADMIN_URL`
 - `NEXT_PUBLIC_PAYMENTS_ENABLED` (**false everywhere** until E3 payment rails ship)
-- `RESEND_API_KEY`, `RESEND_FROM` (separate Resend domain/key per env)
+- `RESEND_API_KEY`, `EMAIL_FROM` (optional `RESEND_FROM` overrides the
+  sender for operational mail; separate Resend domain/key per env) — see
+  `docs/EMAIL-SETUP.md`
 - `SENTRY_DSN`, `NEXT_PUBLIC_SENTRY_DSN`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`
 - `MYID_*` (production credentials only ever in production)
 - `SEED_ALLOW_DESTRUCTIVE` — **unset everywhere, always** (see §5)

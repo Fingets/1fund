@@ -62,9 +62,9 @@ export function PlatformFeeCard({
 
   return (
     <section className="rounded-2xl border border-border bg-[var(--surface)] p-6 shadow-sm">
-      <h2 className="text-base font-semibold text-foreground">
+      <h3 className="text-base font-semibold text-foreground">
         {t("fee.title")}
-      </h2>
+      </h3>
       <p className="mt-1 text-sm text-foreground/70">{t("fee.description")}</p>
 
       <div className="mt-4 flex flex-wrap items-end gap-3">

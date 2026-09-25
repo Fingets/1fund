@@ -21,20 +21,17 @@ const iconName = (labelKey: string): string => {
     analytics: "report",
     announcements: "bell",
     audit: "clock",
-    settings: "settings",
+    profile: "users",
   };
   return iconMap[labelKey] || "default";
 };
 
-export default function AdminSidebar({
-  collapsed,
-  onToggle,
-}: {
-  collapsed?: boolean;
-  onToggle?: () => void;
-}) {
+/**
+ * Admin sidebar. Collapsing is driven only by the header toggle (same as the
+ * founder shell) — the sidebar itself carries no second toggle.
+ */
+export default function AdminSidebar({ collapsed }: { collapsed?: boolean }) {
   const t = useTranslations("adminShell.sidebar");
-  const tHeader = useTranslations("adminShell.header");
   const pathname = usePathname();
   const router = useRouter();
 
@@ -115,35 +112,6 @@ export default function AdminSidebar({
             " shrink-0 pb-3 border-t border-border pt-3"
           }
         >
-          {onToggle && (
-            <button
-              type="button"
-              onClick={onToggle}
-              aria-expanded={!collapsed}
-              aria-controls="admin-sidebar"
-              aria-label={
-                collapsed
-                  ? tHeader("expandSidebar")
-                  : tHeader("collapseSidebar")
-              }
-              title={
-                collapsed
-                  ? tHeader("expandSidebar")
-                  : tHeader("collapseSidebar")
-              }
-              className={
-                (collapsed ? "justify-center px-3" : "px-4") +
-                " mb-2 flex w-full items-center gap-3 rounded-xl border border-border py-2.5 text-sm text-muted transition hover:bg-foreground/5"
-              }
-            >
-              <Icon
-                name={collapsed ? "panel-open" : "panel-close"}
-                size={20}
-                className="shrink-0"
-              />
-              {!collapsed && <span>{tHeader("collapseSidebar")}</span>}
-            </button>
-          )}
           {ADMIN_NAV_SECONDARY.map((item) => {
             const active = pathname.startsWith(item.href);
             return (

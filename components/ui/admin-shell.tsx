@@ -94,10 +94,7 @@ export default function AdminShell({
               " hidden shrink-0 overflow-hidden rounded-2xl border border-border bg-[var(--surface)] shadow-sm transition-[width] duration-200 lg:block"
             }
           >
-            <AdminSidebar
-              collapsed={collapsed}
-              onToggle={() => setCollapsed((value) => !value)}
-            />
+            <AdminSidebar collapsed={collapsed} />
           </div>
           <main className="min-w-0 flex-1 overflow-y-auto rounded-2xl border border-border bg-[var(--surface)] shadow-sm p-4 hide-scrollbar sm:p-6">
             {children}
