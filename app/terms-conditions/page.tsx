@@ -215,11 +215,10 @@ export default function TermsConditionsPage() {
                 </h3>
                 <p className="text-base text-foreground leading-relaxed">
                   We do not provide financial, legal, or tax advice. While
-                  creators pass identity verification (KYC) and campaigns are
-                  reviewed before going live, this review does not guarantee the
-                  accuracy of campaign information or the delivery of rewards.
-                  You are responsible for evaluating a campaign and its creator
-                  before reserving your interest or pledging.
+                  campaigns are reviewed before going live, this review does not
+                  guarantee the accuracy of campaign information or the delivery
+                  of rewards. You are responsible for evaluating a campaign and
+                  its creator before reserving your interest or pledging.
                 </p>
               </div>
             </section>

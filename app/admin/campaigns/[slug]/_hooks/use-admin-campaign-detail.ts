@@ -10,6 +10,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -83,7 +84,7 @@ export function useAdminCampaignDetail(slug: string) {
             .select("funds_raised, backers_count")
             .eq("campaign_id", campaign.id)
             .maybeSingle(),
-          campaign.owner
+          IDENTITY_VERIFICATION_ENABLED && campaign.owner
             ? backend
                 .from("kyc_verifications")
                 .select("status")

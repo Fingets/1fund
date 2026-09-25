@@ -13,7 +13,10 @@ import {
 import { changePassword } from "@/services/auth-service";
 import { validatePassword, PASSWORD_POLICY_ERROR_KEYS } from "@/utils/password";
 import SupporterVerificationCard from "@/components/ui/supporter-verification-card";
-import { PAYMENTS_ENABLED } from "@/constants/features";
+import {
+  PAYMENTS_ENABLED,
+  IDENTITY_VERIFICATION_ENABLED,
+} from "@/constants/features";
 import { PaymentTabContent } from "./_components";
 
 export default function SupporterSettingsPage() {
@@ -151,16 +154,18 @@ export default function SupporterSettingsPage() {
         >
           {t("tabs.security")}
         </button>
-        <button
-          onClick={() => setActiveTab("verification")}
-          className={`px-4 py-2 text-sm font-medium transition-colors ${
-            activeTab === "verification"
-              ? "border-b-2 border-[var(--accent)] text-accent"
-              : "text-foreground/60 hover:text-foreground"
-          }`}
-        >
-          {t("tabs.verification")}
-        </button>
+        {IDENTITY_VERIFICATION_ENABLED && (
+          <button
+            onClick={() => setActiveTab("verification")}
+            className={`px-4 py-2 text-sm font-medium transition-colors ${
+              activeTab === "verification"
+                ? "border-b-2 border-[var(--accent)] text-accent"
+                : "text-foreground/60 hover:text-foreground"
+            }`}
+          >
+            {t("tabs.verification")}
+          </button>
+        )}
         {/* Payment methods are mock-only — hidden for the no-payment launch */}
         {PAYMENTS_ENABLED && (
           <button
@@ -234,7 +239,9 @@ export default function SupporterSettingsPage() {
         </div>
       )}
 
-      {activeTab === "verification" && <SupporterVerificationCard />}
+      {IDENTITY_VERIFICATION_ENABLED && activeTab === "verification" && (
+        <SupporterVerificationCard />
+      )}
 
       {/* Payment */}
       {PAYMENTS_ENABLED && activeTab === "payment" && (

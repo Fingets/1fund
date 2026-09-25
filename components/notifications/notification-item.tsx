@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { Icon } from "@/utils/icon-mapping";
@@ -26,6 +27,8 @@ export function NotificationItem({
 }: NotificationItemProps) {
   const t = useTranslations("shared.notifications.item");
   const timeAgo = useTimeAgo();
+  if (!IDENTITY_VERIFICATION_ENABLED && notification.type === "kyc_update")
+    return null;
 
   return (
     <motion.div

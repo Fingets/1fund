@@ -1,5 +1,10 @@
 # 1Fund Reservation MVP Scope
 
+Historical roadmap: the owner’s September 24 payment decision and September 25
+identity-verification pause supersede the no-payment and required-KYC portions
+below. KYC UI/intake/review is hidden and closed until a new decision; campaign
+moderation and checkout work without it. See [DECISIONS.md](DECISIONS.md).
+
 ## 1. Scope rule
 
 The MVP includes only functionality required to validate founder campaign creation, administrative moderation, supporter interest, and safe platform operation.

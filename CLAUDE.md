@@ -13,7 +13,11 @@ operations. Telegram access requires a confirmed paid invoice.
 
 The September 2026 replacement uses **Neon PostgreSQL through Vercel Marketplace,
 Better Auth in the Vercel application, and Vercel Blob for public media**. Private
-identity-document bytes go directly to a separate Uzbekistan-hosted S3 store.
+identity-document storage is designed for a separate Uzbekistan-hosted S3 store.
+**Identity verification is paused** by the owner’s September 25 instruction,
+pending a storage and operating-policy decision. Hide KYC UI and badges, block
+intake/review APIs, and allow campaign approval and checkout without identity
+verification. Keep email confirmation, admin MFA and payment checks enforced.
 Read [docs/VERCEL-BACKEND.md](docs/VERCEL-BACKEND.md) for provisioning, legal
 sources and cutover. This is the code architecture; consult `docs/mvp/STATUS.md`
 for actual deployment status. Code completion does not prove a live cutover.
@@ -119,7 +123,8 @@ connection losing claims when the native helper first loads inside a guarded
 function. Preserve database timestamp precision for stale-edit checks; never
 retry campaign writes automatically. See `docs/NEON-FIRST-REQUEST.md`.
 Only active founders own campaigns, only active supporters reserve, and an
-active campaign requires a verified founder. Campaign deadlines and lifecycle
+active campaign does not require identity verification during the owner-approved
+pause (`constants/features.ts` and `database/0046`). Campaign deadlines and lifecycle
 rules remain in migrations 0034–0037. KYC submission cannot self-verify. Admin
 RPCs append audit records; ordinary clients cannot write audit or finance tables.
 Campaign funding totals use `campaign_stats`: only bank-confirmed captured

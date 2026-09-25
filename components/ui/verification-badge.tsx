@@ -11,6 +11,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { cn } from "@/utils/class-names";
@@ -25,6 +26,7 @@ export function VerificationBadge({
   variant = "pill",
 }: VerificationBadgeProps) {
   const t = useTranslations("shared.verificationBadge");
+  if (!IDENTITY_VERIFICATION_ENABLED) return null;
   return (
     <span
       title={t("scope")}

@@ -1,3 +1,4 @@
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { randomUUID } from "node:crypto";
 import {
   PutObjectCommand,
@@ -38,6 +39,11 @@ const input = z.discriminatedUnion("action", [
 ]);
 
 export async function POST(request: Request) {
+  if (!IDENTITY_VERIFICATION_ENABLED)
+    return Response.json(
+      { error: "not_found" },
+      { status: 404, headers: { "Cache-Control": "private, no-store" } },
+    );
   try {
     requireSameOrigin(request);
     const parsed = input.safeParse(await request.json());

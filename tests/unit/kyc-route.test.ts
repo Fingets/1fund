@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
+vi.mock("@/constants/features", () => ({
+  IDENTITY_VERIFICATION_ENABLED: true,
+}));
 const fake = vi.hoisted(() => ({
   query: vi.fn(),
   release: vi.fn(),

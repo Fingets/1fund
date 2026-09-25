@@ -11,6 +11,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -108,18 +109,20 @@ export function ModerationPanel({
             : status}
         </span>
       </div>
-      {!ownerVerified && (status === "submitted" || status === "cancelled") && (
-        <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
-          <p className="font-medium">{t("verification.title")}</p>
-          <p>{t("verification.description")}</p>
-          <Link
-            href="/admin/kyc"
-            className="inline-flex font-semibold underline underline-offset-4"
-          >
-            {t("verification.review")}
-          </Link>
-        </div>
-      )}
+      {IDENTITY_VERIFICATION_ENABLED &&
+        !ownerVerified &&
+        (status === "submitted" || status === "cancelled") && (
+          <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+            <p className="font-medium">{t("verification.title")}</p>
+            <p>{t("verification.description")}</p>
+            <Link
+              href="/admin/kyc"
+              className="inline-flex font-semibold underline underline-offset-4"
+            >
+              {t("verification.review")}
+            </Link>
+          </div>
+        )}
       {status === "submitted" && (
         <div className="space-y-3">
           <ActionButton
@@ -127,7 +130,9 @@ export function ModerationPanel({
             icon="check"
             className="w-full justify-center"
             onClick={() => setActivateAction("approve")}
-            disabled={working || !ownerVerified}
+            disabled={
+              working || (IDENTITY_VERIFICATION_ENABLED && !ownerVerified)
+            }
           />
           <ActionButton
             label={t("actions.sendBack")}
@@ -152,7 +157,9 @@ export function ModerationPanel({
           label={t("actions.reinstate")}
           className="w-full justify-center"
           onClick={() => setActivateAction("reinstate")}
-          disabled={working || !ownerVerified}
+          disabled={
+            working || (IDENTITY_VERIFICATION_ENABLED && !ownerVerified)
+          }
         />
       )}
       {activateAction && (

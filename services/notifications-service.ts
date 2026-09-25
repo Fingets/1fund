@@ -8,6 +8,7 @@
  * consuming page prefixes /founder or /supporter).
  */
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { createClient } from "@/utils/backend/client";
 import type { Notification, NotificationType } from "@/types/notification";
 
@@ -44,7 +45,9 @@ export async function listNotifications(): Promise<Notification[]> {
     )
     .order("created_at", { ascending: false });
   if (error) throw error;
-  return ((data ?? []) as unknown as NotificationRow[]).map(toNotification);
+  return ((data ?? []) as unknown as NotificationRow[])
+    .filter((row) => IDENTITY_VERIFICATION_ENABLED || row.type !== "kyc_update")
+    .map(toNotification);
 }
 
 /** Mark one notification read (notifications_update: recipient only). */

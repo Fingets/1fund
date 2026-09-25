@@ -1702,6 +1702,10 @@ export type Database = {
       fips_mode: { Args: Record<PropertyKey, never>; Returns: boolean }
       gen_random_uuid: { Args: Record<PropertyKey, never>; Returns: string }
       gen_salt: { Args: { "": string }; Returns: string }
+      identity_verification_enabled: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       is_active_user: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       is_campaign_open: { Args: { p_campaign_id: string }; Returns: boolean }

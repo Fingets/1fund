@@ -7,6 +7,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -194,7 +195,11 @@ export function UsersTable({
   return (
     <>
       <DataTable
-        columns={columns}
+        columns={
+          IDENTITY_VERIFICATION_ENABLED
+            ? columns
+            : columns.filter((column) => column.id !== "verified")
+        }
         data={rows}
         pageSize={USERS_PAGE_SIZE}
         manualPagination

@@ -2,6 +2,28 @@
 
 This file is the handoff point between Claude Code/Codex sessions. Update it in every completed implementation PR.
 
+## Identity verification paused — 25 September 2026
+
+- The owner’s latest decision supersedes the manual KYC rollout below until
+  Uzbekistan storage and operating policy are agreed. Existing review code and
+  private records are preserved; no users are marked verified as a workaround.
+- Founder/supporter verification tabs and profile cards, admin queue/navigation,
+  metrics/user columns, badges, KYC notifications and public verification claims
+  are hidden. EN/UZ/RU copy describes actual campaign moderation.
+- `/admin/kyc` and KYC HTTP APIs are unavailable. Migration 0046 blocks KYC
+  submissions/decisions and direct document intake, while allowing approval,
+  reinstatement and checkout for unverified active founders. Email confirmation,
+  admin MFA, other role/lifecycle checks and bank settlement remain enforced.
+- The release requires migrations through **0046** before the paused UI is
+  deployed. No live database migration or deployment has been performed by this
+  change. [KYC operations](../KYC-OPERATIONS.md) explains deliberate reactivation.
+- Local verification passes: 248 unit tests (including rendered settings and
+  moderation controls), disposable PostgreSQL security/dormant KYC/paused intake
+  and eligibility/payment/migration checks, production build with TypeScript,
+  ESLint, Prettier, 2,058 message keys in EN/UZ/RU and `git diff --check`.
+  Hosted browser smoke checks are added for hidden public claims and closed APIs;
+  their result is tracked on the PR. No local preview server was started.
+
 ## Complete manual KYC workflow — 25 September 2026
 
 - Branch `codex/complete-manual-kyc`, based on current main `40031f5`, in

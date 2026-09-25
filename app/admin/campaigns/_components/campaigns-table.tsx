@@ -8,6 +8,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -84,7 +85,8 @@ export function CampaignsTable({
             <div className="truncate text-xs text-muted">
               {row.original.ownerName ?? "—"}
             </div>
-            {!row.original.ownerVerified &&
+            {IDENTITY_VERIFICATION_ENABLED &&
+              !row.original.ownerVerified &&
               (row.original.status === "submitted" ||
                 row.original.status === "cancelled") && (
                 <span className="block text-xs text-amber-700">
@@ -214,13 +216,14 @@ export function CampaignsTable({
             // Review founder verification and the Telegram link in the detail flow.
             items.push({
               label: t(
-                campaign.ownerVerified
+                !IDENTITY_VERIFICATION_ENABLED || campaign.ownerVerified
                   ? `actions.${campaign.status === "submitted" ? "approve" : "reinstate"}`
                   : "verification.review",
               ),
-              iconName: campaign.ownerVerified
-                ? "check-circle"
-                : "shield-check",
+              iconName:
+                !IDENTITY_VERIFICATION_ENABLED || campaign.ownerVerified
+                  ? "check-circle"
+                  : "shield-check",
               onSelect: openDetails,
             });
           }

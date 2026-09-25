@@ -7,6 +7,8 @@ import { createServer } from "node:net";
 import { migrateDatabase } from "./migrate-database.mjs";
 import { identityPool } from "../lib/auth/options.ts";
 import { runPaymentChecks } from "../tests/backend/payments.mjs";
+import assert from "node:assert/strict";
+import { runPausedVerificationChecks } from "../tests/backend/verification-paused.mjs";
 import { runKycChecks } from "../tests/backend/kyc.mjs";
 import { runBackendChecks } from "../tests/backend/security.mjs";
 import { runMigrationChecks } from "../tests/backend/migration.mjs";
@@ -42,9 +44,25 @@ try {
   await db.exec("create role authenticator nologin");
   await migrateDatabase();
   await migrateDatabase();
-  await runBackendChecks();
+  assert.equal(
+    (await db.query("select public.identity_verification_enabled() as enabled"))
+      .rows[0].enabled,
+    false,
+  );
+  // Exercise the preserved KYC implementation only inside this disposable DB.
+  await db.exec(
+    "create or replace function public.identity_verification_enabled() returns boolean language sql stable set search_path='' as $$ select true; $$",
+  );
+  try {
+    await runBackendChecks();
+    await runKycChecks();
+  } finally {
+    await db.exec(
+      "create or replace function public.identity_verification_enabled() returns boolean language sql stable set search_path='' as $$ select false; $$",
+    );
+  }
   await runPaymentChecks();
-  await runKycChecks();
+  await runPausedVerificationChecks();
 } finally {
   await identityPool()
     .end()

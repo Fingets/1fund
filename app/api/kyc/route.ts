@@ -1,3 +1,4 @@
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { z } from "zod";
 import {
   requireSameOrigin,
@@ -62,6 +63,11 @@ function failure(error: unknown) {
 }
 
 export async function GET(request: Request) {
+  if (!IDENTITY_VERIFICATION_ENABLED)
+    return Response.json(
+      { error: "not_found" },
+      { status: 404, headers: { "Cache-Control": "private, no-store" } },
+    );
   try {
     const submissionId = new URL(request.url).searchParams.get("submission");
     if (submissionId && !uuid.safeParse(submissionId).success)
@@ -126,6 +132,11 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (!IDENTITY_VERIFICATION_ENABLED)
+    return Response.json(
+      { error: "not_found" },
+      { status: 404, headers: { "Cache-Control": "private, no-store" } },
+    );
   try {
     requireSameOrigin(request);
     const text = await request.text();

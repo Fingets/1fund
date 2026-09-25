@@ -85,8 +85,7 @@ export default function PrivacyPolicyPage() {
                     processors)
                   </li>
                   <li>
-                    Documents and information submitted for campaign listings or
-                    creator identity verification (KYC)
+                    Documents and information submitted for campaign listings
                   </li>
                   <li>
                     Communication records, including messages sent through our

@@ -14,6 +14,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { useTranslations } from "next-intl";
 import LoadingState from "@/components/ui/loading-state";
 import LoadErrorState from "@/components/ui/load-error-state";
@@ -70,7 +71,13 @@ export default function SupporterProfilePage() {
       />
 
       {/* Two Column Layout */}
-      <div className="grid lg:grid-cols-3 gap-6">
+      <div
+        className={
+          IDENTITY_VERIFICATION_ENABLED
+            ? "grid lg:grid-cols-3 gap-6"
+            : "max-w-3xl"
+        }
+      >
         {/* Left Column - Personal Information */}
         <div className="lg:col-span-1">
           <PersonalInfoView personalInfo={personalInfo} />
@@ -79,9 +86,11 @@ export default function SupporterProfilePage() {
         {/* Right Column - KYC status
             (ActivityOverview/RecentActivity removed pre-launch: they rendered
             hardcoded mock data from use-profile-forms.ts for every user) */}
-        <div className="lg:col-span-2 space-y-6">
-          <KYCStatusSection />
-        </div>
+        {IDENTITY_VERIFICATION_ENABLED && (
+          <div className="lg:col-span-2 space-y-6">
+            <KYCStatusSection />
+          </div>
+        )}
       </div>
 
       {/* Edit Profile Modal */}

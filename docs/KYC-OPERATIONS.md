@@ -1,5 +1,33 @@
 # Manual founder verification
 
+## Current state: paused by owner — 25 September 2026
+
+Do not collect identity documents or start reviews. The owner has not approved
+Uzbekistan storage or retention policy. Founder/supporter verification panels,
+admin KYC navigation/queue/metrics, public badges/claims and KYC notifications
+are hidden. `/admin/kyc`, `/api/kyc` and `/api/storage/kyc` are unavailable.
+
+Migration **0046** closes authenticated metadata/upload intake and KYC decision
+RPCs. It removes the identity prerequisite from campaign approval/reinstatement
+and Xazna invoice creation. Founders remain unverified; existing private evidence
+and review history are preserved. Email confirmation, active-role/ownership checks,
+admin MFA, campaign moderation, deadlines, Telegram setup and bank confirmation
+remain enforced. A founder’s identity status is not a campaign eligibility gate
+during this pause.
+
+Apply migrations through 0046 to the release database before deploying this UI.
+A UI-only release would leave approval/checkout blocked in the older database.
+The pause is explicit in both `IDENTITY_VERIFICATION_ENABLED = false` and
+`public.identity_verification_enabled() = false`; credentials cannot turn it on.
+Do not roll back just the application to an enabled KYC build during the pause.
+
+Reactivation requires an owner decision, approved provider/location, retention
+and privacy policy, reviewer readiness, a **new** migration enabling the database
+function, and a coordinated application flag change. Run enabled and paused
+database suites and real-provider acceptance before release. Do not edit applied
+migrations or mark profiles verified to bypass eligibility checks. The procedures
+below describe the dormant implementation for that future decision.
+
 The MVP uses Neon and Better Auth. Public media remain on Vercel Blob; identity
 files go directly from the browser to private S3 storage physically hosted in
 Uzbekistan. No Supabase project is required. MyID remains dormant until provider

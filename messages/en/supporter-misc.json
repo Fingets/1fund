@@ -5,7 +5,7 @@
   "profile": {
     "header": {
       "title": "Profile",
-      "description": "Manage your personal information and verification status",
+      "description": "Manage your personal information and account details",
       "editProfile": "Edit Profile",
       "cancel": "Cancel"
     },

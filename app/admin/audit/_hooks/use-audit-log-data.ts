@@ -9,6 +9,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -56,6 +57,9 @@ export function useAuditLogData() {
             "id, action, target_table, target_id, details, created_at, admin:profiles!admin_audit_log_admin_id_fkey(name)",
             { count: "exact" },
           );
+        if (!IDENTITY_VERIFICATION_ENABLED) {
+          query = query.not("action", "in", "(review_kyc,revoke_kyc)");
+        }
         if (filters.actionFilter !== "all") {
           query = query.eq("action", filters.actionFilter);
         }

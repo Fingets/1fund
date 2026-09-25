@@ -6,6 +6,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { useTranslations } from "next-intl";
 import { Input, Select } from "@/components/ui/form-controls";
 import {
@@ -25,7 +26,9 @@ export function AuditFilters({ filters, onFiltersChange }: Props) {
 
   const actionOptions = [
     { value: "all", label: t("all") },
-    ...AUDIT_ACTIONS.map((action) => ({
+    ...AUDIT_ACTIONS.filter(
+      (action) => IDENTITY_VERIFICATION_ENABLED || action !== "review_kyc",
+    ).map((action) => ({
       value: action,
       label: tAction(action),
     })),

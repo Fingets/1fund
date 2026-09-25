@@ -1,5 +1,6 @@
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { SectionHeading } from "./section-heading";
 
 import { useState } from "react";
@@ -42,7 +43,9 @@ export default function FAQSection() {
 
         {/* FAQ Items */}
         <div className="space-y-2">
-          {FAQ_KEYS.map((faqKey, index) => (
+          {FAQ_KEYS.filter(
+            (key) => IDENTITY_VERIFICATION_ENABLED || key !== "verification",
+          ).map((faqKey, index) => (
             <motion.div
               key={faqKey}
               initial={{ opacity: 0, y: 20 }}

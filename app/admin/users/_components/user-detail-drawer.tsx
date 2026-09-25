@@ -8,6 +8,7 @@
 
 "use client";
 
+import { IDENTITY_VERIFICATION_ENABLED } from "@/constants/features";
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
@@ -92,13 +93,15 @@ export function UserDetailDrawer({
             .select("bio, location, phone, website")
             .eq("id", user.id)
             .maybeSingle(),
-          backend
-            .from("kyc_verifications")
-            .select(
-              "status, documents_submitted, submitted_at, verified_at, rejected_reason",
-            )
-            .eq("profile_id", user.id)
-            .maybeSingle(),
+          IDENTITY_VERIFICATION_ENABLED
+            ? backend
+                .from("kyc_verifications")
+                .select(
+                  "status, documents_submitted, submitted_at, verified_at, rejected_reason",
+                )
+                .eq("profile_id", user.id)
+                .maybeSingle()
+            : Promise.resolve({ data: null, error: null }),
           backend
             .from("campaigns")
             .select("id", { count: "exact", head: true })
@@ -290,55 +293,58 @@ export function UserDetailDrawer({
               </section>
 
               {/* KYC summary */}
-              <section className="space-y-1">
-                <SectionLabel>{t("drawer.kycSection")}</SectionLabel>
-                <InfoRow
-                  label={t("kyc.statusLabel")}
-                  value={
-                    <span
-                      className={cn(
-                        "inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium",
-                        (extras.kyc && KYC_STATUS_STYLES[extras.kyc.status]) ||
-                          "border-border bg-[var(--surface)] text-foreground/70",
+              {IDENTITY_VERIFICATION_ENABLED && (
+                <section className="space-y-1">
+                  <SectionLabel>{t("drawer.kycSection")}</SectionLabel>
+                  <InfoRow
+                    label={t("kyc.statusLabel")}
+                    value={
+                      <span
+                        className={cn(
+                          "inline-flex rounded-full border px-2.5 py-0.5 text-xs font-medium",
+                          (extras.kyc &&
+                            KYC_STATUS_STYLES[extras.kyc.status]) ||
+                            "border-border bg-[var(--surface)] text-foreground/70",
+                        )}
+                      >
+                        {kycStatusKey
+                          ? t(`kyc.statuses.${kycStatusKey}`)
+                          : extras.kyc?.status}
+                      </span>
+                    }
+                  />
+                  {extras.kyc && (
+                    <>
+                      <InfoRow
+                        label={t("kyc.documentsSubmitted")}
+                        value={
+                          extras.kyc.documentsSubmitted
+                            ? t("kyc.yes")
+                            : t("kyc.no")
+                        }
+                      />
+                      {extras.kyc.submittedAt && (
+                        <InfoRow
+                          label={t("kyc.submittedAt")}
+                          value={formatDate(extras.kyc.submittedAt)}
+                        />
                       )}
-                    >
-                      {kycStatusKey
-                        ? t(`kyc.statuses.${kycStatusKey}`)
-                        : extras.kyc?.status}
-                    </span>
-                  }
-                />
-                {extras.kyc && (
-                  <>
-                    <InfoRow
-                      label={t("kyc.documentsSubmitted")}
-                      value={
-                        extras.kyc.documentsSubmitted
-                          ? t("kyc.yes")
-                          : t("kyc.no")
-                      }
-                    />
-                    {extras.kyc.submittedAt && (
-                      <InfoRow
-                        label={t("kyc.submittedAt")}
-                        value={formatDate(extras.kyc.submittedAt)}
-                      />
-                    )}
-                    {extras.kyc.verifiedAt && (
-                      <InfoRow
-                        label={t("kyc.verifiedAt")}
-                        value={formatDate(extras.kyc.verifiedAt)}
-                      />
-                    )}
-                    {extras.kyc.rejectedReason && (
-                      <InfoRow
-                        label={t("kyc.rejectedReason")}
-                        value={extras.kyc.rejectedReason}
-                      />
-                    )}
-                  </>
-                )}
-              </section>
+                      {extras.kyc.verifiedAt && (
+                        <InfoRow
+                          label={t("kyc.verifiedAt")}
+                          value={formatDate(extras.kyc.verifiedAt)}
+                        />
+                      )}
+                      {extras.kyc.rejectedReason && (
+                        <InfoRow
+                          label={t("kyc.rejectedReason")}
+                          value={extras.kyc.rejectedReason}
+                        />
+                      )}
+                    </>
+                  )}
+                </section>
+              )}
             </>
           )}
         </div>

@@ -53,8 +53,8 @@
     },
     "creators": {
       "step1": {
-        "title": "Verify your identity",
-        "description": "Pass a quick KYC check so supporters know your campaign is real."
+        "title": "Set up your profile",
+        "description": "Tell supporters about yourself and the idea you want to bring to life."
       },
       "step2": {
         "title": "Create your campaign",
@@ -87,8 +87,8 @@
     "heading": "Built for Creators and Supporters in Uzbekistan",
     "features": {
       "secure": {
-        "title": "Secure & Verified",
-        "description": "Every creator passes identity verification and every campaign is reviewed by our team before it goes live."
+        "title": "Reviewed campaigns",
+        "description": "Our team reviews every campaign before it goes live."
       },
       "payments": {
         "title": "Pay through Xazna",
